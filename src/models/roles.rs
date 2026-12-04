@@ -243,6 +243,18 @@ pub enum RolesListResponsePermission {
     AgentTemplateRead,
     #[serde(rename = "agent:template:write")]
     AgentTemplateWrite,
+    #[serde(rename = "bot:read")]
+    BotRead,
+    #[serde(rename = "bot:write")]
+    BotWrite,
+    #[serde(rename = "bot:message:read")]
+    BotMessageRead,
+    #[serde(rename = "bot:message:write")]
+    BotMessageWrite,
+    #[serde(rename = "bot:routine:read")]
+    BotRoutineRead,
+    #[serde(rename = "bot:routine:write")]
+    BotRoutineWrite,
     #[serde(rename = "session:read")]
     SessionRead,
     #[serde(rename = "session:write")]
@@ -666,6 +678,12 @@ impl RolesListResponsePermission {
             Self::AgentInstructionRevisionWrite => "agent:instruction_revision:write",
             Self::AgentTemplateRead => "agent:template:read",
             Self::AgentTemplateWrite => "agent:template:write",
+            Self::BotRead => "bot:read",
+            Self::BotWrite => "bot:write",
+            Self::BotMessageRead => "bot:message:read",
+            Self::BotMessageWrite => "bot:message:write",
+            Self::BotRoutineRead => "bot:routine:read",
+            Self::BotRoutineWrite => "bot:routine:write",
             Self::SessionRead => "session:read",
             Self::SessionWrite => "session:write",
             Self::SessionMessageRead => "session:message:read",
@@ -932,6 +950,12 @@ impl From<&str> for RolesListResponsePermission {
             "agent:instruction_revision:write" => Self::AgentInstructionRevisionWrite,
             "agent:template:read" => Self::AgentTemplateRead,
             "agent:template:write" => Self::AgentTemplateWrite,
+            "bot:read" => Self::BotRead,
+            "bot:write" => Self::BotWrite,
+            "bot:message:read" => Self::BotMessageRead,
+            "bot:message:write" => Self::BotMessageWrite,
+            "bot:routine:read" => Self::BotRoutineRead,
+            "bot:routine:write" => Self::BotRoutineWrite,
             "session:read" => Self::SessionRead,
             "session:write" => Self::SessionWrite,
             "session:message:read" => Self::SessionMessageRead,
@@ -1537,6 +1561,18 @@ pub enum RolesCreateBodyPermission {
     AgentTemplateRead,
     #[serde(rename = "agent:template:write")]
     AgentTemplateWrite,
+    #[serde(rename = "bot:read")]
+    BotRead,
+    #[serde(rename = "bot:write")]
+    BotWrite,
+    #[serde(rename = "bot:message:read")]
+    BotMessageRead,
+    #[serde(rename = "bot:message:write")]
+    BotMessageWrite,
+    #[serde(rename = "bot:routine:read")]
+    BotRoutineRead,
+    #[serde(rename = "bot:routine:write")]
+    BotRoutineWrite,
     #[serde(rename = "session:read")]
     SessionRead,
     #[serde(rename = "session:write")]
@@ -1960,6 +1996,12 @@ impl RolesCreateBodyPermission {
             Self::AgentInstructionRevisionWrite => "agent:instruction_revision:write",
             Self::AgentTemplateRead => "agent:template:read",
             Self::AgentTemplateWrite => "agent:template:write",
+            Self::BotRead => "bot:read",
+            Self::BotWrite => "bot:write",
+            Self::BotMessageRead => "bot:message:read",
+            Self::BotMessageWrite => "bot:message:write",
+            Self::BotRoutineRead => "bot:routine:read",
+            Self::BotRoutineWrite => "bot:routine:write",
             Self::SessionRead => "session:read",
             Self::SessionWrite => "session:write",
             Self::SessionMessageRead => "session:message:read",
@@ -2226,6 +2268,12 @@ impl From<&str> for RolesCreateBodyPermission {
             "agent:instruction_revision:write" => Self::AgentInstructionRevisionWrite,
             "agent:template:read" => Self::AgentTemplateRead,
             "agent:template:write" => Self::AgentTemplateWrite,
+            "bot:read" => Self::BotRead,
+            "bot:write" => Self::BotWrite,
+            "bot:message:read" => Self::BotMessageRead,
+            "bot:message:write" => Self::BotMessageWrite,
+            "bot:routine:read" => Self::BotRoutineRead,
+            "bot:routine:write" => Self::BotRoutineWrite,
             "session:read" => Self::SessionRead,
             "session:write" => Self::SessionWrite,
             "session:message:read" => Self::SessionMessageRead,
@@ -2631,6 +2679,18 @@ pub enum RolesRetrieveResponsePermission {
     AgentTemplateRead,
     #[serde(rename = "agent:template:write")]
     AgentTemplateWrite,
+    #[serde(rename = "bot:read")]
+    BotRead,
+    #[serde(rename = "bot:write")]
+    BotWrite,
+    #[serde(rename = "bot:message:read")]
+    BotMessageRead,
+    #[serde(rename = "bot:message:write")]
+    BotMessageWrite,
+    #[serde(rename = "bot:routine:read")]
+    BotRoutineRead,
+    #[serde(rename = "bot:routine:write")]
+    BotRoutineWrite,
     #[serde(rename = "session:read")]
     SessionRead,
     #[serde(rename = "session:write")]
@@ -3054,6 +3114,12 @@ impl RolesRetrieveResponsePermission {
             Self::AgentInstructionRevisionWrite => "agent:instruction_revision:write",
             Self::AgentTemplateRead => "agent:template:read",
             Self::AgentTemplateWrite => "agent:template:write",
+            Self::BotRead => "bot:read",
+            Self::BotWrite => "bot:write",
+            Self::BotMessageRead => "bot:message:read",
+            Self::BotMessageWrite => "bot:message:write",
+            Self::BotRoutineRead => "bot:routine:read",
+            Self::BotRoutineWrite => "bot:routine:write",
             Self::SessionRead => "session:read",
             Self::SessionWrite => "session:write",
             Self::SessionMessageRead => "session:message:read",
@@ -3320,6 +3386,12 @@ impl From<&str> for RolesRetrieveResponsePermission {
             "agent:instruction_revision:write" => Self::AgentInstructionRevisionWrite,
             "agent:template:read" => Self::AgentTemplateRead,
             "agent:template:write" => Self::AgentTemplateWrite,
+            "bot:read" => Self::BotRead,
+            "bot:write" => Self::BotWrite,
+            "bot:message:read" => Self::BotMessageRead,
+            "bot:message:write" => Self::BotMessageWrite,
+            "bot:routine:read" => Self::BotRoutineRead,
+            "bot:routine:write" => Self::BotRoutineWrite,
             "session:read" => Self::SessionRead,
             "session:write" => Self::SessionWrite,
             "session:message:read" => Self::SessionMessageRead,
@@ -3948,6 +4020,18 @@ pub enum RolesUpdateBodyPermission {
     AgentTemplateRead,
     #[serde(rename = "agent:template:write")]
     AgentTemplateWrite,
+    #[serde(rename = "bot:read")]
+    BotRead,
+    #[serde(rename = "bot:write")]
+    BotWrite,
+    #[serde(rename = "bot:message:read")]
+    BotMessageRead,
+    #[serde(rename = "bot:message:write")]
+    BotMessageWrite,
+    #[serde(rename = "bot:routine:read")]
+    BotRoutineRead,
+    #[serde(rename = "bot:routine:write")]
+    BotRoutineWrite,
     #[serde(rename = "session:read")]
     SessionRead,
     #[serde(rename = "session:write")]
@@ -4371,6 +4455,12 @@ impl RolesUpdateBodyPermission {
             Self::AgentInstructionRevisionWrite => "agent:instruction_revision:write",
             Self::AgentTemplateRead => "agent:template:read",
             Self::AgentTemplateWrite => "agent:template:write",
+            Self::BotRead => "bot:read",
+            Self::BotWrite => "bot:write",
+            Self::BotMessageRead => "bot:message:read",
+            Self::BotMessageWrite => "bot:message:write",
+            Self::BotRoutineRead => "bot:routine:read",
+            Self::BotRoutineWrite => "bot:routine:write",
             Self::SessionRead => "session:read",
             Self::SessionWrite => "session:write",
             Self::SessionMessageRead => "session:message:read",
@@ -4637,6 +4727,12 @@ impl From<&str> for RolesUpdateBodyPermission {
             "agent:instruction_revision:write" => Self::AgentInstructionRevisionWrite,
             "agent:template:read" => Self::AgentTemplateRead,
             "agent:template:write" => Self::AgentTemplateWrite,
+            "bot:read" => Self::BotRead,
+            "bot:write" => Self::BotWrite,
+            "bot:message:read" => Self::BotMessageRead,
+            "bot:message:write" => Self::BotMessageWrite,
+            "bot:routine:read" => Self::BotRoutineRead,
+            "bot:routine:write" => Self::BotRoutineWrite,
             "session:read" => Self::SessionRead,
             "session:write" => Self::SessionWrite,
             "session:message:read" => Self::SessionMessageRead,

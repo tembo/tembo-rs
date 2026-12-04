@@ -127,6 +127,7 @@ pub struct OrganizationsRetrieveResponseVariant1 {
     #[serde(rename = "currentMembership", default)]
     pub current_membership: Option<OrganizationsRetrieveResponseVariant1CurrentMembership>,
     pub access: OrganizationsRetrieveResponseVariant1Access,
+    pub capabilities: OrganizationsRetrieveResponseVariant1Capabilities,
 }
 
 impl OrganizationsRetrieveResponseVariant1 {
@@ -146,6 +147,7 @@ impl OrganizationsRetrieveResponseVariant1 {
         member_count: i64,
         current_membership: Option<OrganizationsRetrieveResponseVariant1CurrentMembership>,
         access: OrganizationsRetrieveResponseVariant1Access,
+        capabilities: OrganizationsRetrieveResponseVariant1Capabilities,
     ) -> Self {
         Self {
             created_at,
@@ -157,6 +159,7 @@ impl OrganizationsRetrieveResponseVariant1 {
             member_count,
             current_membership,
             access,
+            capabilities,
         }
     }
 }
@@ -376,6 +379,18 @@ pub enum OrganizationsRetrieveResponseVariant1CurrentMembershipPermission {
     AgentTemplateRead,
     #[serde(rename = "agent:template:write")]
     AgentTemplateWrite,
+    #[serde(rename = "bot:read")]
+    BotRead,
+    #[serde(rename = "bot:write")]
+    BotWrite,
+    #[serde(rename = "bot:message:read")]
+    BotMessageRead,
+    #[serde(rename = "bot:message:write")]
+    BotMessageWrite,
+    #[serde(rename = "bot:routine:read")]
+    BotRoutineRead,
+    #[serde(rename = "bot:routine:write")]
+    BotRoutineWrite,
     #[serde(rename = "session:read")]
     SessionRead,
     #[serde(rename = "session:write")]
@@ -799,6 +814,12 @@ impl OrganizationsRetrieveResponseVariant1CurrentMembershipPermission {
             Self::AgentInstructionRevisionWrite => "agent:instruction_revision:write",
             Self::AgentTemplateRead => "agent:template:read",
             Self::AgentTemplateWrite => "agent:template:write",
+            Self::BotRead => "bot:read",
+            Self::BotWrite => "bot:write",
+            Self::BotMessageRead => "bot:message:read",
+            Self::BotMessageWrite => "bot:message:write",
+            Self::BotRoutineRead => "bot:routine:read",
+            Self::BotRoutineWrite => "bot:routine:write",
             Self::SessionRead => "session:read",
             Self::SessionWrite => "session:write",
             Self::SessionMessageRead => "session:message:read",
@@ -1065,6 +1086,12 @@ impl From<&str> for OrganizationsRetrieveResponseVariant1CurrentMembershipPermis
             "agent:instruction_revision:write" => Self::AgentInstructionRevisionWrite,
             "agent:template:read" => Self::AgentTemplateRead,
             "agent:template:write" => Self::AgentTemplateWrite,
+            "bot:read" => Self::BotRead,
+            "bot:write" => Self::BotWrite,
+            "bot:message:read" => Self::BotMessageRead,
+            "bot:message:write" => Self::BotMessageWrite,
+            "bot:routine:read" => Self::BotRoutineRead,
+            "bot:routine:write" => Self::BotRoutineWrite,
             "session:read" => Self::SessionRead,
             "session:write" => Self::SessionWrite,
             "session:message:read" => Self::SessionMessageRead,
@@ -1302,6 +1329,51 @@ impl From<&str> for OrganizationsRetrieveResponseVariant1AccessState {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `OrganizationsRetrieveResponseVariant1Capabilities::new` and the `with_*` setters rather than a struct literal.
+/// Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct OrganizationsRetrieveResponseVariant1Capabilities {
+    pub features: OrganizationsRetrieveResponseVariant1CapabilitiesFeatures,
+}
+
+impl OrganizationsRetrieveResponseVariant1Capabilities {
+    /// Creates a new `OrganizationsRetrieveResponseVariant1Capabilities` from its required fields, leaving every
+    /// optional one unset.
+    pub fn new(features: OrganizationsRetrieveResponseVariant1CapabilitiesFeatures) -> Self {
+        Self { features }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `OrganizationsRetrieveResponseVariant1CapabilitiesFeatures::new` and the `with_*` setters rather than a struct
+/// literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct OrganizationsRetrieveResponseVariant1CapabilitiesFeatures {
+    #[serde(rename = "goldenSnapshots")]
+    pub golden_snapshots: bool,
+    pub teams: bool,
+    #[serde(rename = "customRoles")]
+    pub custom_roles: bool,
+}
+
+impl OrganizationsRetrieveResponseVariant1CapabilitiesFeatures {
+    /// Creates a new `OrganizationsRetrieveResponseVariant1CapabilitiesFeatures` from its required fields, leaving
+    /// every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(golden_snapshots: bool, teams: bool, custom_roles: bool) -> Self {
+        Self {
+            golden_snapshots,
+            teams,
+            custom_roles,
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `OrganizationsRetrieveResponseVariant2::new` and the `with_*` setters rather than a struct literal. Fields stay
 /// public for reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -1311,6 +1383,7 @@ pub struct OrganizationsRetrieveResponseVariant2 {
     #[serde(rename = "currentMembership", default)]
     pub current_membership: Option<OrganizationsRetrieveResponseVariant2CurrentMembership>,
     pub access: OrganizationsRetrieveResponseVariant2Access,
+    pub capabilities: OrganizationsRetrieveResponseVariant2Capabilities,
 }
 
 impl OrganizationsRetrieveResponseVariant2 {
@@ -1323,11 +1396,13 @@ impl OrganizationsRetrieveResponseVariant2 {
         id: impl Into<String>,
         current_membership: Option<OrganizationsRetrieveResponseVariant2CurrentMembership>,
         access: OrganizationsRetrieveResponseVariant2Access,
+        capabilities: OrganizationsRetrieveResponseVariant2Capabilities,
     ) -> Self {
         Self {
             id: id.into(),
             current_membership,
             access,
+            capabilities,
         }
     }
 }
@@ -1547,6 +1622,18 @@ pub enum OrganizationsRetrieveResponseVariant2CurrentMembershipPermission {
     AgentTemplateRead,
     #[serde(rename = "agent:template:write")]
     AgentTemplateWrite,
+    #[serde(rename = "bot:read")]
+    BotRead,
+    #[serde(rename = "bot:write")]
+    BotWrite,
+    #[serde(rename = "bot:message:read")]
+    BotMessageRead,
+    #[serde(rename = "bot:message:write")]
+    BotMessageWrite,
+    #[serde(rename = "bot:routine:read")]
+    BotRoutineRead,
+    #[serde(rename = "bot:routine:write")]
+    BotRoutineWrite,
     #[serde(rename = "session:read")]
     SessionRead,
     #[serde(rename = "session:write")]
@@ -1970,6 +2057,12 @@ impl OrganizationsRetrieveResponseVariant2CurrentMembershipPermission {
             Self::AgentInstructionRevisionWrite => "agent:instruction_revision:write",
             Self::AgentTemplateRead => "agent:template:read",
             Self::AgentTemplateWrite => "agent:template:write",
+            Self::BotRead => "bot:read",
+            Self::BotWrite => "bot:write",
+            Self::BotMessageRead => "bot:message:read",
+            Self::BotMessageWrite => "bot:message:write",
+            Self::BotRoutineRead => "bot:routine:read",
+            Self::BotRoutineWrite => "bot:routine:write",
             Self::SessionRead => "session:read",
             Self::SessionWrite => "session:write",
             Self::SessionMessageRead => "session:message:read",
@@ -2236,6 +2329,12 @@ impl From<&str> for OrganizationsRetrieveResponseVariant2CurrentMembershipPermis
             "agent:instruction_revision:write" => Self::AgentInstructionRevisionWrite,
             "agent:template:read" => Self::AgentTemplateRead,
             "agent:template:write" => Self::AgentTemplateWrite,
+            "bot:read" => Self::BotRead,
+            "bot:write" => Self::BotWrite,
+            "bot:message:read" => Self::BotMessageRead,
+            "bot:message:write" => Self::BotMessageWrite,
+            "bot:routine:read" => Self::BotRoutineRead,
+            "bot:routine:write" => Self::BotRoutineWrite,
             "session:read" => Self::SessionRead,
             "session:write" => Self::SessionWrite,
             "session:message:read" => Self::SessionMessageRead,
@@ -2468,6 +2567,51 @@ impl From<&str> for OrganizationsRetrieveResponseVariant2AccessState {
             "trial" => Self::Trial,
             "paid" => Self::Paid,
             other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `OrganizationsRetrieveResponseVariant2Capabilities::new` and the `with_*` setters rather than a struct literal.
+/// Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct OrganizationsRetrieveResponseVariant2Capabilities {
+    pub features: OrganizationsRetrieveResponseVariant2CapabilitiesFeatures,
+}
+
+impl OrganizationsRetrieveResponseVariant2Capabilities {
+    /// Creates a new `OrganizationsRetrieveResponseVariant2Capabilities` from its required fields, leaving every
+    /// optional one unset.
+    pub fn new(features: OrganizationsRetrieveResponseVariant2CapabilitiesFeatures) -> Self {
+        Self { features }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `OrganizationsRetrieveResponseVariant2CapabilitiesFeatures::new` and the `with_*` setters rather than a struct
+/// literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct OrganizationsRetrieveResponseVariant2CapabilitiesFeatures {
+    #[serde(rename = "goldenSnapshots")]
+    pub golden_snapshots: bool,
+    pub teams: bool,
+    #[serde(rename = "customRoles")]
+    pub custom_roles: bool,
+}
+
+impl OrganizationsRetrieveResponseVariant2CapabilitiesFeatures {
+    /// Creates a new `OrganizationsRetrieveResponseVariant2CapabilitiesFeatures` from its required fields, leaving
+    /// every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(golden_snapshots: bool, teams: bool, custom_roles: bool) -> Self {
+        Self {
+            golden_snapshots,
+            teams,
+            custom_roles,
         }
     }
 }

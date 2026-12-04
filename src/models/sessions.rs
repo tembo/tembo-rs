@@ -178,6 +178,30 @@ pub struct SessionEventData {
     pub snapshot_id: Option<String>,
     #[serde(rename = "snapshotCreatedAt", default, skip_serializing_if = "Option::is_none")]
     pub snapshot_created_at: Option<String>,
+    /// Tokens in the model context for this call: uncached input, cache writes, and cache reads.
+    #[serde(rename = "inputTokens", default, skip_serializing_if = "Option::is_none")]
+    pub input_tokens: Option<i64>,
+    /// The model's context window. Absent for auxiliary calls and models whose window Tembo doesn't know.
+    #[serde(rename = "contextWindow", default, skip_serializing_if = "Option::is_none")]
+    pub context_window: Option<i64>,
+    /// Tembo model name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
+    /// True for helper calls outside the conversation, such as title generation.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub auxiliary: Option<bool>,
+    /// Unix time in milliseconds when Tembo observed the usage.
+    #[serde(rename = "observedAt", default, skip_serializing_if = "Option::is_none")]
+    pub observed_at: Option<i64>,
+    /// The provider's ID for the model call, such as an Anthropic message ID or OpenAI response ID. A streamed call can be reported more than once; the event with the latest observedAt has its final usage.
+    #[serde(rename = "providerCallId", default, skip_serializing_if = "Option::is_none")]
+    pub provider_call_id: Option<String>,
+    /// Model ID returned by the provider.
+    #[serde(rename = "providerModel", default, skip_serializing_if = "Option::is_none")]
+    pub provider_model: Option<String>,
+    /// The provider's usage object as its API returned it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub usage: Option<std::collections::BTreeMap<String, serde_json::Value>>,
 }
 
 impl SessionEventData {
@@ -203,6 +227,14 @@ impl SessionEventData {
             tool_result: None,
             snapshot_id: None,
             snapshot_created_at: None,
+            input_tokens: None,
+            context_window: None,
+            model: None,
+            auxiliary: None,
+            observed_at: None,
+            provider_call_id: None,
+            provider_model: None,
+            usage: None,
         }
     }
 
@@ -295,6 +327,54 @@ impl SessionEventData {
         self.snapshot_created_at = Some(value.into());
         self
     }
+
+    /// Sets `input_tokens`, which `new` leaves unset.
+    pub fn with_input_tokens(mut self, value: i64) -> Self {
+        self.input_tokens = Some(value);
+        self
+    }
+
+    /// Sets `context_window`, which `new` leaves unset.
+    pub fn with_context_window(mut self, value: i64) -> Self {
+        self.context_window = Some(value);
+        self
+    }
+
+    /// Sets `model`, which `new` leaves unset.
+    pub fn with_model(mut self, value: impl Into<String>) -> Self {
+        self.model = Some(value.into());
+        self
+    }
+
+    /// Sets `auxiliary`, which `new` leaves unset.
+    pub fn with_auxiliary(mut self, value: bool) -> Self {
+        self.auxiliary = Some(value);
+        self
+    }
+
+    /// Sets `observed_at`, which `new` leaves unset.
+    pub fn with_observed_at(mut self, value: i64) -> Self {
+        self.observed_at = Some(value);
+        self
+    }
+
+    /// Sets `provider_call_id`, which `new` leaves unset.
+    pub fn with_provider_call_id(mut self, value: impl Into<String>) -> Self {
+        self.provider_call_id = Some(value.into());
+        self
+    }
+
+    /// Sets `provider_model`, which `new` leaves unset.
+    pub fn with_provider_model(mut self, value: impl Into<String>) -> Self {
+        self.provider_model = Some(value.into());
+        self
+    }
+
+    /// Sets `usage`, which `new` leaves unset.
+    pub fn with_usage(mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> Self {
+        self.usage = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -361,6 +441,7 @@ pub struct SessionsListResponseItem {
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     /// Deprecated: `private` when shared with no one, `public` when shared with anyone. List the session’s shares for its exact audiences.
+    #[deprecated]
     pub visibility: SessionsListResponseItemVisibility,
     #[serde(rename = "agentId", default)]
     pub agent_id: Option<String>,
@@ -781,6 +862,12 @@ pub enum SessionsListResponseItemProjectIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -812,6 +899,9 @@ impl SessionsListResponseItemProjectIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -848,6 +938,9 @@ impl From<&str> for SessionsListResponseItemProjectIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1206,6 +1299,7 @@ pub struct SessionsCreateResponse {
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     /// Deprecated: `private` when shared with no one, `public` when shared with anyone. List the session’s shares for its exact audiences.
+    #[deprecated]
     pub visibility: SessionsCreateResponseVisibility,
     #[serde(rename = "agentId", default)]
     pub agent_id: Option<String>,
@@ -1992,6 +2086,12 @@ pub enum SessionsCreateResponseProjectIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -2023,6 +2123,9 @@ impl SessionsCreateResponseProjectIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -2059,6 +2162,9 @@ impl From<&str> for SessionsCreateResponseProjectIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -2457,6 +2563,9 @@ pub struct SessionsCreateBody {
     /// Who starts with access: private, or shared with the workspace (public). Defaults by session source; change it later by sharing.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub visibility: Option<SessionsCreateBodyVisibility>,
+    /// People, teams, or the workspace to share with atomically when creating the session.
+    #[serde(rename = "sharedWith", default, skip_serializing_if = "Option::is_none")]
+    pub shared_with: Option<Vec<SessionsCreateBodySharedWith>>,
     /// Also share the new session with this team, in the same transaction that creates it.
     #[serde(rename = "teamId", default, skip_serializing_if = "Option::is_none")]
     pub team_id: Option<String>,
@@ -2487,6 +2596,7 @@ impl SessionsCreateBody {
             session_mode: None,
             startup_agent: None,
             visibility: None,
+            shared_with: None,
             team_id: None,
         }
     }
@@ -2598,6 +2708,12 @@ impl SessionsCreateBody {
     /// Sets `visibility`, which `new` leaves unset.
     pub fn with_visibility(mut self, value: SessionsCreateBodyVisibility) -> Self {
         self.visibility = Some(value);
+        self
+    }
+
+    /// Sets `shared_with`, which `new` leaves unset.
+    pub fn with_shared_with(mut self, value: Vec<SessionsCreateBodySharedWith>) -> Self {
+        self.shared_with = Some(value);
         self
     }
 
@@ -2816,6 +2932,89 @@ impl From<&str> for SessionsCreateBodyVisibility {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+#[non_exhaustive]
+pub enum SessionsCreateBodySharedWith {
+    SessionsCreateBodySharedWithVariant1(SessionsCreateBodySharedWithVariant1),
+    SessionsCreateBodySharedWithVariant2(SessionsCreateBodySharedWithVariant2),
+    SessionsCreateBodySharedWithVariant3(SessionsCreateBodySharedWithVariant3),
+    /// A variant not recognized by this version of the SDK, preserved verbatim.
+    ///
+    /// Match the specific variants first. Matching this one directly is an
+    /// anti-pattern: that arm silently stops matching once a future SDK
+    /// release adds the real variant.
+    #[serde(untagged)]
+    Unknown(serde_json::Value),
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SessionsCreateBodySharedWithVariant1::new` and the `with_*` setters rather than a struct literal. Fields stay
+/// public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SessionsCreateBodySharedWithVariant1 {
+    /// One active member.
+    pub r#type: String,
+    /// User ID of an active member.
+    pub id: String,
+}
+
+impl SessionsCreateBodySharedWithVariant1 {
+    /// Creates a new `SessionsCreateBodySharedWithVariant1` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SessionsCreateBodySharedWithVariant2::new` and the `with_*` setters rather than a struct literal. Fields stay
+/// public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SessionsCreateBodySharedWithVariant2 {
+    /// Every member of a team.
+    pub r#type: String,
+    /// Team ID in this organization.
+    pub id: String,
+}
+
+impl SessionsCreateBodySharedWithVariant2 {
+    /// Creates a new `SessionsCreateBodySharedWithVariant2` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SessionsCreateBodySharedWithVariant3::new` and the `with_*` setters rather than a struct literal. Fields stay
+/// public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SessionsCreateBodySharedWithVariant3 {
+    /// Everyone in the organization.
+    pub r#type: String,
+}
+
+impl SessionsCreateBodySharedWithVariant3 {
+    /// Creates a new `SessionsCreateBodySharedWithVariant3` from its required fields, leaving every optional one unset.
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self { r#type: r#type.into() }
+    }
+}
+
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `SessionsRetrieveResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
@@ -2863,6 +3062,7 @@ pub struct SessionsRetrieveResponse {
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     /// Deprecated: `private` when shared with no one, `public` when shared with anyone. List the session’s shares for its exact audiences.
+    #[deprecated]
     pub visibility: SessionsRetrieveResponseVisibility,
     #[serde(rename = "agentId", default)]
     pub agent_id: Option<String>,
@@ -3649,6 +3849,12 @@ pub enum SessionsRetrieveResponseProjectIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -3680,6 +3886,9 @@ impl SessionsRetrieveResponseProjectIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -3716,6 +3925,9 @@ impl From<&str> for SessionsRetrieveResponseProjectIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -4083,6 +4295,7 @@ pub struct SessionsUpdateResponse {
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     /// Deprecated: `private` when shared with no one, `public` when shared with anyone. List the session’s shares for its exact audiences.
+    #[deprecated]
     pub visibility: SessionsUpdateResponseVisibility,
     #[serde(rename = "agentId", default)]
     pub agent_id: Option<String>,
@@ -4869,6 +5082,12 @@ pub enum SessionsUpdateResponseProjectIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -4900,6 +5119,9 @@ impl SessionsUpdateResponseProjectIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -4936,6 +5158,9 @@ impl From<&str> for SessionsUpdateResponseProjectIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -5265,6 +5490,7 @@ impl From<&str> for SessionsUpdateResponseStateCurrent {
 #[non_exhaustive]
 pub struct SessionsUpdateBody {
     /// Deprecated, kept until older clients update; share the session instead. `public` shares it with the workspace; `private` removes every share so only the creator reaches it. Only the session creator can change it.
+    #[deprecated]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub visibility: Option<SessionsUpdateBodyVisibility>,
     /// Request in-place memory growth for a running adaptive sandbox, within project limits. Submit separately from other session changes. Returns the session while the resize runs asynchronously; sandbox metrics report its progress.
@@ -5349,7 +5575,7 @@ impl SessionsUpdateBody {
     /// Creates a new `SessionsUpdateBody` from its required fields, leaving every optional one unset.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `SessionsUpdateBody::new().with_visibility(…)`.
+    /// `SessionsUpdateBody::new().with_memory_mb(…)`.
     pub fn new() -> Self {
         Self {
             visibility: None,
@@ -5371,6 +5597,7 @@ impl SessionsUpdateBody {
     }
 
     /// Sets `visibility`, which `new` leaves unset.
+    #[deprecated]
     pub fn with_visibility(mut self, value: SessionsUpdateBodyVisibility) -> Self {
         self.visibility = Some(value);
         self
@@ -5689,6 +5916,7 @@ pub struct SessionsForkResponse {
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     /// Deprecated: `private` when shared with no one, `public` when shared with anyone. List the session’s shares for its exact audiences.
+    #[deprecated]
     pub visibility: SessionsForkResponseVisibility,
     #[serde(rename = "agentId", default)]
     pub agent_id: Option<String>,
@@ -6475,6 +6703,12 @@ pub enum SessionsForkResponseProjectIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -6506,6 +6740,9 @@ impl SessionsForkResponseProjectIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -6542,6 +6779,9 @@ impl From<&str> for SessionsForkResponseProjectIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -6959,6 +7199,7 @@ pub struct SessionsImportResponse {
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     /// Deprecated: `private` when shared with no one, `public` when shared with anyone. List the session’s shares for its exact audiences.
+    #[deprecated]
     pub visibility: SessionsImportResponseVisibility,
     #[serde(rename = "agentId", default)]
     pub agent_id: Option<String>,
@@ -7745,6 +7986,12 @@ pub enum SessionsImportResponseProjectIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -7776,6 +8023,9 @@ impl SessionsImportResponseProjectIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -7812,6 +8062,9 @@ impl From<&str> for SessionsImportResponseProjectIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }

@@ -1684,3 +1684,276 @@ impl ArtifactsDeleteResponse {
         Self { deleted, id: id.into() }
     }
 }
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `ArtifactsListOutputsResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ArtifactsListOutputsResponse {
+    pub items: Vec<ArtifactsListOutputsResponseItem>,
+    #[serde(rename = "nextCursor", default)]
+    pub next_cursor: Option<String>,
+}
+
+impl ArtifactsListOutputsResponse {
+    /// Creates a new `ArtifactsListOutputsResponse` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(items: Vec<ArtifactsListOutputsResponseItem>, next_cursor: Option<String>) -> Self {
+        Self { items, next_cursor }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `ArtifactsListOutputsResponseItem::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ArtifactsListOutputsResponseItem {
+    pub id: String,
+    pub title: String,
+    #[serde(default)]
+    pub description: Option<String>,
+    #[serde(rename = "fileName", default)]
+    pub file_name: Option<String>,
+    #[serde(rename = "fileKind")]
+    pub file_kind: ArtifactsListOutputsResponseItemFileKind,
+    #[serde(rename = "contentType", default)]
+    pub content_type: Option<String>,
+    #[serde(rename = "sizeBytes", default)]
+    pub size_bytes: Option<i64>,
+    #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
+    pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
+    pub updated_at: chrono::DateTime<chrono::FixedOffset>,
+}
+
+impl ArtifactsListOutputsResponseItem {
+    /// Creates a new `ArtifactsListOutputsResponseItem` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(
+        id: impl Into<String>,
+        title: impl Into<String>,
+        description: Option<String>,
+        file_name: Option<String>,
+        file_kind: ArtifactsListOutputsResponseItemFileKind,
+        content_type: Option<String>,
+        size_bytes: Option<i64>,
+        created_at: chrono::DateTime<chrono::FixedOffset>,
+        updated_at: chrono::DateTime<chrono::FixedOffset>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            title: title.into(),
+            description,
+            file_name,
+            file_kind,
+            content_type,
+            size_bytes,
+            created_at,
+            updated_at,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ArtifactsListOutputsResponseItemFileKind {
+    #[serde(rename = "image")]
+    Image,
+    #[serde(rename = "video")]
+    Video,
+    #[serde(rename = "audio")]
+    Audio,
+    #[serde(rename = "html")]
+    Html,
+    #[serde(rename = "markdown")]
+    Markdown,
+    #[serde(rename = "text")]
+    Text,
+    #[serde(rename = "file")]
+    File,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl ArtifactsListOutputsResponseItemFileKind {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Image => "image",
+            Self::Video => "video",
+            Self::Audio => "audio",
+            Self::Html => "html",
+            Self::Markdown => "markdown",
+            Self::Text => "text",
+            Self::File => "file",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for ArtifactsListOutputsResponseItemFileKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for ArtifactsListOutputsResponseItemFileKind {
+    fn from(value: &str) -> Self {
+        match value {
+            "image" => Self::Image,
+            "video" => Self::Video,
+            "audio" => Self::Audio,
+            "html" => Self::Html,
+            "markdown" => Self::Markdown,
+            "text" => Self::Text,
+            "file" => Self::File,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `ArtifactsRetrieveOutputResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ArtifactsRetrieveOutputResponse {
+    pub id: String,
+    pub title: String,
+    #[serde(default)]
+    pub description: Option<String>,
+    #[serde(rename = "fileName", default)]
+    pub file_name: Option<String>,
+    #[serde(rename = "fileKind")]
+    pub file_kind: ArtifactsRetrieveOutputResponseFileKind,
+    #[serde(rename = "contentType", default)]
+    pub content_type: Option<String>,
+    #[serde(rename = "sizeBytes", default)]
+    pub size_bytes: Option<i64>,
+    #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
+    pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
+    pub updated_at: chrono::DateTime<chrono::FixedOffset>,
+}
+
+impl ArtifactsRetrieveOutputResponse {
+    /// Creates a new `ArtifactsRetrieveOutputResponse` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(
+        id: impl Into<String>,
+        title: impl Into<String>,
+        description: Option<String>,
+        file_name: Option<String>,
+        file_kind: ArtifactsRetrieveOutputResponseFileKind,
+        content_type: Option<String>,
+        size_bytes: Option<i64>,
+        created_at: chrono::DateTime<chrono::FixedOffset>,
+        updated_at: chrono::DateTime<chrono::FixedOffset>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            title: title.into(),
+            description,
+            file_name,
+            file_kind,
+            content_type,
+            size_bytes,
+            created_at,
+            updated_at,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ArtifactsRetrieveOutputResponseFileKind {
+    #[serde(rename = "image")]
+    Image,
+    #[serde(rename = "video")]
+    Video,
+    #[serde(rename = "audio")]
+    Audio,
+    #[serde(rename = "html")]
+    Html,
+    #[serde(rename = "markdown")]
+    Markdown,
+    #[serde(rename = "text")]
+    Text,
+    #[serde(rename = "file")]
+    File,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl ArtifactsRetrieveOutputResponseFileKind {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Image => "image",
+            Self::Video => "video",
+            Self::Audio => "audio",
+            Self::Html => "html",
+            Self::Markdown => "markdown",
+            Self::Text => "text",
+            Self::File => "file",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for ArtifactsRetrieveOutputResponseFileKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for ArtifactsRetrieveOutputResponseFileKind {
+    fn from(value: &str) -> Self {
+        match value {
+            "image" => Self::Image,
+            "video" => Self::Video,
+            "audio" => Self::Audio,
+            "html" => Self::Html,
+            "markdown" => Self::Markdown,
+            "text" => Self::Text,
+            "file" => Self::File,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `ArtifactsCreateDownloadResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct ArtifactsCreateDownloadResponse {
+    pub ticket: String,
+}
+
+impl ArtifactsCreateDownloadResponse {
+    /// Creates a new `ArtifactsCreateDownloadResponse` from its required fields, leaving every optional one unset.
+    pub fn new(ticket: impl Into<String>) -> Self {
+        Self { ticket: ticket.into() }
+    }
+}

@@ -39,6 +39,31 @@ async fn list_all_params() {
 }
 
 #[tokio::test]
+async fn create() {
+    crate::smoke_case(
+        "models.shares.create:single",
+        "create",
+        "/v1/models/{modelId}/sharing",
+        |client| async move {
+            let _ = client
+                .models()
+                .shares()
+                .create(
+                    "example",
+                    SharesCreateBody5::SharesCreateBody5Variant1(SharesCreateBody5Variant1::new(
+                        "user".to_string(),
+                        "x".to_string(),
+                    )),
+                )
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
 async fn delete() {
     crate::smoke_case(
         "models.shares.delete:single",

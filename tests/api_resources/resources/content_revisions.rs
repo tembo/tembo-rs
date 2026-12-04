@@ -6,12 +6,12 @@ use ::tembo_rs::*;
 #[tokio::test]
 async fn list_required_params() {
     crate::smoke_case(
-        "agents.contentRevisions.list:required",
+        "automations.contentRevisions.list:required",
         "list",
-        "/v1/agents/{agentId}/content-revisions",
+        "/v1/automations/{agentId}/content-revisions",
         |client| async move {
             let _ = client
-                .agents()
+                .automations()
                 .content_revisions()
                 .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
                 .send()
@@ -25,12 +25,12 @@ async fn list_required_params() {
 #[tokio::test]
 async fn list_all_params() {
     crate::smoke_case(
-        "agents.contentRevisions.list:all",
+        "automations.contentRevisions.list:all",
         "list",
-        "/v1/agents/{agentId}/content-revisions",
+        "/v1/automations/{agentId}/content-revisions",
         |client| async move {
             let _ = client
-                .agents()
+                .automations()
                 .content_revisions()
                 .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
                 .cursor("example")
@@ -46,12 +46,12 @@ async fn list_all_params() {
 #[tokio::test]
 async fn retrieve() {
     crate::smoke_case(
-        "agents.contentRevisions.retrieve:single",
+        "automations.contentRevisions.retrieve:single",
         "retrieve",
-        "/v1/agents/{agentId}/content-revisions/{version}",
+        "/v1/automations/{agentId}/content-revisions/{version}",
         |client| async move {
             let _ = client
-                .agents()
+                .automations()
                 .content_revisions()
                 .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7", 1)
                 .send()
@@ -65,12 +65,12 @@ async fn retrieve() {
 #[tokio::test]
 async fn restore() {
     crate::smoke_case(
-        "agents.contentRevisions.restore:single",
+        "automations.contentRevisions.restore:single",
         "restore",
-        "/v1/agents/{agentId}/content-revisions/{version}/restore",
+        "/v1/automations/{agentId}/content-revisions/{version}/restore",
         |client| async move {
             let _ = client
-                .agents()
+                .automations()
                 .content_revisions()
                 .restore(
                     "7c9e6679-7425-40de-944b-e07fc1f90ae7",

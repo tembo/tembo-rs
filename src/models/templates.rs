@@ -2477,7 +2477,7 @@ pub struct TemplatesListResponseItem {
     pub title: String,
     pub description: String,
     pub label: TemplatesListResponseItemLabel,
-    /// Instructions for the agent as a rich-text document. Mentions can reference integrations used by the agent.
+    /// Instructions for the automation as a rich-text document. Mentions can reference integrations used by the automation.
     pub instructions: TipTapDocument,
     #[serde(rename = "connectedApps")]
     pub connected_apps: Vec<String>,
@@ -3075,7 +3075,7 @@ pub struct TemplatesRetrieveResponse {
     pub title: String,
     pub description: String,
     pub label: TemplatesRetrieveResponseLabel,
-    /// Instructions for the agent as a rich-text document. Mentions can reference integrations used by the agent.
+    /// Instructions for the automation as a rich-text document. Mentions can reference integrations used by the automation.
     pub instructions: TipTapDocument,
     #[serde(rename = "connectedApps")]
     pub connected_apps: Vec<String>,

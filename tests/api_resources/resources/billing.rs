@@ -47,6 +47,7 @@ async fn list_usage_all_params() {
                 .session_id("example")
                 .created_after(chrono::Utc::now().fixed_offset())
                 .created_before(chrono::Utc::now().fixed_offset())
+                .team_ids(vec!["7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string()])
                 .created_by(vec!["createdBy".to_string()])
                 .models(vec!["model".to_string()])
                 .agent_ids(vec!["7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string()])

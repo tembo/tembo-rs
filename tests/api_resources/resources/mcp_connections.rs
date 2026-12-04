@@ -31,6 +31,56 @@ async fn list_all_params() {
                 .cursor("7c9e6679-7425-40de-944b-e07fc1f90ae7")
                 .limit(50)
                 .search("example")
+                .team_id("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn create_required_params() {
+    crate::smoke_case(
+        "mcpConnections.create:required",
+        "create",
+        "/v1/mcp-connections",
+        |client| async move {
+            let _ = client
+                .mcp_connections()
+                .create(McpConnectionsCreateBody::McpConnectionsCreateBodyVariant1(
+                    McpConnectionsCreateBodyVariant1::new("x".to_string(), "x".to_string(), "stdio".to_string()),
+                ))
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn create_all_params() {
+    crate::smoke_case(
+        "mcpConnections.create:all",
+        "create",
+        "/v1/mcp-connections",
+        |client| async move {
+            let _ = client
+                .mcp_connections()
+                .create(McpConnectionsCreateBody::McpConnectionsCreateBodyVariant1(
+                    McpConnectionsCreateBodyVariant1::new("x".to_string(), "x".to_string(), "stdio".to_string())
+                        .with_args(vec![])
+                        .with_env(std::collections::BTreeMap::new())
+                        .with_personal(false)
+                        .with_share(vec![
+                            McpConnectionsCreateBodyVariant1Share::McpConnectionsCreateBodyVariant1ShareVariant1(
+                                McpConnectionsCreateBodyVariant1ShareVariant1::new("user".to_string(), "x".to_string()),
+                            ),
+                        ])
+                        .with_visibility(McpConnectionsCreateBodyVariant1Visibility::Shared),
+                ))
                 .send()
                 .await?;
             Ok(())
@@ -49,6 +99,61 @@ async fn retrieve() {
             let _ = client
                 .mcp_connections()
                 .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn update_required_params() {
+    crate::smoke_case(
+        "mcpConnections.update:required",
+        "update",
+        "/v1/mcp-connections/{mcpConnectionId}",
+        |client| async move {
+            let _ = client
+                .mcp_connections()
+                .update(
+                    "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+                    McpConnectionsUpdateBody::McpConnectionsUpdateBodyVariant1(McpConnectionsUpdateBodyVariant1::new(
+                        "remote".to_string(),
+                    )),
+                )
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn update_all_params() {
+    crate::smoke_case(
+        "mcpConnections.update:all",
+        "update",
+        "/v1/mcp-connections/{mcpConnectionId}",
+        |client| async move {
+            let _ = client
+                .mcp_connections()
+                .update(
+                    "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+                    McpConnectionsUpdateBody::McpConnectionsUpdateBodyVariant1(
+                        McpConnectionsUpdateBodyVariant1::new("remote".to_string())
+                            .with_name("x".to_string())
+                            .with_server_url("https://example.com".to_string())
+                            .with_audience("x".to_string())
+                            .with_auth_type(McpConnectionsUpdateBodyVariant1AuthType::Oauth)
+                            .with_client_id("x".to_string())
+                            .with_client_secret("x".to_string())
+                            .with_headers(std::collections::BTreeMap::new())
+                            .with_oauth_registration(McpConnectionsUpdateBodyVariant1OauthRegistration::Automatic)
+                            .with_scope("x".to_string()),
+                    ),
+                )
                 .send()
                 .await?;
             Ok(())

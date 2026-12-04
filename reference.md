@@ -404,6 +404,31 @@ Delete an organization secret
 - Response body: `application/json`
 - Errors: `400, 403, 404, 409, 500, 503`
 
+### client.organizations().secrets().shares().list(…)
+
+List shares
+
+- HTTP: `GET /v1/organizations/{organizationId}/secrets/{secretId}/sharing`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.organizations().secrets().shares().create(…)
+
+Share
+
+- HTTP: `POST /v1/organizations/{organizationId}/secrets/{secretId}/sharing`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.organizations().secrets().shares().delete(…)
+
+Remove a share
+
+- HTTP: `DELETE /v1/organizations/{organizationId}/secrets/{secretId}/sharing/{shareId}`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
 ### client.organizations().settings().retrieve(…)
 
 Retrieve organization settings
@@ -496,6 +521,31 @@ Test an MCP connection
 - Response body: `application/json`
 - Errors: `400, 403, 404, 409, 500, 502`
 
+### client.mcp_connections().shares().list(…)
+
+List shares
+
+- HTTP: `GET /v1/mcp-connections/{mcpConnectionId}/sharing`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.mcp_connections().shares().create(…)
+
+Share
+
+- HTTP: `POST /v1/mcp-connections/{mcpConnectionId}/sharing`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.mcp_connections().shares().delete(…)
+
+Remove a share
+
+- HTTP: `DELETE /v1/mcp-connections/{mcpConnectionId}/sharing/{shareId}`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
 ### client.memories().list()
 
 List memories
@@ -576,6 +626,88 @@ Retrieve a signed asset URL
 Delete an artifact
 
 - HTTP: `DELETE /v1/artifacts/{artifactId}`
+- Response body: `application/json`
+- Errors: `400, 404, 500`
+
+### client.artifacts().list_outputs(…)
+
+List file outputs shared with a team
+
+- HTTP: `GET /v1/artifacts/outputs`
+- Response body: `application/json`
+- Errors: `400, 404, 500`
+
+### client.artifacts().retrieve_output(…)
+
+Read a shared file output
+
+- HTTP: `GET /v1/artifacts/{artifactId}/output`
+- Response body: `application/json`
+- Errors: `400, 404, 500`
+
+### client.artifacts().download_output(…)
+
+Download a shared file output
+
+- HTTP: `GET /v1/artifacts/{artifactId}/content`
+- Errors: `404`
+
+### client.artifacts().create_download(…)
+
+Prepare a browser attachment download
+
+- HTTP: `POST /v1/artifacts/{artifactId}/download`
+- Response body: `application/json`
+- Errors: `400, 404, 500`
+
+### client.artifacts().shares().list(…)
+
+List shares
+
+- HTTP: `GET /v1/artifacts/{artifactId}/sharing`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.artifacts().shares().create(…)
+
+Share
+
+- HTTP: `POST /v1/artifacts/{artifactId}/sharing`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.artifacts().shares().delete(…)
+
+Remove a share
+
+- HTTP: `DELETE /v1/artifacts/{artifactId}/sharing/{shareId}`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.artifacts().comments().list(…)
+
+List file output comments
+
+- HTTP: `GET /v1/artifacts/{artifactId}/comments`
+- Response body: `application/json`
+- Errors: `400, 404, 500`
+
+### client.artifacts().comments().create(…)
+
+Comment on a file output
+
+- HTTP: `POST /v1/artifacts/{artifactId}/comments`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 404, 500`
+
+### client.artifacts().comments().update(…)
+
+Resolve or reopen a file output comment
+
+- HTTP: `PATCH /v1/artifacts/{artifactId}/comments/{commentId}`
+- Request body: `application/json`
 - Response body: `application/json`
 - Errors: `400, 404, 500`
 
@@ -1144,6 +1276,31 @@ Delete a project schedule
 - Response body: `application/json`
 - Errors: `400, 403, 404, 409, 500`
 
+### client.projects().shares().list(…)
+
+List shares
+
+- HTTP: `GET /v1/projects/{projectId}/sharing`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.projects().shares().create(…)
+
+Share
+
+- HTTP: `POST /v1/projects/{projectId}/sharing`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.projects().shares().delete(…)
+
+Remove a share
+
+- HTTP: `DELETE /v1/projects/{projectId}/sharing/{shareId}`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
 ### client.pins().list()
 
 List pins
@@ -1194,220 +1351,220 @@ Retrieve a pull request
 - Response body: `application/json`
 - Errors: `400, 403, 404, 409, 500, 502`
 
-### client.agents().list()
+### client.automations().list()
 
-List agents
+List automations
 
-- HTTP: `GET /v1/agents`
+- HTTP: `GET /v1/automations`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().create(…)
+### client.automations().create(…)
 
-Create an agent
+Create an automation
 
-- HTTP: `POST /v1/agents`
+- HTTP: `POST /v1/automations`
 - Request body: `application/json`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().retrieve(…)
+### client.automations().retrieve(…)
 
-Retrieve an agent
+Retrieve an automation
 
-- HTTP: `GET /v1/agents/{agentId}`
+- HTTP: `GET /v1/automations/{agentId}`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().update(…)
+### client.automations().update(…)
 
-Update an agent
+Update an automation
 
-- HTTP: `PATCH /v1/agents/{agentId}`
+- HTTP: `PATCH /v1/automations/{agentId}`
 - Request body: `application/json`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().delete(…)
+### client.automations().delete(…)
 
-Delete an agent
+Delete an automation
 
-- HTTP: `DELETE /v1/agents/{agentId}`
+- HTTP: `DELETE /v1/automations/{agentId}`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().templates().list()
+### client.automations().templates().list()
 
-List agent templates
+List automation templates
 
-- HTTP: `GET /v1/agents/templates`
+- HTTP: `GET /v1/automations/templates`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().templates().retrieve(…)
+### client.automations().templates().retrieve(…)
 
-Retrieve an agent template
+Retrieve an automation template
 
-- HTTP: `GET /v1/agents/templates/{templateName}`
+- HTTP: `GET /v1/automations/templates/{templateName}`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().schedules().list(…)
+### client.automations().schedules().list(…)
 
-List agent schedules
+List automation schedules
 
-- HTTP: `GET /v1/agents/{agentId}/schedules`
+- HTTP: `GET /v1/automations/{agentId}/schedules`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().schedules().create(…)
+### client.automations().schedules().create(…)
 
-Create an agent schedule
+Create an automation schedule
 
-- HTTP: `POST /v1/agents/{agentId}/schedules`
+- HTTP: `POST /v1/automations/{agentId}/schedules`
 - Request body: `application/json`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().schedules().retrieve(…)
+### client.automations().schedules().retrieve(…)
 
-Retrieve an agent schedule
+Retrieve an automation schedule
 
-- HTTP: `GET /v1/agents/{agentId}/schedules/{scheduleId}`
+- HTTP: `GET /v1/automations/{agentId}/schedules/{scheduleId}`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().schedules().update(…)
+### client.automations().schedules().update(…)
 
-Update an agent schedule
+Update an automation schedule
 
-- HTTP: `PATCH /v1/agents/{agentId}/schedules/{scheduleId}`
+- HTTP: `PATCH /v1/automations/{agentId}/schedules/{scheduleId}`
 - Request body: `application/json`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().schedules().delete(…)
+### client.automations().schedules().delete(…)
 
-Delete an agent schedule
+Delete an automation schedule
 
-- HTTP: `DELETE /v1/agents/{agentId}/schedules/{scheduleId}`
+- HTTP: `DELETE /v1/automations/{agentId}/schedules/{scheduleId}`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().triggers().list(…)
+### client.automations().triggers().list(…)
 
-List agent triggers
+List automation triggers
 
-- HTTP: `GET /v1/agents/{agentId}/triggers`
+- HTTP: `GET /v1/automations/{agentId}/triggers`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().triggers().create(…)
+### client.automations().triggers().create(…)
 
-Create an agent trigger
+Create an automation trigger
 
-- HTTP: `POST /v1/agents/{agentId}/triggers`
+- HTTP: `POST /v1/automations/{agentId}/triggers`
 - Request body: `application/json`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().triggers().retrieve(…)
+### client.automations().triggers().retrieve(…)
 
-Retrieve an agent trigger
+Retrieve an automation trigger
 
-- HTTP: `GET /v1/agents/{agentId}/triggers/{triggerId}`
+- HTTP: `GET /v1/automations/{agentId}/triggers/{triggerId}`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().triggers().update(…)
+### client.automations().triggers().update(…)
 
-Update an agent trigger
+Update an automation trigger
 
-- HTTP: `PATCH /v1/agents/{agentId}/triggers/{triggerId}`
+- HTTP: `PATCH /v1/automations/{agentId}/triggers/{triggerId}`
 - Request body: `application/json`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().triggers().delete(…)
+### client.automations().triggers().delete(…)
 
-Delete an agent trigger
+Delete an automation trigger
 
-- HTTP: `DELETE /v1/agents/{agentId}/triggers/{triggerId}`
+- HTTP: `DELETE /v1/automations/{agentId}/triggers/{triggerId}`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().runs().list(…)
+### client.automations().runs().list(…)
 
-List agent runs
+List automation runs
 
-- HTTP: `GET /v1/agents/{agentId}/runs`
+- HTTP: `GET /v1/automations/{agentId}/runs`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().runs().create(…)
+### client.automations().runs().create(…)
 
-Create an agent run
+Create an automation run
 
-- HTTP: `POST /v1/agents/{agentId}/runs`
+- HTTP: `POST /v1/automations/{agentId}/runs`
 - Request body: `application/json`
 - Response body: `application/json`
 - Errors: `400, 403, 404, 409, 500`
 
-### client.agents().runs().retrieve(…)
+### client.automations().runs().retrieve(…)
 
-Retrieve an agent run
+Retrieve an automation run
 
-- HTTP: `GET /v1/agents/{agentId}/runs/{runId}`
+- HTTP: `GET /v1/automations/{agentId}/runs/{runId}`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().content_revisions().list(…)
+### client.automations().content_revisions().list(…)
 
-List agent instruction revisions
+List automation instruction revisions
 
-- HTTP: `GET /v1/agents/{agentId}/content-revisions`
+- HTTP: `GET /v1/automations/{agentId}/content-revisions`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().content_revisions().retrieve(…)
+### client.automations().content_revisions().retrieve(…)
 
-Retrieve an agent instruction revision
+Retrieve an automation instruction revision
 
-- HTTP: `GET /v1/agents/{agentId}/content-revisions/{version}`
+- HTTP: `GET /v1/automations/{agentId}/content-revisions/{version}`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().content_revisions().restore(…)
+### client.automations().content_revisions().restore(…)
 
-Restore agent instructions
+Restore automation instructions
 
-- HTTP: `POST /v1/agents/{agentId}/content-revisions/{version}/restore`
+- HTTP: `POST /v1/automations/{agentId}/content-revisions/{version}/restore`
 - Request body: `application/json`
 - Response body: `application/json`
 - Errors: `400, 404, 409, 500`
 
-### client.agents().shares().list(…)
+### client.automations().shares().list(…)
 
 List shares
 
-- HTTP: `GET /v1/agents/{agentId}/sharing`
+- HTTP: `GET /v1/automations/{agentId}/sharing`
 - Response body: `application/json`
 - Errors: `400, 403, 404, 409`
 
-### client.agents().shares().create(…)
+### client.automations().shares().create(…)
 
 Share
 
-- HTTP: `POST /v1/agents/{agentId}/sharing`
+- HTTP: `POST /v1/automations/{agentId}/sharing`
 - Request body: `application/json`
 - Response body: `application/json`
 - Errors: `400, 403, 404, 409`
 
-### client.agents().shares().delete(…)
+### client.automations().shares().delete(…)
 
 Remove a share
 
-- HTTP: `DELETE /v1/agents/{agentId}/sharing/{shareId}`
+- HTTP: `DELETE /v1/automations/{agentId}/sharing/{shareId}`
 - Response body: `application/json`
 - Errors: `400, 403, 404, 409`
 
@@ -1585,6 +1742,31 @@ List integration trigger filter options
 - Response body: `application/json`
 - Errors: `400, 401, 403, 404, 409, 500, 502, 503, 504`
 
+### client.integrations().shares().list(…)
+
+List shares
+
+- HTTP: `GET /v1/integrations/{integrationId}/sharing`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.integrations().shares().create(…)
+
+Share
+
+- HTTP: `POST /v1/integrations/{integrationId}/sharing`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.integrations().shares().delete(…)
+
+Remove a share
+
+- HTTP: `DELETE /v1/integrations/{integrationId}/sharing/{shareId}`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
 ### client.billing().retrieve()
 
 Retrieve billing
@@ -1729,5 +1911,5 @@ Live resource subscriptions
 - `GithubPullRequestReviewSubmittedFiltersOutput`
 - `GithubPullRequestSynchronizeFiltersOutput`
 - `TriggerFiltersOutput`
-- `AgentState`
-- `AgentRunEventPayload`
+- `AutomationState`
+- `AutomationRunEventPayload`

@@ -5,8 +5,8 @@
 use super::*;
 use serde::{Deserialize, Serialize};
 
-/// Custom webhook input. Arbitrary keys and nested JSON values are preserved and passed to the agent.
-pub type AgentRunEventPayload = std::collections::BTreeMap<String, serde_json::Value>;
+/// Custom webhook input. Arbitrary keys and nested JSON values are preserved and passed to the automation.
+pub type AutomationRunEventPayload = std::collections::BTreeMap<String, serde_json::Value>;
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `RunsListResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
@@ -41,7 +41,7 @@ pub struct RunsListResponseItem {
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
-    /// Measured duration of the agent run in milliseconds.
+    /// Measured duration of the automation run in milliseconds.
     #[serde(rename = "durationMs")]
     pub duration_ms: i64,
     #[serde(rename = "errorMessage", default)]
@@ -81,7 +81,7 @@ impl RunsListResponseItem {
 pub struct RunsCreateResponse {
     #[serde(rename = "jobId")]
     pub job_id: String,
-    /// ID of the agent run. Retrieve it with GET /v1/agents/{agentId}/runs/{runId}; its sessionId is set once the run starts its session.
+    /// ID of the automation run. Retrieve it with GET /v1/automations/{agentId}/runs/{runId}; its sessionId is set once the run starts its session.
     #[serde(rename = "runId")]
     pub run_id: String,
     #[serde(rename = "agentId")]
@@ -122,7 +122,7 @@ pub struct RunsRetrieveResponse {
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
-    /// Measured duration of the agent run in milliseconds.
+    /// Measured duration of the automation run in milliseconds.
     #[serde(rename = "durationMs")]
     pub duration_ms: i64,
     #[serde(rename = "errorMessage", default)]
