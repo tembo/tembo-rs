@@ -69,6 +69,9 @@ pub struct SettingsRetrieveResponseSettings {
     /// Create agent pull requests as drafts by default.
     #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
     pub draft_prs: Option<bool>,
+    /// Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
+    #[serde(rename = "egressPolicy", default, skip_serializing_if = "Option::is_none")]
+    pub egress_policy: Option<SettingsRetrieveResponseSettingsEgressPolicy>,
     /// Enable handling of CodeRabbit bot feedback.
     #[serde(rename = "enableCoderabbitBot", default, skip_serializing_if = "Option::is_none")]
     pub enable_coderabbit_bot: Option<bool>,
@@ -175,6 +178,7 @@ impl SettingsRetrieveResponseSettings {
             default_sandbox_size: None,
             delete_branch_when_pr_closed: None,
             draft_prs: None,
+            egress_policy: None,
             enable_coderabbit_bot: None,
             enable_cursor_bot: None,
             enable_gemini_code_assist_bot: None,
@@ -250,6 +254,12 @@ impl SettingsRetrieveResponseSettings {
     /// Sets `draft_prs`, which `new` leaves unset.
     pub fn with_draft_prs(mut self, value: bool) -> Self {
         self.draft_prs = Some(value);
+        self
+    }
+
+    /// Sets `egress_policy`, which `new` leaves unset.
+    pub fn with_egress_policy(mut self, value: SettingsRetrieveResponseSettingsEgressPolicy) -> Self {
+        self.egress_policy = Some(value);
         self
     }
 
@@ -444,6 +454,191 @@ impl From<&str> for SettingsRetrieveResponseSettingsDefaultSandboxSize {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsRetrieveResponseSettingsEgressPolicy::new` and the `with_*` setters rather than a struct literal. Fields
+/// stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsRetrieveResponseSettingsEgressPolicy {
+    /// `restricted` denies outbound traffic not allowed below.
+    pub mode: SettingsRetrieveResponseSettingsEgressPolicyMode,
+    /// Built-in host lists to allow.
+    pub presets: Vec<SettingsRetrieveResponseSettingsEgressPolicyPreset>,
+    /// Allow the organization's MCP and git integration hosts.
+    #[serde(rename = "allowIntegrationHosts")]
+    pub allow_integration_hosts: bool,
+    /// Custom allowed hosts.
+    pub rules: Vec<SettingsRetrieveResponseSettingsEgressPolicyRule>,
+}
+
+impl SettingsRetrieveResponseSettingsEgressPolicy {
+    /// Creates a new `SettingsRetrieveResponseSettingsEgressPolicy` from its required fields, leaving every optional
+    /// one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        mode: SettingsRetrieveResponseSettingsEgressPolicyMode,
+        presets: Vec<SettingsRetrieveResponseSettingsEgressPolicyPreset>,
+        allow_integration_hosts: bool,
+        rules: Vec<SettingsRetrieveResponseSettingsEgressPolicyRule>,
+    ) -> Self {
+        Self {
+            mode,
+            presets,
+            allow_integration_hosts,
+            rules,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsRetrieveResponseSettingsEgressPolicyMode {
+    #[serde(rename = "unrestricted")]
+    Unrestricted,
+    #[serde(rename = "restricted")]
+    Restricted,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsRetrieveResponseSettingsEgressPolicyMode {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Unrestricted => "unrestricted",
+            Self::Restricted => "restricted",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsRetrieveResponseSettingsEgressPolicyMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsRetrieveResponseSettingsEgressPolicyMode {
+    fn from(value: &str) -> Self {
+        match value {
+            "unrestricted" => Self::Unrestricted,
+            "restricted" => Self::Restricted,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsRetrieveResponseSettingsEgressPolicyPreset {
+    #[serde(rename = "github")]
+    Github,
+    #[serde(rename = "gitlab")]
+    Gitlab,
+    #[serde(rename = "bitbucket")]
+    Bitbucket,
+    #[serde(rename = "npm")]
+    Npm,
+    #[serde(rename = "pypi")]
+    Pypi,
+    #[serde(rename = "nix")]
+    Nix,
+    #[serde(rename = "docker")]
+    Docker,
+    #[serde(rename = "anthropic")]
+    Anthropic,
+    #[serde(rename = "openai")]
+    Openai,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsRetrieveResponseSettingsEgressPolicyPreset {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Github => "github",
+            Self::Gitlab => "gitlab",
+            Self::Bitbucket => "bitbucket",
+            Self::Npm => "npm",
+            Self::Pypi => "pypi",
+            Self::Nix => "nix",
+            Self::Docker => "docker",
+            Self::Anthropic => "anthropic",
+            Self::Openai => "openai",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsRetrieveResponseSettingsEgressPolicyPreset {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsRetrieveResponseSettingsEgressPolicyPreset {
+    fn from(value: &str) -> Self {
+        match value {
+            "github" => Self::Github,
+            "gitlab" => Self::Gitlab,
+            "bitbucket" => Self::Bitbucket,
+            "npm" => Self::Npm,
+            "pypi" => Self::Pypi,
+            "nix" => Self::Nix,
+            "docker" => Self::Docker,
+            "anthropic" => Self::Anthropic,
+            "openai" => Self::Openai,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsRetrieveResponseSettingsEgressPolicyRule::new` and the `with_*` setters rather than a struct literal.
+/// Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsRetrieveResponseSettingsEgressPolicyRule {
+    /// Hostname, `*.example.com` wildcard, or public CIDR.
+    pub host: String,
+    /// Allowed TCP ports. Defaults to 443 and 80.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ports: Option<Vec<i64>>,
+}
+
+impl SettingsRetrieveResponseSettingsEgressPolicyRule {
+    /// Creates a new `SettingsRetrieveResponseSettingsEgressPolicyRule` from its required fields, leaving every
+    /// optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `SettingsRetrieveResponseSettingsEgressPolicyRule::new(host).with_ports(…)`.
+    pub fn new(host: impl Into<String>) -> Self {
+        Self {
+            host: host.into(),
+            ports: None,
+        }
+    }
+
+    /// Sets `ports`, which `new` leaves unset.
+    pub fn with_ports(mut self, value: Vec<i64>) -> Self {
+        self.ports = Some(value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `SettingsUpdateResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
@@ -506,6 +701,9 @@ pub struct SettingsUpdateResponseSettings {
     /// Create agent pull requests as drafts by default.
     #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
     pub draft_prs: Option<bool>,
+    /// Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
+    #[serde(rename = "egressPolicy", default, skip_serializing_if = "Option::is_none")]
+    pub egress_policy: Option<SettingsUpdateResponseSettingsEgressPolicy>,
     /// Enable handling of CodeRabbit bot feedback.
     #[serde(rename = "enableCoderabbitBot", default, skip_serializing_if = "Option::is_none")]
     pub enable_coderabbit_bot: Option<bool>,
@@ -612,6 +810,7 @@ impl SettingsUpdateResponseSettings {
             default_sandbox_size: None,
             delete_branch_when_pr_closed: None,
             draft_prs: None,
+            egress_policy: None,
             enable_coderabbit_bot: None,
             enable_cursor_bot: None,
             enable_gemini_code_assist_bot: None,
@@ -687,6 +886,12 @@ impl SettingsUpdateResponseSettings {
     /// Sets `draft_prs`, which `new` leaves unset.
     pub fn with_draft_prs(mut self, value: bool) -> Self {
         self.draft_prs = Some(value);
+        self
+    }
+
+    /// Sets `egress_policy`, which `new` leaves unset.
+    pub fn with_egress_policy(mut self, value: SettingsUpdateResponseSettingsEgressPolicy) -> Self {
+        self.egress_policy = Some(value);
         self
     }
 
@@ -881,6 +1086,191 @@ impl From<&str> for SettingsUpdateResponseSettingsDefaultSandboxSize {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateResponseSettingsEgressPolicy::new` and the `with_*` setters rather than a struct literal. Fields stay
+/// public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateResponseSettingsEgressPolicy {
+    /// `restricted` denies outbound traffic not allowed below.
+    pub mode: SettingsUpdateResponseSettingsEgressPolicyMode,
+    /// Built-in host lists to allow.
+    pub presets: Vec<SettingsUpdateResponseSettingsEgressPolicyPreset>,
+    /// Allow the organization's MCP and git integration hosts.
+    #[serde(rename = "allowIntegrationHosts")]
+    pub allow_integration_hosts: bool,
+    /// Custom allowed hosts.
+    pub rules: Vec<SettingsUpdateResponseSettingsEgressPolicyRule>,
+}
+
+impl SettingsUpdateResponseSettingsEgressPolicy {
+    /// Creates a new `SettingsUpdateResponseSettingsEgressPolicy` from its required fields, leaving every optional one
+    /// unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        mode: SettingsUpdateResponseSettingsEgressPolicyMode,
+        presets: Vec<SettingsUpdateResponseSettingsEgressPolicyPreset>,
+        allow_integration_hosts: bool,
+        rules: Vec<SettingsUpdateResponseSettingsEgressPolicyRule>,
+    ) -> Self {
+        Self {
+            mode,
+            presets,
+            allow_integration_hosts,
+            rules,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsUpdateResponseSettingsEgressPolicyMode {
+    #[serde(rename = "unrestricted")]
+    Unrestricted,
+    #[serde(rename = "restricted")]
+    Restricted,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsUpdateResponseSettingsEgressPolicyMode {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Unrestricted => "unrestricted",
+            Self::Restricted => "restricted",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsUpdateResponseSettingsEgressPolicyMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsUpdateResponseSettingsEgressPolicyMode {
+    fn from(value: &str) -> Self {
+        match value {
+            "unrestricted" => Self::Unrestricted,
+            "restricted" => Self::Restricted,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsUpdateResponseSettingsEgressPolicyPreset {
+    #[serde(rename = "github")]
+    Github,
+    #[serde(rename = "gitlab")]
+    Gitlab,
+    #[serde(rename = "bitbucket")]
+    Bitbucket,
+    #[serde(rename = "npm")]
+    Npm,
+    #[serde(rename = "pypi")]
+    Pypi,
+    #[serde(rename = "nix")]
+    Nix,
+    #[serde(rename = "docker")]
+    Docker,
+    #[serde(rename = "anthropic")]
+    Anthropic,
+    #[serde(rename = "openai")]
+    Openai,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsUpdateResponseSettingsEgressPolicyPreset {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Github => "github",
+            Self::Gitlab => "gitlab",
+            Self::Bitbucket => "bitbucket",
+            Self::Npm => "npm",
+            Self::Pypi => "pypi",
+            Self::Nix => "nix",
+            Self::Docker => "docker",
+            Self::Anthropic => "anthropic",
+            Self::Openai => "openai",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsUpdateResponseSettingsEgressPolicyPreset {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsUpdateResponseSettingsEgressPolicyPreset {
+    fn from(value: &str) -> Self {
+        match value {
+            "github" => Self::Github,
+            "gitlab" => Self::Gitlab,
+            "bitbucket" => Self::Bitbucket,
+            "npm" => Self::Npm,
+            "pypi" => Self::Pypi,
+            "nix" => Self::Nix,
+            "docker" => Self::Docker,
+            "anthropic" => Self::Anthropic,
+            "openai" => Self::Openai,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateResponseSettingsEgressPolicyRule::new` and the `with_*` setters rather than a struct literal. Fields
+/// stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateResponseSettingsEgressPolicyRule {
+    /// Hostname, `*.example.com` wildcard, or public CIDR.
+    pub host: String,
+    /// Allowed TCP ports. Defaults to 443 and 80.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ports: Option<Vec<i64>>,
+}
+
+impl SettingsUpdateResponseSettingsEgressPolicyRule {
+    /// Creates a new `SettingsUpdateResponseSettingsEgressPolicyRule` from its required fields, leaving every optional
+    /// one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `SettingsUpdateResponseSettingsEgressPolicyRule::new(host).with_ports(…)`.
+    pub fn new(host: impl Into<String>) -> Self {
+        Self {
+            host: host.into(),
+            ports: None,
+        }
+    }
+
+    /// Sets `ports`, which `new` leaves unset.
+    pub fn with_ports(mut self, value: Vec<i64>) -> Self {
+        self.ports = Some(value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `SettingsUpdateBody::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
 ///
 /// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
@@ -941,6 +1331,9 @@ pub struct SettingsUpdateBody {
     /// Create agent pull requests as drafts by default.
     #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
     pub draft_prs: Option<bool>,
+    /// Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
+    #[serde(rename = "egressPolicy", default, skip_serializing_if = "Option::is_none")]
+    pub egress_policy: Option<SettingsUpdateBodyEgressPolicy>,
     /// Enable handling of CodeRabbit bot feedback.
     #[serde(rename = "enableCoderabbitBot", default, skip_serializing_if = "Option::is_none")]
     pub enable_coderabbit_bot: Option<bool>,
@@ -1064,6 +1457,7 @@ impl SettingsUpdateBody {
             default_sandbox_size: None,
             delete_branch_when_pr_closed: None,
             draft_prs: None,
+            egress_policy: None,
             enable_coderabbit_bot: None,
             enable_cursor_bot: None,
             enable_gemini_code_assist_bot: None,
@@ -1180,6 +1574,12 @@ impl SettingsUpdateBody {
     /// Sets `draft_prs`, which `new` leaves unset.
     pub fn with_draft_prs(mut self, value: bool) -> Self {
         self.draft_prs = Some(value);
+        self
+    }
+
+    /// Sets `egress_policy`, which `new` leaves unset.
+    pub fn with_egress_policy(mut self, value: SettingsUpdateBodyEgressPolicy) -> Self {
+        self.egress_policy = Some(value);
         self
     }
 
@@ -1400,6 +1800,214 @@ impl From<&str> for SettingsUpdateBodyDefaultSandboxSize {
             "ultra" => Self::Ultra,
             other => Self::Unknown(other.to_owned()),
         }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateBodyEgressPolicy::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateBodyEgressPolicy {
+    /// `restricted` denies outbound traffic not allowed below.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub mode: Option<SettingsUpdateBodyEgressPolicyMode>,
+    /// Built-in host lists to allow.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub presets: Option<Vec<SettingsUpdateBodyEgressPolicyPreset>>,
+    /// Allow the organization's MCP and git integration hosts.
+    #[serde(rename = "allowIntegrationHosts", default, skip_serializing_if = "Option::is_none")]
+    pub allow_integration_hosts: Option<bool>,
+    /// Custom allowed hosts.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub rules: Option<Vec<SettingsUpdateBodyEgressPolicyRule>>,
+}
+
+impl SettingsUpdateBodyEgressPolicy {
+    /// Creates a new `SettingsUpdateBodyEgressPolicy` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `SettingsUpdateBodyEgressPolicy::new().with_mode(…)`.
+    pub fn new() -> Self {
+        Self {
+            mode: None,
+            presets: None,
+            allow_integration_hosts: None,
+            rules: None,
+        }
+    }
+
+    /// Sets `mode`, which `new` leaves unset.
+    pub fn with_mode(mut self, value: SettingsUpdateBodyEgressPolicyMode) -> Self {
+        self.mode = Some(value);
+        self
+    }
+
+    /// Sets `presets`, which `new` leaves unset.
+    pub fn with_presets(mut self, value: Vec<SettingsUpdateBodyEgressPolicyPreset>) -> Self {
+        self.presets = Some(value);
+        self
+    }
+
+    /// Sets `allow_integration_hosts`, which `new` leaves unset.
+    pub fn with_allow_integration_hosts(mut self, value: bool) -> Self {
+        self.allow_integration_hosts = Some(value);
+        self
+    }
+
+    /// Sets `rules`, which `new` leaves unset.
+    pub fn with_rules(mut self, value: Vec<SettingsUpdateBodyEgressPolicyRule>) -> Self {
+        self.rules = Some(value);
+        self
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsUpdateBodyEgressPolicyMode {
+    #[serde(rename = "unrestricted")]
+    Unrestricted,
+    #[serde(rename = "restricted")]
+    Restricted,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsUpdateBodyEgressPolicyMode {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Unrestricted => "unrestricted",
+            Self::Restricted => "restricted",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsUpdateBodyEgressPolicyMode {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsUpdateBodyEgressPolicyMode {
+    fn from(value: &str) -> Self {
+        match value {
+            "unrestricted" => Self::Unrestricted,
+            "restricted" => Self::Restricted,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsUpdateBodyEgressPolicyPreset {
+    #[serde(rename = "github")]
+    Github,
+    #[serde(rename = "gitlab")]
+    Gitlab,
+    #[serde(rename = "bitbucket")]
+    Bitbucket,
+    #[serde(rename = "npm")]
+    Npm,
+    #[serde(rename = "pypi")]
+    Pypi,
+    #[serde(rename = "nix")]
+    Nix,
+    #[serde(rename = "docker")]
+    Docker,
+    #[serde(rename = "anthropic")]
+    Anthropic,
+    #[serde(rename = "openai")]
+    Openai,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsUpdateBodyEgressPolicyPreset {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Github => "github",
+            Self::Gitlab => "gitlab",
+            Self::Bitbucket => "bitbucket",
+            Self::Npm => "npm",
+            Self::Pypi => "pypi",
+            Self::Nix => "nix",
+            Self::Docker => "docker",
+            Self::Anthropic => "anthropic",
+            Self::Openai => "openai",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsUpdateBodyEgressPolicyPreset {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsUpdateBodyEgressPolicyPreset {
+    fn from(value: &str) -> Self {
+        match value {
+            "github" => Self::Github,
+            "gitlab" => Self::Gitlab,
+            "bitbucket" => Self::Bitbucket,
+            "npm" => Self::Npm,
+            "pypi" => Self::Pypi,
+            "nix" => Self::Nix,
+            "docker" => Self::Docker,
+            "anthropic" => Self::Anthropic,
+            "openai" => Self::Openai,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateBodyEgressPolicyRule::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateBodyEgressPolicyRule {
+    /// Hostname, `*.example.com` wildcard, or public CIDR.
+    pub host: String,
+    /// Allowed TCP ports. Defaults to 443 and 80.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub ports: Option<Vec<i64>>,
+}
+
+impl SettingsUpdateBodyEgressPolicyRule {
+    /// Creates a new `SettingsUpdateBodyEgressPolicyRule` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `SettingsUpdateBodyEgressPolicyRule::new(host).with_ports(…)`.
+    pub fn new(host: impl Into<String>) -> Self {
+        Self {
+            host: host.into(),
+            ports: None,
+        }
+    }
+
+    /// Sets `ports`, which `new` leaves unset.
+    pub fn with_ports(mut self, value: Vec<i64>) -> Self {
+        self.ports = Some(value);
+        self
     }
 }
 

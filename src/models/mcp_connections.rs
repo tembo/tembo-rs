@@ -43,7 +43,12 @@ pub struct McpConnectionsListResponseItem {
     #[serde(rename = "serverUrl", default)]
     pub server_url: Option<String>,
     pub r#type: McpConnectionsListResponseItemType,
-    /// shared makes the connection available to the organization; personal restricts it to its owner.
+    /// A personal connection acts as its creator: only they can use or manage it, and it can't be shared. Other connections reach their creator and whoever they are shared with.
+    pub personal: bool,
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
+    /// Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
+    #[deprecated]
     pub visibility: McpConnectionsListResponseItemVisibility,
 }
 
@@ -52,12 +57,15 @@ impl McpConnectionsListResponseItem {
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
+    #[allow(clippy::too_many_arguments)]
     pub fn new(
         connected_at: Option<chrono::DateTime<chrono::FixedOffset>>,
         id: impl Into<String>,
         name: impl Into<String>,
         server_url: Option<String>,
         r#type: McpConnectionsListResponseItemType,
+        personal: bool,
+        created_by: Option<String>,
         visibility: McpConnectionsListResponseItemVisibility,
     ) -> Self {
         Self {
@@ -66,6 +74,8 @@ impl McpConnectionsListResponseItem {
             name: name.into(),
             server_url,
             r#type,
+            personal,
+            created_by,
             visibility,
         }
     }
@@ -198,12 +208,17 @@ pub struct McpConnectionsCreateResponseConnection {
     #[serde(rename = "serverUrl", default)]
     pub server_url: Option<String>,
     pub r#type: McpConnectionsCreateResponseConnectionType,
-    /// shared makes the connection available to the organization; personal restricts it to its owner.
-    pub visibility: McpConnectionsCreateResponseConnectionVisibility,
+    /// A personal connection acts as its creator: only they can use or manage it, and it can't be shared. Other connections reach their creator and whoever they are shared with.
+    pub personal: bool,
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     /// Command-line arguments for the stdio server. Stored here, not executed by this API.
     #[serde(default)]
     pub args: Option<Vec<String>>,
-    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+    /// Google ID token audience for google_id_token connections.
+    #[serde(default)]
+    pub audience: Option<String>,
+    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
     #[serde(rename = "authType", default)]
     pub auth_type: Option<McpConnectionsCreateResponseConnectionAuthType>,
     #[serde(default)]
@@ -218,6 +233,9 @@ pub struct McpConnectionsCreateResponseConnection {
     pub network: McpConnectionsCreateResponseConnectionNetwork,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
+    /// Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
+    #[deprecated]
+    pub visibility: McpConnectionsCreateResponseConnectionVisibility,
 }
 
 impl McpConnectionsCreateResponseConnection {
@@ -233,8 +251,10 @@ impl McpConnectionsCreateResponseConnection {
         name: impl Into<String>,
         server_url: Option<String>,
         r#type: McpConnectionsCreateResponseConnectionType,
-        visibility: McpConnectionsCreateResponseConnectionVisibility,
+        personal: bool,
+        created_by: Option<String>,
         args: Option<Vec<String>>,
+        audience: Option<String>,
         auth_type: Option<McpConnectionsCreateResponseConnectionAuthType>,
         command: Option<String>,
         created_at: chrono::DateTime<chrono::FixedOffset>,
@@ -242,6 +262,7 @@ impl McpConnectionsCreateResponseConnection {
         header_keys: Vec<String>,
         network: McpConnectionsCreateResponseConnectionNetwork,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
+        visibility: McpConnectionsCreateResponseConnectionVisibility,
     ) -> Self {
         Self {
             connected_at,
@@ -249,8 +270,10 @@ impl McpConnectionsCreateResponseConnection {
             name: name.into(),
             server_url,
             r#type,
-            visibility,
+            personal,
+            created_by,
             args,
+            audience,
             auth_type,
             command,
             created_at,
@@ -258,6 +281,7 @@ impl McpConnectionsCreateResponseConnection {
             header_keys,
             network,
             updated_at,
+            visibility,
         }
     }
 }
@@ -311,49 +335,6 @@ impl From<&str> for McpConnectionsCreateResponseConnectionType {
 /// adds the real variant.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub enum McpConnectionsCreateResponseConnectionVisibility {
-    #[serde(rename = "shared")]
-    Shared,
-    #[serde(rename = "personal")]
-    Personal,
-    /// A value not known to this version of the SDK, preserved verbatim.
-    #[serde(untagged)]
-    Unknown(String),
-}
-
-impl McpConnectionsCreateResponseConnectionVisibility {
-    /// The wire value this variant serializes to.
-    pub fn as_str(&self) -> &str {
-        match self {
-            Self::Shared => "shared",
-            Self::Personal => "personal",
-            Self::Unknown(value) => value,
-        }
-    }
-}
-
-impl std::fmt::Display for McpConnectionsCreateResponseConnectionVisibility {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-
-impl From<&str> for McpConnectionsCreateResponseConnectionVisibility {
-    fn from(value: &str) -> Self {
-        match value {
-            "shared" => Self::Shared,
-            "personal" => Self::Personal,
-            other => Self::Unknown(other.to_owned()),
-        }
-    }
-}
-
-/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
-/// this SDK version does not know. Matching `Unknown(_)` directly is an
-/// anti-pattern: that arm silently stops matching once a future SDK release
-/// adds the real variant.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
 pub enum McpConnectionsCreateResponseConnectionAuthType {
     #[serde(rename = "oauth")]
     Oauth,
@@ -361,6 +342,8 @@ pub enum McpConnectionsCreateResponseConnectionAuthType {
     ClientCredentials,
     #[serde(rename = "static_headers")]
     StaticHeaders,
+    #[serde(rename = "google_id_token")]
+    GoogleIdToken,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -373,6 +356,7 @@ impl McpConnectionsCreateResponseConnectionAuthType {
             Self::Oauth => "oauth",
             Self::ClientCredentials => "client_credentials",
             Self::StaticHeaders => "static_headers",
+            Self::GoogleIdToken => "google_id_token",
             Self::Unknown(value) => value,
         }
     }
@@ -390,6 +374,7 @@ impl From<&str> for McpConnectionsCreateResponseConnectionAuthType {
             "oauth" => Self::Oauth,
             "client_credentials" => Self::ClientCredentials,
             "static_headers" => Self::StaticHeaders,
+            "google_id_token" => Self::GoogleIdToken,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -438,6 +423,49 @@ impl From<&str> for McpConnectionsCreateResponseConnectionNetwork {
     }
 }
 
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum McpConnectionsCreateResponseConnectionVisibility {
+    #[serde(rename = "shared")]
+    Shared,
+    #[serde(rename = "personal")]
+    Personal,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl McpConnectionsCreateResponseConnectionVisibility {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Shared => "shared",
+            Self::Personal => "personal",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for McpConnectionsCreateResponseConnectionVisibility {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for McpConnectionsCreateResponseConnectionVisibility {
+    fn from(value: &str) -> Self {
+        match value {
+            "shared" => Self::Shared,
+            "personal" => Self::Personal,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 #[non_exhaustive]
@@ -471,7 +499,14 @@ pub struct McpConnectionsCreateBodyVariant1 {
     pub env: Option<std::collections::BTreeMap<String, String>>,
     /// Use stdio for a command-based MCP server.
     pub r#type: String,
-    /// shared makes the connection available to the organization; personal restricts it to its owner.
+    /// A personal connection acts as its creator: only they can use or manage it, and it can't be shared. Other connections reach their creator and whoever they are shared with.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub personal: Option<bool>,
+    /// Initial audiences, written atomically. An empty array means only the creator. Omit to retain the legacy workspace default for nonpersonal connections.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub share: Option<Vec<McpConnectionsCreateBodyVariant1Share>>,
+    /// Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
+    #[deprecated]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub visibility: Option<McpConnectionsCreateBodyVariant1Visibility>,
 }
@@ -491,6 +526,8 @@ impl McpConnectionsCreateBodyVariant1 {
             command: command.into(),
             env: None,
             r#type: r#type.into(),
+            personal: None,
+            share: None,
             visibility: None,
         }
     }
@@ -507,10 +544,109 @@ impl McpConnectionsCreateBodyVariant1 {
         self
     }
 
+    /// Sets `personal`, which `new` leaves unset.
+    pub fn with_personal(mut self, value: bool) -> Self {
+        self.personal = Some(value);
+        self
+    }
+
+    /// Sets `share`, which `new` leaves unset.
+    pub fn with_share(mut self, value: Vec<McpConnectionsCreateBodyVariant1Share>) -> Self {
+        self.share = Some(value);
+        self
+    }
+
     /// Sets `visibility`, which `new` leaves unset.
+    #[deprecated]
     pub fn with_visibility(mut self, value: McpConnectionsCreateBodyVariant1Visibility) -> Self {
         self.visibility = Some(value);
         self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+#[non_exhaustive]
+pub enum McpConnectionsCreateBodyVariant1Share {
+    McpConnectionsCreateBodyVariant1ShareVariant1(McpConnectionsCreateBodyVariant1ShareVariant1),
+    McpConnectionsCreateBodyVariant1ShareVariant2(McpConnectionsCreateBodyVariant1ShareVariant2),
+    McpConnectionsCreateBodyVariant1ShareVariant3(McpConnectionsCreateBodyVariant1ShareVariant3),
+    /// A variant not recognized by this version of the SDK, preserved verbatim.
+    ///
+    /// Match the specific variants first. Matching this one directly is an
+    /// anti-pattern: that arm silently stops matching once a future SDK
+    /// release adds the real variant.
+    #[serde(untagged)]
+    Unknown(serde_json::Value),
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `McpConnectionsCreateBodyVariant1ShareVariant1::new` and the `with_*` setters rather than a struct literal. Fields
+/// stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct McpConnectionsCreateBodyVariant1ShareVariant1 {
+    /// One active member.
+    pub r#type: String,
+    /// User ID of an active member.
+    pub id: String,
+}
+
+impl McpConnectionsCreateBodyVariant1ShareVariant1 {
+    /// Creates a new `McpConnectionsCreateBodyVariant1ShareVariant1` from its required fields, leaving every optional
+    /// one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `McpConnectionsCreateBodyVariant1ShareVariant2::new` and the `with_*` setters rather than a struct literal. Fields
+/// stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct McpConnectionsCreateBodyVariant1ShareVariant2 {
+    /// Every member of a team.
+    pub r#type: String,
+    /// Team ID in this organization.
+    pub id: String,
+}
+
+impl McpConnectionsCreateBodyVariant1ShareVariant2 {
+    /// Creates a new `McpConnectionsCreateBodyVariant1ShareVariant2` from its required fields, leaving every optional
+    /// one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `McpConnectionsCreateBodyVariant1ShareVariant3::new` and the `with_*` setters rather than a struct literal. Fields
+/// stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct McpConnectionsCreateBodyVariant1ShareVariant3 {
+    /// Everyone in the organization.
+    pub r#type: String,
+}
+
+impl McpConnectionsCreateBodyVariant1ShareVariant3 {
+    /// Creates a new `McpConnectionsCreateBodyVariant1ShareVariant3` from its required fields, leaving every optional
+    /// one unset.
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self { r#type: r#type.into() }
     }
 }
 
@@ -568,7 +704,10 @@ pub struct McpConnectionsCreateBodyVariant2 {
     /// HTTP or HTTPS MCP server endpoint. Changing it requires an explicit authType, clears old credentials, and requires authorization to reconnect.
     #[serde(rename = "serverUrl")]
     pub server_url: String,
-    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+    /// Audience of the Google ID token, usually the URL the MCP server or its gateway validates. Required for google_id_token.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audience: Option<String>,
+    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
     #[serde(rename = "authType", default, skip_serializing_if = "Option::is_none")]
     pub auth_type: Option<McpConnectionsCreateBodyVariant2AuthType>,
     /// OAuth client ID. Required for client_credentials or pre_registered OAuth.
@@ -592,7 +731,14 @@ pub struct McpConnectionsCreateBodyVariant2 {
     /// Use remote for a Streamable HTTP MCP server.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub r#type: Option<String>,
-    /// shared makes the connection available to the organization; personal restricts it to its owner.
+    /// A personal connection acts as its creator: only they can use or manage it, and it can't be shared. Other connections reach their creator and whoever they are shared with.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub personal: Option<bool>,
+    /// Initial audiences, written atomically. An empty array means only the creator. Omit to retain the legacy workspace default for nonpersonal connections.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub share: Option<Vec<McpConnectionsCreateBodyVariant2Share>>,
+    /// Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
+    #[deprecated]
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub visibility: Option<McpConnectionsCreateBodyVariant2Visibility>,
 }
@@ -604,11 +750,12 @@ impl McpConnectionsCreateBodyVariant2 {
     /// argument, which is a breaking change either way.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `McpConnectionsCreateBodyVariant2::new(name, server_url).with_auth_type(…)`.
+    /// `McpConnectionsCreateBodyVariant2::new(name, server_url).with_audience(…)`.
     pub fn new(name: impl Into<String>, server_url: impl Into<String>) -> Self {
         Self {
             name: name.into(),
             server_url: server_url.into(),
+            audience: None,
             auth_type: None,
             client_id: None,
             client_secret: None,
@@ -617,8 +764,16 @@ impl McpConnectionsCreateBodyVariant2 {
             oauth_registration: None,
             scope: None,
             r#type: None,
+            personal: None,
+            share: None,
             visibility: None,
         }
+    }
+
+    /// Sets `audience`, which `new` leaves unset.
+    pub fn with_audience(mut self, value: impl Into<String>) -> Self {
+        self.audience = Some(value.into());
+        self
     }
 
     /// Sets `auth_type`, which `new` leaves unset.
@@ -669,7 +824,20 @@ impl McpConnectionsCreateBodyVariant2 {
         self
     }
 
+    /// Sets `personal`, which `new` leaves unset.
+    pub fn with_personal(mut self, value: bool) -> Self {
+        self.personal = Some(value);
+        self
+    }
+
+    /// Sets `share`, which `new` leaves unset.
+    pub fn with_share(mut self, value: Vec<McpConnectionsCreateBodyVariant2Share>) -> Self {
+        self.share = Some(value);
+        self
+    }
+
     /// Sets `visibility`, which `new` leaves unset.
+    #[deprecated]
     pub fn with_visibility(mut self, value: McpConnectionsCreateBodyVariant2Visibility) -> Self {
         self.visibility = Some(value);
         self
@@ -689,6 +857,8 @@ pub enum McpConnectionsCreateBodyVariant2AuthType {
     ClientCredentials,
     #[serde(rename = "static_headers")]
     StaticHeaders,
+    #[serde(rename = "google_id_token")]
+    GoogleIdToken,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -701,6 +871,7 @@ impl McpConnectionsCreateBodyVariant2AuthType {
             Self::Oauth => "oauth",
             Self::ClientCredentials => "client_credentials",
             Self::StaticHeaders => "static_headers",
+            Self::GoogleIdToken => "google_id_token",
             Self::Unknown(value) => value,
         }
     }
@@ -718,6 +889,7 @@ impl From<&str> for McpConnectionsCreateBodyVariant2AuthType {
             "oauth" => Self::Oauth,
             "client_credentials" => Self::ClientCredentials,
             "static_headers" => Self::StaticHeaders,
+            "google_id_token" => Self::GoogleIdToken,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -809,6 +981,92 @@ impl From<&str> for McpConnectionsCreateBodyVariant2OauthRegistration {
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+#[non_exhaustive]
+pub enum McpConnectionsCreateBodyVariant2Share {
+    McpConnectionsCreateBodyVariant2ShareVariant1(McpConnectionsCreateBodyVariant2ShareVariant1),
+    McpConnectionsCreateBodyVariant2ShareVariant2(McpConnectionsCreateBodyVariant2ShareVariant2),
+    McpConnectionsCreateBodyVariant2ShareVariant3(McpConnectionsCreateBodyVariant2ShareVariant3),
+    /// A variant not recognized by this version of the SDK, preserved verbatim.
+    ///
+    /// Match the specific variants first. Matching this one directly is an
+    /// anti-pattern: that arm silently stops matching once a future SDK
+    /// release adds the real variant.
+    #[serde(untagged)]
+    Unknown(serde_json::Value),
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `McpConnectionsCreateBodyVariant2ShareVariant1::new` and the `with_*` setters rather than a struct literal. Fields
+/// stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct McpConnectionsCreateBodyVariant2ShareVariant1 {
+    /// One active member.
+    pub r#type: String,
+    /// User ID of an active member.
+    pub id: String,
+}
+
+impl McpConnectionsCreateBodyVariant2ShareVariant1 {
+    /// Creates a new `McpConnectionsCreateBodyVariant2ShareVariant1` from its required fields, leaving every optional
+    /// one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `McpConnectionsCreateBodyVariant2ShareVariant2::new` and the `with_*` setters rather than a struct literal. Fields
+/// stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct McpConnectionsCreateBodyVariant2ShareVariant2 {
+    /// Every member of a team.
+    pub r#type: String,
+    /// Team ID in this organization.
+    pub id: String,
+}
+
+impl McpConnectionsCreateBodyVariant2ShareVariant2 {
+    /// Creates a new `McpConnectionsCreateBodyVariant2ShareVariant2` from its required fields, leaving every optional
+    /// one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `McpConnectionsCreateBodyVariant2ShareVariant3::new` and the `with_*` setters rather than a struct literal. Fields
+/// stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct McpConnectionsCreateBodyVariant2ShareVariant3 {
+    /// Everyone in the organization.
+    pub r#type: String,
+}
+
+impl McpConnectionsCreateBodyVariant2ShareVariant3 {
+    /// Creates a new `McpConnectionsCreateBodyVariant2ShareVariant3` from its required fields, leaving every optional
+    /// one unset.
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self { r#type: r#type.into() }
+    }
+}
+
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
 /// this SDK version does not know. Matching `Unknown(_)` directly is an
 /// anti-pattern: that arm silently stops matching once a future SDK release
@@ -869,12 +1127,17 @@ pub struct McpConnectionsRetrieveResponse {
     #[serde(rename = "serverUrl", default)]
     pub server_url: Option<String>,
     pub r#type: McpConnectionsRetrieveResponseType,
-    /// shared makes the connection available to the organization; personal restricts it to its owner.
-    pub visibility: McpConnectionsRetrieveResponseVisibility,
+    /// A personal connection acts as its creator: only they can use or manage it, and it can't be shared. Other connections reach their creator and whoever they are shared with.
+    pub personal: bool,
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     /// Command-line arguments for the stdio server. Stored here, not executed by this API.
     #[serde(default)]
     pub args: Option<Vec<String>>,
-    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+    /// Google ID token audience for google_id_token connections.
+    #[serde(default)]
+    pub audience: Option<String>,
+    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
     #[serde(rename = "authType", default)]
     pub auth_type: Option<McpConnectionsRetrieveResponseAuthType>,
     #[serde(default)]
@@ -889,6 +1152,9 @@ pub struct McpConnectionsRetrieveResponse {
     pub network: McpConnectionsRetrieveResponseNetwork,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
+    /// Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
+    #[deprecated]
+    pub visibility: McpConnectionsRetrieveResponseVisibility,
 }
 
 impl McpConnectionsRetrieveResponse {
@@ -903,8 +1169,10 @@ impl McpConnectionsRetrieveResponse {
         name: impl Into<String>,
         server_url: Option<String>,
         r#type: McpConnectionsRetrieveResponseType,
-        visibility: McpConnectionsRetrieveResponseVisibility,
+        personal: bool,
+        created_by: Option<String>,
         args: Option<Vec<String>>,
+        audience: Option<String>,
         auth_type: Option<McpConnectionsRetrieveResponseAuthType>,
         command: Option<String>,
         created_at: chrono::DateTime<chrono::FixedOffset>,
@@ -912,6 +1180,7 @@ impl McpConnectionsRetrieveResponse {
         header_keys: Vec<String>,
         network: McpConnectionsRetrieveResponseNetwork,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
+        visibility: McpConnectionsRetrieveResponseVisibility,
     ) -> Self {
         Self {
             connected_at,
@@ -919,8 +1188,10 @@ impl McpConnectionsRetrieveResponse {
             name: name.into(),
             server_url,
             r#type,
-            visibility,
+            personal,
+            created_by,
             args,
+            audience,
             auth_type,
             command,
             created_at,
@@ -928,6 +1199,7 @@ impl McpConnectionsRetrieveResponse {
             header_keys,
             network,
             updated_at,
+            visibility,
         }
     }
 }
@@ -981,49 +1253,6 @@ impl From<&str> for McpConnectionsRetrieveResponseType {
 /// adds the real variant.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub enum McpConnectionsRetrieveResponseVisibility {
-    #[serde(rename = "shared")]
-    Shared,
-    #[serde(rename = "personal")]
-    Personal,
-    /// A value not known to this version of the SDK, preserved verbatim.
-    #[serde(untagged)]
-    Unknown(String),
-}
-
-impl McpConnectionsRetrieveResponseVisibility {
-    /// The wire value this variant serializes to.
-    pub fn as_str(&self) -> &str {
-        match self {
-            Self::Shared => "shared",
-            Self::Personal => "personal",
-            Self::Unknown(value) => value,
-        }
-    }
-}
-
-impl std::fmt::Display for McpConnectionsRetrieveResponseVisibility {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-
-impl From<&str> for McpConnectionsRetrieveResponseVisibility {
-    fn from(value: &str) -> Self {
-        match value {
-            "shared" => Self::Shared,
-            "personal" => Self::Personal,
-            other => Self::Unknown(other.to_owned()),
-        }
-    }
-}
-
-/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
-/// this SDK version does not know. Matching `Unknown(_)` directly is an
-/// anti-pattern: that arm silently stops matching once a future SDK release
-/// adds the real variant.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
 pub enum McpConnectionsRetrieveResponseAuthType {
     #[serde(rename = "oauth")]
     Oauth,
@@ -1031,6 +1260,8 @@ pub enum McpConnectionsRetrieveResponseAuthType {
     ClientCredentials,
     #[serde(rename = "static_headers")]
     StaticHeaders,
+    #[serde(rename = "google_id_token")]
+    GoogleIdToken,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1043,6 +1274,7 @@ impl McpConnectionsRetrieveResponseAuthType {
             Self::Oauth => "oauth",
             Self::ClientCredentials => "client_credentials",
             Self::StaticHeaders => "static_headers",
+            Self::GoogleIdToken => "google_id_token",
             Self::Unknown(value) => value,
         }
     }
@@ -1060,6 +1292,7 @@ impl From<&str> for McpConnectionsRetrieveResponseAuthType {
             "oauth" => Self::Oauth,
             "client_credentials" => Self::ClientCredentials,
             "static_headers" => Self::StaticHeaders,
+            "google_id_token" => Self::GoogleIdToken,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1108,6 +1341,49 @@ impl From<&str> for McpConnectionsRetrieveResponseNetwork {
     }
 }
 
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum McpConnectionsRetrieveResponseVisibility {
+    #[serde(rename = "shared")]
+    Shared,
+    #[serde(rename = "personal")]
+    Personal,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl McpConnectionsRetrieveResponseVisibility {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Shared => "shared",
+            Self::Personal => "personal",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for McpConnectionsRetrieveResponseVisibility {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for McpConnectionsRetrieveResponseVisibility {
+    fn from(value: &str) -> Self {
+        match value {
+            "shared" => Self::Shared,
+            "personal" => Self::Personal,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `McpConnectionsUpdateResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
@@ -1125,12 +1401,17 @@ pub struct McpConnectionsUpdateResponse {
     #[serde(rename = "serverUrl", default)]
     pub server_url: Option<String>,
     pub r#type: McpConnectionsUpdateResponseType,
-    /// shared makes the connection available to the organization; personal restricts it to its owner.
-    pub visibility: McpConnectionsUpdateResponseVisibility,
+    /// A personal connection acts as its creator: only they can use or manage it, and it can't be shared. Other connections reach their creator and whoever they are shared with.
+    pub personal: bool,
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     /// Command-line arguments for the stdio server. Stored here, not executed by this API.
     #[serde(default)]
     pub args: Option<Vec<String>>,
-    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+    /// Google ID token audience for google_id_token connections.
+    #[serde(default)]
+    pub audience: Option<String>,
+    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
     #[serde(rename = "authType", default)]
     pub auth_type: Option<McpConnectionsUpdateResponseAuthType>,
     #[serde(default)]
@@ -1145,6 +1426,9 @@ pub struct McpConnectionsUpdateResponse {
     pub network: McpConnectionsUpdateResponseNetwork,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
+    /// Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
+    #[deprecated]
+    pub visibility: McpConnectionsUpdateResponseVisibility,
 }
 
 impl McpConnectionsUpdateResponse {
@@ -1159,8 +1443,10 @@ impl McpConnectionsUpdateResponse {
         name: impl Into<String>,
         server_url: Option<String>,
         r#type: McpConnectionsUpdateResponseType,
-        visibility: McpConnectionsUpdateResponseVisibility,
+        personal: bool,
+        created_by: Option<String>,
         args: Option<Vec<String>>,
+        audience: Option<String>,
         auth_type: Option<McpConnectionsUpdateResponseAuthType>,
         command: Option<String>,
         created_at: chrono::DateTime<chrono::FixedOffset>,
@@ -1168,6 +1454,7 @@ impl McpConnectionsUpdateResponse {
         header_keys: Vec<String>,
         network: McpConnectionsUpdateResponseNetwork,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
+        visibility: McpConnectionsUpdateResponseVisibility,
     ) -> Self {
         Self {
             connected_at,
@@ -1175,8 +1462,10 @@ impl McpConnectionsUpdateResponse {
             name: name.into(),
             server_url,
             r#type,
-            visibility,
+            personal,
+            created_by,
             args,
+            audience,
             auth_type,
             command,
             created_at,
@@ -1184,6 +1473,7 @@ impl McpConnectionsUpdateResponse {
             header_keys,
             network,
             updated_at,
+            visibility,
         }
     }
 }
@@ -1237,49 +1527,6 @@ impl From<&str> for McpConnectionsUpdateResponseType {
 /// adds the real variant.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub enum McpConnectionsUpdateResponseVisibility {
-    #[serde(rename = "shared")]
-    Shared,
-    #[serde(rename = "personal")]
-    Personal,
-    /// A value not known to this version of the SDK, preserved verbatim.
-    #[serde(untagged)]
-    Unknown(String),
-}
-
-impl McpConnectionsUpdateResponseVisibility {
-    /// The wire value this variant serializes to.
-    pub fn as_str(&self) -> &str {
-        match self {
-            Self::Shared => "shared",
-            Self::Personal => "personal",
-            Self::Unknown(value) => value,
-        }
-    }
-}
-
-impl std::fmt::Display for McpConnectionsUpdateResponseVisibility {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-
-impl From<&str> for McpConnectionsUpdateResponseVisibility {
-    fn from(value: &str) -> Self {
-        match value {
-            "shared" => Self::Shared,
-            "personal" => Self::Personal,
-            other => Self::Unknown(other.to_owned()),
-        }
-    }
-}
-
-/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
-/// this SDK version does not know. Matching `Unknown(_)` directly is an
-/// anti-pattern: that arm silently stops matching once a future SDK release
-/// adds the real variant.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
 pub enum McpConnectionsUpdateResponseAuthType {
     #[serde(rename = "oauth")]
     Oauth,
@@ -1287,6 +1534,8 @@ pub enum McpConnectionsUpdateResponseAuthType {
     ClientCredentials,
     #[serde(rename = "static_headers")]
     StaticHeaders,
+    #[serde(rename = "google_id_token")]
+    GoogleIdToken,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1299,6 +1548,7 @@ impl McpConnectionsUpdateResponseAuthType {
             Self::Oauth => "oauth",
             Self::ClientCredentials => "client_credentials",
             Self::StaticHeaders => "static_headers",
+            Self::GoogleIdToken => "google_id_token",
             Self::Unknown(value) => value,
         }
     }
@@ -1316,6 +1566,7 @@ impl From<&str> for McpConnectionsUpdateResponseAuthType {
             "oauth" => Self::Oauth,
             "client_credentials" => Self::ClientCredentials,
             "static_headers" => Self::StaticHeaders,
+            "google_id_token" => Self::GoogleIdToken,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1364,6 +1615,49 @@ impl From<&str> for McpConnectionsUpdateResponseNetwork {
     }
 }
 
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum McpConnectionsUpdateResponseVisibility {
+    #[serde(rename = "shared")]
+    Shared,
+    #[serde(rename = "personal")]
+    Personal,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl McpConnectionsUpdateResponseVisibility {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Shared => "shared",
+            Self::Personal => "personal",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for McpConnectionsUpdateResponseVisibility {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for McpConnectionsUpdateResponseVisibility {
+    fn from(value: &str) -> Self {
+        match value {
+            "shared" => Self::Shared,
+            "personal" => Self::Personal,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 #[non_exhaustive]
@@ -1393,7 +1687,10 @@ pub struct McpConnectionsUpdateBodyVariant1 {
     pub server_url: Option<String>,
     /// Connection type must remain remote; transport type cannot be changed by update.
     pub r#type: String,
-    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+    /// Audience of the Google ID token, usually the URL the MCP server or its gateway validates. Required for google_id_token.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub audience: Option<String>,
+    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
     #[serde(rename = "authType", default, skip_serializing_if = "Option::is_none")]
     pub auth_type: Option<McpConnectionsUpdateBodyVariant1AuthType>,
     /// OAuth client ID when replacing authentication. Requires authType; required for client_credentials or pre_registered OAuth.
@@ -1427,6 +1724,7 @@ impl McpConnectionsUpdateBodyVariant1 {
             name: None,
             server_url: None,
             r#type: r#type.into(),
+            audience: None,
             auth_type: None,
             client_id: None,
             client_secret: None,
@@ -1445,6 +1743,12 @@ impl McpConnectionsUpdateBodyVariant1 {
     /// Sets `server_url`, which `new` leaves unset.
     pub fn with_server_url(mut self, value: impl Into<String>) -> Self {
         self.server_url = Some(value.into());
+        self
+    }
+
+    /// Sets `audience`, which `new` leaves unset.
+    pub fn with_audience(mut self, value: impl Into<String>) -> Self {
+        self.audience = Some(value.into());
         self
     }
 
@@ -1500,6 +1804,8 @@ pub enum McpConnectionsUpdateBodyVariant1AuthType {
     ClientCredentials,
     #[serde(rename = "static_headers")]
     StaticHeaders,
+    #[serde(rename = "google_id_token")]
+    GoogleIdToken,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1512,6 +1818,7 @@ impl McpConnectionsUpdateBodyVariant1AuthType {
             Self::Oauth => "oauth",
             Self::ClientCredentials => "client_credentials",
             Self::StaticHeaders => "static_headers",
+            Self::GoogleIdToken => "google_id_token",
             Self::Unknown(value) => value,
         }
     }
@@ -1529,6 +1836,7 @@ impl From<&str> for McpConnectionsUpdateBodyVariant1AuthType {
             "oauth" => Self::Oauth,
             "client_credentials" => Self::ClientCredentials,
             "static_headers" => Self::StaticHeaders,
+            "google_id_token" => Self::GoogleIdToken,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1712,12 +2020,17 @@ pub struct McpConnectionsAuthorizeResponseConnection {
     #[serde(rename = "serverUrl", default)]
     pub server_url: Option<String>,
     pub r#type: McpConnectionsAuthorizeResponseConnectionType,
-    /// shared makes the connection available to the organization; personal restricts it to its owner.
-    pub visibility: McpConnectionsAuthorizeResponseConnectionVisibility,
+    /// A personal connection acts as its creator: only they can use or manage it, and it can't be shared. Other connections reach their creator and whoever they are shared with.
+    pub personal: bool,
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     /// Command-line arguments for the stdio server. Stored here, not executed by this API.
     #[serde(default)]
     pub args: Option<Vec<String>>,
-    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, or static request headers (static_headers).
+    /// Google ID token audience for google_id_token connections.
+    #[serde(default)]
+    pub audience: Option<String>,
+    /// Authentication method: OAuth user authorization (oauth), Client Credentials (M2M) using client_credentials, static request headers (static_headers), or a Google-signed ID token for audience minted from the Tembo API's own Google identity (google_id_token, self-hosted installs only).
     #[serde(rename = "authType", default)]
     pub auth_type: Option<McpConnectionsAuthorizeResponseConnectionAuthType>,
     #[serde(default)]
@@ -1732,6 +2045,9 @@ pub struct McpConnectionsAuthorizeResponseConnection {
     pub network: McpConnectionsAuthorizeResponseConnectionNetwork,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
+    /// Deprecated, kept until older clients update; use personal instead. personal is the same as personal: true.
+    #[deprecated]
+    pub visibility: McpConnectionsAuthorizeResponseConnectionVisibility,
 }
 
 impl McpConnectionsAuthorizeResponseConnection {
@@ -1747,8 +2063,10 @@ impl McpConnectionsAuthorizeResponseConnection {
         name: impl Into<String>,
         server_url: Option<String>,
         r#type: McpConnectionsAuthorizeResponseConnectionType,
-        visibility: McpConnectionsAuthorizeResponseConnectionVisibility,
+        personal: bool,
+        created_by: Option<String>,
         args: Option<Vec<String>>,
+        audience: Option<String>,
         auth_type: Option<McpConnectionsAuthorizeResponseConnectionAuthType>,
         command: Option<String>,
         created_at: chrono::DateTime<chrono::FixedOffset>,
@@ -1756,6 +2074,7 @@ impl McpConnectionsAuthorizeResponseConnection {
         header_keys: Vec<String>,
         network: McpConnectionsAuthorizeResponseConnectionNetwork,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
+        visibility: McpConnectionsAuthorizeResponseConnectionVisibility,
     ) -> Self {
         Self {
             connected_at,
@@ -1763,8 +2082,10 @@ impl McpConnectionsAuthorizeResponseConnection {
             name: name.into(),
             server_url,
             r#type,
-            visibility,
+            personal,
+            created_by,
             args,
+            audience,
             auth_type,
             command,
             created_at,
@@ -1772,6 +2093,7 @@ impl McpConnectionsAuthorizeResponseConnection {
             header_keys,
             network,
             updated_at,
+            visibility,
         }
     }
 }
@@ -1825,49 +2147,6 @@ impl From<&str> for McpConnectionsAuthorizeResponseConnectionType {
 /// adds the real variant.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub enum McpConnectionsAuthorizeResponseConnectionVisibility {
-    #[serde(rename = "shared")]
-    Shared,
-    #[serde(rename = "personal")]
-    Personal,
-    /// A value not known to this version of the SDK, preserved verbatim.
-    #[serde(untagged)]
-    Unknown(String),
-}
-
-impl McpConnectionsAuthorizeResponseConnectionVisibility {
-    /// The wire value this variant serializes to.
-    pub fn as_str(&self) -> &str {
-        match self {
-            Self::Shared => "shared",
-            Self::Personal => "personal",
-            Self::Unknown(value) => value,
-        }
-    }
-}
-
-impl std::fmt::Display for McpConnectionsAuthorizeResponseConnectionVisibility {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-
-impl From<&str> for McpConnectionsAuthorizeResponseConnectionVisibility {
-    fn from(value: &str) -> Self {
-        match value {
-            "shared" => Self::Shared,
-            "personal" => Self::Personal,
-            other => Self::Unknown(other.to_owned()),
-        }
-    }
-}
-
-/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
-/// this SDK version does not know. Matching `Unknown(_)` directly is an
-/// anti-pattern: that arm silently stops matching once a future SDK release
-/// adds the real variant.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
 pub enum McpConnectionsAuthorizeResponseConnectionAuthType {
     #[serde(rename = "oauth")]
     Oauth,
@@ -1875,6 +2154,8 @@ pub enum McpConnectionsAuthorizeResponseConnectionAuthType {
     ClientCredentials,
     #[serde(rename = "static_headers")]
     StaticHeaders,
+    #[serde(rename = "google_id_token")]
+    GoogleIdToken,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1887,6 +2168,7 @@ impl McpConnectionsAuthorizeResponseConnectionAuthType {
             Self::Oauth => "oauth",
             Self::ClientCredentials => "client_credentials",
             Self::StaticHeaders => "static_headers",
+            Self::GoogleIdToken => "google_id_token",
             Self::Unknown(value) => value,
         }
     }
@@ -1904,6 +2186,7 @@ impl From<&str> for McpConnectionsAuthorizeResponseConnectionAuthType {
             "oauth" => Self::Oauth,
             "client_credentials" => Self::ClientCredentials,
             "static_headers" => Self::StaticHeaders,
+            "google_id_token" => Self::GoogleIdToken,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1947,6 +2230,49 @@ impl From<&str> for McpConnectionsAuthorizeResponseConnectionNetwork {
         match value {
             "public" => Self::Public,
             "tailnet" => Self::Tailnet,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum McpConnectionsAuthorizeResponseConnectionVisibility {
+    #[serde(rename = "shared")]
+    Shared,
+    #[serde(rename = "personal")]
+    Personal,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl McpConnectionsAuthorizeResponseConnectionVisibility {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Shared => "shared",
+            Self::Personal => "personal",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for McpConnectionsAuthorizeResponseConnectionVisibility {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for McpConnectionsAuthorizeResponseConnectionVisibility {
+    fn from(value: &str) -> Self {
+        match value {
+            "shared" => Self::Shared,
+            "personal" => Self::Personal,
             other => Self::Unknown(other.to_owned()),
         }
     }

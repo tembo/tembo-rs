@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.18.0](https://github.com/tembo/tembo-rs/compare/v0.17.1...v0.18.0) (2026-12-04)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 263 breaking changes to the SDK surface.
+    - types `AgentRunEventPayload` — reexport only in before (breaking: removed; AutomationRunEventPayload, AutomationsCreateBody, AutomationsUpdateBody (and 145 more) appeared in its place, likely a rename)
+    - types `AgentState` — reexport only in before (breaking: removed; AutomationState, SharesCreateBody5, SharesCreateBody6 (and 145 more) appeared in its place, likely a rename)
+    - types `AgentsCreateBody` — reexport only in before (breaking: removed; CommentsCreateBody, AutomationsCreateBody, CommentsUpdateBody (and 145 more) appeared in its place, likely a rename)
+    - …and 260 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** remove types `AgentRunEventPayload` (+1536 more changes) ([57252dd](https://github.com/tembo/tembo-rs/commit/57252dd851cf14fcce0ca5b3854337f6f35aefd1))
+
 ## [0.17.1](https://github.com/tembo/tembo-rs/compare/v0.17.0...v0.17.1) (2026-11-25)
 
 

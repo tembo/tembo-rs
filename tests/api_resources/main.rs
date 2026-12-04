@@ -16,18 +16,21 @@
 //! - `SCALAR_SMOKE_REPORT_DIR`: a directory; the test process appends one JSON line per
 //!   case it ran to its own file there. The generator uses this to collect results.
 #![allow(unused)]
+#![allow(deprecated)]
 
 mod resources {
-    mod agents;
-    mod agents_schedules;
-    mod agents_shares;
-    mod agents_triggers;
     mod api_keys;
     mod artifacts;
+    mod artifacts_shares;
     mod audit_logs;
+    mod automations;
+    mod automations_schedules;
+    mod automations_shares;
+    mod automations_triggers;
     mod billing;
     mod builds;
     mod commands;
+    mod comments;
     mod connected_accounts;
     mod content_revisions;
     mod diffs;
@@ -35,16 +38,19 @@ mod resources {
     mod inputs;
     mod insights;
     mod integrations;
+    mod integrations_shares;
     mod integrations_triggers;
     mod live;
     mod marketplace;
     mod mcp_connections;
+    mod mcp_connections_shares;
     mod members;
     mod memories;
     mod messages;
     mod models;
     mod models_shares;
     mod organizations;
+    mod organizations_secrets_shares;
     mod organizations_settings;
     mod organizations_subscriptions;
     mod pins;
@@ -52,6 +58,7 @@ mod resources {
     mod projects;
     mod projects_environment_variables;
     mod projects_schedules;
+    mod projects_shares;
     mod providers;
     mod pull_requests;
     mod queue;
@@ -84,7 +91,7 @@ use ::tembo_rs::*;
 /// Fingerprint of the case list the generator's smoke runner checks this suite
 /// against (written only for generator tooling). The runner refuses a list whose
 /// digest differs, so a list left by an earlier generation is never trusted.
-const SMOKE_CASE_LIST_DIGEST: &str = "a68c7a529b018a03";
+const SMOKE_CASE_LIST_DIGEST: &str = "971c8909f97be76b";
 
 /// The variable naming the server the smoke tests call.
 const TEST_BASE_URL_ENV: &str = "TEST_API_BASE_URL";

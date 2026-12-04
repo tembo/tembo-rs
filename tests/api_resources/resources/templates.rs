@@ -6,11 +6,11 @@ use ::tembo_rs::*;
 #[tokio::test]
 async fn list_required_params() {
     crate::smoke_case(
-        "agents.templates.list:required",
+        "automations.templates.list:required",
         "list",
-        "/v1/agents/templates",
+        "/v1/automations/templates",
         |client| async move {
-            let _ = client.agents().templates().list().send().await?;
+            let _ = client.automations().templates().list().send().await?;
             Ok(())
         },
     )
@@ -20,12 +20,12 @@ async fn list_required_params() {
 #[tokio::test]
 async fn list_all_params() {
     crate::smoke_case(
-        "agents.templates.list:all",
+        "automations.templates.list:all",
         "list",
-        "/v1/agents/templates",
+        "/v1/automations/templates",
         |client| async move {
             let _ = client
-                .agents()
+                .automations()
                 .templates()
                 .list()
                 .cursor("addTestCoverage".to_string())
@@ -41,11 +41,11 @@ async fn list_all_params() {
 #[tokio::test]
 async fn retrieve() {
     crate::smoke_case(
-        "agents.templates.retrieve:single",
+        "automations.templates.retrieve:single",
         "retrieve",
-        "/v1/agents/templates/{templateName}",
+        "/v1/automations/templates/{templateName}",
         |client| async move {
-            let _ = client.agents().templates().retrieve("example").send().await?;
+            let _ = client.automations().templates().retrieve("example").send().await?;
             Ok(())
         },
     )

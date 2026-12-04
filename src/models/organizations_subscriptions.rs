@@ -1809,6 +1809,12 @@ pub struct SubscriptionsRetrieveResponseClaudeAccount {
     /// Email of the provider account, when the provider shares it.
     #[serde(default)]
     pub email: Option<String>,
+    /// Claude plan of the account, when Anthropic reports one.
+    #[serde(default)]
+    pub plan: Option<SubscriptionsRetrieveResponseClaudeAccountPlan>,
+    /// Claude organization the account signed in with, such as a Team or Enterprise workspace.
+    #[serde(rename = "organizationName", default)]
+    pub organization_name: Option<String>,
     pub connected: bool,
     #[serde(rename = "reconnectRequired")]
     pub reconnect_required: bool,
@@ -1824,9 +1830,12 @@ impl SubscriptionsRetrieveResponseClaudeAccount {
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
+    #[allow(clippy::too_many_arguments)]
     pub fn new(
         slot: i64,
         email: Option<String>,
+        plan: Option<SubscriptionsRetrieveResponseClaudeAccountPlan>,
+        organization_name: Option<String>,
         connected: bool,
         reconnect_required: bool,
         usage: Option<SubscriptionsRetrieveResponseClaudeAccountUsage>,
@@ -1835,10 +1844,63 @@ impl SubscriptionsRetrieveResponseClaudeAccount {
         Self {
             slot,
             email,
+            plan,
+            organization_name,
             connected,
             reconnect_required,
             usage,
             usage_error,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SubscriptionsRetrieveResponseClaudeAccountPlan {
+    #[serde(rename = "pro")]
+    Pro,
+    #[serde(rename = "max")]
+    Max,
+    #[serde(rename = "team")]
+    Team,
+    #[serde(rename = "enterprise")]
+    Enterprise,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SubscriptionsRetrieveResponseClaudeAccountPlan {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Pro => "pro",
+            Self::Max => "max",
+            Self::Team => "team",
+            Self::Enterprise => "enterprise",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SubscriptionsRetrieveResponseClaudeAccountPlan {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SubscriptionsRetrieveResponseClaudeAccountPlan {
+    fn from(value: &str) -> Self {
+        match value {
+            "pro" => Self::Pro,
+            "max" => Self::Max,
+            "team" => Self::Team,
+            "enterprise" => Self::Enterprise,
+            other => Self::Unknown(other.to_owned()),
         }
     }
 }

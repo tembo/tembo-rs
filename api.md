@@ -63,6 +63,10 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [Retrieve an organization secret](#retrieve-an-organization-secret)
     - [Update an organization secret](#update-an-organization-secret)
     - [Delete an organization secret](#delete-an-organization-secret)
+    - [`Organizations Secrets Shares`](#organizations-secrets-shares)
+      - [List shares](#list-shares-1)
+      - [Share](#share-1)
+      - [Remove a share](#remove-a-share-1)
   - [`Organizations Settings`](#organizations-settings)
     - [Retrieve organization settings](#retrieve-organization-settings)
     - [Update organization settings](#update-organization-settings)
@@ -77,6 +81,10 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [Delete an MCP connection](#delete-an-mcp-connection)
   - [Authorize an MCP connection](#authorize-an-mcp-connection)
   - [Test an MCP connection](#test-an-mcp-connection)
+  - [`McpConnections Shares`](#mcpconnections-shares)
+    - [List shares](#list-shares-2)
+    - [Share](#share-2)
+    - [Remove a share](#remove-a-share-2)
 - [`Memories`](#memories)
   - [List memories](#list-memories)
   - [Create a memory](#create-a-memory)
@@ -89,6 +97,18 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [Retrieve an artifact](#retrieve-an-artifact)
   - [Retrieve a signed asset URL](#retrieve-a-signed-asset-url)
   - [Delete an artifact](#delete-an-artifact)
+  - [List file outputs shared with a team](#list-file-outputs-shared-with-a-team)
+  - [Read a shared file output](#read-a-shared-file-output)
+  - [Download a shared file output](#download-a-shared-file-output)
+  - [Prepare a browser attachment download](#prepare-a-browser-attachment-download)
+  - [`Artifacts Shares`](#artifacts-shares)
+    - [List shares](#list-shares-3)
+    - [Share](#share-3)
+    - [Remove a share](#remove-a-share-3)
+  - [`Artifacts Comments`](#artifacts-comments)
+    - [List file output comments](#list-file-output-comments)
+    - [Comment on a file output](#comment-on-a-file-output)
+    - [Resolve or reopen a file output comment](#resolve-or-reopen-a-file-output-comment)
 - [`Messages`](#messages)
   - [List messages](#list-messages)
   - [Create a message](#create-a-message)
@@ -99,9 +119,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [List models](#list-models)
   - [Update a model](#update-a-model)
   - [`Models Shares`](#models-shares)
-    - [List shares](#list-shares-1)
-    - [Share](#share-1)
-    - [Remove a share](#remove-a-share-1)
+    - [List shares](#list-shares-4)
+    - [Share](#share-4)
+    - [Remove a share](#remove-a-share-4)
 - [`Runtimes`](#runtimes)
   - [List runtimes](#list-runtimes)
 - [`Users`](#users)
@@ -147,9 +167,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [`Sessions Commands`](#sessions-commands)
     - [List session commands](#list-session-commands)
   - [`Sessions Shares`](#sessions-shares)
-    - [List shares](#list-shares-2)
-    - [Share](#share-2)
-    - [Remove a share](#remove-a-share-2)
+    - [List shares](#list-shares-5)
+    - [Share](#share-5)
+    - [Remove a share](#remove-a-share-5)
 - [`Projects`](#projects)
   - [Update project defaults](#update-project-defaults)
   - [Retrieve project defaults](#retrieve-project-defaults)
@@ -179,6 +199,10 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [Retrieve a project schedule](#retrieve-a-project-schedule)
     - [Update a project schedule](#update-a-project-schedule)
     - [Delete a project schedule](#delete-a-project-schedule)
+  - [`Projects Shares`](#projects-shares)
+    - [List shares](#list-shares-6)
+    - [Share](#share-6)
+    - [Remove a share](#remove-a-share-6)
 - [`Pins`](#pins)
   - [List pins](#list-pins)
   - [Create a pin](#create-a-pin)
@@ -187,39 +211,39 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 - [`PullRequests`](#pullrequests)
   - [List pull requests](#list-pull-requests)
   - [Retrieve a pull request](#retrieve-a-pull-request)
-- [`Agents`](#agents)
-  - [List agents](#list-agents)
-  - [Create an agent](#create-an-agent)
-  - [Retrieve an agent](#retrieve-an-agent)
-  - [Update an agent](#update-an-agent)
-  - [Delete an agent](#delete-an-agent)
-  - [`Agents Templates`](#agents-templates)
-    - [List agent templates](#list-agent-templates)
-    - [Retrieve an agent template](#retrieve-an-agent-template)
-  - [`Agents Schedules`](#agents-schedules)
-    - [List agent schedules](#list-agent-schedules)
-    - [Create an agent schedule](#create-an-agent-schedule)
-    - [Retrieve an agent schedule](#retrieve-an-agent-schedule)
-    - [Update an agent schedule](#update-an-agent-schedule)
-    - [Delete an agent schedule](#delete-an-agent-schedule)
-  - [`Agents Triggers`](#agents-triggers)
-    - [List agent triggers](#list-agent-triggers)
-    - [Create an agent trigger](#create-an-agent-trigger)
-    - [Retrieve an agent trigger](#retrieve-an-agent-trigger)
-    - [Update an agent trigger](#update-an-agent-trigger)
-    - [Delete an agent trigger](#delete-an-agent-trigger)
-  - [`Agents Runs`](#agents-runs)
-    - [List agent runs](#list-agent-runs)
-    - [Create an agent run](#create-an-agent-run)
-    - [Retrieve an agent run](#retrieve-an-agent-run)
-  - [`Agents ContentRevisions`](#agents-contentrevisions)
-    - [List agent instruction revisions](#list-agent-instruction-revisions)
-    - [Retrieve an agent instruction revision](#retrieve-an-agent-instruction-revision)
-    - [Restore agent instructions](#restore-agent-instructions)
-  - [`Agents Shares`](#agents-shares)
-    - [List shares](#list-shares-3)
-    - [Share](#share-3)
-    - [Remove a share](#remove-a-share-3)
+- [`Automations`](#automations)
+  - [List automations](#list-automations)
+  - [Create an automation](#create-an-automation)
+  - [Retrieve an automation](#retrieve-an-automation)
+  - [Update an automation](#update-an-automation)
+  - [Delete an automation](#delete-an-automation)
+  - [`Automations Templates`](#automations-templates)
+    - [List automation templates](#list-automation-templates)
+    - [Retrieve an automation template](#retrieve-an-automation-template)
+  - [`Automations Schedules`](#automations-schedules)
+    - [List automation schedules](#list-automation-schedules)
+    - [Create an automation schedule](#create-an-automation-schedule)
+    - [Retrieve an automation schedule](#retrieve-an-automation-schedule)
+    - [Update an automation schedule](#update-an-automation-schedule)
+    - [Delete an automation schedule](#delete-an-automation-schedule)
+  - [`Automations Triggers`](#automations-triggers)
+    - [List automation triggers](#list-automation-triggers)
+    - [Create an automation trigger](#create-an-automation-trigger)
+    - [Retrieve an automation trigger](#retrieve-an-automation-trigger)
+    - [Update an automation trigger](#update-an-automation-trigger)
+    - [Delete an automation trigger](#delete-an-automation-trigger)
+  - [`Automations Runs`](#automations-runs)
+    - [List automation runs](#list-automation-runs)
+    - [Create an automation run](#create-an-automation-run)
+    - [Retrieve an automation run](#retrieve-an-automation-run)
+  - [`Automations ContentRevisions`](#automations-contentrevisions)
+    - [List automation instruction revisions](#list-automation-instruction-revisions)
+    - [Retrieve an automation instruction revision](#retrieve-an-automation-instruction-revision)
+    - [Restore automation instructions](#restore-automation-instructions)
+  - [`Automations Shares`](#automations-shares)
+    - [List shares](#list-shares-7)
+    - [Share](#share-7)
+    - [Remove a share](#remove-a-share-7)
 - [`Repositories`](#repositories)
   - [List repositories](#list-repositories)
   - [Retrieve a repository](#retrieve-a-repository)
@@ -245,6 +269,10 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [List integration triggers](#list-integration-triggers)
     - [Retrieve an integration trigger](#retrieve-an-integration-trigger)
     - [List integration trigger filter options](#list-integration-trigger-filter-options)
+  - [`Integrations Shares`](#integrations-shares)
+    - [List shares](#list-shares-8)
+    - [Share](#share-8)
+    - [Remove a share](#remove-a-share-8)
 - [`Billing`](#billing)
   - [Retrieve billing](#retrieve-billing)
   - [List billing usage](#list-billing-usage)
@@ -488,6 +516,21 @@ Share with a person, a team or the whole organization. Each member then acts onl
 | --- | --- |
 | Request | [`SharesCreateBody`](./src/models/skills_shares.rs) |
 | Response | [`SharesCreateResponse`](./src/models/skills_shares.rs) |
+
+```rust
+let response = client
+    .skills()
+    .shares()
+    .create(
+        "example",
+        SharesCreateBody::SharesCreateBodyVariant1(SharesCreateBodyVariant1::new(
+            "user".to_string(),
+            "x".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
 
 #### Remove a share
 
@@ -1011,6 +1054,70 @@ let response = client
     .await?;
 ```
 
+#### `Organizations Secrets Shares`
+
+##### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesListResponse2`](./src/models/organizations_secrets_shares.rs) |
+
+```rust
+let response = client
+    .organizations()
+    .secrets()
+    .shares()
+    .list("example", "example")
+    .send()
+    .await?;
+```
+
+##### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SharesCreateBody2`](./src/models/organizations_secrets_shares.rs) |
+| Response | [`SharesCreateResponse2`](./src/models/organizations_secrets_shares.rs) |
+
+```rust
+let response = client
+    .organizations()
+    .secrets()
+    .shares()
+    .create(
+        "example",
+        "example",
+        SharesCreateBody2::SharesCreateBody2Variant1(SharesCreateBody2Variant1::new(
+            "user".to_string(),
+            "x".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
+
+##### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesDeleteResponse2`](./src/models/organizations_secrets_shares.rs) |
+
+```rust
+let response = client
+    .organizations()
+    .secrets()
+    .shares()
+    .delete("example", "example", "example")
+    .send()
+    .await?;
+```
+
 ### `Organizations Settings`
 
 #### Retrieve organization settings
@@ -1052,6 +1159,20 @@ Validate supplied or stored inference provider credentials for an organization w
 | Request | [`SettingsValidateCredentialsBody`](./src/models/organizations_settings.rs) |
 | Response | [`SettingsValidateCredentialsResponse`](./src/models/organizations_settings.rs) |
 
+```rust
+let response = client
+    .organizations()
+    .settings()
+    .validate_credentials(
+        "example",
+        SettingsValidateCredentialsBody::SettingsValidateCredentialsBodyVariant1(
+            SettingsValidateCredentialsBodyVariant1::new("anthropic".to_string(), "".to_string()),
+        ),
+    )
+    .send()
+    .await?;
+```
+
 ### `Organizations Subscriptions`
 
 #### Retrieve organization subscriptions
@@ -1087,12 +1208,22 @@ let response = client.mcp_connections().list().send().await?;
 
 ### Create an MCP connection
 
-Create a new stdio or Streamable HTTP MCP connection. Remote connections support OAuth, Client Credentials (M2M), or static headers and begin authorization when required; stdio commands are stored but never executed by this API.
+Create a new stdio or Streamable HTTP MCP connection. Remote connections support OAuth, Client Credentials (M2M), static headers, or Google ID tokens (self-hosted) and begin authorization when required; stdio commands are stored but never executed by this API.
 
 | Direction | Type |
 | --- | --- |
 | Request | [`McpConnectionsCreateBody`](./src/models/mcp_connections.rs) |
 | Response | [`McpConnectionsCreateResponse`](./src/models/mcp_connections.rs) |
+
+```rust
+let response = client
+    .mcp_connections()
+    .create(McpConnectionsCreateBody::McpConnectionsCreateBodyVariant1(
+        McpConnectionsCreateBodyVariant1::new("x".to_string(), "x".to_string(), "stdio".to_string()),
+    ))
+    .send()
+    .await?;
+```
 
 ### Retrieve an MCP connection
 
@@ -1112,12 +1243,25 @@ let response = client
 
 ### Update an MCP connection
 
-Update MCP configuration, including OAuth, Client Credentials (M2M), or static-header authentication. Supplied headers merge by key only for unchanged-server static_headers authentication; otherwise they are replaced. Environment values merge by key, null values remove individual keys, and a null environment clears all variables. Hidden credentials are preserved unless explicitly changed or authentication is replaced; changing a remote server URL clears credentials for the old server. Call authorize explicitly after changing the server or authentication to reconnect.
+Update MCP configuration, including OAuth, Client Credentials (M2M), static-header, or Google ID token authentication. Supplied headers merge by key only for unchanged-server static_headers authentication; otherwise they are replaced. Environment values merge by key, null values remove individual keys, and a null environment clears all variables. Hidden credentials are preserved unless explicitly changed or authentication is replaced; changing a remote server URL clears credentials for the old server. Call authorize explicitly after changing the server or authentication to reconnect.
 
 | Direction | Type |
 | --- | --- |
 | Request | [`McpConnectionsUpdateBody`](./src/models/mcp_connections.rs) |
 | Response | [`McpConnectionsUpdateResponse`](./src/models/mcp_connections.rs) |
+
+```rust
+let response = client
+    .mcp_connections()
+    .update(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        McpConnectionsUpdateBody::McpConnectionsUpdateBodyVariant1(McpConnectionsUpdateBodyVariant1::new(
+            "remote".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
 
 ### Delete an MCP connection
 
@@ -1163,6 +1307,61 @@ Test a remote MCP connection by connecting to its server. Stdio connections are 
 let response = client
     .mcp_connections()
     .test("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### `McpConnections Shares`
+
+#### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesListResponse3`](./src/models/mcp_connections_shares.rs) |
+
+```rust
+let response = client.mcp_connections().shares().list("example").send().await?;
+```
+
+#### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SharesCreateBody3`](./src/models/mcp_connections_shares.rs) |
+| Response | [`SharesCreateResponse3`](./src/models/mcp_connections_shares.rs) |
+
+```rust
+let response = client
+    .mcp_connections()
+    .shares()
+    .create(
+        "example",
+        SharesCreateBody3::SharesCreateBody3Variant1(SharesCreateBody3Variant1::new(
+            "user".to_string(),
+            "x".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
+
+#### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesDeleteResponse3`](./src/models/mcp_connections_shares.rs) |
+
+```rust
+let response = client
+    .mcp_connections()
+    .shares()
+    .delete("example", "example")
     .send()
     .await?;
 ```
@@ -1267,6 +1466,21 @@ Create a file artifact for a session from inline content or an uploaded asset.
 | Request | [`ArtifactsCreateBody`](./src/models/artifacts.rs) |
 | Response | [`ArtifactsCreateResponse`](./src/models/artifacts.rs) |
 
+```rust
+let response = client
+    .artifacts()
+    .create(ArtifactsCreateBody::new(
+        "x".to_string(),
+        ArtifactsCreateBodyOutput::ArtifactsCreateBodyOutputVariant1(ArtifactsCreateBodyOutputVariant1::new(
+            "html".to_string(),
+            "x".to_string(),
+        )),
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string(),
+    ))
+    .send()
+    .await?;
+```
+
 ### Retrieve an artifact
 
 Retrieve an organization artifact by ID.
@@ -1311,6 +1525,178 @@ Delete an organization artifact and its backing asset when present.
 let response = client
     .artifacts()
     .delete("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### List file outputs shared with a team
+
+List readable static file outputs independently shared with this team, without session or storage metadata.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`ArtifactsListOutputsResponse`](./src/models/artifacts.rs) |
+
+```rust
+let response = client.artifacts().list_outputs("example").send().await?;
+```
+
+### Read a shared file output
+
+Read static file metadata through session access or a direct grant, without conversation or signed asset URLs.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`ArtifactsRetrieveOutputResponse`](./src/models/artifacts.rs) |
+
+```rust
+let response = client
+    .artifacts()
+    .retrieve_output("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### Download a shared file output
+
+Authorize each request and stream only the exact artifact file. Existing issued bearer URLs retain their original lifetime.
+
+| Direction | Type |
+| --- | --- |
+| Response | `()` |
+
+```rust
+client
+    .artifacts()
+    .download_output("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### Prepare a browser attachment download
+
+Issue a 30-second ticket for this artifact content route only. Delivery rechecks current membership, role and artifact access; storage URLs stay private.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`ArtifactsCreateDownloadResponse`](./src/models/artifacts.rs) |
+
+```rust
+let response = client
+    .artifacts()
+    .create_download("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### `Artifacts Shares`
+
+#### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesListResponse4`](./src/models/artifacts_shares.rs) |
+
+```rust
+let response = client.artifacts().shares().list("example").send().await?;
+```
+
+#### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SharesCreateBody4`](./src/models/artifacts_shares.rs) |
+| Response | [`SharesCreateResponse4`](./src/models/artifacts_shares.rs) |
+
+```rust
+let response = client
+    .artifacts()
+    .shares()
+    .create(
+        "example",
+        SharesCreateBody4::SharesCreateBody4Variant1(SharesCreateBody4Variant1::new(
+            "user".to_string(),
+            "x".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
+
+#### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesDeleteResponse4`](./src/models/artifacts_shares.rs) |
+
+```rust
+let response = client.artifacts().shares().delete("example", "example").send().await?;
+```
+
+### `Artifacts Comments`
+
+#### List file output comments
+
+List review comments on a file output readable through session access or a direct grant.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`CommentsListResponse`](./src/models/comments.rs) |
+
+```rust
+let response = client
+    .artifacts()
+    .comments()
+    .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+#### Comment on a file output
+
+Leave review feedback, optionally quoting selected text, on a readable file output.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`CommentsCreateBody`](./src/models/comments.rs) |
+| Response | [`CommentsCreateResponse`](./src/models/comments.rs) |
+
+```rust
+let response = client
+    .artifacts()
+    .comments()
+    .create(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        CommentsCreateBody::new("x".to_string()),
+    )
+    .send()
+    .await?;
+```
+
+#### Resolve or reopen a file output comment
+
+Mark a review comment on a readable file output resolved or open.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`CommentsUpdateBody`](./src/models/comments.rs) |
+| Response | [`CommentsUpdateResponse`](./src/models/comments.rs) |
+
+```rust
+let response = client
+    .artifacts()
+    .comments()
+    .update(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        CommentsUpdateBody::new(false),
+    )
     .send()
     .await?;
 ```
@@ -1437,7 +1823,7 @@ List the people, teams and organization this is shared with. Requires Write on i
 
 | Direction | Type |
 | --- | --- |
-| Response | [`SharesListResponse2`](./src/models/models_shares.rs) |
+| Response | [`SharesListResponse5`](./src/models/models_shares.rs) |
 
 ```rust
 let response = client.models().shares().list("example").send().await?;
@@ -1449,8 +1835,23 @@ Share with a person, a team or the whole organization. Each member then acts onl
 
 | Direction | Type |
 | --- | --- |
-| Request | [`SharesCreateBody2`](./src/models/models_shares.rs) |
-| Response | [`SharesCreateResponse2`](./src/models/models_shares.rs) |
+| Request | [`SharesCreateBody5`](./src/models/models_shares.rs) |
+| Response | [`SharesCreateResponse5`](./src/models/models_shares.rs) |
+
+```rust
+let response = client
+    .models()
+    .shares()
+    .create(
+        "example",
+        SharesCreateBody5::SharesCreateBody5Variant1(SharesCreateBody5Variant1::new(
+            "user".to_string(),
+            "x".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
 
 #### Remove a share
 
@@ -1458,7 +1859,7 @@ Stop sharing with one person, team or the organization. Requires Write on it.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`SharesDeleteResponse2`](./src/models/models_shares.rs) |
+| Response | [`SharesDeleteResponse5`](./src/models/models_shares.rs) |
 
 ```rust
 let response = client.models().shares().delete("example", "example").send().await?;
@@ -2001,7 +2402,7 @@ List the people, teams and organization this is shared with. Requires Write on i
 
 | Direction | Type |
 | --- | --- |
-| Response | [`SharesListResponse3`](./src/models/sessions_shares.rs) |
+| Response | [`SharesListResponse6`](./src/models/sessions_shares.rs) |
 
 ```rust
 let response = client.sessions().shares().list("example").send().await?;
@@ -2013,8 +2414,23 @@ Share with a person, a team or the whole organization. Each member then acts onl
 
 | Direction | Type |
 | --- | --- |
-| Request | [`SharesCreateBody3`](./src/models/sessions_shares.rs) |
-| Response | [`SharesCreateResponse3`](./src/models/sessions_shares.rs) |
+| Request | [`SharesCreateBody6`](./src/models/sessions_shares.rs) |
+| Response | [`SharesCreateResponse6`](./src/models/sessions_shares.rs) |
+
+```rust
+let response = client
+    .sessions()
+    .shares()
+    .create(
+        "example",
+        SharesCreateBody6::SharesCreateBody6Variant1(SharesCreateBody6Variant1::new(
+            "user".to_string(),
+            "x".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
 
 #### Remove a share
 
@@ -2022,7 +2438,7 @@ Stop sharing with one person, team or the organization. Requires Write on it.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`SharesDeleteResponse3`](./src/models/sessions_shares.rs) |
+| Response | [`SharesDeleteResponse6`](./src/models/sessions_shares.rs) |
 
 ```rust
 let response = client.sessions().shares().delete("example", "example").send().await?;
@@ -2397,6 +2813,56 @@ let response = client
     .await?;
 ```
 
+### `Projects Shares`
+
+#### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesListResponse7`](./src/models/projects_shares.rs) |
+
+```rust
+let response = client.projects().shares().list("example").send().await?;
+```
+
+#### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SharesCreateBody7`](./src/models/projects_shares.rs) |
+| Response | [`SharesCreateResponse7`](./src/models/projects_shares.rs) |
+
+```rust
+let response = client
+    .projects()
+    .shares()
+    .create(
+        "example",
+        SharesCreateBody7::SharesCreateBody7Variant1(SharesCreateBody7Variant1::new(
+            "user".to_string(),
+            "x".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
+
+#### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesDeleteResponse7`](./src/models/projects_shares.rs) |
+
+```rust
+let response = client.projects().shares().delete("example", "example").send().await?;
+```
+
 ## `Pins`
 
 ### List pins
@@ -2504,139 +2970,139 @@ let response = client
     .await?;
 ```
 
-## `Agents`
+## `Automations`
 
-### List agents
+### List automations
 
-List agents available in your organization, with optional search, status, integration, and author filters.
+List automations available in your organization, with optional search, status, integration, and author filters.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`AgentsListResponse`](./src/models/agents.rs) |
+| Response | [`AutomationsListResponse`](./src/models/automations.rs) |
 
 ```rust
-let response = client.agents().list().send().await?;
+let response = client.automations().list().send().await?;
 ```
 
-### Create an agent
+### Create an automation
 
-Create an agent from instructions, a template, or another agent. sourceAgentId cannot be combined with other fields. Template creation accepts only templateName, name, and triggers; creation from scratch requires name.
+Create an automation from instructions, a template, or another automation. sourceAgentId cannot be combined with other fields. Template creation accepts only templateName, name, and triggers; creation from scratch requires name.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`AgentsCreateBody`](./src/models/agents.rs) |
-| Response | [`AgentsCreateResponse`](./src/models/agents.rs) |
+| Request | [`AutomationsCreateBody`](./src/models/automations.rs) |
+| Response | [`AutomationsCreateResponse`](./src/models/automations.rs) |
 
 ```rust
-let response = client.agents().create(AgentsCreateBody::new()).send().await?;
+let response = client.automations().create(AutomationsCreateBody::new()).send().await?;
 ```
 
-### Retrieve an agent
+### Retrieve an automation
 
-Retrieve an agent and its configuration, repository associations, and run summary.
+Retrieve an automation and its configuration, repository associations, and run summary.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`AgentsRetrieveResponse`](./src/models/agents.rs) |
+| Response | [`AutomationsRetrieveResponse`](./src/models/automations.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7")
     .send()
     .await?;
 ```
 
-### Update an agent
+### Update an automation
 
-Update agent instructions, model, workspace, repositories, or persistent state; enable or pause the agent; archive or restore it. enabled and archived also control its schedules and triggers. Supply expectedUpdatedAt to reject concurrent changes.
+Update automation instructions, model, workspace, repositories, or persistent state; enable or pause the automation; archive or restore it. enabled and archived also control its schedules and triggers. Supply expectedUpdatedAt to reject concurrent changes.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`AgentsUpdateBody`](./src/models/agents.rs) |
-| Response | [`AgentsUpdateResponse`](./src/models/agents.rs) |
+| Request | [`AutomationsUpdateBody`](./src/models/automations.rs) |
+| Response | [`AutomationsUpdateResponse`](./src/models/automations.rs) |
 
 ```rust
 let response = client
-    .agents()
-    .update("7c9e6679-7425-40de-944b-e07fc1f90ae7", AgentsUpdateBody::new())
+    .automations()
+    .update("7c9e6679-7425-40de-944b-e07fc1f90ae7", AutomationsUpdateBody::new())
     .send()
     .await?;
 ```
 
-### Delete an agent
+### Delete an automation
 
-Archive an agent and disable its scheduled and triggered jobs without permanently deleting it. Restore with updateAgent and archived=false.
+Archive an automation and disable its scheduled and triggered jobs without permanently deleting it. Restore with updateAutomation and archived=false.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`AgentsDeleteResponse`](./src/models/agents.rs) |
+| Response | [`AutomationsDeleteResponse`](./src/models/automations.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .delete("7c9e6679-7425-40de-944b-e07fc1f90ae7")
     .send()
     .await?;
 ```
 
-### `Agents Templates`
+### `Automations Templates`
 
-#### List agent templates
+#### List automation templates
 
-List reusable agent templates and their configuration requirements.
+List reusable automation templates and their configuration requirements.
 
 | Direction | Type |
 | --- | --- |
 | Response | [`TemplatesListResponse`](./src/models/templates.rs) |
 
 ```rust
-let response = client.agents().templates().list().send().await?;
+let response = client.automations().templates().list().send().await?;
 ```
 
-#### Retrieve an agent template
+#### Retrieve an automation template
 
-Retrieve a reusable agent template by name, including its instructions and required parameters.
+Retrieve a reusable automation template by name, including its instructions and required parameters.
 
 | Direction | Type |
 | --- | --- |
 | Response | [`TemplatesRetrieveResponse`](./src/models/templates.rs) |
 
 ```rust
-let response = client.agents().templates().retrieve("example").send().await?;
+let response = client.automations().templates().retrieve("example").send().await?;
 ```
 
-### `Agents Schedules`
+### `Automations Schedules`
 
-#### List agent schedules
+#### List automation schedules
 
-List the schedules configured for an agent.
+List the schedules configured for an automation.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`SchedulesListResponse2`](./src/models/agents_schedules.rs) |
+| Response | [`SchedulesListResponse2`](./src/models/automations_schedules.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .schedules()
     .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
     .send()
     .await?;
 ```
 
-#### Create an agent schedule
+#### Create an automation schedule
 
-Create a recurring schedule that starts agent runs using a cron expression.
+Create a recurring schedule that starts automation runs using a cron expression.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`SchedulesCreateBody2`](./src/models/agents_schedules.rs) |
-| Response | [`SchedulesCreateResponse2`](./src/models/agents_schedules.rs) |
+| Request | [`SchedulesCreateBody2`](./src/models/automations_schedules.rs) |
+| Response | [`SchedulesCreateResponse2`](./src/models/automations_schedules.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .schedules()
     .create(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7",
@@ -2646,17 +3112,17 @@ let response = client
     .await?;
 ```
 
-#### Retrieve an agent schedule
+#### Retrieve an automation schedule
 
-Retrieve an agent schedule, including its enabled state and next execution time.
+Retrieve an automation schedule, including its enabled state and next execution time.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`SchedulesRetrieveResponse2`](./src/models/agents_schedules.rs) |
+| Response | [`SchedulesRetrieveResponse2`](./src/models/automations_schedules.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .schedules()
     .retrieve(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7",
@@ -2666,18 +3132,18 @@ let response = client
     .await?;
 ```
 
-#### Update an agent schedule
+#### Update an automation schedule
 
-Change an agent schedule cron expression. Use updateAgent with enabled to enable or pause the agent and its schedules.
+Change an automation schedule cron expression. Use updateAutomation with enabled to enable or pause the automation and its schedules.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`SchedulesUpdateBody2`](./src/models/agents_schedules.rs) |
-| Response | [`SchedulesUpdateResponse2`](./src/models/agents_schedules.rs) |
+| Request | [`SchedulesUpdateBody2`](./src/models/automations_schedules.rs) |
+| Response | [`SchedulesUpdateResponse2`](./src/models/automations_schedules.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .schedules()
     .update(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7",
@@ -2688,17 +3154,17 @@ let response = client
     .await?;
 ```
 
-#### Delete an agent schedule
+#### Delete an automation schedule
 
-Delete a recurring agent schedule.
+Delete a recurring automation schedule.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`SchedulesDeleteResponse2`](./src/models/agents_schedules.rs) |
+| Response | [`SchedulesDeleteResponse2`](./src/models/automations_schedules.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .schedules()
     .delete(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7",
@@ -2708,37 +3174,37 @@ let response = client
     .await?;
 ```
 
-### `Agents Triggers`
+### `Automations Triggers`
 
-#### List agent triggers
+#### List automation triggers
 
-List the integration events configured to start runs of an agent.
+List the integration events configured to start runs of an automation.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`TriggersListResponse`](./src/models/agents_triggers.rs) |
+| Response | [`TriggersListResponse`](./src/models/automations_triggers.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .triggers()
     .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
     .send()
     .await?;
 ```
 
-#### Create an agent trigger
+#### Create an automation trigger
 
-Configure an integration event to start agent runs. Available filters depend on the integration and event name.
+Configure an integration event to start automation runs. Available filters depend on the integration and event name.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`TriggersCreateBody`](./src/models/agents_triggers.rs) |
-| Response | [`TriggersCreateResponse`](./src/models/agents_triggers.rs) |
+| Request | [`TriggersCreateBody`](./src/models/automations_triggers.rs) |
+| Response | [`TriggersCreateResponse`](./src/models/automations_triggers.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .triggers()
     .create(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7",
@@ -2748,17 +3214,17 @@ let response = client
     .await?;
 ```
 
-#### Retrieve an agent trigger
+#### Retrieve an automation trigger
 
-Retrieve an agent trigger and its integration event filters.
+Retrieve an automation trigger and its integration event filters.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`TriggersRetrieveResponse`](./src/models/agents_triggers.rs) |
+| Response | [`TriggersRetrieveResponse`](./src/models/automations_triggers.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .triggers()
     .retrieve(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7",
@@ -2768,18 +3234,18 @@ let response = client
     .await?;
 ```
 
-#### Update an agent trigger
+#### Update an automation trigger
 
-Change an agent trigger event, integration, or filters. Use updateAgent with enabled to enable or pause the agent and its triggers.
+Change an automation trigger event, integration, or filters. Use updateAutomation with enabled to enable or pause the automation and its triggers.
 
 | Direction | Type |
 | --- | --- |
-| Request | [`TriggersUpdateBody`](./src/models/agents_triggers.rs) |
-| Response | [`TriggersUpdateResponse`](./src/models/agents_triggers.rs) |
+| Request | [`TriggersUpdateBody`](./src/models/automations_triggers.rs) |
+| Response | [`TriggersUpdateResponse`](./src/models/automations_triggers.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .triggers()
     .update(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7",
@@ -2790,17 +3256,17 @@ let response = client
     .await?;
 ```
 
-#### Delete an agent trigger
+#### Delete an automation trigger
 
-Delete an integration event trigger for an agent.
+Delete an integration event trigger for an automation.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`TriggersDeleteResponse`](./src/models/agents_triggers.rs) |
+| Response | [`TriggersDeleteResponse`](./src/models/automations_triggers.rs) |
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .triggers()
     .delete(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7",
@@ -2810,11 +3276,11 @@ let response = client
     .await?;
 ```
 
-### `Agents Runs`
+### `Automations Runs`
 
-#### List agent runs
+#### List automation runs
 
-List executions of an agent, including status, linked session, measured duration, and failure summary.
+List executions of an automation, including status, linked session, measured duration, and failure summary.
 
 | Direction | Type |
 | --- | --- |
@@ -2822,16 +3288,16 @@ List executions of an agent, including status, linked session, measured duration
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .runs()
     .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
     .send()
     .await?;
 ```
 
-#### Create an agent run
+#### Create an automation run
 
-Queue an agent run. The entire JSON object body is passed to the agent as event input; no eventPayload wrapper is needed. Omit the body to run without event input. The response confirms queuing, not completed execution, and includes the run ID to poll for its status and session.
+Queue an automation run. The entire JSON object body is passed to the automation as event input; no eventPayload wrapper is needed. Omit the body to run without event input. The response confirms queuing, not completed execution, and includes the run ID to poll for its status and session.
 
 | Direction | Type |
 | --- | --- |
@@ -2840,16 +3306,16 @@ Queue an agent run. The entire JSON object body is passed to the agent as event 
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .runs()
     .create("7c9e6679-7425-40de-944b-e07fc1f90ae7")
     .send()
     .await?;
 ```
 
-#### Retrieve an agent run
+#### Retrieve an automation run
 
-Retrieve the status, linked session, measured duration, and failure summary of an agent run.
+Retrieve the status, linked session, measured duration, and failure summary of an automation run.
 
 | Direction | Type |
 | --- | --- |
@@ -2857,7 +3323,7 @@ Retrieve the status, linked session, measured duration, and failure summary of a
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .runs()
     .retrieve(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7",
@@ -2867,11 +3333,11 @@ let response = client
     .await?;
 ```
 
-### `Agents ContentRevisions`
+### `Automations ContentRevisions`
 
-#### List agent instruction revisions
+#### List automation instruction revisions
 
-List saved revisions of an agent’s instruction JSON document, newest first. Revisions do not include other agent configuration. Author details are redacted from public API responses.
+List saved revisions of an automation’s instruction JSON document, newest first. Revisions do not include other automation configuration. Author details are redacted from public API responses.
 
 | Direction | Type |
 | --- | --- |
@@ -2879,16 +3345,16 @@ List saved revisions of an agent’s instruction JSON document, newest first. Re
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .content_revisions()
     .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
     .send()
     .await?;
 ```
 
-#### Retrieve an agent instruction revision
+#### Retrieve an automation instruction revision
 
-Retrieve the instruction JSON document saved in one revision. Other agent configuration is not included. Author details are redacted from public API responses.
+Retrieve the instruction JSON document saved in one revision. Other automation configuration is not included. Author details are redacted from public API responses.
 
 | Direction | Type |
 | --- | --- |
@@ -2896,16 +3362,16 @@ Retrieve the instruction JSON document saved in one revision. Other agent config
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .content_revisions()
     .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7", 1)
     .send()
     .await?;
 ```
 
-#### Restore agent instructions
+#### Restore automation instructions
 
-Restore a saved instruction JSON document and its mentioned integrations, without reverting other agent configuration. A changed document creates a new revision attributed to the caller. Supply the agent’s current contentVersion as expectedContentVersion; a concurrent instruction change returns 409.
+Restore a saved instruction JSON document and its mentioned integrations, without reverting other automation configuration. A changed document creates a new revision attributed to the caller. Supply the automation’s current contentVersion as expectedContentVersion; a concurrent instruction change returns 409.
 
 | Direction | Type |
 | --- | --- |
@@ -2914,7 +3380,7 @@ Restore a saved instruction JSON document and its mentioned integrations, withou
 
 ```rust
 let response = client
-    .agents()
+    .automations()
     .content_revisions()
     .restore(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7",
@@ -2925,7 +3391,7 @@ let response = client
     .await?;
 ```
 
-### `Agents Shares`
+### `Automations Shares`
 
 #### List shares
 
@@ -2933,10 +3399,10 @@ List the people, teams and organization this is shared with. Requires Write on i
 
 | Direction | Type |
 | --- | --- |
-| Response | [`SharesListResponse4`](./src/models/agents_shares.rs) |
+| Response | [`SharesListResponse8`](./src/models/automations_shares.rs) |
 
 ```rust
-let response = client.agents().shares().list("example").send().await?;
+let response = client.automations().shares().list("example").send().await?;
 ```
 
 #### Share
@@ -2945,8 +3411,23 @@ Share with a person, a team or the whole organization. Each member then acts onl
 
 | Direction | Type |
 | --- | --- |
-| Request | [`SharesCreateBody4`](./src/models/agents_shares.rs) |
-| Response | [`SharesCreateResponse4`](./src/models/agents_shares.rs) |
+| Request | [`SharesCreateBody8`](./src/models/automations_shares.rs) |
+| Response | [`SharesCreateResponse8`](./src/models/automations_shares.rs) |
+
+```rust
+let response = client
+    .automations()
+    .shares()
+    .create(
+        "example",
+        SharesCreateBody8::SharesCreateBody8Variant1(SharesCreateBody8Variant1::new(
+            "user".to_string(),
+            "x".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
 
 #### Remove a share
 
@@ -2954,10 +3435,15 @@ Stop sharing with one person, team or the organization. Requires Write on it.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`SharesDeleteResponse4`](./src/models/agents_shares.rs) |
+| Response | [`SharesDeleteResponse8`](./src/models/automations_shares.rs) |
 
 ```rust
-let response = client.agents().shares().delete("example", "example").send().await?;
+let response = client
+    .automations()
+    .shares()
+    .delete("example", "example")
+    .send()
+    .await?;
 ```
 
 ## `Repositories`
@@ -3030,6 +3516,16 @@ Connect AWS, BigQuery, GitLab, PostgreSQL, Snyk, OpenConnect VPN, or Tailscale u
 | Request | [`IntegrationsCreateBody`](./src/models/integrations.rs) |
 | Response | [`IntegrationsCreateResponse`](./src/models/integrations.rs) |
 
+```rust
+let response = client
+    .integrations()
+    .create(IntegrationsCreateBody::IntegrationsCreateBodyVariant1(
+        IntegrationsCreateBodyVariant1::new("x".to_string(), "x".to_string(), "aws".to_string()),
+    ))
+    .send()
+    .await?;
+```
+
 ### Retrieve an integration
 
 Retrieve an integration and its configuration.
@@ -3054,6 +3550,19 @@ Update integration settings such as the default repository, Slack channel restri
 | --- | --- |
 | Request | [`IntegrationsUpdateBody`](./src/models/integrations.rs) |
 | Response | [`IntegrationsUpdateResponse`](./src/models/integrations.rs) |
+
+```rust
+let response = client
+    .integrations()
+    .update(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        IntegrationsUpdateBody::IntegrationsUpdateBodyVariant1(IntegrationsUpdateBodyVariant1::new(
+            IntegrationsUpdateBodyVariant1Settings::new(),
+        )),
+    )
+    .send()
+    .await?;
+```
 
 ### Delete an integration
 
@@ -3272,6 +3781,61 @@ let response = client
     .integrations()
     .triggers()
     .list_filter_options("7c9e6679-7425-40de-944b-e07fc1f90ae7", "example", "example")
+    .send()
+    .await?;
+```
+
+### `Integrations Shares`
+
+#### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesListResponse9`](./src/models/integrations_shares.rs) |
+
+```rust
+let response = client.integrations().shares().list("example").send().await?;
+```
+
+#### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SharesCreateBody9`](./src/models/integrations_shares.rs) |
+| Response | [`SharesCreateResponse9`](./src/models/integrations_shares.rs) |
+
+```rust
+let response = client
+    .integrations()
+    .shares()
+    .create(
+        "example",
+        SharesCreateBody9::SharesCreateBody9Variant1(SharesCreateBody9Variant1::new(
+            "user".to_string(),
+            "x".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
+
+#### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesDeleteResponse9`](./src/models/integrations_shares.rs) |
+
+```rust
+let response = client
+    .integrations()
+    .shares()
+    .delete("example", "example")
     .send()
     .await?;
 ```

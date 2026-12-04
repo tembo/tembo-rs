@@ -115,6 +115,12 @@ pub enum TeamsListResponseItemIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -146,6 +152,9 @@ impl TeamsListResponseItemIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -182,6 +191,9 @@ impl From<&str> for TeamsListResponseItemIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -364,6 +376,12 @@ pub enum TeamsCreateBodyIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -395,6 +413,9 @@ impl TeamsCreateBodyIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -431,6 +452,9 @@ impl From<&str> for TeamsCreateBodyIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -596,6 +620,12 @@ pub enum TeamsRetrieveResponseIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -627,6 +657,9 @@ impl TeamsRetrieveResponseIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -663,6 +696,9 @@ impl From<&str> for TeamsRetrieveResponseIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -880,6 +916,12 @@ pub enum TeamsUpdateBodyIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -911,6 +953,9 @@ impl TeamsUpdateBodyIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -947,6 +992,9 @@ impl From<&str> for TeamsUpdateBodyIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }

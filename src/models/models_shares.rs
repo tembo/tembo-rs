@@ -6,45 +6,45 @@ use super::*;
 use serde::{Deserialize, Serialize};
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SharesListResponse2::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
+/// `SharesListResponse5::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct SharesListResponse2 {
-    pub items: Vec<SharesListResponse2Item>,
+pub struct SharesListResponse5 {
+    pub items: Vec<SharesListResponse5Item>,
     #[serde(rename = "nextCursor", default)]
     pub next_cursor: Option<String>,
 }
 
-impl SharesListResponse2 {
-    /// Creates a new `SharesListResponse2` from its required fields, leaving every optional one unset.
+impl SharesListResponse5 {
+    /// Creates a new `SharesListResponse5` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
-    pub fn new(items: Vec<SharesListResponse2Item>, next_cursor: Option<String>) -> Self {
+    pub fn new(items: Vec<SharesListResponse5Item>, next_cursor: Option<String>) -> Self {
         Self { items, next_cursor }
     }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SharesListResponse2Item::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `SharesListResponse5Item::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct SharesListResponse2Item {
+pub struct SharesListResponse5Item {
     pub id: String,
-    pub audience: SharesListResponse2ItemAudience,
+    pub audience: SharesListResponse5ItemAudience,
     #[serde(rename = "createdAt")]
     pub created_at: String,
 }
 
-impl SharesListResponse2Item {
-    /// Creates a new `SharesListResponse2Item` from its required fields, leaving every optional one unset.
+impl SharesListResponse5Item {
+    /// Creates a new `SharesListResponse5Item` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
     pub fn new(
         id: impl Into<String>,
-        audience: SharesListResponse2ItemAudience,
+        audience: SharesListResponse5ItemAudience,
         created_at: impl Into<String>,
     ) -> Self {
         Self {
@@ -56,23 +56,23 @@ impl SharesListResponse2Item {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SharesListResponse2ItemAudience::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `SharesListResponse5ItemAudience::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct SharesListResponse2ItemAudience {
-    pub r#type: SharesListResponse2ItemAudienceType,
+pub struct SharesListResponse5ItemAudience {
+    pub r#type: SharesListResponse5ItemAudienceType,
     pub id: String,
     #[serde(default)]
     pub name: Option<String>,
 }
 
-impl SharesListResponse2ItemAudience {
-    /// Creates a new `SharesListResponse2ItemAudience` from its required fields, leaving every optional one unset.
+impl SharesListResponse5ItemAudience {
+    /// Creates a new `SharesListResponse5ItemAudience` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
-    pub fn new(r#type: SharesListResponse2ItemAudienceType, id: impl Into<String>, name: Option<String>) -> Self {
+    pub fn new(r#type: SharesListResponse5ItemAudienceType, id: impl Into<String>, name: Option<String>) -> Self {
         Self {
             r#type,
             id: id.into(),
@@ -87,7 +87,7 @@ impl SharesListResponse2ItemAudience {
 /// adds the real variant.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub enum SharesListResponse2ItemAudienceType {
+pub enum SharesListResponse5ItemAudienceType {
     #[serde(rename = "user")]
     User,
     #[serde(rename = "team")]
@@ -99,7 +99,7 @@ pub enum SharesListResponse2ItemAudienceType {
     Unknown(String),
 }
 
-impl SharesListResponse2ItemAudienceType {
+impl SharesListResponse5ItemAudienceType {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
@@ -111,13 +111,13 @@ impl SharesListResponse2ItemAudienceType {
     }
 }
 
-impl std::fmt::Display for SharesListResponse2ItemAudienceType {
+impl std::fmt::Display for SharesListResponse5ItemAudienceType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
 
-impl From<&str> for SharesListResponse2ItemAudienceType {
+impl From<&str> for SharesListResponse5ItemAudienceType {
     fn from(value: &str) -> Self {
         match value {
             "user" => Self::User,
@@ -129,22 +129,22 @@ impl From<&str> for SharesListResponse2ItemAudienceType {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SharesCreateResponse2::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
+/// `SharesCreateResponse5::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct SharesCreateResponse2 {
+pub struct SharesCreateResponse5 {
     pub id: String,
-    pub audience: SharesCreateResponse2Audience,
+    pub audience: SharesCreateResponse5Audience,
     #[serde(rename = "createdAt")]
     pub created_at: String,
 }
 
-impl SharesCreateResponse2 {
-    /// Creates a new `SharesCreateResponse2` from its required fields, leaving every optional one unset.
+impl SharesCreateResponse5 {
+    /// Creates a new `SharesCreateResponse5` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
-    pub fn new(id: impl Into<String>, audience: SharesCreateResponse2Audience, created_at: impl Into<String>) -> Self {
+    pub fn new(id: impl Into<String>, audience: SharesCreateResponse5Audience, created_at: impl Into<String>) -> Self {
         Self {
             id: id.into(),
             audience,
@@ -154,23 +154,23 @@ impl SharesCreateResponse2 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SharesCreateResponse2Audience::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `SharesCreateResponse5Audience::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct SharesCreateResponse2Audience {
-    pub r#type: SharesCreateResponse2AudienceType,
+pub struct SharesCreateResponse5Audience {
+    pub r#type: SharesCreateResponse5AudienceType,
     pub id: String,
     #[serde(default)]
     pub name: Option<String>,
 }
 
-impl SharesCreateResponse2Audience {
-    /// Creates a new `SharesCreateResponse2Audience` from its required fields, leaving every optional one unset.
+impl SharesCreateResponse5Audience {
+    /// Creates a new `SharesCreateResponse5Audience` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
-    pub fn new(r#type: SharesCreateResponse2AudienceType, id: impl Into<String>, name: Option<String>) -> Self {
+    pub fn new(r#type: SharesCreateResponse5AudienceType, id: impl Into<String>, name: Option<String>) -> Self {
         Self {
             r#type,
             id: id.into(),
@@ -185,7 +185,7 @@ impl SharesCreateResponse2Audience {
 /// adds the real variant.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub enum SharesCreateResponse2AudienceType {
+pub enum SharesCreateResponse5AudienceType {
     #[serde(rename = "user")]
     User,
     #[serde(rename = "team")]
@@ -197,7 +197,7 @@ pub enum SharesCreateResponse2AudienceType {
     Unknown(String),
 }
 
-impl SharesCreateResponse2AudienceType {
+impl SharesCreateResponse5AudienceType {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
@@ -209,13 +209,13 @@ impl SharesCreateResponse2AudienceType {
     }
 }
 
-impl std::fmt::Display for SharesCreateResponse2AudienceType {
+impl std::fmt::Display for SharesCreateResponse5AudienceType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
 }
 
-impl From<&str> for SharesCreateResponse2AudienceType {
+impl From<&str> for SharesCreateResponse5AudienceType {
     fn from(value: &str) -> Self {
         match value {
             "user" => Self::User,
@@ -229,10 +229,10 @@ impl From<&str> for SharesCreateResponse2AudienceType {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 #[non_exhaustive]
-pub enum SharesCreateBody2 {
-    SharesCreateBody2Variant1(SharesCreateBody2Variant1),
-    SharesCreateBody2Variant2(SharesCreateBody2Variant2),
-    SharesCreateBody2Variant3(SharesCreateBody2Variant3),
+pub enum SharesCreateBody5 {
+    SharesCreateBody5Variant1(SharesCreateBody5Variant1),
+    SharesCreateBody5Variant2(SharesCreateBody5Variant2),
+    SharesCreateBody5Variant3(SharesCreateBody5Variant3),
     /// A variant not recognized by this version of the SDK, preserved verbatim.
     ///
     /// Match the specific variants first. Matching this one directly is an
@@ -243,19 +243,19 @@ pub enum SharesCreateBody2 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SharesCreateBody2Variant1::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `SharesCreateBody5Variant1::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct SharesCreateBody2Variant1 {
+pub struct SharesCreateBody5Variant1 {
     /// One active member.
     pub r#type: String,
     /// User ID of an active member.
     pub id: String,
 }
 
-impl SharesCreateBody2Variant1 {
-    /// Creates a new `SharesCreateBody2Variant1` from its required fields, leaving every optional one unset.
+impl SharesCreateBody5Variant1 {
+    /// Creates a new `SharesCreateBody5Variant1` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
@@ -268,19 +268,19 @@ impl SharesCreateBody2Variant1 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SharesCreateBody2Variant2::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `SharesCreateBody5Variant2::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct SharesCreateBody2Variant2 {
+pub struct SharesCreateBody5Variant2 {
     /// Every member of a team.
     pub r#type: String,
     /// Team ID in this organization.
     pub id: String,
 }
 
-impl SharesCreateBody2Variant2 {
-    /// Creates a new `SharesCreateBody2Variant2` from its required fields, leaving every optional one unset.
+impl SharesCreateBody5Variant2 {
+    /// Creates a new `SharesCreateBody5Variant2` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
@@ -293,33 +293,33 @@ impl SharesCreateBody2Variant2 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SharesCreateBody2Variant3::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `SharesCreateBody5Variant3::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct SharesCreateBody2Variant3 {
+pub struct SharesCreateBody5Variant3 {
     /// Everyone in the organization.
     pub r#type: String,
 }
 
-impl SharesCreateBody2Variant3 {
-    /// Creates a new `SharesCreateBody2Variant3` from its required fields, leaving every optional one unset.
+impl SharesCreateBody5Variant3 {
+    /// Creates a new `SharesCreateBody5Variant3` from its required fields, leaving every optional one unset.
     pub fn new(r#type: impl Into<String>) -> Self {
         Self { r#type: r#type.into() }
     }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SharesDeleteResponse2::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
+/// `SharesDeleteResponse5::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct SharesDeleteResponse2 {
+pub struct SharesDeleteResponse5 {
     pub id: String,
     pub deleted: bool,
 }
 
-impl SharesDeleteResponse2 {
-    /// Creates a new `SharesDeleteResponse2` from its required fields, leaving every optional one unset.
+impl SharesDeleteResponse5 {
+    /// Creates a new `SharesDeleteResponse5` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.

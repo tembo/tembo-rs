@@ -101,6 +101,11 @@ async fn create_all_params() {
                     .with_session_mode(SessionsCreateBodySessionMode::Chat)
                     .with_startup_agent(SessionsCreateBodyStartupAgent::ClaudeCode)
                     .with_visibility(SessionsCreateBodyVisibility::Private)
+                    .with_shared_with(vec![
+                        SessionsCreateBodySharedWith::SessionsCreateBodySharedWithVariant1(
+                            SessionsCreateBodySharedWithVariant1::new("user".to_string(), "x".to_string()),
+                        ),
+                    ])
                     .with_team_id("7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string()),
             )
             .send()

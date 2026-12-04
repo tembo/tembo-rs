@@ -64,6 +64,7 @@ async fn update_all_params() {
                         .with_default_sandbox_size(SettingsUpdateBodyDefaultSandboxSize::Nano)
                         .with_delete_branch_when_pr_closed(false)
                         .with_draft_prs(false)
+                        .with_egress_policy(SettingsUpdateBodyEgressPolicy::new())
                         .with_enable_coderabbit_bot(false)
                         .with_enable_cursor_bot(false)
                         .with_enable_gemini_code_assist_bot(false)
@@ -90,6 +91,30 @@ async fn update_all_params() {
                         .with_slow_query_threshold_ms(0.0)
                         .with_ssh_public_keys("".to_string())
                         .with_weekly_report_enabled(false),
+                )
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn validate_credentials() {
+    crate::smoke_case(
+        "organizations.settings.validateCredentials:single",
+        "validateCredentials",
+        "/v1/organizations/{organizationId}/settings/validate-credentials",
+        |client| async move {
+            let _ = client
+                .organizations()
+                .settings()
+                .validate_credentials(
+                    "example",
+                    SettingsValidateCredentialsBody::SettingsValidateCredentialsBodyVariant1(
+                        SettingsValidateCredentialsBodyVariant1::new("anthropic".to_string(), "".to_string()),
+                    ),
                 )
                 .send()
                 .await?;

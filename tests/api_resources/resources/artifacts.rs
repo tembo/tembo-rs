@@ -37,6 +37,54 @@ async fn list_all_params() {
 }
 
 #[tokio::test]
+async fn create_required_params() {
+    crate::smoke_case(
+        "artifacts.create:required",
+        "create",
+        "/v1/artifacts",
+        |client| async move {
+            let _ = client
+                .artifacts()
+                .create(ArtifactsCreateBody::new(
+                    "x".to_string(),
+                    ArtifactsCreateBodyOutput::ArtifactsCreateBodyOutputVariant1(
+                        ArtifactsCreateBodyOutputVariant1::new("html".to_string(), "x".to_string()),
+                    ),
+                    "7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string(),
+                ))
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn create_all_params() {
+    crate::smoke_case("artifacts.create:all", "create", "/v1/artifacts", |client| async move {
+        let _ = client
+            .artifacts()
+            .create(
+                ArtifactsCreateBody::new(
+                    "x".to_string(),
+                    ArtifactsCreateBodyOutput::ArtifactsCreateBodyOutputVariant1(
+                        ArtifactsCreateBodyOutputVariant1::new("html".to_string(), "x".to_string()),
+                    ),
+                    "7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string(),
+                )
+                .with_description("x".to_string())
+                .with_category(ArtifactsCreateBodyCategory::CodeWalkthrough)
+                .with_related_pull_request_urls(vec!["https://example.com".to_string()]),
+            )
+            .send()
+            .await?;
+        Ok(())
+    })
+    .await;
+}
+
+#[tokio::test]
 async fn retrieve() {
     crate::smoke_case(
         "artifacts.retrieve:single",
@@ -82,6 +130,94 @@ async fn delete() {
             let _ = client
                 .artifacts()
                 .delete("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn list_outputs_required_params() {
+    crate::smoke_case(
+        "artifacts.listOutputs:required",
+        "listOutputs",
+        "/v1/artifacts/outputs",
+        |client| async move {
+            let _ = client.artifacts().list_outputs("example").send().await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn list_outputs_all_params() {
+    crate::smoke_case(
+        "artifacts.listOutputs:all",
+        "listOutputs",
+        "/v1/artifacts/outputs",
+        |client| async move {
+            let _ = client
+                .artifacts()
+                .list_outputs("example")
+                .cursor("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .limit(50)
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn retrieve_output() {
+    crate::smoke_case(
+        "artifacts.retrieveOutput:single",
+        "retrieveOutput",
+        "/v1/artifacts/{artifactId}/output",
+        |client| async move {
+            let _ = client
+                .artifacts()
+                .retrieve_output("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn download_output() {
+    crate::smoke_case(
+        "artifacts.downloadOutput:single",
+        "downloadOutput",
+        "/v1/artifacts/{artifactId}/content",
+        |client| async move {
+            client
+                .artifacts()
+                .download_output("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn create_download() {
+    crate::smoke_case(
+        "artifacts.createDownload:single",
+        "createDownload",
+        "/v1/artifacts/{artifactId}/download",
+        |client| async move {
+            let _ = client
+                .artifacts()
+                .create_download("7c9e6679-7425-40de-944b-e07fc1f90ae7")
                 .send()
                 .await?;
             Ok(())

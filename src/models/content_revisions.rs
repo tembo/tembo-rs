@@ -84,7 +84,7 @@ pub struct ContentRevisionsRetrieveResponse {
     pub restored_from_version: Option<i64>,
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
-    /// The instruction JSON document saved in this revision. Other agent configuration is not versioned.
+    /// The instruction JSON document saved in this revision. Other automation configuration is not versioned.
     #[serde(default)]
     pub instructions: Option<TipTapDocument>,
 }
@@ -159,10 +159,10 @@ pub struct ContentRevisionsRestoreResponse {
     pub organization_name: Option<String>,
     #[serde(rename = "createdBy", default)]
     pub created_by: Option<String>,
-    /// Instructions for the agent as a rich-text document. Mentions can reference integrations used by the agent.
+    /// Instructions for the automation as a rich-text document. Mentions can reference integrations used by the automation.
     #[serde(default)]
     pub instructions: Option<TipTapDocument>,
-    /// Runtime and model selection key; not the ID of an agent resource.
+    /// Runtime and model selection key; not the ID of an automation resource.
     #[serde(default)]
     pub agent: Option<String>,
     /// Execution settings for the selected agent runtime, including provider-specific options.
@@ -439,7 +439,7 @@ pub struct ContentRevisionsRestoreResponseLastRun {
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
-    /// Measured duration of the agent run in milliseconds.
+    /// Measured duration of the automation run in milliseconds.
     #[serde(rename = "durationMs")]
     pub duration_ms: i64,
     #[serde(rename = "errorMessage", default)]
@@ -479,7 +479,7 @@ impl ContentRevisionsRestoreResponseLastRun {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct ContentRevisionsRestoreBody {
-    /// The agent’s current instruction version, used to reject a restore if the instructions have changed.
+    /// The automation’s current instruction version, used to reject a restore if the instructions have changed.
     #[serde(rename = "expectedContentVersion")]
     pub expected_content_version: i64,
 }
