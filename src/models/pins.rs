@@ -96,6 +96,7 @@ pub struct PinsListResponseResourceVariant1Resource {
     #[serde(rename = "agentId", default)]
     pub agent_id: Option<String>,
     /// Deprecated: `private` when shared with no one, `public` when shared with anyone. List the session’s shares for its exact audiences.
+    #[deprecated]
     pub visibility: PinsListResponseResourceVariant1ResourceVisibility,
     #[serde(default)]
     pub vm: Option<PinsListResponseResourceVariant1ResourceVm>,
@@ -1016,6 +1017,12 @@ pub enum PinsListResponseResourceVariant3ResourceIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1047,6 +1054,9 @@ impl PinsListResponseResourceVariant3ResourceIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -1083,6 +1093,9 @@ impl From<&str> for PinsListResponseResourceVariant3ResourceIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1352,6 +1365,7 @@ pub struct PinsCreateResponseVariant1Resource {
     #[serde(rename = "agentId", default)]
     pub agent_id: Option<String>,
     /// Deprecated: `private` when shared with no one, `public` when shared with anyone. List the session’s shares for its exact audiences.
+    #[deprecated]
     pub visibility: PinsCreateResponseVariant1ResourceVisibility,
     #[serde(default)]
     pub vm: Option<PinsCreateResponseVariant1ResourceVm>,
@@ -2267,6 +2281,12 @@ pub enum PinsCreateResponseVariant3ResourceIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -2298,6 +2318,9 @@ impl PinsCreateResponseVariant3ResourceIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -2334,6 +2357,9 @@ impl From<&str> for PinsCreateResponseVariant3ResourceIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }

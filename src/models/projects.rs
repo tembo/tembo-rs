@@ -403,6 +403,9 @@ impl ProjectsListResponse {
 pub struct ProjectsListResponseItem {
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// The member who created the project, if known.
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     #[serde(default)]
     pub description: Option<String>,
     pub id: String,
@@ -441,6 +444,7 @@ impl ProjectsListResponseItem {
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         created_at: chrono::DateTime<chrono::FixedOffset>,
+        created_by: Option<String>,
         description: Option<String>,
         id: impl Into<String>,
         name: impl Into<String>,
@@ -460,6 +464,7 @@ impl ProjectsListResponseItem {
     ) -> Self {
         Self {
             created_at,
+            created_by,
             description,
             id: id.into(),
             name: name.into(),
@@ -946,6 +951,12 @@ pub enum ProjectsListResponseItemIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -977,6 +988,9 @@ impl ProjectsListResponseItemIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -1013,6 +1027,9 @@ impl From<&str> for ProjectsListResponseItemIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1144,6 +1161,9 @@ impl ProjectsCreateResponse {
 pub struct ProjectsCreateResponseProject {
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// The member who created the project, if known.
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     #[serde(default)]
     pub description: Option<String>,
     pub id: String,
@@ -1182,6 +1202,7 @@ impl ProjectsCreateResponseProject {
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         created_at: chrono::DateTime<chrono::FixedOffset>,
+        created_by: Option<String>,
         description: Option<String>,
         id: impl Into<String>,
         name: impl Into<String>,
@@ -1201,6 +1222,7 @@ impl ProjectsCreateResponseProject {
     ) -> Self {
         Self {
             created_at,
+            created_by,
             description,
             id: id.into(),
             name: name.into(),
@@ -1687,6 +1709,12 @@ pub enum ProjectsCreateResponseProjectIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1718,6 +1746,9 @@ impl ProjectsCreateResponseProjectIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -1754,6 +1785,9 @@ impl From<&str> for ProjectsCreateResponseProjectIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -2157,6 +2191,12 @@ pub enum ProjectsCreateBodyIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -2188,6 +2228,9 @@ impl ProjectsCreateBodyIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -2224,6 +2267,9 @@ impl From<&str> for ProjectsCreateBodyIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -2511,6 +2557,9 @@ impl ProjectsCreateBodyResourceSettingsVariant2Allocation {
 pub struct ProjectsRetrieveResponse {
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// The member who created the project, if known.
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     #[serde(default)]
     pub description: Option<String>,
     pub id: String,
@@ -2549,6 +2598,7 @@ impl ProjectsRetrieveResponse {
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         created_at: chrono::DateTime<chrono::FixedOffset>,
+        created_by: Option<String>,
         description: Option<String>,
         id: impl Into<String>,
         name: impl Into<String>,
@@ -2568,6 +2618,7 @@ impl ProjectsRetrieveResponse {
     ) -> Self {
         Self {
             created_at,
+            created_by,
             description,
             id: id.into(),
             name: name.into(),
@@ -3054,6 +3105,12 @@ pub enum ProjectsRetrieveResponseIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -3085,6 +3142,9 @@ impl ProjectsRetrieveResponseIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -3121,6 +3181,9 @@ impl From<&str> for ProjectsRetrieveResponseIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -3231,6 +3294,9 @@ impl ProjectsRetrieveResponseWarmPoolSchedule {
 pub struct ProjectsUpdateResponse {
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// The member who created the project, if known.
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     #[serde(default)]
     pub description: Option<String>,
     pub id: String,
@@ -3269,6 +3335,7 @@ impl ProjectsUpdateResponse {
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         created_at: chrono::DateTime<chrono::FixedOffset>,
+        created_by: Option<String>,
         description: Option<String>,
         id: impl Into<String>,
         name: impl Into<String>,
@@ -3288,6 +3355,7 @@ impl ProjectsUpdateResponse {
     ) -> Self {
         Self {
             created_at,
+            created_by,
             description,
             id: id.into(),
             name: name.into(),
@@ -3773,6 +3841,12 @@ pub enum ProjectsUpdateResponseIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -3804,6 +3878,9 @@ impl ProjectsUpdateResponseIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -3840,6 +3917,9 @@ impl From<&str> for ProjectsUpdateResponseIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -4279,6 +4359,12 @@ pub enum ProjectsUpdateBodyIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -4310,6 +4396,9 @@ impl ProjectsUpdateBodyIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -4346,6 +4435,9 @@ impl From<&str> for ProjectsUpdateBodyIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -4796,6 +4888,9 @@ impl ProjectsDuplicateResponse {
 pub struct ProjectsDuplicateResponseProject {
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// The member who created the project, if known.
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     #[serde(default)]
     pub description: Option<String>,
     pub id: String,
@@ -4834,6 +4929,7 @@ impl ProjectsDuplicateResponseProject {
     #[allow(clippy::too_many_arguments)]
     pub fn new(
         created_at: chrono::DateTime<chrono::FixedOffset>,
+        created_by: Option<String>,
         description: Option<String>,
         id: impl Into<String>,
         name: impl Into<String>,
@@ -4853,6 +4949,7 @@ impl ProjectsDuplicateResponseProject {
     ) -> Self {
         Self {
             created_at,
+            created_by,
             description,
             id: id.into(),
             name: name.into(),
@@ -5345,6 +5442,12 @@ pub enum ProjectsDuplicateResponseProjectIcon {
     Mobile,
     #[serde(rename = "package")]
     Package,
+    #[serde(rename = "megaphone")]
+    Megaphone,
+    #[serde(rename = "growth")]
+    Growth,
+    #[serde(rename = "rocket")]
+    Rocket,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -5376,6 +5479,9 @@ impl ProjectsDuplicateResponseProjectIcon {
             Self::Api => "api",
             Self::Mobile => "mobile",
             Self::Package => "package",
+            Self::Megaphone => "megaphone",
+            Self::Growth => "growth",
+            Self::Rocket => "rocket",
             Self::Unknown(value) => value,
         }
     }
@@ -5412,6 +5518,9 @@ impl From<&str> for ProjectsDuplicateResponseProjectIcon {
             "api" => Self::Api,
             "mobile" => Self::Mobile,
             "package" => Self::Package,
+            "megaphone" => Self::Megaphone,
+            "growth" => Self::Growth,
+            "rocket" => Self::Rocket,
             other => Self::Unknown(other.to_owned()),
         }
     }

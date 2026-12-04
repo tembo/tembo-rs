@@ -60,7 +60,15 @@ async fn create_all_params() {
                     .with_artifact_id("7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string())
                     .with_mcp_servers(vec!["x".to_string()])
                     .with_pull_request_id("7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string())
+                    .with_agent_options(AgentOptionsInput::Variant1(serde_json::json!(null)))
                     .with_delivery_mode(MessagesCreateBodyDeliveryMode::Queue)
+                    .with_rich_content(TipTapDocument::CustomDocument(std::collections::BTreeMap::from([
+                        ("type".to_string(), serde_json::json!("doc")),
+                        (
+                            "content".to_string(),
+                            serde_json::json!([{"type":"paragraph","content":[{"type":"text","text":"Hello"}]}]),
+                        ),
+                    ])))
                     .with_slash_command(MessagesCreateBodySlashCommand::new("x".to_string())),
             )
             .send()
@@ -117,7 +125,15 @@ async fn update_all_params() {
                 .messages()
                 .update(
                     "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-                    MessagesUpdateBody::new().with_content("x".to_string()),
+                    MessagesUpdateBody::new()
+                        .with_content("x".to_string())
+                        .with_rich_content(TipTapDocument::CustomDocument(std::collections::BTreeMap::from([
+                            ("type".to_string(), serde_json::json!("doc")),
+                            (
+                                "content".to_string(),
+                                serde_json::json!([{"type":"paragraph","content":[{"type":"text","text":"Hello"}]}]),
+                            ),
+                        ]))),
                 )
                 .send()
                 .await?;

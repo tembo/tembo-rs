@@ -14,6 +14,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct SettingsRetrieveResponse2 {
+    #[serde(
+        rename = "defaultSessionAudienceByWorkspace",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_session_audience_by_workspace:
+        Option<std::collections::BTreeMap<String, Vec<SettingsRetrieveResponse2DefaultSessionAudienceByWorkspace>>>,
     #[serde(rename = "autoRestartVm", default, skip_serializing_if = "Option::is_none")]
     pub auto_restart_vm: Option<bool>,
     #[serde(rename = "defaultProjectId", default, skip_serializing_if = "Option::is_none")]
@@ -93,9 +100,10 @@ impl SettingsRetrieveResponse2 {
     /// Creates a new `SettingsRetrieveResponse2` from its required fields, leaving every optional one unset.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `SettingsRetrieveResponse2::new().with_auto_restart_vm(…)`.
+    /// `SettingsRetrieveResponse2::new().with_default_session_audience_by_workspace(…)`.
     pub fn new() -> Self {
         Self {
+            default_session_audience_by_workspace: None,
             auto_restart_vm: None,
             default_project_id: None,
             default_session_visibility_by_workspace: None,
@@ -121,6 +129,15 @@ impl SettingsRetrieveResponse2 {
             custom_system_prompt: None,
             fallback_to_api_on_subscription_limit: None,
         }
+    }
+
+    /// Sets `default_session_audience_by_workspace`, which `new` leaves unset.
+    pub fn with_default_session_audience_by_workspace(
+        mut self,
+        value: std::collections::BTreeMap<String, Vec<SettingsRetrieveResponse2DefaultSessionAudienceByWorkspace>>,
+    ) -> Self {
+        self.default_session_audience_by_workspace = Some(value);
+        self
     }
 
     /// Sets `auto_restart_vm`, which `new` leaves unset.
@@ -271,6 +288,98 @@ impl SettingsRetrieveResponse2 {
     pub fn with_fallback_to_api_on_subscription_limit(mut self, value: bool) -> Self {
         self.fallback_to_api_on_subscription_limit = Some(value);
         self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+#[non_exhaustive]
+pub enum SettingsRetrieveResponse2DefaultSessionAudienceByWorkspace {
+    SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant1(
+        SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant1,
+    ),
+    SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant2(
+        SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant2,
+    ),
+    SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant3(
+        SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant3,
+    ),
+    /// A variant not recognized by this version of the SDK, preserved verbatim.
+    ///
+    /// Match the specific variants first. Matching this one directly is an
+    /// anti-pattern: that arm silently stops matching once a future SDK
+    /// release adds the real variant.
+    #[serde(untagged)]
+    Unknown(serde_json::Value),
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant1::new` and the `with_*` setters rather than a
+/// struct literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant1 {
+    /// One active member.
+    pub r#type: String,
+    /// User ID of an active member.
+    pub id: String,
+}
+
+impl SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant1 {
+    /// Creates a new `SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant1` from its required fields,
+    /// leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant2::new` and the `with_*` setters rather than a
+/// struct literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant2 {
+    /// Every member of a team.
+    pub r#type: String,
+    /// Team ID in this organization.
+    pub id: String,
+}
+
+impl SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant2 {
+    /// Creates a new `SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant2` from its required fields,
+    /// leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant3::new` and the `with_*` setters rather than a
+/// struct literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant3 {
+    /// Everyone in the organization.
+    pub r#type: String,
+}
+
+impl SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant3 {
+    /// Creates a new `SettingsRetrieveResponse2DefaultSessionAudienceByWorkspaceVariant3` from its required fields,
+    /// leaving every optional one unset.
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self { r#type: r#type.into() }
     }
 }
 
@@ -560,6 +669,8 @@ pub struct SettingsRetrieveResponse2AppSidebarPreferences {
     pub session_organization: Option<SettingsRetrieveResponse2AppSidebarPreferencesSessionOrganization>,
     #[serde(rename = "showArchivedSessions", default, skip_serializing_if = "Option::is_none")]
     pub show_archived_sessions: Option<bool>,
+    #[serde(rename = "nestSubSessions", default, skip_serializing_if = "Option::is_none")]
+    pub nest_sub_sessions: Option<bool>,
     #[serde(rename = "showActivity", default, skip_serializing_if = "Option::is_none")]
     pub show_activity: Option<bool>,
     #[serde(
@@ -573,6 +684,12 @@ pub struct SettingsRetrieveResponse2AppSidebarPreferences {
         Option<std::collections::BTreeMap<String, SettingsRetrieveResponse2AppSidebarPreferencesRightSidebar>>,
     #[serde(rename = "botOrder", default, skip_serializing_if = "Option::is_none")]
     pub bot_order: Option<Vec<String>>,
+    #[serde(rename = "hiddenBots", default, skip_serializing_if = "Option::is_none")]
+    pub hidden_bots: Option<Vec<String>>,
+    #[serde(rename = "railItems", default, skip_serializing_if = "Option::is_none")]
+    pub rail_items: Option<Vec<String>>,
+    #[serde(rename = "sessionFilters", default, skip_serializing_if = "Option::is_none")]
+    pub session_filters: Option<std::collections::BTreeMap<String, Vec<String>>>,
 }
 
 impl SettingsRetrieveResponse2AppSidebarPreferences {
@@ -588,10 +705,14 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
             session_sort_by: None,
             session_organization: None,
             show_archived_sessions: None,
+            nest_sub_sessions: None,
             show_activity: None,
             width: None,
             right_sidebar: None,
             bot_order: None,
+            hidden_bots: None,
+            rail_items: None,
+            session_filters: None,
         }
     }
 
@@ -631,6 +752,12 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `nest_sub_sessions`, which `new` leaves unset.
+    pub fn with_nest_sub_sessions(mut self, value: bool) -> Self {
+        self.nest_sub_sessions = Some(value);
+        self
+    }
+
     /// Sets `show_activity`, which `new` leaves unset.
     pub fn with_show_activity(mut self, value: bool) -> Self {
         self.show_activity = Some(value);
@@ -655,6 +782,24 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
     /// Sets `bot_order`, which `new` leaves unset.
     pub fn with_bot_order(mut self, value: Vec<String>) -> Self {
         self.bot_order = Some(value);
+        self
+    }
+
+    /// Sets `hidden_bots`, which `new` leaves unset.
+    pub fn with_hidden_bots(mut self, value: Vec<String>) -> Self {
+        self.hidden_bots = Some(value);
+        self
+    }
+
+    /// Sets `rail_items`, which `new` leaves unset.
+    pub fn with_rail_items(mut self, value: Vec<String>) -> Self {
+        self.rail_items = Some(value);
+        self
+    }
+
+    /// Sets `session_filters`, which `new` leaves unset.
+    pub fn with_session_filters(mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> Self {
+        self.session_filters = Some(value);
         self
     }
 }
@@ -1715,6 +1860,13 @@ impl From<&str> for SettingsRetrieveResponse2FollowUpBehavior {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct SettingsUpdateResponse2 {
+    #[serde(
+        rename = "defaultSessionAudienceByWorkspace",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_session_audience_by_workspace:
+        Option<std::collections::BTreeMap<String, Vec<SettingsUpdateResponse2DefaultSessionAudienceByWorkspace>>>,
     #[serde(rename = "autoRestartVm", default, skip_serializing_if = "Option::is_none")]
     pub auto_restart_vm: Option<bool>,
     #[serde(rename = "defaultProjectId", default, skip_serializing_if = "Option::is_none")]
@@ -1794,9 +1946,10 @@ impl SettingsUpdateResponse2 {
     /// Creates a new `SettingsUpdateResponse2` from its required fields, leaving every optional one unset.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `SettingsUpdateResponse2::new().with_auto_restart_vm(…)`.
+    /// `SettingsUpdateResponse2::new().with_default_session_audience_by_workspace(…)`.
     pub fn new() -> Self {
         Self {
+            default_session_audience_by_workspace: None,
             auto_restart_vm: None,
             default_project_id: None,
             default_session_visibility_by_workspace: None,
@@ -1822,6 +1975,15 @@ impl SettingsUpdateResponse2 {
             custom_system_prompt: None,
             fallback_to_api_on_subscription_limit: None,
         }
+    }
+
+    /// Sets `default_session_audience_by_workspace`, which `new` leaves unset.
+    pub fn with_default_session_audience_by_workspace(
+        mut self,
+        value: std::collections::BTreeMap<String, Vec<SettingsUpdateResponse2DefaultSessionAudienceByWorkspace>>,
+    ) -> Self {
+        self.default_session_audience_by_workspace = Some(value);
+        self
     }
 
     /// Sets `auto_restart_vm`, which `new` leaves unset.
@@ -1972,6 +2134,98 @@ impl SettingsUpdateResponse2 {
     pub fn with_fallback_to_api_on_subscription_limit(mut self, value: bool) -> Self {
         self.fallback_to_api_on_subscription_limit = Some(value);
         self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+#[non_exhaustive]
+pub enum SettingsUpdateResponse2DefaultSessionAudienceByWorkspace {
+    SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant1(
+        SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant1,
+    ),
+    SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant2(
+        SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant2,
+    ),
+    SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant3(
+        SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant3,
+    ),
+    /// A variant not recognized by this version of the SDK, preserved verbatim.
+    ///
+    /// Match the specific variants first. Matching this one directly is an
+    /// anti-pattern: that arm silently stops matching once a future SDK
+    /// release adds the real variant.
+    #[serde(untagged)]
+    Unknown(serde_json::Value),
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant1::new` and the `with_*` setters rather than a
+/// struct literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant1 {
+    /// One active member.
+    pub r#type: String,
+    /// User ID of an active member.
+    pub id: String,
+}
+
+impl SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant1 {
+    /// Creates a new `SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant1` from its required fields,
+    /// leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant2::new` and the `with_*` setters rather than a
+/// struct literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant2 {
+    /// Every member of a team.
+    pub r#type: String,
+    /// Team ID in this organization.
+    pub id: String,
+}
+
+impl SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant2 {
+    /// Creates a new `SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant2` from its required fields,
+    /// leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant3::new` and the `with_*` setters rather than a
+/// struct literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant3 {
+    /// Everyone in the organization.
+    pub r#type: String,
+}
+
+impl SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant3 {
+    /// Creates a new `SettingsUpdateResponse2DefaultSessionAudienceByWorkspaceVariant3` from its required fields,
+    /// leaving every optional one unset.
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self { r#type: r#type.into() }
     }
 }
 
@@ -2261,6 +2515,8 @@ pub struct SettingsUpdateResponse2AppSidebarPreferences {
     pub session_organization: Option<SettingsUpdateResponse2AppSidebarPreferencesSessionOrganization>,
     #[serde(rename = "showArchivedSessions", default, skip_serializing_if = "Option::is_none")]
     pub show_archived_sessions: Option<bool>,
+    #[serde(rename = "nestSubSessions", default, skip_serializing_if = "Option::is_none")]
+    pub nest_sub_sessions: Option<bool>,
     #[serde(rename = "showActivity", default, skip_serializing_if = "Option::is_none")]
     pub show_activity: Option<bool>,
     #[serde(
@@ -2274,6 +2530,12 @@ pub struct SettingsUpdateResponse2AppSidebarPreferences {
         Option<std::collections::BTreeMap<String, SettingsUpdateResponse2AppSidebarPreferencesRightSidebar>>,
     #[serde(rename = "botOrder", default, skip_serializing_if = "Option::is_none")]
     pub bot_order: Option<Vec<String>>,
+    #[serde(rename = "hiddenBots", default, skip_serializing_if = "Option::is_none")]
+    pub hidden_bots: Option<Vec<String>>,
+    #[serde(rename = "railItems", default, skip_serializing_if = "Option::is_none")]
+    pub rail_items: Option<Vec<String>>,
+    #[serde(rename = "sessionFilters", default, skip_serializing_if = "Option::is_none")]
+    pub session_filters: Option<std::collections::BTreeMap<String, Vec<String>>>,
 }
 
 impl SettingsUpdateResponse2AppSidebarPreferences {
@@ -2289,10 +2551,14 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
             session_sort_by: None,
             session_organization: None,
             show_archived_sessions: None,
+            nest_sub_sessions: None,
             show_activity: None,
             width: None,
             right_sidebar: None,
             bot_order: None,
+            hidden_bots: None,
+            rail_items: None,
+            session_filters: None,
         }
     }
 
@@ -2332,6 +2598,12 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `nest_sub_sessions`, which `new` leaves unset.
+    pub fn with_nest_sub_sessions(mut self, value: bool) -> Self {
+        self.nest_sub_sessions = Some(value);
+        self
+    }
+
     /// Sets `show_activity`, which `new` leaves unset.
     pub fn with_show_activity(mut self, value: bool) -> Self {
         self.show_activity = Some(value);
@@ -2356,6 +2628,24 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
     /// Sets `bot_order`, which `new` leaves unset.
     pub fn with_bot_order(mut self, value: Vec<String>) -> Self {
         self.bot_order = Some(value);
+        self
+    }
+
+    /// Sets `hidden_bots`, which `new` leaves unset.
+    pub fn with_hidden_bots(mut self, value: Vec<String>) -> Self {
+        self.hidden_bots = Some(value);
+        self
+    }
+
+    /// Sets `rail_items`, which `new` leaves unset.
+    pub fn with_rail_items(mut self, value: Vec<String>) -> Self {
+        self.rail_items = Some(value);
+        self
+    }
+
+    /// Sets `session_filters`, which `new` leaves unset.
+    pub fn with_session_filters(mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> Self {
+        self.session_filters = Some(value);
         self
     }
 }
@@ -3415,6 +3705,14 @@ impl From<&str> for SettingsUpdateResponse2FollowUpBehavior {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct SettingsUpdateBody2 {
+    /// Default people, teams, or workspace access for new sessions, keyed by workspace ID.
+    #[serde(
+        rename = "defaultSessionAudienceByWorkspace",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_session_audience_by_workspace:
+        Option<std::collections::BTreeMap<String, Vec<SettingsUpdateBody2DefaultSessionAudienceByWorkspace>>>,
     /// Default visibility for your new sessions, keyed by workspace ID.
     #[serde(
         rename = "defaultSessionVisibilityByWorkspace",
@@ -3529,9 +3827,10 @@ impl SettingsUpdateBody2 {
     /// Creates a new `SettingsUpdateBody2` from its required fields, leaving every optional one unset.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `SettingsUpdateBody2::new().with_default_session_visibility_by_workspace(…)`.
+    /// `SettingsUpdateBody2::new().with_default_session_audience_by_workspace(…)`.
     pub fn new() -> Self {
         Self {
+            default_session_audience_by_workspace: None,
             default_session_visibility_by_workspace: None,
             auto_restart_vm: None,
             default_project_id: None,
@@ -3557,6 +3856,15 @@ impl SettingsUpdateBody2 {
             custom_system_prompt: None,
             fallback_to_api_on_subscription_limit: None,
         }
+    }
+
+    /// Sets `default_session_audience_by_workspace`, which `new` leaves unset.
+    pub fn with_default_session_audience_by_workspace(
+        mut self,
+        value: std::collections::BTreeMap<String, Vec<SettingsUpdateBody2DefaultSessionAudienceByWorkspace>>,
+    ) -> Self {
+        self.default_session_audience_by_workspace = Some(value);
+        self
     }
 
     /// Sets `default_session_visibility_by_workspace`, which `new` leaves unset.
@@ -3714,6 +4022,98 @@ impl SettingsUpdateBody2 {
     pub fn with_fallback_to_api_on_subscription_limit(mut self, value: bool) -> Self {
         self.fallback_to_api_on_subscription_limit = Some(Some(value));
         self
+    }
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(untagged)]
+#[non_exhaustive]
+pub enum SettingsUpdateBody2DefaultSessionAudienceByWorkspace {
+    SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant1(
+        SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant1,
+    ),
+    SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant2(
+        SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant2,
+    ),
+    SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant3(
+        SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant3,
+    ),
+    /// A variant not recognized by this version of the SDK, preserved verbatim.
+    ///
+    /// Match the specific variants first. Matching this one directly is an
+    /// anti-pattern: that arm silently stops matching once a future SDK
+    /// release adds the real variant.
+    #[serde(untagged)]
+    Unknown(serde_json::Value),
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant1::new` and the `with_*` setters rather than a struct
+/// literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant1 {
+    /// One active member.
+    pub r#type: String,
+    /// User ID of an active member.
+    pub id: String,
+}
+
+impl SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant1 {
+    /// Creates a new `SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant1` from its required fields, leaving
+    /// every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant2::new` and the `with_*` setters rather than a struct
+/// literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant2 {
+    /// Every member of a team.
+    pub r#type: String,
+    /// Team ID in this organization.
+    pub id: String,
+}
+
+impl SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant2 {
+    /// Creates a new `SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant2` from its required fields, leaving
+    /// every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, id: impl Into<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            id: id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant3::new` and the `with_*` setters rather than a struct
+/// literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant3 {
+    /// Everyone in the organization.
+    pub r#type: String,
+}
+
+impl SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant3 {
+    /// Creates a new `SettingsUpdateBody2DefaultSessionAudienceByWorkspaceVariant3` from its required fields, leaving
+    /// every optional one unset.
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self { r#type: r#type.into() }
     }
 }
 
@@ -4017,6 +4417,8 @@ pub struct SettingsUpdateBody2AppSidebarPreferences {
     pub session_organization: Option<SettingsUpdateBody2AppSidebarPreferencesSessionOrganization>,
     #[serde(rename = "showArchivedSessions", default, skip_serializing_if = "Option::is_none")]
     pub show_archived_sessions: Option<bool>,
+    #[serde(rename = "nestSubSessions", default, skip_serializing_if = "Option::is_none")]
+    pub nest_sub_sessions: Option<bool>,
     #[serde(rename = "showActivity", default, skip_serializing_if = "Option::is_none")]
     pub show_activity: Option<bool>,
     #[serde(
@@ -4029,6 +4431,12 @@ pub struct SettingsUpdateBody2AppSidebarPreferences {
     pub right_sidebar: Option<std::collections::BTreeMap<String, SettingsUpdateBody2AppSidebarPreferencesRightSidebar>>,
     #[serde(rename = "botOrder", default, skip_serializing_if = "Option::is_none")]
     pub bot_order: Option<Vec<String>>,
+    #[serde(rename = "hiddenBots", default, skip_serializing_if = "Option::is_none")]
+    pub hidden_bots: Option<Vec<String>>,
+    #[serde(rename = "railItems", default, skip_serializing_if = "Option::is_none")]
+    pub rail_items: Option<Vec<String>>,
+    #[serde(rename = "sessionFilters", default, skip_serializing_if = "Option::is_none")]
+    pub session_filters: Option<std::collections::BTreeMap<String, Vec<String>>>,
 }
 
 impl SettingsUpdateBody2AppSidebarPreferences {
@@ -4044,10 +4452,14 @@ impl SettingsUpdateBody2AppSidebarPreferences {
             session_sort_by: None,
             session_organization: None,
             show_archived_sessions: None,
+            nest_sub_sessions: None,
             show_activity: None,
             width: None,
             right_sidebar: None,
             bot_order: None,
+            hidden_bots: None,
+            rail_items: None,
+            session_filters: None,
         }
     }
 
@@ -4087,6 +4499,12 @@ impl SettingsUpdateBody2AppSidebarPreferences {
         self
     }
 
+    /// Sets `nest_sub_sessions`, which `new` leaves unset.
+    pub fn with_nest_sub_sessions(mut self, value: bool) -> Self {
+        self.nest_sub_sessions = Some(value);
+        self
+    }
+
     /// Sets `show_activity`, which `new` leaves unset.
     pub fn with_show_activity(mut self, value: bool) -> Self {
         self.show_activity = Some(value);
@@ -4111,6 +4529,24 @@ impl SettingsUpdateBody2AppSidebarPreferences {
     /// Sets `bot_order`, which `new` leaves unset.
     pub fn with_bot_order(mut self, value: Vec<String>) -> Self {
         self.bot_order = Some(value);
+        self
+    }
+
+    /// Sets `hidden_bots`, which `new` leaves unset.
+    pub fn with_hidden_bots(mut self, value: Vec<String>) -> Self {
+        self.hidden_bots = Some(value);
+        self
+    }
+
+    /// Sets `rail_items`, which `new` leaves unset.
+    pub fn with_rail_items(mut self, value: Vec<String>) -> Self {
+        self.rail_items = Some(value);
+        self
+    }
+
+    /// Sets `session_filters`, which `new` leaves unset.
+    pub fn with_session_filters(mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> Self {
+        self.session_filters = Some(value);
         self
     }
 }

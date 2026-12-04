@@ -37,6 +37,27 @@ async fn list_all_params() {
                 .created_after(chrono::Utc::now().fixed_offset())
                 .exclude_organization_name("example")
                 .include_total(false)
+                .team_id("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn create() {
+    crate::smoke_case(
+        "integrations.create:single",
+        "create",
+        "/v1/integrations",
+        |client| async move {
+            let _ = client
+                .integrations()
+                .create(IntegrationsCreateBody::IntegrationsCreateBodyVariant1(
+                    IntegrationsCreateBodyVariant1::new("x".to_string(), "x".to_string(), "aws".to_string()),
+                ))
                 .send()
                 .await?;
             Ok(())
@@ -55,6 +76,29 @@ async fn retrieve() {
             let _ = client
                 .integrations()
                 .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn update() {
+    crate::smoke_case(
+        "integrations.update:single",
+        "update",
+        "/v1/integrations/{integrationId}",
+        |client| async move {
+            let _ = client
+                .integrations()
+                .update(
+                    "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+                    IntegrationsUpdateBody::IntegrationsUpdateBodyVariant1(IntegrationsUpdateBodyVariant1::new(
+                        IntegrationsUpdateBodyVariant1Settings::new(),
+                    )),
+                )
                 .send()
                 .await?;
             Ok(())

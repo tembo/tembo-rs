@@ -75,6 +75,7 @@ async fn list_all_params() {
             .limit(50)
             .default_only("true".to_string())
             .search("example")
+            .team_id("7c9e6679-7425-40de-944b-e07fc1f90ae7")
             .send()
             .await?;
         Ok(())
@@ -118,7 +119,12 @@ async fn create_all_params() {
                     .with_onboarding_default(false)
                     .with_run_now(false)
                     .with_schedule(ProjectsCreateBodySchedule::new("x".to_string()))
-                    .with_sizes(vec![ProjectsCreateBodySiz::Nano]),
+                    .with_sizes(vec![ProjectsCreateBodySiz::Nano])
+                    .with_resource_settings(
+                        ProjectsCreateBodyResourceSettings::ProjectsCreateBodyResourceSettingsVariant1(
+                            ProjectsCreateBodyResourceSettingsVariant1::new(true),
+                        ),
+                    ),
             )
             .send()
             .await?;
@@ -180,6 +186,11 @@ async fn update_all_params() {
                         .with_icon(ProjectsUpdateBodyIcon::Folder)
                         .with_include_deps(false)
                         .with_include_skills(false)
+                        .with_resource_settings(
+                            ProjectsUpdateBodyResourceSettings::ProjectsUpdateBodyResourceSettingsVariant1(
+                                ProjectsUpdateBodyResourceSettingsVariant1::new(true),
+                            ),
+                        )
                         .with_default_for_sizes(vec![ProjectsUpdateBodyDefaultForSiz::Nano])
                         .with_environment_variables(std::collections::BTreeMap::new())
                         .with_schedule(ProjectsUpdateBodySchedule::new())

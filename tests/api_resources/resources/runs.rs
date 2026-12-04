@@ -6,12 +6,12 @@ use ::tembo_rs::*;
 #[tokio::test]
 async fn list_required_params() {
     crate::smoke_case(
-        "agents.runs.list:required",
+        "automations.runs.list:required",
         "list",
-        "/v1/agents/{agentId}/runs",
+        "/v1/automations/{agentId}/runs",
         |client| async move {
             let _ = client
-                .agents()
+                .automations()
                 .runs()
                 .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
                 .send()
@@ -25,12 +25,12 @@ async fn list_required_params() {
 #[tokio::test]
 async fn list_all_params() {
     crate::smoke_case(
-        "agents.runs.list:all",
+        "automations.runs.list:all",
         "list",
-        "/v1/agents/{agentId}/runs",
+        "/v1/automations/{agentId}/runs",
         |client| async move {
             let _ = client
-                .agents()
+                .automations()
                 .runs()
                 .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
                 .cursor("7c9e6679-7425-40de-944b-e07fc1f90ae7")
@@ -46,12 +46,12 @@ async fn list_all_params() {
 #[tokio::test]
 async fn create() {
     crate::smoke_case(
-        "agents.runs.create:single",
+        "automations.runs.create:single",
         "create",
-        "/v1/agents/{agentId}/runs",
+        "/v1/automations/{agentId}/runs",
         |client| async move {
             let _ = client
-                .agents()
+                .automations()
                 .runs()
                 .create("7c9e6679-7425-40de-944b-e07fc1f90ae7")
                 .send()
@@ -65,12 +65,12 @@ async fn create() {
 #[tokio::test]
 async fn retrieve() {
     crate::smoke_case(
-        "agents.runs.retrieve:single",
+        "automations.runs.retrieve:single",
         "retrieve",
-        "/v1/agents/{agentId}/runs/{runId}",
+        "/v1/automations/{agentId}/runs/{runId}",
         |client| async move {
             let _ = client
-                .agents()
+                .automations()
                 .runs()
                 .retrieve(
                     "7c9e6679-7425-40de-944b-e07fc1f90ae7",

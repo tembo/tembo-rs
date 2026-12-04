@@ -33,6 +33,9 @@ impl SecretsListResponse {
 pub struct SecretsListResponseItem {
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// The member who created it; they reach it without a share. Null for secrets created before sharing.
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     pub id: String,
     pub key: String,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
@@ -46,12 +49,14 @@ impl SecretsListResponseItem {
     /// argument, which is a breaking change either way.
     pub fn new(
         created_at: chrono::DateTime<chrono::FixedOffset>,
+        created_by: Option<String>,
         id: impl Into<String>,
         key: impl Into<String>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
     ) -> Self {
         Self {
             created_at,
+            created_by,
             id: id.into(),
             key: key.into(),
             updated_at,
@@ -66,6 +71,9 @@ impl SecretsListResponseItem {
 pub struct SecretsCreateResponse {
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// The member who created it; they reach it without a share. Null for secrets created before sharing.
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     pub id: String,
     pub key: String,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
@@ -79,12 +87,14 @@ impl SecretsCreateResponse {
     /// argument, which is a breaking change either way.
     pub fn new(
         created_at: chrono::DateTime<chrono::FixedOffset>,
+        created_by: Option<String>,
         id: impl Into<String>,
         key: impl Into<String>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
     ) -> Self {
         Self {
             created_at,
+            created_by,
             id: id.into(),
             key: key.into(),
             updated_at,
@@ -124,6 +134,9 @@ impl SecretsCreateBody {
 pub struct SecretsRetrieveResponse {
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// The member who created it; they reach it without a share. Null for secrets created before sharing.
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     pub id: String,
     pub key: String,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
@@ -137,12 +150,14 @@ impl SecretsRetrieveResponse {
     /// argument, which is a breaking change either way.
     pub fn new(
         created_at: chrono::DateTime<chrono::FixedOffset>,
+        created_by: Option<String>,
         id: impl Into<String>,
         key: impl Into<String>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
     ) -> Self {
         Self {
             created_at,
+            created_by,
             id: id.into(),
             key: key.into(),
             updated_at,
@@ -157,6 +172,9 @@ impl SecretsRetrieveResponse {
 pub struct SecretsUpdateResponse {
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
+    /// The member who created it; they reach it without a share. Null for secrets created before sharing.
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
     pub id: String,
     pub key: String,
     #[serde(rename = "updatedAt", deserialize_with = "crate::datetime::deserialize")]
@@ -170,12 +188,14 @@ impl SecretsUpdateResponse {
     /// argument, which is a breaking change either way.
     pub fn new(
         created_at: chrono::DateTime<chrono::FixedOffset>,
+        created_by: Option<String>,
         id: impl Into<String>,
         key: impl Into<String>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
     ) -> Self {
         Self {
             created_at,
+            created_by,
             id: id.into(),
             key: key.into(),
             updated_at,

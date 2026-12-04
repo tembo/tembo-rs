@@ -76,6 +76,9 @@ pub struct ListRequestBuilder {
     member: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
+    extra_header: Vec<(String, String)>,
+    extra_query: Vec<(String, String)>,
+    extra_body: Vec<(String, serde_json::Value)>,
 }
 
 impl ListRequestBuilder {
@@ -88,6 +91,9 @@ impl ListRequestBuilder {
             member: None,
             timeout: None,
             max_retries: None,
+            extra_header: Vec::new(),
+            extra_query: Vec::new(),
+            extra_body: Vec::new(),
         }
     }
 
@@ -124,6 +130,37 @@ impl ListRequestBuilder {
         self
     }
 
+    /// Sends an extra header with this request only, for a header the SDK does
+    /// not model. It goes on last, replacing the default, operation and
+    /// credential headers of the same name; call it again with the same name to
+    /// send more than one value.
+    pub fn extra_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_header.push((name.into(), value.into()));
+        self
+    }
+
+    /// Appends an extra query parameter to this request only, for a parameter
+    /// the SDK does not model. It follows the operation's own parameters; call it
+    /// again with the same name to send more than one value.
+    pub fn extra_query(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_query.push((name.into(), value.into()));
+        self
+    }
+
+    /// Sets an extra field on this request's body only, for a field the SDK does
+    /// not model. It replaces the body's field of the same name; a JSON or form
+    /// request with no body sends the extra fields as its whole body, in its
+    /// own encoding.
+    ///
+    /// Sending fails with [`Error::Config`](crate::error::Error::Config) when the
+    /// body is not a JSON or form object (an array, a file, a multipart form, raw
+    /// bytes even when omitted), or when a GET or HEAD request, which carries no
+    /// body, has extra fields.
+    pub fn extra_body(mut self, name: impl Into<String>, value: impl Into<serde_json::Value>) -> Self {
+        self.extra_body.push((name.into(), value.into()));
+        self
+    }
+
     /// Sends the request and returns the decoded response.
     ///
     /// # Errors
@@ -138,6 +175,26 @@ impl ListRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsListResponse, crate::error::Error> {
+        self.send_with_response().await.map(|response| response.data)
+    }
+
+    /// Sends the request and returns the decoded response together with its
+    /// HTTP status, headers, and request id.
+    ///
+    /// # Errors
+    ///
+    /// - [`Error::Api`](crate::error::Error::Api) — the server answered with a
+    ///   non-success status; the status, headers, request id, and decoded body are
+    ///   preserved on the [`ApiError`](crate::error::ApiError).
+    /// - [`Error::Transport`](crate::error::Error::Transport) — the request never
+    ///   produced a response (connection failure, or the deadline elapsed).
+    /// - [`Error::Config`](crate::error::Error::Config) — a parameter value could not
+    ///   be rendered into the request.
+    /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
+    ///   match the generated model.
+    pub async fn send_with_response(
+        self,
+    ) -> Result<crate::client::Response<crate::models::TeamsListResponse>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams",
             crate::http::path_param(&self.organization_id)?
@@ -157,6 +214,9 @@ impl ListRequestBuilder {
         let overrides = crate::client::RequestOverrides {
             timeout: self.timeout,
             max_retries: self.max_retries,
+            extra_headers: self.extra_header,
+            extra_query: self.extra_query,
+            extra_body: self.extra_body,
         };
         self.client
             .send::<crate::models::TeamsListResponse, _>(
@@ -180,6 +240,9 @@ pub struct CreateRequestBuilder {
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
+    extra_header: Vec<(String, String)>,
+    extra_query: Vec<(String, String)>,
+    extra_body: Vec<(String, serde_json::Value)>,
 }
 
 impl CreateRequestBuilder {
@@ -191,10 +254,13 @@ impl CreateRequestBuilder {
             idempotency_key: None,
             timeout: None,
             max_retries: None,
+            extra_header: Vec::new(),
+            extra_query: Vec::new(),
+            extra_body: Vec::new(),
         }
     }
 
-    /// Sets an idempotency key so this request can be safely retried.
+    /// Sets an idempotency key, so the server can deduplicate a retried replay.
     pub fn idempotency_key(mut self, value: impl Into<String>) -> Self {
         self.idempotency_key = Some(value.into());
         self
@@ -215,6 +281,37 @@ impl CreateRequestBuilder {
         self
     }
 
+    /// Sends an extra header with this request only, for a header the SDK does
+    /// not model. It goes on last, replacing the default, operation and
+    /// credential headers of the same name; call it again with the same name to
+    /// send more than one value.
+    pub fn extra_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_header.push((name.into(), value.into()));
+        self
+    }
+
+    /// Appends an extra query parameter to this request only, for a parameter
+    /// the SDK does not model. It follows the operation's own parameters; call it
+    /// again with the same name to send more than one value.
+    pub fn extra_query(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_query.push((name.into(), value.into()));
+        self
+    }
+
+    /// Sets an extra field on this request's body only, for a field the SDK does
+    /// not model. It replaces the body's field of the same name; a JSON or form
+    /// request with no body sends the extra fields as its whole body, in its
+    /// own encoding.
+    ///
+    /// Sending fails with [`Error::Config`](crate::error::Error::Config) when the
+    /// body is not a JSON or form object (an array, a file, a multipart form, raw
+    /// bytes even when omitted), or when a GET or HEAD request, which carries no
+    /// body, has extra fields.
+    pub fn extra_body(mut self, name: impl Into<String>, value: impl Into<serde_json::Value>) -> Self {
+        self.extra_body.push((name.into(), value.into()));
+        self
+    }
+
     /// Sends the request and returns the decoded response.
     ///
     /// # Errors
@@ -229,6 +326,26 @@ impl CreateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsCreateResponse, crate::error::Error> {
+        self.send_with_response().await.map(|response| response.data)
+    }
+
+    /// Sends the request and returns the decoded response together with its
+    /// HTTP status, headers, and request id.
+    ///
+    /// # Errors
+    ///
+    /// - [`Error::Api`](crate::error::Error::Api) — the server answered with a
+    ///   non-success status; the status, headers, request id, and decoded body are
+    ///   preserved on the [`ApiError`](crate::error::ApiError).
+    /// - [`Error::Transport`](crate::error::Error::Transport) — the request never
+    ///   produced a response (connection failure, or the deadline elapsed).
+    /// - [`Error::Config`](crate::error::Error::Config) — a parameter value could not
+    ///   be rendered into the request.
+    /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
+    ///   match the generated model.
+    pub async fn send_with_response(
+        self,
+    ) -> Result<crate::client::Response<crate::models::TeamsCreateResponse>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams",
             crate::http::path_param(&self.organization_id)?
@@ -242,6 +359,9 @@ impl CreateRequestBuilder {
         let overrides = crate::client::RequestOverrides {
             timeout: self.timeout,
             max_retries: self.max_retries,
+            extra_headers: self.extra_header,
+            extra_query: self.extra_query,
+            extra_body: self.extra_body,
         };
         self.client
             .send::<crate::models::TeamsCreateResponse, _>(
@@ -264,6 +384,9 @@ pub struct RetrieveRequestBuilder {
     team_id: String,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
+    extra_header: Vec<(String, String)>,
+    extra_query: Vec<(String, String)>,
+    extra_body: Vec<(String, serde_json::Value)>,
 }
 
 impl RetrieveRequestBuilder {
@@ -274,6 +397,9 @@ impl RetrieveRequestBuilder {
             team_id,
             timeout: None,
             max_retries: None,
+            extra_header: Vec::new(),
+            extra_query: Vec::new(),
+            extra_body: Vec::new(),
         }
     }
 
@@ -292,6 +418,37 @@ impl RetrieveRequestBuilder {
         self
     }
 
+    /// Sends an extra header with this request only, for a header the SDK does
+    /// not model. It goes on last, replacing the default, operation and
+    /// credential headers of the same name; call it again with the same name to
+    /// send more than one value.
+    pub fn extra_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_header.push((name.into(), value.into()));
+        self
+    }
+
+    /// Appends an extra query parameter to this request only, for a parameter
+    /// the SDK does not model. It follows the operation's own parameters; call it
+    /// again with the same name to send more than one value.
+    pub fn extra_query(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_query.push((name.into(), value.into()));
+        self
+    }
+
+    /// Sets an extra field on this request's body only, for a field the SDK does
+    /// not model. It replaces the body's field of the same name; a JSON or form
+    /// request with no body sends the extra fields as its whole body, in its
+    /// own encoding.
+    ///
+    /// Sending fails with [`Error::Config`](crate::error::Error::Config) when the
+    /// body is not a JSON or form object (an array, a file, a multipart form, raw
+    /// bytes even when omitted), or when a GET or HEAD request, which carries no
+    /// body, has extra fields.
+    pub fn extra_body(mut self, name: impl Into<String>, value: impl Into<serde_json::Value>) -> Self {
+        self.extra_body.push((name.into(), value.into()));
+        self
+    }
+
     /// Sends the request and returns the decoded response.
     ///
     /// # Errors
@@ -306,6 +463,26 @@ impl RetrieveRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsRetrieveResponse, crate::error::Error> {
+        self.send_with_response().await.map(|response| response.data)
+    }
+
+    /// Sends the request and returns the decoded response together with its
+    /// HTTP status, headers, and request id.
+    ///
+    /// # Errors
+    ///
+    /// - [`Error::Api`](crate::error::Error::Api) — the server answered with a
+    ///   non-success status; the status, headers, request id, and decoded body are
+    ///   preserved on the [`ApiError`](crate::error::ApiError).
+    /// - [`Error::Transport`](crate::error::Error::Transport) — the request never
+    ///   produced a response (connection failure, or the deadline elapsed).
+    /// - [`Error::Config`](crate::error::Error::Config) — a parameter value could not
+    ///   be rendered into the request.
+    /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
+    ///   match the generated model.
+    pub async fn send_with_response(
+        self,
+    ) -> Result<crate::client::Response<crate::models::TeamsRetrieveResponse>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -317,6 +494,9 @@ impl RetrieveRequestBuilder {
         let overrides = crate::client::RequestOverrides {
             timeout: self.timeout,
             max_retries: self.max_retries,
+            extra_headers: self.extra_header,
+            extra_query: self.extra_query,
+            extra_body: self.extra_body,
         };
         self.client
             .send::<crate::models::TeamsRetrieveResponse, _>(
@@ -341,6 +521,9 @@ pub struct UpdateRequestBuilder {
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
+    extra_header: Vec<(String, String)>,
+    extra_query: Vec<(String, String)>,
+    extra_body: Vec<(String, serde_json::Value)>,
 }
 
 impl UpdateRequestBuilder {
@@ -353,6 +536,9 @@ impl UpdateRequestBuilder {
             idempotency_key: None,
             timeout: None,
             max_retries: None,
+            extra_header: Vec::new(),
+            extra_query: Vec::new(),
+            extra_body: Vec::new(),
         }
     }
 
@@ -361,7 +547,7 @@ impl UpdateRequestBuilder {
         self
     }
 
-    /// Sets an idempotency key so this request can be safely retried.
+    /// Sets an idempotency key, so the server can deduplicate a retried replay.
     pub fn idempotency_key(mut self, value: impl Into<String>) -> Self {
         self.idempotency_key = Some(value.into());
         self
@@ -382,6 +568,37 @@ impl UpdateRequestBuilder {
         self
     }
 
+    /// Sends an extra header with this request only, for a header the SDK does
+    /// not model. It goes on last, replacing the default, operation and
+    /// credential headers of the same name; call it again with the same name to
+    /// send more than one value.
+    pub fn extra_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_header.push((name.into(), value.into()));
+        self
+    }
+
+    /// Appends an extra query parameter to this request only, for a parameter
+    /// the SDK does not model. It follows the operation's own parameters; call it
+    /// again with the same name to send more than one value.
+    pub fn extra_query(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_query.push((name.into(), value.into()));
+        self
+    }
+
+    /// Sets an extra field on this request's body only, for a field the SDK does
+    /// not model. It replaces the body's field of the same name; a JSON or form
+    /// request with no body sends the extra fields as its whole body, in its
+    /// own encoding.
+    ///
+    /// Sending fails with [`Error::Config`](crate::error::Error::Config) when the
+    /// body is not a JSON or form object (an array, a file, a multipart form, raw
+    /// bytes even when omitted), or when a GET or HEAD request, which carries no
+    /// body, has extra fields.
+    pub fn extra_body(mut self, name: impl Into<String>, value: impl Into<serde_json::Value>) -> Self {
+        self.extra_body.push((name.into(), value.into()));
+        self
+    }
+
     /// Sends the request and returns the decoded response.
     ///
     /// # Errors
@@ -396,6 +613,26 @@ impl UpdateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsUpdateResponse, crate::error::Error> {
+        self.send_with_response().await.map(|response| response.data)
+    }
+
+    /// Sends the request and returns the decoded response together with its
+    /// HTTP status, headers, and request id.
+    ///
+    /// # Errors
+    ///
+    /// - [`Error::Api`](crate::error::Error::Api) — the server answered with a
+    ///   non-success status; the status, headers, request id, and decoded body are
+    ///   preserved on the [`ApiError`](crate::error::ApiError).
+    /// - [`Error::Transport`](crate::error::Error::Transport) — the request never
+    ///   produced a response (connection failure, or the deadline elapsed).
+    /// - [`Error::Config`](crate::error::Error::Config) — a parameter value could not
+    ///   be rendered into the request.
+    /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
+    ///   match the generated model.
+    pub async fn send_with_response(
+        self,
+    ) -> Result<crate::client::Response<crate::models::TeamsUpdateResponse>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -410,6 +647,9 @@ impl UpdateRequestBuilder {
         let overrides = crate::client::RequestOverrides {
             timeout: self.timeout,
             max_retries: self.max_retries,
+            extra_headers: self.extra_header,
+            extra_query: self.extra_query,
+            extra_body: self.extra_body,
         };
         self.client
             .send::<crate::models::TeamsUpdateResponse, _>(
@@ -433,6 +673,9 @@ pub struct DeleteRequestBuilder {
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
+    extra_header: Vec<(String, String)>,
+    extra_query: Vec<(String, String)>,
+    extra_body: Vec<(String, serde_json::Value)>,
 }
 
 impl DeleteRequestBuilder {
@@ -444,10 +687,13 @@ impl DeleteRequestBuilder {
             idempotency_key: None,
             timeout: None,
             max_retries: None,
+            extra_header: Vec::new(),
+            extra_query: Vec::new(),
+            extra_body: Vec::new(),
         }
     }
 
-    /// Sets an idempotency key so this request can be safely retried.
+    /// Sets an idempotency key, so the server can deduplicate a retried replay.
     pub fn idempotency_key(mut self, value: impl Into<String>) -> Self {
         self.idempotency_key = Some(value.into());
         self
@@ -468,6 +714,37 @@ impl DeleteRequestBuilder {
         self
     }
 
+    /// Sends an extra header with this request only, for a header the SDK does
+    /// not model. It goes on last, replacing the default, operation and
+    /// credential headers of the same name; call it again with the same name to
+    /// send more than one value.
+    pub fn extra_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_header.push((name.into(), value.into()));
+        self
+    }
+
+    /// Appends an extra query parameter to this request only, for a parameter
+    /// the SDK does not model. It follows the operation's own parameters; call it
+    /// again with the same name to send more than one value.
+    pub fn extra_query(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_query.push((name.into(), value.into()));
+        self
+    }
+
+    /// Sets an extra field on this request's body only, for a field the SDK does
+    /// not model. It replaces the body's field of the same name; a JSON or form
+    /// request with no body sends the extra fields as its whole body, in its
+    /// own encoding.
+    ///
+    /// Sending fails with [`Error::Config`](crate::error::Error::Config) when the
+    /// body is not a JSON or form object (an array, a file, a multipart form, raw
+    /// bytes even when omitted), or when a GET or HEAD request, which carries no
+    /// body, has extra fields.
+    pub fn extra_body(mut self, name: impl Into<String>, value: impl Into<serde_json::Value>) -> Self {
+        self.extra_body.push((name.into(), value.into()));
+        self
+    }
+
     /// Sends the request and returns the decoded response.
     ///
     /// # Errors
@@ -482,6 +759,26 @@ impl DeleteRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsDeleteResponse, crate::error::Error> {
+        self.send_with_response().await.map(|response| response.data)
+    }
+
+    /// Sends the request and returns the decoded response together with its
+    /// HTTP status, headers, and request id.
+    ///
+    /// # Errors
+    ///
+    /// - [`Error::Api`](crate::error::Error::Api) — the server answered with a
+    ///   non-success status; the status, headers, request id, and decoded body are
+    ///   preserved on the [`ApiError`](crate::error::ApiError).
+    /// - [`Error::Transport`](crate::error::Error::Transport) — the request never
+    ///   produced a response (connection failure, or the deadline elapsed).
+    /// - [`Error::Config`](crate::error::Error::Config) — a parameter value could not
+    ///   be rendered into the request.
+    /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
+    ///   match the generated model.
+    pub async fn send_with_response(
+        self,
+    ) -> Result<crate::client::Response<crate::models::TeamsDeleteResponse>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -496,6 +793,9 @@ impl DeleteRequestBuilder {
         let overrides = crate::client::RequestOverrides {
             timeout: self.timeout,
             max_retries: self.max_retries,
+            extra_headers: self.extra_header,
+            extra_query: self.extra_query,
+            extra_body: self.extra_body,
         };
         self.client
             .send::<crate::models::TeamsDeleteResponse, _>(
@@ -520,6 +820,9 @@ pub struct AddMemberRequestBuilder {
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
+    extra_header: Vec<(String, String)>,
+    extra_query: Vec<(String, String)>,
+    extra_body: Vec<(String, serde_json::Value)>,
 }
 
 impl AddMemberRequestBuilder {
@@ -537,10 +840,13 @@ impl AddMemberRequestBuilder {
             idempotency_key: None,
             timeout: None,
             max_retries: None,
+            extra_header: Vec::new(),
+            extra_query: Vec::new(),
+            extra_body: Vec::new(),
         }
     }
 
-    /// Sets an idempotency key so this request can be safely retried.
+    /// Sets an idempotency key, so the server can deduplicate a retried replay.
     pub fn idempotency_key(mut self, value: impl Into<String>) -> Self {
         self.idempotency_key = Some(value.into());
         self
@@ -561,6 +867,37 @@ impl AddMemberRequestBuilder {
         self
     }
 
+    /// Sends an extra header with this request only, for a header the SDK does
+    /// not model. It goes on last, replacing the default, operation and
+    /// credential headers of the same name; call it again with the same name to
+    /// send more than one value.
+    pub fn extra_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_header.push((name.into(), value.into()));
+        self
+    }
+
+    /// Appends an extra query parameter to this request only, for a parameter
+    /// the SDK does not model. It follows the operation's own parameters; call it
+    /// again with the same name to send more than one value.
+    pub fn extra_query(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_query.push((name.into(), value.into()));
+        self
+    }
+
+    /// Sets an extra field on this request's body only, for a field the SDK does
+    /// not model. It replaces the body's field of the same name; a JSON or form
+    /// request with no body sends the extra fields as its whole body, in its
+    /// own encoding.
+    ///
+    /// Sending fails with [`Error::Config`](crate::error::Error::Config) when the
+    /// body is not a JSON or form object (an array, a file, a multipart form, raw
+    /// bytes even when omitted), or when a GET or HEAD request, which carries no
+    /// body, has extra fields.
+    pub fn extra_body(mut self, name: impl Into<String>, value: impl Into<serde_json::Value>) -> Self {
+        self.extra_body.push((name.into(), value.into()));
+        self
+    }
+
     /// Sends the request and returns the decoded response.
     ///
     /// # Errors
@@ -575,6 +912,26 @@ impl AddMemberRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsAddMemberResponse, crate::error::Error> {
+        self.send_with_response().await.map(|response| response.data)
+    }
+
+    /// Sends the request and returns the decoded response together with its
+    /// HTTP status, headers, and request id.
+    ///
+    /// # Errors
+    ///
+    /// - [`Error::Api`](crate::error::Error::Api) — the server answered with a
+    ///   non-success status; the status, headers, request id, and decoded body are
+    ///   preserved on the [`ApiError`](crate::error::ApiError).
+    /// - [`Error::Transport`](crate::error::Error::Transport) — the request never
+    ///   produced a response (connection failure, or the deadline elapsed).
+    /// - [`Error::Config`](crate::error::Error::Config) — a parameter value could not
+    ///   be rendered into the request.
+    /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
+    ///   match the generated model.
+    pub async fn send_with_response(
+        self,
+    ) -> Result<crate::client::Response<crate::models::TeamsAddMemberResponse>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams/{}/members",
             crate::http::path_param(&self.organization_id)?,
@@ -589,6 +946,9 @@ impl AddMemberRequestBuilder {
         let overrides = crate::client::RequestOverrides {
             timeout: self.timeout,
             max_retries: self.max_retries,
+            extra_headers: self.extra_header,
+            extra_query: self.extra_query,
+            extra_body: self.extra_body,
         };
         self.client
             .send::<crate::models::TeamsAddMemberResponse, _>(
@@ -613,6 +973,9 @@ pub struct RemoveMemberRequestBuilder {
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
+    extra_header: Vec<(String, String)>,
+    extra_query: Vec<(String, String)>,
+    extra_body: Vec<(String, serde_json::Value)>,
 }
 
 impl RemoveMemberRequestBuilder {
@@ -625,10 +988,13 @@ impl RemoveMemberRequestBuilder {
             idempotency_key: None,
             timeout: None,
             max_retries: None,
+            extra_header: Vec::new(),
+            extra_query: Vec::new(),
+            extra_body: Vec::new(),
         }
     }
 
-    /// Sets an idempotency key so this request can be safely retried.
+    /// Sets an idempotency key, so the server can deduplicate a retried replay.
     pub fn idempotency_key(mut self, value: impl Into<String>) -> Self {
         self.idempotency_key = Some(value.into());
         self
@@ -649,6 +1015,37 @@ impl RemoveMemberRequestBuilder {
         self
     }
 
+    /// Sends an extra header with this request only, for a header the SDK does
+    /// not model. It goes on last, replacing the default, operation and
+    /// credential headers of the same name; call it again with the same name to
+    /// send more than one value.
+    pub fn extra_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_header.push((name.into(), value.into()));
+        self
+    }
+
+    /// Appends an extra query parameter to this request only, for a parameter
+    /// the SDK does not model. It follows the operation's own parameters; call it
+    /// again with the same name to send more than one value.
+    pub fn extra_query(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_query.push((name.into(), value.into()));
+        self
+    }
+
+    /// Sets an extra field on this request's body only, for a field the SDK does
+    /// not model. It replaces the body's field of the same name; a JSON or form
+    /// request with no body sends the extra fields as its whole body, in its
+    /// own encoding.
+    ///
+    /// Sending fails with [`Error::Config`](crate::error::Error::Config) when the
+    /// body is not a JSON or form object (an array, a file, a multipart form, raw
+    /// bytes even when omitted), or when a GET or HEAD request, which carries no
+    /// body, has extra fields.
+    pub fn extra_body(mut self, name: impl Into<String>, value: impl Into<serde_json::Value>) -> Self {
+        self.extra_body.push((name.into(), value.into()));
+        self
+    }
+
     /// Sends the request and returns the decoded response.
     ///
     /// # Errors
@@ -663,6 +1060,26 @@ impl RemoveMemberRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsRemoveMemberResponse, crate::error::Error> {
+        self.send_with_response().await.map(|response| response.data)
+    }
+
+    /// Sends the request and returns the decoded response together with its
+    /// HTTP status, headers, and request id.
+    ///
+    /// # Errors
+    ///
+    /// - [`Error::Api`](crate::error::Error::Api) — the server answered with a
+    ///   non-success status; the status, headers, request id, and decoded body are
+    ///   preserved on the [`ApiError`](crate::error::ApiError).
+    /// - [`Error::Transport`](crate::error::Error::Transport) — the request never
+    ///   produced a response (connection failure, or the deadline elapsed).
+    /// - [`Error::Config`](crate::error::Error::Config) — a parameter value could not
+    ///   be rendered into the request.
+    /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
+    ///   match the generated model.
+    pub async fn send_with_response(
+        self,
+    ) -> Result<crate::client::Response<crate::models::TeamsRemoveMemberResponse>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams/{}/members/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -678,6 +1095,9 @@ impl RemoveMemberRequestBuilder {
         let overrides = crate::client::RequestOverrides {
             timeout: self.timeout,
             max_retries: self.max_retries,
+            extra_headers: self.extra_header,
+            extra_query: self.extra_query,
+            extra_body: self.extra_body,
         };
         self.client
             .send::<crate::models::TeamsRemoveMemberResponse, _>(
