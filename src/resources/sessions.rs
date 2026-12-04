@@ -91,6 +91,7 @@ pub struct ListRequestBuilder {
     client: crate::client::Tembo,
     agent_id: Option<String>,
     bot_id: Option<String>,
+    started_by_bot: Option<bool>,
     created_by: Option<Vec<String>>,
     created_after: Option<chrono::DateTime<chrono::FixedOffset>>,
     cursor: Option<String>,
@@ -128,6 +129,7 @@ impl ListRequestBuilder {
             client,
             agent_id: None,
             bot_id: None,
+            started_by_bot: None,
             created_by: None,
             created_after: None,
             cursor: None,
@@ -169,6 +171,12 @@ impl ListRequestBuilder {
     /// Filter sessions started by this Bot.
     pub fn bot_id(mut self, value: impl Into<String>) -> Self {
         self.bot_id = Some(value.into());
+        self
+    }
+
+    /// Filter by whether a Bot started the session.
+    pub fn started_by_bot(mut self, value: bool) -> Self {
+        self.started_by_bot = Some(value);
         self
     }
 
@@ -403,6 +411,9 @@ impl ListRequestBuilder {
         }
         if let Some(value) = &self.bot_id {
             query.push(("botId".to_string(), crate::http::scalar_value(value)));
+        }
+        if let Some(value) = &self.started_by_bot {
+            query.push(("startedByBot".to_string(), crate::http::scalar_value(value)));
         }
         if let Some(values) = &self.created_by {
             for item in values {

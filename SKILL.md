@@ -13,7 +13,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-tembo-rs = "0.18.0" # x-release-please-version
+tembo-rs = "0.19.0" # x-release-please-version
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -94,5 +94,5 @@ fn report<T>(result: Result<T, Error>) {
 
 ## Reference files
 
-- [README.md](./README.md) — full feature tour: authentication, error handling, raw responses, bringing your own HTTP client, testing with MockTransport, tracing, Cargo features, minimum supported Rust version.
+- [README.md](./README.md) — full feature tour: client options, request options, retries and timeouts, raw responses, logging.
 - [api.md](./api.md) — complete catalogue of every operation with request and response types.
