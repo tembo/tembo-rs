@@ -284,6 +284,12 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 - [`Live`](#live)
   - [Authorize a live connection](#authorize-a-live-connection)
   - [Live resource subscriptions](#live-resource-subscriptions)
+- [`Budgets`](#budgets)
+  - [List budgets](#list-budgets)
+  - [Create a budget](#create-a-budget)
+  - [Read a budget with current usage](#read-a-budget-with-current-usage)
+  - [Update a budget](#update-a-budget)
+  - [Delete a budget](#delete-a-budget)
 
 ## Setup
 
@@ -1134,7 +1140,7 @@ let response = client.organizations().settings().retrieve("example").send().awai
 
 #### Update organization settings
 
-Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed.
+Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed. `egressPolicy` replaces the whole policy: `mode` is required, and sending the `revision` you read makes the write fail with 409 if the policy has changed since.
 
 | Direction | Type |
 | --- | --- |
@@ -3954,4 +3960,89 @@ Native WebSocket. Send `{ op: "subscribe", id, resource, input }`, `{ op: "unsub
 
 ```rust
 let _connection = client.live().connect("example").open().await?;
+```
+
+## `Budgets`
+
+### List budgets
+
+List budgets. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BudgetsListResponse`](./src/models/budgets.rs) |
+
+```rust
+let response = client.budgets().list().send().await?;
+```
+
+### Create a budget
+
+Create a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BudgetsCreateBody`](./src/models/budgets.rs) |
+| Response | [`BudgetsCreateResponse`](./src/models/budgets.rs) |
+
+```rust
+let response = client
+    .budgets()
+    .create(BudgetsCreateBody::new(
+        BudgetsCreateBodyTarget::BudgetsCreateBodyTargetVariant1(BudgetsCreateBodyTargetVariant1::new(
+            "workspace".to_string(),
+        )),
+        0,
+    ))
+    .send()
+    .await?;
+```
+
+### Read a budget with current usage
+
+Read a budget with current usage. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BudgetsRetrieveResponse`](./src/models/budgets.rs) |
+
+```rust
+let response = client
+    .budgets()
+    .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### Update a budget
+
+Update a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BudgetsUpdateBody`](./src/models/budgets.rs) |
+| Response | [`BudgetsUpdateResponse`](./src/models/budgets.rs) |
+
+```rust
+let response = client
+    .budgets()
+    .update("7c9e6679-7425-40de-944b-e07fc1f90ae7", BudgetsUpdateBody::new(0))
+    .send()
+    .await?;
+```
+
+### Delete a budget
+
+Delete a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BudgetsDeleteResponse`](./src/models/budgets.rs) |
+
+```rust
+let response = client
+    .budgets()
+    .delete("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
 ```

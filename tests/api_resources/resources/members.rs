@@ -32,6 +32,7 @@ async fn list_all_params() {
                 .limit(50)
                 .search("example")
                 .status("active".to_string())
+                .user_ids(vec!["userId".to_string()])
                 .send()
                 .await?;
             Ok(())

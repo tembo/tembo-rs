@@ -365,8 +365,20 @@ impl BuildsCreateBody {
         self
     }
 
+    /// Sets `sizes` in place; the `&mut self` form of `with_sizes`.
+    pub fn set_sizes(&mut self, value: Vec<BuildsCreateBodySiz>) -> &mut Self {
+        self.sizes = Some(value);
+        self
+    }
+
     /// Sets `snapshot_id`, which `new` leaves unset.
     pub fn with_snapshot_id(mut self, value: impl Into<String>) -> Self {
+        self.snapshot_id = Some(value.into());
+        self
+    }
+
+    /// Sets `snapshot_id` in place; the `&mut self` form of `with_snapshot_id`.
+    pub fn set_snapshot_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.snapshot_id = Some(value.into());
         self
     }

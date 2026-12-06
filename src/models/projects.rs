@@ -36,6 +36,12 @@ impl ProjectsUpdateDefaultsResponse {
         self.sandbox_size = Some(value);
         self
     }
+
+    /// Sets `sandbox_size` in place; the `&mut self` form of `with_sandbox_size`.
+    pub fn set_sandbox_size(&mut self, value: ProjectsUpdateDefaultsResponseSandboxSize) -> &mut Self {
+        self.sandbox_size = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -133,6 +139,12 @@ impl ProjectsUpdateDefaultsBody {
 
     /// Sets `sandbox_size`, which `new` leaves unset.
     pub fn with_sandbox_size(mut self, value: ProjectsUpdateDefaultsBodySandboxSize) -> Self {
+        self.sandbox_size = Some(value);
+        self
+    }
+
+    /// Sets `sandbox_size` in place; the `&mut self` form of `with_sandbox_size`.
+    pub fn set_sandbox_size(&mut self, value: ProjectsUpdateDefaultsBodySandboxSize) -> &mut Self {
         self.sandbox_size = Some(value);
         self
     }
@@ -628,6 +640,12 @@ impl ProjectsListResponseItemResourceSettingsVariant1 {
         self.allocation = Some(value);
         self
     }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(&mut self, value: ProjectsListResponseItemResourceSettingsVariant1Allocation) -> &mut Self {
+        self.allocation = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -673,8 +691,20 @@ impl ProjectsListResponseItemResourceSettingsVariant1Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -707,6 +737,12 @@ impl ProjectsListResponseItemResourceSettingsVariant2 {
 
     /// Sets `allocation`, which `new` leaves unset.
     pub fn with_allocation(mut self, value: ProjectsListResponseItemResourceSettingsVariant2Allocation) -> Self {
+        self.allocation = Some(value);
+        self
+    }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(&mut self, value: ProjectsListResponseItemResourceSettingsVariant2Allocation) -> &mut Self {
         self.allocation = Some(value);
         self
     }
@@ -755,8 +791,20 @@ impl ProjectsListResponseItemResourceSettingsVariant2Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -1386,6 +1434,15 @@ impl ProjectsCreateResponseProjectResourceSettingsVariant1 {
         self.allocation = Some(value);
         self
     }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(
+        &mut self,
+        value: ProjectsCreateResponseProjectResourceSettingsVariant1Allocation,
+    ) -> &mut Self {
+        self.allocation = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -1431,8 +1488,20 @@ impl ProjectsCreateResponseProjectResourceSettingsVariant1Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -1465,6 +1534,15 @@ impl ProjectsCreateResponseProjectResourceSettingsVariant2 {
 
     /// Sets `allocation`, which `new` leaves unset.
     pub fn with_allocation(mut self, value: ProjectsCreateResponseProjectResourceSettingsVariant2Allocation) -> Self {
+        self.allocation = Some(value);
+        self
+    }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(
+        &mut self,
+        value: ProjectsCreateResponseProjectResourceSettingsVariant2Allocation,
+    ) -> &mut Self {
         self.allocation = Some(value);
         self
     }
@@ -1513,8 +1591,20 @@ impl ProjectsCreateResponseProjectResourceSettingsVariant2Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -1990,10 +2080,26 @@ impl ProjectsCreateBody {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    ///
+    /// To send an explicit `null` instead, assign `description = Some(None)` on the built value.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `setup_script`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `setup_script = Some(None)` on the built value.
     pub fn with_setup_script(mut self, value: impl Into<String>) -> Self {
+        self.setup_script = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `setup_script` in place; the `&mut self` form of `with_setup_script`.
+    ///
+    /// To send an explicit `null` instead, assign `setup_script = Some(None)` on the built value.
+    pub fn set_setup_script(&mut self, value: impl Into<String>) -> &mut Self {
         self.setup_script = Some(Some(value.into()));
         self
     }
@@ -2006,10 +2112,26 @@ impl ProjectsCreateBody {
         self
     }
 
+    /// Sets `code_repository_ids` in place; the `&mut self` form of `with_code_repository_ids`.
+    ///
+    /// To send an explicit `null` instead, assign `code_repository_ids = Some(None)` on the built value.
+    pub fn set_code_repository_ids(&mut self, value: Vec<String>) -> &mut Self {
+        self.code_repository_ids = Some(Some(value));
+        self
+    }
+
     /// Sets `agent_instructions`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `agent_instructions = Some(None)` on the built value.
     pub fn with_agent_instructions(mut self, value: impl Into<String>) -> Self {
+        self.agent_instructions = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `agent_instructions` in place; the `&mut self` form of `with_agent_instructions`.
+    ///
+    /// To send an explicit `null` instead, assign `agent_instructions = Some(None)` on the built value.
+    pub fn set_agent_instructions(&mut self, value: impl Into<String>) -> &mut Self {
         self.agent_instructions = Some(Some(value.into()));
         self
     }
@@ -2020,8 +2142,20 @@ impl ProjectsCreateBody {
         self
     }
 
+    /// Sets `color` in place; the `&mut self` form of `with_color`.
+    pub fn set_color(&mut self, value: ProjectsCreateBodyColor) -> &mut Self {
+        self.color = Some(value);
+        self
+    }
+
     /// Sets `icon`, which `new` leaves unset.
     pub fn with_icon(mut self, value: ProjectsCreateBodyIcon) -> Self {
+        self.icon = Some(value);
+        self
+    }
+
+    /// Sets `icon` in place; the `&mut self` form of `with_icon`.
+    pub fn set_icon(&mut self, value: ProjectsCreateBodyIcon) -> &mut Self {
         self.icon = Some(value);
         self
     }
@@ -2032,8 +2166,20 @@ impl ProjectsCreateBody {
         self
     }
 
+    /// Sets `include_deps` in place; the `&mut self` form of `with_include_deps`.
+    pub fn set_include_deps(&mut self, value: bool) -> &mut Self {
+        self.include_deps = Some(value);
+        self
+    }
+
     /// Sets `include_skills`, which `new` leaves unset.
     pub fn with_include_skills(mut self, value: bool) -> Self {
+        self.include_skills = Some(value);
+        self
+    }
+
+    /// Sets `include_skills` in place; the `&mut self` form of `with_include_skills`.
+    pub fn set_include_skills(&mut self, value: bool) -> &mut Self {
         self.include_skills = Some(value);
         self
     }
@@ -2044,8 +2190,20 @@ impl ProjectsCreateBody {
         self
     }
 
+    /// Sets `onboarding_default` in place; the `&mut self` form of `with_onboarding_default`.
+    pub fn set_onboarding_default(&mut self, value: bool) -> &mut Self {
+        self.onboarding_default = Some(value);
+        self
+    }
+
     /// Sets `run_now`, which `new` leaves unset.
     pub fn with_run_now(mut self, value: bool) -> Self {
+        self.run_now = Some(value);
+        self
+    }
+
+    /// Sets `run_now` in place; the `&mut self` form of `with_run_now`.
+    pub fn set_run_now(&mut self, value: bool) -> &mut Self {
         self.run_now = Some(value);
         self
     }
@@ -2056,14 +2214,32 @@ impl ProjectsCreateBody {
         self
     }
 
+    /// Sets `schedule` in place; the `&mut self` form of `with_schedule`.
+    pub fn set_schedule(&mut self, value: ProjectsCreateBodySchedule) -> &mut Self {
+        self.schedule = Some(value);
+        self
+    }
+
     /// Sets `sizes`, which `new` leaves unset.
     pub fn with_sizes(mut self, value: Vec<ProjectsCreateBodySiz>) -> Self {
         self.sizes = Some(value);
         self
     }
 
+    /// Sets `sizes` in place; the `&mut self` form of `with_sizes`.
+    pub fn set_sizes(&mut self, value: Vec<ProjectsCreateBodySiz>) -> &mut Self {
+        self.sizes = Some(value);
+        self
+    }
+
     /// Sets `resource_settings`, which `new` leaves unset.
     pub fn with_resource_settings(mut self, value: ProjectsCreateBodyResourceSettings) -> Self {
+        self.resource_settings = Some(value);
+        self
+    }
+
+    /// Sets `resource_settings` in place; the `&mut self` form of `with_resource_settings`.
+    pub fn set_resource_settings(&mut self, value: ProjectsCreateBodyResourceSettings) -> &mut Self {
         self.resource_settings = Some(value);
         self
     }
@@ -2305,6 +2481,12 @@ impl ProjectsCreateBodySchedule {
         self.timezone = Some(value.into());
         self
     }
+
+    /// Sets `timezone` in place; the `&mut self` form of `with_timezone`.
+    pub fn set_timezone(&mut self, value: impl Into<String>) -> &mut Self {
+        self.timezone = Some(value.into());
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -2415,6 +2597,12 @@ impl ProjectsCreateBodyResourceSettingsVariant1 {
         self.allocation = Some(value);
         self
     }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(&mut self, value: ProjectsCreateBodyResourceSettingsVariant1Allocation) -> &mut Self {
+        self.allocation = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -2460,8 +2648,20 @@ impl ProjectsCreateBodyResourceSettingsVariant1Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -2494,6 +2694,12 @@ impl ProjectsCreateBodyResourceSettingsVariant2 {
 
     /// Sets `allocation`, which `new` leaves unset.
     pub fn with_allocation(mut self, value: ProjectsCreateBodyResourceSettingsVariant2Allocation) -> Self {
+        self.allocation = Some(value);
+        self
+    }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(&mut self, value: ProjectsCreateBodyResourceSettingsVariant2Allocation) -> &mut Self {
         self.allocation = Some(value);
         self
     }
@@ -2542,8 +2748,20 @@ impl ProjectsCreateBodyResourceSettingsVariant2Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -2782,6 +3000,12 @@ impl ProjectsRetrieveResponseResourceSettingsVariant1 {
         self.allocation = Some(value);
         self
     }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(&mut self, value: ProjectsRetrieveResponseResourceSettingsVariant1Allocation) -> &mut Self {
+        self.allocation = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -2827,8 +3051,20 @@ impl ProjectsRetrieveResponseResourceSettingsVariant1Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -2861,6 +3097,12 @@ impl ProjectsRetrieveResponseResourceSettingsVariant2 {
 
     /// Sets `allocation`, which `new` leaves unset.
     pub fn with_allocation(mut self, value: ProjectsRetrieveResponseResourceSettingsVariant2Allocation) -> Self {
+        self.allocation = Some(value);
+        self
+    }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(&mut self, value: ProjectsRetrieveResponseResourceSettingsVariant2Allocation) -> &mut Self {
         self.allocation = Some(value);
         self
     }
@@ -2909,8 +3151,20 @@ impl ProjectsRetrieveResponseResourceSettingsVariant2Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -3518,6 +3772,12 @@ impl ProjectsUpdateResponseResourceSettingsVariant1 {
         self.allocation = Some(value);
         self
     }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(&mut self, value: ProjectsUpdateResponseResourceSettingsVariant1Allocation) -> &mut Self {
+        self.allocation = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -3563,8 +3823,20 @@ impl ProjectsUpdateResponseResourceSettingsVariant1Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -3597,6 +3869,12 @@ impl ProjectsUpdateResponseResourceSettingsVariant2 {
 
     /// Sets `allocation`, which `new` leaves unset.
     pub fn with_allocation(mut self, value: ProjectsUpdateResponseResourceSettingsVariant2Allocation) -> Self {
+        self.allocation = Some(value);
+        self
+    }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(&mut self, value: ProjectsUpdateResponseResourceSettingsVariant2Allocation) -> &mut Self {
         self.allocation = Some(value);
         self
     }
@@ -3645,8 +3923,20 @@ impl ProjectsUpdateResponseResourceSettingsVariant2Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -4138,8 +4428,22 @@ impl ProjectsUpdateBody {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    ///
+    /// To send an explicit `null` instead, assign `description = Some(None)` on the built value.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `name`, which `new` leaves unset.
     pub fn with_name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
+        self
+    }
+
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
         self.name = Some(value.into());
         self
     }
@@ -4152,10 +4456,26 @@ impl ProjectsUpdateBody {
         self
     }
 
+    /// Sets `setup_script` in place; the `&mut self` form of `with_setup_script`.
+    ///
+    /// To send an explicit `null` instead, assign `setup_script = Some(None)` on the built value.
+    pub fn set_setup_script(&mut self, value: impl Into<String>) -> &mut Self {
+        self.setup_script = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `code_repository_ids`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `code_repository_ids = Some(None)` on the built value.
     pub fn with_code_repository_ids(mut self, value: Vec<String>) -> Self {
+        self.code_repository_ids = Some(Some(value));
+        self
+    }
+
+    /// Sets `code_repository_ids` in place; the `&mut self` form of `with_code_repository_ids`.
+    ///
+    /// To send an explicit `null` instead, assign `code_repository_ids = Some(None)` on the built value.
+    pub fn set_code_repository_ids(&mut self, value: Vec<String>) -> &mut Self {
         self.code_repository_ids = Some(Some(value));
         self
     }
@@ -4168,8 +4488,22 @@ impl ProjectsUpdateBody {
         self
     }
 
+    /// Sets `agent_instructions` in place; the `&mut self` form of `with_agent_instructions`.
+    ///
+    /// To send an explicit `null` instead, assign `agent_instructions = Some(None)` on the built value.
+    pub fn set_agent_instructions(&mut self, value: impl Into<String>) -> &mut Self {
+        self.agent_instructions = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `color`, which `new` leaves unset.
     pub fn with_color(mut self, value: ProjectsUpdateBodyColor) -> Self {
+        self.color = Some(value);
+        self
+    }
+
+    /// Sets `color` in place; the `&mut self` form of `with_color`.
+    pub fn set_color(&mut self, value: ProjectsUpdateBodyColor) -> &mut Self {
         self.color = Some(value);
         self
     }
@@ -4180,8 +4514,20 @@ impl ProjectsUpdateBody {
         self
     }
 
+    /// Sets `icon` in place; the `&mut self` form of `with_icon`.
+    pub fn set_icon(&mut self, value: ProjectsUpdateBodyIcon) -> &mut Self {
+        self.icon = Some(value);
+        self
+    }
+
     /// Sets `include_deps`, which `new` leaves unset.
     pub fn with_include_deps(mut self, value: bool) -> Self {
+        self.include_deps = Some(value);
+        self
+    }
+
+    /// Sets `include_deps` in place; the `&mut self` form of `with_include_deps`.
+    pub fn set_include_deps(&mut self, value: bool) -> &mut Self {
         self.include_deps = Some(value);
         self
     }
@@ -4192,8 +4538,20 @@ impl ProjectsUpdateBody {
         self
     }
 
+    /// Sets `include_skills` in place; the `&mut self` form of `with_include_skills`.
+    pub fn set_include_skills(&mut self, value: bool) -> &mut Self {
+        self.include_skills = Some(value);
+        self
+    }
+
     /// Sets `resource_settings`, which `new` leaves unset.
     pub fn with_resource_settings(mut self, value: ProjectsUpdateBodyResourceSettings) -> Self {
+        self.resource_settings = Some(value);
+        self
+    }
+
+    /// Sets `resource_settings` in place; the `&mut self` form of `with_resource_settings`.
+    pub fn set_resource_settings(&mut self, value: ProjectsUpdateBodyResourceSettings) -> &mut Self {
         self.resource_settings = Some(value);
         self
     }
@@ -4204,8 +4562,20 @@ impl ProjectsUpdateBody {
         self
     }
 
+    /// Sets `default_for_sizes` in place; the `&mut self` form of `with_default_for_sizes`.
+    pub fn set_default_for_sizes(&mut self, value: Vec<ProjectsUpdateBodyDefaultForSiz>) -> &mut Self {
+        self.default_for_sizes = Some(value);
+        self
+    }
+
     /// Sets `environment_variables`, which `new` leaves unset.
     pub fn with_environment_variables(mut self, value: std::collections::BTreeMap<String, String>) -> Self {
+        self.environment_variables = Some(value);
+        self
+    }
+
+    /// Sets `environment_variables` in place; the `&mut self` form of `with_environment_variables`.
+    pub fn set_environment_variables(&mut self, value: std::collections::BTreeMap<String, String>) -> &mut Self {
         self.environment_variables = Some(value);
         self
     }
@@ -4216,8 +4586,20 @@ impl ProjectsUpdateBody {
         self
     }
 
+    /// Sets `schedule` in place; the `&mut self` form of `with_schedule`.
+    pub fn set_schedule(&mut self, value: ProjectsUpdateBodySchedule) -> &mut Self {
+        self.schedule = Some(value);
+        self
+    }
+
     /// Sets `sizes`, which `new` leaves unset.
     pub fn with_sizes(mut self, value: Vec<ProjectsUpdateBodySiz>) -> Self {
+        self.sizes = Some(value);
+        self
+    }
+
+    /// Sets `sizes` in place; the `&mut self` form of `with_sizes`.
+    pub fn set_sizes(&mut self, value: Vec<ProjectsUpdateBodySiz>) -> &mut Self {
         self.sizes = Some(value);
         self
     }
@@ -4230,8 +4612,22 @@ impl ProjectsUpdateBody {
         self
     }
 
+    /// Sets `warm_pool_schedule` in place; the `&mut self` form of `with_warm_pool_schedule`.
+    ///
+    /// To send an explicit `null` instead, assign `warm_pool_schedule = Some(None)` on the built value.
+    pub fn set_warm_pool_schedule(&mut self, value: ProjectsUpdateBodyWarmPoolSchedule) -> &mut Self {
+        self.warm_pool_schedule = Some(Some(value));
+        self
+    }
+
     /// Sets `warm_pool_enabled`, which `new` leaves unset.
     pub fn with_warm_pool_enabled(mut self, value: bool) -> Self {
+        self.warm_pool_enabled = Some(value);
+        self
+    }
+
+    /// Sets `warm_pool_enabled` in place; the `&mut self` form of `with_warm_pool_enabled`.
+    pub fn set_warm_pool_enabled(&mut self, value: bool) -> &mut Self {
         self.warm_pool_enabled = Some(value);
         self
     }
@@ -4488,6 +4884,12 @@ impl ProjectsUpdateBodyResourceSettingsVariant1 {
         self.allocation = Some(value);
         self
     }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(&mut self, value: ProjectsUpdateBodyResourceSettingsVariant1Allocation) -> &mut Self {
+        self.allocation = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -4533,8 +4935,20 @@ impl ProjectsUpdateBodyResourceSettingsVariant1Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -4567,6 +4981,12 @@ impl ProjectsUpdateBodyResourceSettingsVariant2 {
 
     /// Sets `allocation`, which `new` leaves unset.
     pub fn with_allocation(mut self, value: ProjectsUpdateBodyResourceSettingsVariant2Allocation) -> Self {
+        self.allocation = Some(value);
+        self
+    }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(&mut self, value: ProjectsUpdateBodyResourceSettingsVariant2Allocation) -> &mut Self {
         self.allocation = Some(value);
         self
     }
@@ -4615,8 +5035,20 @@ impl ProjectsUpdateBodyResourceSettingsVariant2Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -4728,8 +5160,20 @@ impl ProjectsUpdateBodySchedule {
         self
     }
 
+    /// Sets `cron` in place; the `&mut self` form of `with_cron`.
+    pub fn set_cron(&mut self, value: impl Into<String>) -> &mut Self {
+        self.cron = Some(value.into());
+        self
+    }
+
     /// Sets `enabled`, which `new` leaves unset.
     pub fn with_enabled(mut self, value: bool) -> Self {
+        self.enabled = Some(value);
+        self
+    }
+
+    /// Sets `enabled` in place; the `&mut self` form of `with_enabled`.
+    pub fn set_enabled(&mut self, value: bool) -> &mut Self {
         self.enabled = Some(value);
         self
     }
@@ -4738,6 +5182,14 @@ impl ProjectsUpdateBodySchedule {
     ///
     /// To send an explicit `null` instead, assign `timezone = Some(None)` on the built value.
     pub fn with_timezone(mut self, value: impl Into<String>) -> Self {
+        self.timezone = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `timezone` in place; the `&mut self` form of `with_timezone`.
+    ///
+    /// To send an explicit `null` instead, assign `timezone = Some(None)` on the built value.
+    pub fn set_timezone(&mut self, value: impl Into<String>) -> &mut Self {
         self.timezone = Some(Some(value.into()));
         self
     }
@@ -5116,6 +5568,15 @@ impl ProjectsDuplicateResponseProjectResourceSettingsVariant1 {
         self.allocation = Some(value);
         self
     }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(
+        &mut self,
+        value: ProjectsDuplicateResponseProjectResourceSettingsVariant1Allocation,
+    ) -> &mut Self {
+        self.allocation = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -5161,8 +5622,20 @@ impl ProjectsDuplicateResponseProjectResourceSettingsVariant1Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }
@@ -5198,6 +5671,15 @@ impl ProjectsDuplicateResponseProjectResourceSettingsVariant2 {
         mut self,
         value: ProjectsDuplicateResponseProjectResourceSettingsVariant2Allocation,
     ) -> Self {
+        self.allocation = Some(value);
+        self
+    }
+
+    /// Sets `allocation` in place; the `&mut self` form of `with_allocation`.
+    pub fn set_allocation(
+        &mut self,
+        value: ProjectsDuplicateResponseProjectResourceSettingsVariant2Allocation,
+    ) -> &mut Self {
         self.allocation = Some(value);
         self
     }
@@ -5246,8 +5728,20 @@ impl ProjectsDuplicateResponseProjectResourceSettingsVariant2Allocation {
         self
     }
 
+    /// Sets `cpu_min` in place; the `&mut self` form of `with_cpu_min`.
+    pub fn set_cpu_min(&mut self, value: i64) -> &mut Self {
+        self.cpu_min = Some(value);
+        self
+    }
+
     /// Sets `cpu_max`, which `new` leaves unset.
     pub fn with_cpu_max(mut self, value: i64) -> Self {
+        self.cpu_max = Some(value);
+        self
+    }
+
+    /// Sets `cpu_max` in place; the `&mut self` form of `with_cpu_max`.
+    pub fn set_cpu_max(&mut self, value: i64) -> &mut Self {
         self.cpu_max = Some(value);
         self
     }

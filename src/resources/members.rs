@@ -50,6 +50,7 @@ pub struct ListRequestBuilder {
     limit: Option<i64>,
     search: Option<String>,
     status: Option<String>,
+    user_ids: Option<Vec<String>>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
     extra_header: Vec<(String, String)>,
@@ -66,6 +67,7 @@ impl ListRequestBuilder {
             limit: None,
             search: None,
             status: None,
+            user_ids: None,
             timeout: None,
             max_retries: None,
             extra_header: Vec::new(),
@@ -95,6 +97,12 @@ impl ListRequestBuilder {
     /// List active members or pending invitations.
     pub fn status(mut self, value: impl Into<String>) -> Self {
         self.status = Some(value.into());
+        self
+    }
+
+    /// Only the active members with these user IDs, supplied as a comma-separated list of up to 100.
+    pub fn user_ids(mut self, value: Vec<String>) -> Self {
+        self.user_ids = Some(value);
         self
     }
 
@@ -158,7 +166,7 @@ impl ListRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::MembersListResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -178,6 +186,15 @@ impl ListRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::MembersListResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::MembersListResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/members",
             crate::http::path_param(&self.organization_id)?
@@ -195,6 +212,11 @@ impl ListRequestBuilder {
         if let Some(value) = &self.status {
             query.push(("status".to_string(), crate::http::scalar_value(value)));
         }
+        if let Some(values) = &self.user_ids {
+            for item in values {
+                query.push(("userIds".to_string(), crate::http::scalar_value(item)));
+            }
+        }
         let headers: Vec<(String, String)> = Vec::new();
         let body: Option<&serde_json::Value> = None;
         let overrides = crate::client::RequestOverrides {
@@ -205,7 +227,7 @@ impl ListRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::MembersListResponse, _>(
+            .send::<Box<crate::models::MembersListResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -222,7 +244,7 @@ impl ListRequestBuilder {
 pub struct CreateRequestBuilder {
     client: crate::client::Tembo,
     organization_id: String,
-    body: crate::models::MembersCreateBody,
+    body: Box<crate::models::MembersCreateBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -236,7 +258,7 @@ impl CreateRequestBuilder {
         Self {
             client,
             organization_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -312,7 +334,7 @@ impl CreateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::MembersCreateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -332,6 +354,15 @@ impl CreateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::MembersCreateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::MembersCreateResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/members",
             crate::http::path_param(&self.organization_id)?
@@ -350,7 +381,7 @@ impl CreateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::MembersCreateResponse, _>(
+            .send::<Box<crate::models::MembersCreateResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -449,7 +480,7 @@ impl RetrieveRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::MembersRetrieveResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -469,6 +500,15 @@ impl RetrieveRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::MembersRetrieveResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::MembersRetrieveResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/members/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -485,7 +525,7 @@ impl RetrieveRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::MembersRetrieveResponse, _>(
+            .send::<Box<crate::models::MembersRetrieveResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -503,7 +543,7 @@ pub struct UpdateRequestBuilder {
     client: crate::client::Tembo,
     organization_id: String,
     member_id: String,
-    body: Option<crate::models::MembersUpdateBody>,
+    body: Option<Box<crate::models::MembersUpdateBody>>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -529,7 +569,7 @@ impl UpdateRequestBuilder {
     }
 
     pub fn body(mut self, value: crate::models::MembersUpdateBody) -> Self {
-        self.body = Some(value);
+        self.body = Some(Box::new(value));
         self
     }
 
@@ -599,7 +639,7 @@ impl UpdateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::MembersUpdateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -619,6 +659,15 @@ impl UpdateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::MembersUpdateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::MembersUpdateResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/members/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -638,7 +687,7 @@ impl UpdateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::MembersUpdateResponse, _>(
+            .send::<Box<crate::models::MembersUpdateResponse>, _>(
                 http::Method::PATCH,
                 &path,
                 &query,
@@ -745,7 +794,7 @@ impl DeleteRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::MembersDeleteResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -765,6 +814,15 @@ impl DeleteRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::MembersDeleteResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::MembersDeleteResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/members/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -784,7 +842,7 @@ impl DeleteRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::MembersDeleteResponse, _>(
+            .send::<Box<crate::models::MembersDeleteResponse>, _>(
                 http::Method::DELETE,
                 &path,
                 &query,

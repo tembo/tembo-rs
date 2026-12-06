@@ -264,7 +264,7 @@ impl ListRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsListResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -284,6 +284,15 @@ impl ListRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsListResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsListResponse>>, crate::error::Error> {
         let path = "/v1/integrations".to_string();
         let mut query: Vec<(String, String)> = Vec::new();
         if let Some(value) = &self.cursor {
@@ -333,7 +342,7 @@ impl ListRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsListResponse, _>(
+            .send::<Box<crate::models::IntegrationsListResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -349,7 +358,7 @@ impl ListRequestBuilder {
 #[must_use = "a request builder does nothing until `.send().await` is called"]
 pub struct CreateRequestBuilder {
     client: crate::client::Tembo,
-    body: crate::models::IntegrationsCreateBody,
+    body: Box<crate::models::IntegrationsCreateBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -362,7 +371,7 @@ impl CreateRequestBuilder {
     fn new(client: crate::client::Tembo, body: crate::models::IntegrationsCreateBody) -> Self {
         Self {
             client,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -438,7 +447,7 @@ impl CreateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsCreateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -458,6 +467,15 @@ impl CreateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsCreateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsCreateResponse>>, crate::error::Error> {
         let path = "/v1/integrations".to_string();
         let query: Vec<(String, String)> = Vec::new();
         let mut headers: Vec<(String, String)> = Vec::new();
@@ -473,7 +491,7 @@ impl CreateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsCreateResponse, _>(
+            .send::<Box<crate::models::IntegrationsCreateResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -570,7 +588,7 @@ impl RetrieveRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsRetrieveResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -590,6 +608,15 @@ impl RetrieveRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsRetrieveResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsRetrieveResponse>>, crate::error::Error> {
         let path = format!("/v1/integrations/{}", crate::http::path_param(&self.integration_id)?);
         let query: Vec<(String, String)> = Vec::new();
         let headers: Vec<(String, String)> = Vec::new();
@@ -602,7 +629,7 @@ impl RetrieveRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsRetrieveResponse, _>(
+            .send::<Box<crate::models::IntegrationsRetrieveResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -619,7 +646,7 @@ impl RetrieveRequestBuilder {
 pub struct UpdateRequestBuilder {
     client: crate::client::Tembo,
     integration_id: String,
-    body: crate::models::IntegrationsUpdateBody,
+    body: Box<crate::models::IntegrationsUpdateBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -633,7 +660,7 @@ impl UpdateRequestBuilder {
         Self {
             client,
             integration_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -709,7 +736,7 @@ impl UpdateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsUpdateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -729,6 +756,15 @@ impl UpdateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsUpdateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsUpdateResponse>>, crate::error::Error> {
         let path = format!("/v1/integrations/{}", crate::http::path_param(&self.integration_id)?);
         let query: Vec<(String, String)> = Vec::new();
         let mut headers: Vec<(String, String)> = Vec::new();
@@ -744,7 +780,7 @@ impl UpdateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsUpdateResponse, _>(
+            .send::<Box<crate::models::IntegrationsUpdateResponse>, _>(
                 http::Method::PATCH,
                 &path,
                 &query,
@@ -849,7 +885,7 @@ impl DeleteRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsDeleteResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -869,6 +905,15 @@ impl DeleteRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsDeleteResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsDeleteResponse>>, crate::error::Error> {
         let path = format!("/v1/integrations/{}", crate::http::path_param(&self.integration_id)?);
         let query: Vec<(String, String)> = Vec::new();
         let mut headers: Vec<(String, String)> = Vec::new();
@@ -884,7 +929,7 @@ impl DeleteRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsDeleteResponse, _>(
+            .send::<Box<crate::models::IntegrationsDeleteResponse>, _>(
                 http::Method::DELETE,
                 &path,
                 &query,
@@ -1005,7 +1050,7 @@ impl AuthorizeRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsAuthorizeResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -1025,6 +1070,15 @@ impl AuthorizeRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsAuthorizeResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsAuthorizeResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/integrations/{}/authorize",
             crate::http::path_param(&self.integration_id)?
@@ -1049,7 +1103,7 @@ impl AuthorizeRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsAuthorizeResponse, _>(
+            .send::<Box<crate::models::IntegrationsAuthorizeResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -1154,7 +1208,7 @@ impl TestRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsTestResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -1174,6 +1228,15 @@ impl TestRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsTestResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsTestResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/integrations/{}/test",
             crate::http::path_param(&self.integration_id)?
@@ -1192,7 +1255,7 @@ impl TestRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsTestResponse, _>(
+            .send::<Box<crate::models::IntegrationsTestResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -1209,7 +1272,7 @@ impl TestRequestBuilder {
 pub struct SyncRequestBuilder {
     client: crate::client::Tembo,
     integration_id: String,
-    body: Option<crate::models::IntegrationsSyncBody>,
+    body: Option<Box<crate::models::IntegrationsSyncBody>>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -1234,7 +1297,7 @@ impl SyncRequestBuilder {
     }
 
     pub fn body(mut self, value: crate::models::IntegrationsSyncBody) -> Self {
-        self.body = Some(value);
+        self.body = Some(Box::new(value));
         self
     }
 
@@ -1304,7 +1367,7 @@ impl SyncRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsSyncResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -1324,6 +1387,15 @@ impl SyncRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsSyncResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsSyncResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/integrations/{}/sync",
             crate::http::path_param(&self.integration_id)?
@@ -1342,7 +1414,7 @@ impl SyncRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsSyncResponse, _>(
+            .send::<Box<crate::models::IntegrationsSyncResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -1358,7 +1430,7 @@ impl SyncRequestBuilder {
 #[must_use = "a request builder does nothing until `.send().await` is called"]
 pub struct SyncAllRequestBuilder {
     client: crate::client::Tembo,
-    body: Option<crate::models::IntegrationsSyncAllBody>,
+    body: Option<Box<crate::models::IntegrationsSyncAllBody>>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -1382,7 +1454,7 @@ impl SyncAllRequestBuilder {
     }
 
     pub fn body(mut self, value: crate::models::IntegrationsSyncAllBody) -> Self {
-        self.body = Some(value);
+        self.body = Some(Box::new(value));
         self
     }
 
@@ -1452,7 +1524,7 @@ impl SyncAllRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsSyncAllResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -1472,6 +1544,15 @@ impl SyncAllRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsSyncAllResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsSyncAllResponse>>, crate::error::Error> {
         let path = "/v1/integrations/sync".to_string();
         let query: Vec<(String, String)> = Vec::new();
         let mut headers: Vec<(String, String)> = Vec::new();
@@ -1487,7 +1568,7 @@ impl SyncAllRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsSyncAllResponse, _>(
+            .send::<Box<crate::models::IntegrationsSyncAllResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -1589,7 +1670,7 @@ impl RetrieveSyncStatusRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsRetrieveSyncStatusResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -1610,6 +1691,16 @@ impl RetrieveSyncStatusRequestBuilder {
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsRetrieveSyncStatusResponse>, crate::error::Error>
     {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsRetrieveSyncStatusResponse>>, crate::error::Error>
+    {
         let path = "/v1/integrations/sync/status".to_string();
         let mut query: Vec<(String, String)> = Vec::new();
         if let Some(value) = &self.integration_id {
@@ -1625,7 +1716,7 @@ impl RetrieveSyncStatusRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsRetrieveSyncStatusResponse, _>(
+            .send::<Box<crate::models::IntegrationsRetrieveSyncStatusResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -1722,7 +1813,7 @@ impl RetrieveRateLimitRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsRetrieveRateLimitResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -1743,6 +1834,16 @@ impl RetrieveRateLimitRequestBuilder {
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsRetrieveRateLimitResponse>, crate::error::Error>
     {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsRetrieveRateLimitResponse>>, crate::error::Error>
+    {
         let path = format!(
             "/v1/integrations/{}/rate-limit",
             crate::http::path_param(&self.integration_id)?
@@ -1758,7 +1859,7 @@ impl RetrieveRateLimitRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsRetrieveRateLimitResponse, _>(
+            .send::<Box<crate::models::IntegrationsRetrieveRateLimitResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -1871,7 +1972,7 @@ impl ListSentryEnvironmentsRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsListSentryEnvironmentsResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -1892,6 +1993,18 @@ impl ListSentryEnvironmentsRequestBuilder {
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsListSentryEnvironmentsResponse>, crate::error::Error>
     {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<
+        crate::client::Response<Box<crate::models::IntegrationsListSentryEnvironmentsResponse>>,
+        crate::error::Error,
+    > {
         let path = format!(
             "/v1/integrations/{}/sentry-environments",
             crate::http::path_param(&self.integration_id)?
@@ -1913,7 +2026,7 @@ impl ListSentryEnvironmentsRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsListSentryEnvironmentsResponse, _>(
+            .send::<Box<crate::models::IntegrationsListSentryEnvironmentsResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -2034,7 +2147,7 @@ impl ListSlackChannelsRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::IntegrationsListSlackChannelsResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -2054,6 +2167,16 @@ impl ListSlackChannelsRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::IntegrationsListSlackChannelsResponse>, crate::error::Error>
+    {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::IntegrationsListSlackChannelsResponse>>, crate::error::Error>
     {
         let path = format!(
             "/v1/integrations/{}/slack-channels",
@@ -2079,7 +2202,7 @@ impl ListSlackChannelsRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::IntegrationsListSlackChannelsResponse, _>(
+            .send::<Box<crate::models::IntegrationsListSlackChannelsResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,

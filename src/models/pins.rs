@@ -173,6 +173,12 @@ impl PinsListResponseResourceVariant1Resource {
         self.is_unread = Some(value);
         self
     }
+
+    /// Sets `is_unread` in place; the `&mut self` form of `with_is_unread`.
+    pub fn set_is_unread(&mut self, value: bool) -> &mut Self {
+        self.is_unread = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -616,6 +622,12 @@ impl PinsListResponseResourceVariant1ResourceState {
 
     /// Sets `current`, which `new` leaves unset.
     pub fn with_current(mut self, value: PinsListResponseResourceVariant1ResourceStateCurrent) -> Self {
+        self.current = Some(value);
+        self
+    }
+
+    /// Sets `current` in place; the `&mut self` form of `with_current`.
+    pub fn set_current(&mut self, value: PinsListResponseResourceVariant1ResourceStateCurrent) -> &mut Self {
         self.current = Some(value);
         self
     }
@@ -1441,6 +1453,12 @@ impl PinsCreateResponseVariant1Resource {
         self.is_unread = Some(value);
         self
     }
+
+    /// Sets `is_unread` in place; the `&mut self` form of `with_is_unread`.
+    pub fn set_is_unread(&mut self, value: bool) -> &mut Self {
+        self.is_unread = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -1882,6 +1900,12 @@ impl PinsCreateResponseVariant1ResourceState {
 
     /// Sets `current`, which `new` leaves unset.
     pub fn with_current(mut self, value: PinsCreateResponseVariant1ResourceStateCurrent) -> Self {
+        self.current = Some(value);
+        self
+    }
+
+    /// Sets `current` in place; the `&mut self` form of `with_current`.
+    pub fn set_current(&mut self, value: PinsCreateResponseVariant1ResourceStateCurrent) -> &mut Self {
         self.current = Some(value);
         self
     }
@@ -2587,6 +2611,12 @@ impl PinsCreateBody {
 
     /// Sets `placement`, which `new` leaves unset.
     pub fn with_placement(mut self, value: PinsCreateBodyPlacement) -> Self {
+        self.placement = Some(value);
+        self
+    }
+
+    /// Sets `placement` in place; the `&mut self` form of `with_placement`.
+    pub fn set_placement(&mut self, value: PinsCreateBodyPlacement) -> &mut Self {
         self.placement = Some(value);
         self
     }

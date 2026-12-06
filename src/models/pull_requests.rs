@@ -39,6 +39,12 @@ impl PullRequestsListResponse {
         self.total_count = Some(value);
         self
     }
+
+    /// Sets `total_count` in place; the `&mut self` form of `with_total_count`.
+    pub fn set_total_count(&mut self, value: i64) -> &mut Self {
+        self.total_count = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -402,8 +408,20 @@ impl PullRequestsListResponseItemReviewer {
         self
     }
 
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    pub fn set_type(&mut self, value: PullRequestsListResponseItemReviewerType) -> &mut Self {
+        self.r#type = Some(value);
+        self
+    }
+
     /// Sets `state`, which `new` leaves unset.
     pub fn with_state(mut self, value: PullRequestsListResponseItemReviewerState) -> Self {
+        self.state = Some(value);
+        self
+    }
+
+    /// Sets `state` in place; the `&mut self` form of `with_state`.
+    pub fn set_state(&mut self, value: PullRequestsListResponseItemReviewerState) -> &mut Self {
         self.state = Some(value);
         self
     }
@@ -414,8 +432,20 @@ impl PullRequestsListResponseItemReviewer {
         self
     }
 
+    /// Sets `changes_requested` in place; the `&mut self` form of `with_changes_requested`.
+    pub fn set_changes_requested(&mut self, value: bool) -> &mut Self {
+        self.changes_requested = Some(value);
+        self
+    }
+
     /// Sets `awaiting_review`, which `new` leaves unset.
     pub fn with_awaiting_review(mut self, value: bool) -> Self {
+        self.awaiting_review = Some(value);
+        self
+    }
+
+    /// Sets `awaiting_review` in place; the `&mut self` form of `with_awaiting_review`.
+    pub fn set_awaiting_review(&mut self, value: bool) -> &mut Self {
         self.awaiting_review = Some(value);
         self
     }
@@ -1030,8 +1060,20 @@ impl PullRequestsRetrieveResponseReviewer {
         self
     }
 
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    pub fn set_type(&mut self, value: PullRequestsRetrieveResponseReviewerType) -> &mut Self {
+        self.r#type = Some(value);
+        self
+    }
+
     /// Sets `state`, which `new` leaves unset.
     pub fn with_state(mut self, value: PullRequestsRetrieveResponseReviewerState) -> Self {
+        self.state = Some(value);
+        self
+    }
+
+    /// Sets `state` in place; the `&mut self` form of `with_state`.
+    pub fn set_state(&mut self, value: PullRequestsRetrieveResponseReviewerState) -> &mut Self {
         self.state = Some(value);
         self
     }
@@ -1042,8 +1084,20 @@ impl PullRequestsRetrieveResponseReviewer {
         self
     }
 
+    /// Sets `changes_requested` in place; the `&mut self` form of `with_changes_requested`.
+    pub fn set_changes_requested(&mut self, value: bool) -> &mut Self {
+        self.changes_requested = Some(value);
+        self
+    }
+
     /// Sets `awaiting_review`, which `new` leaves unset.
     pub fn with_awaiting_review(mut self, value: bool) -> Self {
+        self.awaiting_review = Some(value);
+        self
+    }
+
+    /// Sets `awaiting_review` in place; the `&mut self` form of `with_awaiting_review`.
+    pub fn set_awaiting_review(&mut self, value: bool) -> &mut Self {
         self.awaiting_review = Some(value);
         self
     }

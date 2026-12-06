@@ -60,8 +60,20 @@ impl AtlassianIssueAddedToBoardFilters {
         self
     }
 
+    /// Sets `projects` in place; the `&mut self` form of `with_projects`.
+    pub fn set_projects(&mut self, value: Vec<String>) -> &mut Self {
+        self.projects = Some(value);
+        self
+    }
+
     /// Sets `boards`, which `new` leaves unset.
     pub fn with_boards(mut self, value: Vec<String>) -> Self {
+        self.boards = Some(value);
+        self
+    }
+
+    /// Sets `boards` in place; the `&mut self` form of `with_boards`.
+    pub fn set_boards(&mut self, value: Vec<String>) -> &mut Self {
         self.boards = Some(value);
         self
     }
@@ -72,8 +84,20 @@ impl AtlassianIssueAddedToBoardFilters {
         self
     }
 
+    /// Sets `statuses` in place; the `&mut self` form of `with_statuses`.
+    pub fn set_statuses(&mut self, value: Vec<String>) -> &mut Self {
+        self.statuses = Some(value);
+        self
+    }
+
     /// Sets `assigned_to`, which `new` leaves unset.
     pub fn with_assigned_to(mut self, value: Vec<String>) -> Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
         self.assigned_to = Some(value);
         self
     }
@@ -84,14 +108,32 @@ impl AtlassianIssueAddedToBoardFilters {
         self
     }
 
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
+        self.labels = Some(value);
+        self
+    }
+
     /// Sets `include_new_issues`, which `new` leaves unset.
     pub fn with_include_new_issues(mut self, value: bool) -> Self {
         self.include_new_issues = Some(value);
         self
     }
 
+    /// Sets `include_new_issues` in place; the `&mut self` form of `with_include_new_issues`.
+    pub fn set_include_new_issues(&mut self, value: bool) -> &mut Self {
+        self.include_new_issues = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -144,8 +186,20 @@ impl AtlassianIssueAssignedToUserFilters {
         self
     }
 
+    /// Sets `projects` in place; the `&mut self` form of `with_projects`.
+    pub fn set_projects(&mut self, value: Vec<String>) -> &mut Self {
+        self.projects = Some(value);
+        self
+    }
+
     /// Sets `assigned_to`, which `new` leaves unset.
     pub fn with_assigned_to(mut self, value: Vec<String>) -> Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
         self.assigned_to = Some(value);
         self
     }
@@ -156,14 +210,32 @@ impl AtlassianIssueAssignedToUserFilters {
         self
     }
 
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
+        self.labels = Some(value);
+        self
+    }
+
     /// Sets `include_new_issues`, which `new` leaves unset.
     pub fn with_include_new_issues(mut self, value: bool) -> Self {
         self.include_new_issues = Some(value);
         self
     }
 
+    /// Sets `include_new_issues` in place; the `&mut self` form of `with_include_new_issues`.
+    pub fn set_include_new_issues(&mut self, value: bool) -> &mut Self {
+        self.include_new_issues = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -216,8 +288,20 @@ impl AtlassianIssueCreatedFilters {
         self
     }
 
+    /// Sets `projects` in place; the `&mut self` form of `with_projects`.
+    pub fn set_projects(&mut self, value: Vec<String>) -> &mut Self {
+        self.projects = Some(value);
+        self
+    }
+
     /// Sets `assigned_to`, which `new` leaves unset.
     pub fn with_assigned_to(mut self, value: Vec<String>) -> Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
         self.assigned_to = Some(value);
         self
     }
@@ -228,14 +312,32 @@ impl AtlassianIssueCreatedFilters {
         self
     }
 
+    /// Sets `issue_types` in place; the `&mut self` form of `with_issue_types`.
+    pub fn set_issue_types(&mut self, value: Vec<String>) -> &mut Self {
+        self.issue_types = Some(value);
+        self
+    }
+
     /// Sets `labels`, which `new` leaves unset.
     pub fn with_labels(mut self, value: Vec<String>) -> Self {
         self.labels = Some(value);
         self
     }
 
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
+        self.labels = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -284,8 +386,20 @@ impl AtlassianIssueLabelAddedFilters {
         self
     }
 
+    /// Sets `projects` in place; the `&mut self` form of `with_projects`.
+    pub fn set_projects(&mut self, value: Vec<String>) -> &mut Self {
+        self.projects = Some(value);
+        self
+    }
+
     /// Sets `teams`, which `new` leaves unset.
     pub fn with_teams(mut self, value: Vec<String>) -> Self {
+        self.teams = Some(value);
+        self
+    }
+
+    /// Sets `teams` in place; the `&mut self` form of `with_teams`.
+    pub fn set_teams(&mut self, value: Vec<String>) -> &mut Self {
         self.teams = Some(value);
         self
     }
@@ -296,8 +410,20 @@ impl AtlassianIssueLabelAddedFilters {
         self
     }
 
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
+        self.labels = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -358,8 +484,20 @@ impl AtlassianIssueStatusChangedFilters {
         self
     }
 
+    /// Sets `projects` in place; the `&mut self` form of `with_projects`.
+    pub fn set_projects(&mut self, value: Vec<String>) -> &mut Self {
+        self.projects = Some(value);
+        self
+    }
+
     /// Sets `statuses`, which `new` leaves unset.
     pub fn with_statuses(mut self, value: Vec<String>) -> Self {
+        self.statuses = Some(value);
+        self
+    }
+
+    /// Sets `statuses` in place; the `&mut self` form of `with_statuses`.
+    pub fn set_statuses(&mut self, value: Vec<String>) -> &mut Self {
         self.statuses = Some(value);
         self
     }
@@ -370,8 +508,20 @@ impl AtlassianIssueStatusChangedFilters {
         self
     }
 
+    /// Sets `previous_statuses` in place; the `&mut self` form of `with_previous_statuses`.
+    pub fn set_previous_statuses(&mut self, value: Vec<String>) -> &mut Self {
+        self.previous_statuses = Some(value);
+        self
+    }
+
     /// Sets `issue_types`, which `new` leaves unset.
     pub fn with_issue_types(mut self, value: Vec<String>) -> Self {
+        self.issue_types = Some(value);
+        self
+    }
+
+    /// Sets `issue_types` in place; the `&mut self` form of `with_issue_types`.
+    pub fn set_issue_types(&mut self, value: Vec<String>) -> &mut Self {
         self.issue_types = Some(value);
         self
     }
@@ -382,14 +532,32 @@ impl AtlassianIssueStatusChangedFilters {
         self
     }
 
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
     /// Sets `labels`, which `new` leaves unset.
     pub fn with_labels(mut self, value: Vec<String>) -> Self {
         self.labels = Some(value);
         self
     }
 
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
+        self.labels = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -442,8 +610,20 @@ impl AtlassianIssueUpdatedFilters {
         self
     }
 
+    /// Sets `projects` in place; the `&mut self` form of `with_projects`.
+    pub fn set_projects(&mut self, value: Vec<String>) -> &mut Self {
+        self.projects = Some(value);
+        self
+    }
+
     /// Sets `issue_types`, which `new` leaves unset.
     pub fn with_issue_types(mut self, value: Vec<String>) -> Self {
+        self.issue_types = Some(value);
+        self
+    }
+
+    /// Sets `issue_types` in place; the `&mut self` form of `with_issue_types`.
+    pub fn set_issue_types(&mut self, value: Vec<String>) -> &mut Self {
         self.issue_types = Some(value);
         self
     }
@@ -454,14 +634,32 @@ impl AtlassianIssueUpdatedFilters {
         self
     }
 
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
     /// Sets `labels`, which `new` leaves unset.
     pub fn with_labels(mut self, value: Vec<String>) -> Self {
         self.labels = Some(value);
         self
     }
 
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
+        self.labels = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -510,8 +708,20 @@ impl BitbucketPullRequestOpenedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `opened_by`, which `new` leaves unset.
     pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
         self.opened_by = Some(value);
         self
     }
@@ -522,8 +732,20 @@ impl BitbucketPullRequestOpenedFilters {
         self
     }
 
+    /// Sets `tembo_prs` in place; the `&mut self` form of `with_tembo_prs`.
+    pub fn set_tembo_prs(&mut self, value: bool) -> &mut Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -572,8 +794,20 @@ impl GithubCreateFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `ref_type`, which `new` leaves unset.
     pub fn with_ref_type(mut self, value: Vec<GithubCreateFiltersRefType>) -> Self {
+        self.ref_type = Some(value);
+        self
+    }
+
+    /// Sets `ref_type` in place; the `&mut self` form of `with_ref_type`.
+    pub fn set_ref_type(&mut self, value: Vec<GithubCreateFiltersRefType>) -> &mut Self {
         self.ref_type = Some(value);
         self
     }
@@ -584,14 +818,32 @@ impl GithubCreateFilters {
         self
     }
 
+    /// Sets `branch_names` in place; the `&mut self` form of `with_branch_names`.
+    pub fn set_branch_names(&mut self, value: Vec<String>) -> &mut Self {
+        self.branch_names = Some(value);
+        self
+    }
+
     /// Sets `tag_names`, which `new` leaves unset.
     pub fn with_tag_names(mut self, value: Vec<String>) -> Self {
         self.tag_names = Some(value);
         self
     }
 
+    /// Sets `tag_names` in place; the `&mut self` form of `with_tag_names`.
+    pub fn set_tag_names(&mut self, value: Vec<String>) -> &mut Self {
+        self.tag_names = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -640,8 +892,20 @@ impl GithubIssueClosedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `opened_by`, which `new` leaves unset.
     pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
         self.opened_by = Some(value);
         self
     }
@@ -652,8 +916,20 @@ impl GithubIssueClosedFilters {
         self
     }
 
+    /// Sets `tembo_issues` in place; the `&mut self` form of `with_tembo_issues`.
+    pub fn set_tembo_issues(&mut self, value: bool) -> &mut Self {
+        self.tembo_issues = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -706,8 +982,20 @@ impl GithubIssueCommentCreatedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `commented_by`, which `new` leaves unset.
     pub fn with_commented_by(mut self, value: Vec<String>) -> Self {
+        self.commented_by = Some(value);
+        self
+    }
+
+    /// Sets `commented_by` in place; the `&mut self` form of `with_commented_by`.
+    pub fn set_commented_by(&mut self, value: Vec<String>) -> &mut Self {
         self.commented_by = Some(value);
         self
     }
@@ -718,14 +1006,32 @@ impl GithubIssueCommentCreatedFilters {
         self
     }
 
+    /// Sets `comment_on` in place; the `&mut self` form of `with_comment_on`.
+    pub fn set_comment_on(&mut self, value: Vec<GithubIssueCommentCreatedFiltersCommentOn>) -> &mut Self {
+        self.comment_on = Some(value);
+        self
+    }
+
     /// Sets `message_contains`, which `new` leaves unset.
     pub fn with_message_contains(mut self, value: Vec<String>) -> Self {
         self.message_contains = Some(value);
         self
     }
 
+    /// Sets `message_contains` in place; the `&mut self` form of `with_message_contains`.
+    pub fn set_message_contains(&mut self, value: Vec<String>) -> &mut Self {
+        self.message_contains = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -774,8 +1080,20 @@ impl GithubIssueOpenedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `opened_by`, which `new` leaves unset.
     pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
         self.opened_by = Some(value);
         self
     }
@@ -786,8 +1104,20 @@ impl GithubIssueOpenedFilters {
         self
     }
 
+    /// Sets `tembo_issues` in place; the `&mut self` form of `with_tembo_issues`.
+    pub fn set_tembo_issues(&mut self, value: bool) -> &mut Self {
+        self.tembo_issues = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -836,8 +1166,20 @@ impl GithubPullRequestClosedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `opened_by`, which `new` leaves unset.
     pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
         self.opened_by = Some(value);
         self
     }
@@ -848,8 +1190,20 @@ impl GithubPullRequestClosedFilters {
         self
     }
 
+    /// Sets `tembo_prs` in place; the `&mut self` form of `with_tembo_prs`.
+    pub fn set_tembo_prs(&mut self, value: bool) -> &mut Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -898,8 +1252,20 @@ impl GithubPullRequestMergedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `merged_by`, which `new` leaves unset.
     pub fn with_merged_by(mut self, value: Vec<String>) -> Self {
+        self.merged_by = Some(value);
+        self
+    }
+
+    /// Sets `merged_by` in place; the `&mut self` form of `with_merged_by`.
+    pub fn set_merged_by(&mut self, value: Vec<String>) -> &mut Self {
         self.merged_by = Some(value);
         self
     }
@@ -910,8 +1276,20 @@ impl GithubPullRequestMergedFilters {
         self
     }
 
+    /// Sets `tembo_prs` in place; the `&mut self` form of `with_tembo_prs`.
+    pub fn set_tembo_prs(&mut self, value: bool) -> &mut Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -972,8 +1350,20 @@ impl GithubPullRequestOpenedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `labels`, which `new` leaves unset.
     pub fn with_labels(mut self, value: Vec<String>) -> Self {
+        self.labels = Some(value);
+        self
+    }
+
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
         self.labels = Some(value);
         self
     }
@@ -984,8 +1374,20 @@ impl GithubPullRequestOpenedFilters {
         self
     }
 
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
+        self
+    }
+
     /// Sets `branches`, which `new` leaves unset.
     pub fn with_branches(mut self, value: Vec<String>) -> Self {
+        self.branches = Some(value);
+        self
+    }
+
+    /// Sets `branches` in place; the `&mut self` form of `with_branches`.
+    pub fn set_branches(&mut self, value: Vec<String>) -> &mut Self {
         self.branches = Some(value);
         self
     }
@@ -996,14 +1398,32 @@ impl GithubPullRequestOpenedFilters {
         self
     }
 
+    /// Sets `draft_prs` in place; the `&mut self` form of `with_draft_prs`.
+    pub fn set_draft_prs(&mut self, value: bool) -> &mut Self {
+        self.draft_prs = Some(value);
+        self
+    }
+
     /// Sets `tembo_prs`, which `new` leaves unset.
     pub fn with_tembo_prs(mut self, value: bool) -> Self {
         self.tembo_prs = Some(value);
         self
     }
 
+    /// Sets `tembo_prs` in place; the `&mut self` form of `with_tembo_prs`.
+    pub fn set_tembo_prs(&mut self, value: bool) -> &mut Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1053,8 +1473,20 @@ impl GithubPullRequestReadyForReviewFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `opened_by`, which `new` leaves unset.
     pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
         self.opened_by = Some(value);
         self
     }
@@ -1065,8 +1497,20 @@ impl GithubPullRequestReadyForReviewFilters {
         self
     }
 
+    /// Sets `tembo_prs` in place; the `&mut self` form of `with_tembo_prs`.
+    pub fn set_tembo_prs(&mut self, value: bool) -> &mut Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1119,8 +1563,20 @@ impl GithubPullRequestSynchronizeFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `pushed_by`, which `new` leaves unset.
     pub fn with_pushed_by(mut self, value: Vec<String>) -> Self {
+        self.pushed_by = Some(value);
+        self
+    }
+
+    /// Sets `pushed_by` in place; the `&mut self` form of `with_pushed_by`.
+    pub fn set_pushed_by(&mut self, value: Vec<String>) -> &mut Self {
         self.pushed_by = Some(value);
         self
     }
@@ -1131,14 +1587,32 @@ impl GithubPullRequestSynchronizeFilters {
         self
     }
 
+    /// Sets `draft_prs` in place; the `&mut self` form of `with_draft_prs`.
+    pub fn set_draft_prs(&mut self, value: bool) -> &mut Self {
+        self.draft_prs = Some(value);
+        self
+    }
+
     /// Sets `tembo_prs`, which `new` leaves unset.
     pub fn with_tembo_prs(mut self, value: bool) -> Self {
         self.tembo_prs = Some(value);
         self
     }
 
+    /// Sets `tembo_prs` in place; the `&mut self` form of `with_tembo_prs`.
+    pub fn set_tembo_prs(&mut self, value: bool) -> &mut Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1183,14 +1657,32 @@ impl GithubTemboPullRequestOpenedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `draft_prs`, which `new` leaves unset.
     pub fn with_draft_prs(mut self, value: bool) -> Self {
         self.draft_prs = Some(value);
         self
     }
 
+    /// Sets `draft_prs` in place; the `&mut self` form of `with_draft_prs`.
+    pub fn set_draft_prs(&mut self, value: bool) -> &mut Self {
+        self.draft_prs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1239,8 +1731,20 @@ impl GithubWorkflowRunFailedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `workflow_names`, which `new` leaves unset.
     pub fn with_workflow_names(mut self, value: Vec<String>) -> Self {
+        self.workflow_names = Some(value);
+        self
+    }
+
+    /// Sets `workflow_names` in place; the `&mut self` form of `with_workflow_names`.
+    pub fn set_workflow_names(&mut self, value: Vec<String>) -> &mut Self {
         self.workflow_names = Some(value);
         self
     }
@@ -1251,8 +1755,20 @@ impl GithubWorkflowRunFailedFilters {
         self
     }
 
+    /// Sets `branches` in place; the `&mut self` form of `with_branches`.
+    pub fn set_branches(&mut self, value: Vec<String>) -> &mut Self {
+        self.branches = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1297,14 +1813,32 @@ impl GitlabBotMergeRequestCommentFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `bot_usernames`, which `new` leaves unset.
     pub fn with_bot_usernames(mut self, value: Vec<String>) -> Self {
         self.bot_usernames = Some(value);
         self
     }
 
+    /// Sets `bot_usernames` in place; the `&mut self` form of `with_bot_usernames`.
+    pub fn set_bot_usernames(&mut self, value: Vec<String>) -> &mut Self {
+        self.bot_usernames = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1353,8 +1887,20 @@ impl GitlabIssueClosedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `closed_by`, which `new` leaves unset.
     pub fn with_closed_by(mut self, value: Vec<String>) -> Self {
+        self.closed_by = Some(value);
+        self
+    }
+
+    /// Sets `closed_by` in place; the `&mut self` form of `with_closed_by`.
+    pub fn set_closed_by(&mut self, value: Vec<String>) -> &mut Self {
         self.closed_by = Some(value);
         self
     }
@@ -1365,8 +1911,20 @@ impl GitlabIssueClosedFilters {
         self
     }
 
+    /// Sets `tembo_issues` in place; the `&mut self` form of `with_tembo_issues`.
+    pub fn set_tembo_issues(&mut self, value: bool) -> &mut Self {
+        self.tembo_issues = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1415,8 +1973,20 @@ impl GitlabIssueOpenedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `opened_by`, which `new` leaves unset.
     pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
         self.opened_by = Some(value);
         self
     }
@@ -1427,8 +1997,20 @@ impl GitlabIssueOpenedFilters {
         self
     }
 
+    /// Sets `tembo_issues` in place; the `&mut self` form of `with_tembo_issues`.
+    pub fn set_tembo_issues(&mut self, value: bool) -> &mut Self {
+        self.tembo_issues = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1477,8 +2059,20 @@ impl GitlabMergeRequestClosedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `closed_by`, which `new` leaves unset.
     pub fn with_closed_by(mut self, value: Vec<String>) -> Self {
+        self.closed_by = Some(value);
+        self
+    }
+
+    /// Sets `closed_by` in place; the `&mut self` form of `with_closed_by`.
+    pub fn set_closed_by(&mut self, value: Vec<String>) -> &mut Self {
         self.closed_by = Some(value);
         self
     }
@@ -1489,8 +2083,20 @@ impl GitlabMergeRequestClosedFilters {
         self
     }
 
+    /// Sets `tembo_mrs` in place; the `&mut self` form of `with_tembo_mrs`.
+    pub fn set_tembo_mrs(&mut self, value: bool) -> &mut Self {
+        self.tembo_mrs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1539,8 +2145,20 @@ impl GitlabMergeRequestMergedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `merged_by`, which `new` leaves unset.
     pub fn with_merged_by(mut self, value: Vec<String>) -> Self {
+        self.merged_by = Some(value);
+        self
+    }
+
+    /// Sets `merged_by` in place; the `&mut self` form of `with_merged_by`.
+    pub fn set_merged_by(&mut self, value: Vec<String>) -> &mut Self {
         self.merged_by = Some(value);
         self
     }
@@ -1551,8 +2169,20 @@ impl GitlabMergeRequestMergedFilters {
         self
     }
 
+    /// Sets `tembo_mrs` in place; the `&mut self` form of `with_tembo_mrs`.
+    pub fn set_tembo_mrs(&mut self, value: bool) -> &mut Self {
+        self.tembo_mrs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1601,8 +2231,20 @@ impl GitlabMergeRequestOpenedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `draft_mrs`, which `new` leaves unset.
     pub fn with_draft_mrs(mut self, value: bool) -> Self {
+        self.draft_mrs = Some(value);
+        self
+    }
+
+    /// Sets `draft_mrs` in place; the `&mut self` form of `with_draft_mrs`.
+    pub fn set_draft_mrs(&mut self, value: bool) -> &mut Self {
         self.draft_mrs = Some(value);
         self
     }
@@ -1613,8 +2255,20 @@ impl GitlabMergeRequestOpenedFilters {
         self
     }
 
+    /// Sets `tembo_mrs` in place; the `&mut self` form of `with_tembo_mrs`.
+    pub fn set_tembo_mrs(&mut self, value: bool) -> &mut Self {
+        self.tembo_mrs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1667,8 +2321,20 @@ impl GitlabMergeRequestUpdatedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `pushed_by`, which `new` leaves unset.
     pub fn with_pushed_by(mut self, value: Vec<String>) -> Self {
+        self.pushed_by = Some(value);
+        self
+    }
+
+    /// Sets `pushed_by` in place; the `&mut self` form of `with_pushed_by`.
+    pub fn set_pushed_by(&mut self, value: Vec<String>) -> &mut Self {
         self.pushed_by = Some(value);
         self
     }
@@ -1679,14 +2345,32 @@ impl GitlabMergeRequestUpdatedFilters {
         self
     }
 
+    /// Sets `draft_mrs` in place; the `&mut self` form of `with_draft_mrs`.
+    pub fn set_draft_mrs(&mut self, value: bool) -> &mut Self {
+        self.draft_mrs = Some(value);
+        self
+    }
+
     /// Sets `tembo_mrs`, which `new` leaves unset.
     pub fn with_tembo_mrs(mut self, value: bool) -> Self {
         self.tembo_mrs = Some(value);
         self
     }
 
+    /// Sets `tembo_mrs` in place; the `&mut self` form of `with_tembo_mrs`.
+    pub fn set_tembo_mrs(&mut self, value: bool) -> &mut Self {
+        self.tembo_mrs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1732,14 +2416,32 @@ impl GitlabMergeRequestReadyForReviewFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `tembo_mrs`, which `new` leaves unset.
     pub fn with_tembo_mrs(mut self, value: bool) -> Self {
         self.tembo_mrs = Some(value);
         self
     }
 
+    /// Sets `tembo_mrs` in place; the `&mut self` form of `with_tembo_mrs`.
+    pub fn set_tembo_mrs(&mut self, value: bool) -> &mut Self {
+        self.tembo_mrs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1784,14 +2486,32 @@ impl GitlabPipelineFailedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `branches`, which `new` leaves unset.
     pub fn with_branches(mut self, value: Vec<String>) -> Self {
         self.branches = Some(value);
         self
     }
 
+    /// Sets `branches` in place; the `&mut self` form of `with_branches`.
+    pub fn set_branches(&mut self, value: Vec<String>) -> &mut Self {
+        self.branches = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1841,8 +2561,20 @@ impl GitlabRefCreatedFilters {
         self
     }
 
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
     /// Sets `ref_type`, which `new` leaves unset.
     pub fn with_ref_type(mut self, value: Vec<GitlabRefCreatedFiltersRefType>) -> Self {
+        self.ref_type = Some(value);
+        self
+    }
+
+    /// Sets `ref_type` in place; the `&mut self` form of `with_ref_type`.
+    pub fn set_ref_type(&mut self, value: Vec<GitlabRefCreatedFiltersRefType>) -> &mut Self {
         self.ref_type = Some(value);
         self
     }
@@ -1853,14 +2585,32 @@ impl GitlabRefCreatedFilters {
         self
     }
 
+    /// Sets `branch_names` in place; the `&mut self` form of `with_branch_names`.
+    pub fn set_branch_names(&mut self, value: Vec<String>) -> &mut Self {
+        self.branch_names = Some(value);
+        self
+    }
+
     /// Sets `tag_names`, which `new` leaves unset.
     pub fn with_tag_names(mut self, value: Vec<String>) -> Self {
         self.tag_names = Some(value);
         self
     }
 
+    /// Sets `tag_names` in place; the `&mut self` form of `with_tag_names`.
+    pub fn set_tag_names(&mut self, value: Vec<String>) -> &mut Self {
+        self.tag_names = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1925,8 +2675,20 @@ impl LinearIssueCreateFilters {
         self
     }
 
+    /// Sets `teams` in place; the `&mut self` form of `with_teams`.
+    pub fn set_teams(&mut self, value: Vec<String>) -> &mut Self {
+        self.teams = Some(value);
+        self
+    }
+
     /// Sets `projects`, which `new` leaves unset.
     pub fn with_projects(mut self, value: Vec<String>) -> Self {
+        self.projects = Some(value);
+        self
+    }
+
+    /// Sets `projects` in place; the `&mut self` form of `with_projects`.
+    pub fn set_projects(&mut self, value: Vec<String>) -> &mut Self {
         self.projects = Some(value);
         self
     }
@@ -1937,8 +2699,20 @@ impl LinearIssueCreateFilters {
         self
     }
 
+    /// Sets `states` in place; the `&mut self` form of `with_states`.
+    pub fn set_states(&mut self, value: Vec<String>) -> &mut Self {
+        self.states = Some(value);
+        self
+    }
+
     /// Sets `opened_by`, which `new` leaves unset.
     pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
         self.opened_by = Some(value);
         self
     }
@@ -1949,8 +2723,20 @@ impl LinearIssueCreateFilters {
         self
     }
 
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
     /// Sets `labels`, which `new` leaves unset.
     pub fn with_labels(mut self, value: Vec<String>) -> Self {
+        self.labels = Some(value);
+        self
+    }
+
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
         self.labels = Some(value);
         self
     }
@@ -1961,8 +2747,20 @@ impl LinearIssueCreateFilters {
         self
     }
 
+    /// Sets `tembo_issues` in place; the `&mut self` form of `with_tembo_issues`.
+    pub fn set_tembo_issues(&mut self, value: bool) -> &mut Self {
+        self.tembo_issues = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2011,8 +2809,20 @@ impl LinearIssueLabelAddedFilters {
         self
     }
 
+    /// Sets `teams` in place; the `&mut self` form of `with_teams`.
+    pub fn set_teams(&mut self, value: Vec<String>) -> &mut Self {
+        self.teams = Some(value);
+        self
+    }
+
     /// Sets `assigned_to`, which `new` leaves unset.
     pub fn with_assigned_to(mut self, value: Vec<String>) -> Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
         self.assigned_to = Some(value);
         self
     }
@@ -2023,8 +2833,20 @@ impl LinearIssueLabelAddedFilters {
         self
     }
 
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
+        self.labels = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2081,8 +2903,20 @@ impl LinearIssueStatusChangedFilters {
         self
     }
 
+    /// Sets `teams` in place; the `&mut self` form of `with_teams`.
+    pub fn set_teams(&mut self, value: Vec<String>) -> &mut Self {
+        self.teams = Some(value);
+        self
+    }
+
     /// Sets `statuses`, which `new` leaves unset.
     pub fn with_statuses(mut self, value: Vec<String>) -> Self {
+        self.statuses = Some(value);
+        self
+    }
+
+    /// Sets `statuses` in place; the `&mut self` form of `with_statuses`.
+    pub fn set_statuses(&mut self, value: Vec<String>) -> &mut Self {
         self.statuses = Some(value);
         self
     }
@@ -2093,8 +2927,20 @@ impl LinearIssueStatusChangedFilters {
         self
     }
 
+    /// Sets `previous_statuses` in place; the `&mut self` form of `with_previous_statuses`.
+    pub fn set_previous_statuses(&mut self, value: Vec<String>) -> &mut Self {
+        self.previous_statuses = Some(value);
+        self
+    }
+
     /// Sets `assigned_to`, which `new` leaves unset.
     pub fn with_assigned_to(mut self, value: Vec<String>) -> Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
         self.assigned_to = Some(value);
         self
     }
@@ -2105,8 +2951,20 @@ impl LinearIssueStatusChangedFilters {
         self
     }
 
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
+        self.labels = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2163,8 +3021,20 @@ impl LinearIssueUpdatedFilters {
         self
     }
 
+    /// Sets `teams` in place; the `&mut self` form of `with_teams`.
+    pub fn set_teams(&mut self, value: Vec<String>) -> &mut Self {
+        self.teams = Some(value);
+        self
+    }
+
     /// Sets `states`, which `new` leaves unset.
     pub fn with_states(mut self, value: Vec<String>) -> Self {
+        self.states = Some(value);
+        self
+    }
+
+    /// Sets `states` in place; the `&mut self` form of `with_states`.
+    pub fn set_states(&mut self, value: Vec<String>) -> &mut Self {
         self.states = Some(value);
         self
     }
@@ -2175,8 +3045,20 @@ impl LinearIssueUpdatedFilters {
         self
     }
 
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
     /// Sets `labels`, which `new` leaves unset.
     pub fn with_labels(mut self, value: Vec<String>) -> Self {
+        self.labels = Some(value);
+        self
+    }
+
+    /// Sets `labels` in place; the `&mut self` form of `with_labels`.
+    pub fn set_labels(&mut self, value: Vec<String>) -> &mut Self {
         self.labels = Some(value);
         self
     }
@@ -2187,8 +3069,20 @@ impl LinearIssueUpdatedFilters {
         self
     }
 
+    /// Sets `tembo_issues` in place; the `&mut self` form of `with_tembo_issues`.
+    pub fn set_tembo_issues(&mut self, value: bool) -> &mut Self {
+        self.tembo_issues = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2233,14 +3127,32 @@ impl SentryIssueCreatedFilters {
         self
     }
 
+    /// Sets `priorities` in place; the `&mut self` form of `with_priorities`.
+    pub fn set_priorities(&mut self, value: Vec<SentryIssueCreatedFiltersPriority>) -> &mut Self {
+        self.priorities = Some(value);
+        self
+    }
+
     /// Sets `project_slugs`, which `new` leaves unset.
     pub fn with_project_slugs(mut self, value: Vec<String>) -> Self {
         self.project_slugs = Some(value);
         self
     }
 
+    /// Sets `project_slugs` in place; the `&mut self` form of `with_project_slugs`.
+    pub fn set_project_slugs(&mut self, value: Vec<String>) -> &mut Self {
+        self.project_slugs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2289,8 +3201,20 @@ impl SlackMessageReactionAddedFilters {
         self
     }
 
+    /// Sets `emojis` in place; the `&mut self` form of `with_emojis`.
+    pub fn set_emojis(&mut self, value: Vec<String>) -> &mut Self {
+        self.emojis = Some(value);
+        self
+    }
+
     /// Sets `channels`, which `new` leaves unset.
     pub fn with_channels(mut self, value: Vec<String>) -> Self {
+        self.channels = Some(value);
+        self
+    }
+
+    /// Sets `channels` in place; the `&mut self` form of `with_channels`.
+    pub fn set_channels(&mut self, value: Vec<String>) -> &mut Self {
         self.channels = Some(value);
         self
     }
@@ -2301,8 +3225,20 @@ impl SlackMessageReactionAddedFilters {
         self
     }
 
+    /// Sets `users` in place; the `&mut self` form of `with_users`.
+    pub fn set_users(&mut self, value: Vec<String>) -> &mut Self {
+        self.users = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2355,8 +3291,20 @@ impl SlackMessageSentInChannelFilters {
         self
     }
 
+    /// Sets `channels` in place; the `&mut self` form of `with_channels`.
+    pub fn set_channels(&mut self, value: Vec<String>) -> &mut Self {
+        self.channels = Some(value);
+        self
+    }
+
     /// Sets `users`, which `new` leaves unset.
     pub fn with_users(mut self, value: Vec<String>) -> Self {
+        self.users = Some(value);
+        self
+    }
+
+    /// Sets `users` in place; the `&mut self` form of `with_users`.
+    pub fn set_users(&mut self, value: Vec<String>) -> &mut Self {
         self.users = Some(value);
         self
     }
@@ -2367,14 +3315,32 @@ impl SlackMessageSentInChannelFilters {
         self
     }
 
+    /// Sets `message_contains` in place; the `&mut self` form of `with_message_contains`.
+    pub fn set_message_contains(&mut self, value: Vec<String>) -> &mut Self {
+        self.message_contains = Some(value);
+        self
+    }
+
     /// Sets `message_not_contains`, which `new` leaves unset.
     pub fn with_message_not_contains(mut self, value: Vec<String>) -> Self {
         self.message_not_contains = Some(value);
         self
     }
 
+    /// Sets `message_not_contains` in place; the `&mut self` form of `with_message_not_contains`.
+    pub fn set_message_not_contains(&mut self, value: Vec<String>) -> &mut Self {
+        self.message_not_contains = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2530,8 +3496,20 @@ impl TemplatesListResponseItem {
         self
     }
 
+    /// Sets `artifact_type` in place; the `&mut self` form of `with_artifact_type`.
+    pub fn set_artifact_type(&mut self, value: TemplatesListResponseItemArtifactType) -> &mut Self {
+        self.artifact_type = Some(value);
+        self
+    }
+
     /// Sets `triggers`, which `new` leaves unset.
     pub fn with_triggers(mut self, value: Vec<TemplatesListResponseItemTrigger>) -> Self {
+        self.triggers = Some(value);
+        self
+    }
+
+    /// Sets `triggers` in place; the `&mut self` form of `with_triggers`.
+    pub fn set_triggers(&mut self, value: Vec<TemplatesListResponseItemTrigger>) -> &mut Self {
         self.triggers = Some(value);
         self
     }
@@ -2542,8 +3520,20 @@ impl TemplatesListResponseItem {
         self
     }
 
+    /// Sets `schedules` in place; the `&mut self` form of `with_schedules`.
+    pub fn set_schedules(&mut self, value: Vec<String>) -> &mut Self {
+        self.schedules = Some(value);
+        self
+    }
+
     /// Sets `required_params`, which `new` leaves unset.
     pub fn with_required_params(mut self, value: Vec<String>) -> Self {
+        self.required_params = Some(value);
+        self
+    }
+
+    /// Sets `required_params` in place; the `&mut self` form of `with_required_params`.
+    pub fn set_required_params(&mut self, value: Vec<String>) -> &mut Self {
         self.required_params = Some(value);
         self
     }
@@ -2880,6 +3870,12 @@ impl TemplatesListResponseItemTrigger {
         self.filters = Some(value);
         self
     }
+
+    /// Sets `filters` in place; the `&mut self` form of `with_filters`.
+    pub fn set_filters(&mut self, value: TriggerFiltersOutput) -> &mut Self {
+        self.filters = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -3128,8 +4124,20 @@ impl TemplatesRetrieveResponse {
         self
     }
 
+    /// Sets `artifact_type` in place; the `&mut self` form of `with_artifact_type`.
+    pub fn set_artifact_type(&mut self, value: TemplatesRetrieveResponseArtifactType) -> &mut Self {
+        self.artifact_type = Some(value);
+        self
+    }
+
     /// Sets `triggers`, which `new` leaves unset.
     pub fn with_triggers(mut self, value: Vec<TemplatesRetrieveResponseTrigger>) -> Self {
+        self.triggers = Some(value);
+        self
+    }
+
+    /// Sets `triggers` in place; the `&mut self` form of `with_triggers`.
+    pub fn set_triggers(&mut self, value: Vec<TemplatesRetrieveResponseTrigger>) -> &mut Self {
         self.triggers = Some(value);
         self
     }
@@ -3140,8 +4148,20 @@ impl TemplatesRetrieveResponse {
         self
     }
 
+    /// Sets `schedules` in place; the `&mut self` form of `with_schedules`.
+    pub fn set_schedules(&mut self, value: Vec<String>) -> &mut Self {
+        self.schedules = Some(value);
+        self
+    }
+
     /// Sets `required_params`, which `new` leaves unset.
     pub fn with_required_params(mut self, value: Vec<String>) -> Self {
+        self.required_params = Some(value);
+        self
+    }
+
+    /// Sets `required_params` in place; the `&mut self` form of `with_required_params`.
+    pub fn set_required_params(&mut self, value: Vec<String>) -> &mut Self {
         self.required_params = Some(value);
         self
     }
@@ -3475,6 +4495,12 @@ impl TemplatesRetrieveResponseTrigger {
 
     /// Sets `filters`, which `new` leaves unset.
     pub fn with_filters(mut self, value: TriggerFiltersOutput) -> Self {
+        self.filters = Some(value);
+        self
+    }
+
+    /// Sets `filters` in place; the `&mut self` form of `with_filters`.
+    pub fn set_filters(&mut self, value: TriggerFiltersOutput) -> &mut Self {
         self.filters = Some(value);
         self
     }

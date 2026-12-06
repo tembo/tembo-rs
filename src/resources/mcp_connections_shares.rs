@@ -132,7 +132,7 @@ impl ListRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::SharesListResponse3, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -152,6 +152,15 @@ impl ListRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::SharesListResponse3>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::SharesListResponse3>>, crate::error::Error> {
         let path = format!(
             "/v1/mcp-connections/{}/sharing",
             crate::http::path_param(&self.mcp_connection_id)?
@@ -173,7 +182,7 @@ impl ListRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::SharesListResponse3, _>(
+            .send::<Box<crate::models::SharesListResponse3>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -190,7 +199,7 @@ impl ListRequestBuilder {
 pub struct CreateRequestBuilder {
     client: crate::client::Tembo,
     mcp_connection_id: String,
-    body: crate::models::SharesCreateBody3,
+    body: Box<crate::models::SharesCreateBody3>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -204,7 +213,7 @@ impl CreateRequestBuilder {
         Self {
             client,
             mcp_connection_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -280,7 +289,7 @@ impl CreateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::SharesCreateResponse3, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -300,6 +309,15 @@ impl CreateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::SharesCreateResponse3>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::SharesCreateResponse3>>, crate::error::Error> {
         let path = format!(
             "/v1/mcp-connections/{}/sharing",
             crate::http::path_param(&self.mcp_connection_id)?
@@ -318,7 +336,7 @@ impl CreateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::SharesCreateResponse3, _>(
+            .send::<Box<crate::models::SharesCreateResponse3>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -425,7 +443,7 @@ impl DeleteRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::SharesDeleteResponse3, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -445,6 +463,15 @@ impl DeleteRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::SharesDeleteResponse3>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::SharesDeleteResponse3>>, crate::error::Error> {
         let path = format!(
             "/v1/mcp-connections/{}/sharing/{}",
             crate::http::path_param(&self.mcp_connection_id)?,
@@ -464,7 +491,7 @@ impl DeleteRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::SharesDeleteResponse3, _>(
+            .send::<Box<crate::models::SharesDeleteResponse3>, _>(
                 http::Method::DELETE,
                 &path,
                 &query,

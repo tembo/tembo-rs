@@ -39,6 +39,12 @@ impl IntegrationsListResponse {
         self.total_count = Some(value);
         self
     }
+
+    /// Sets `total_count` in place; the `&mut self` form of `with_total_count`.
+    pub fn set_total_count(&mut self, value: i64) -> &mut Self {
+        self.total_count = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -443,6 +449,12 @@ impl IntegrationsCreateBodyVariant5 {
         self.ca_certificate = Some(value.into());
         self
     }
+
+    /// Sets `ca_certificate` in place; the `&mut self` form of `with_ca_certificate`.
+    pub fn set_ca_certificate(&mut self, value: impl Into<String>) -> &mut Self {
+        self.ca_certificate = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -521,6 +533,12 @@ impl IntegrationsCreateBodyVariant7 {
         self.organization_name = Some(value.into());
         self
     }
+
+    /// Sets `organization_name` in place; the `&mut self` form of `with_organization_name`.
+    pub fn set_organization_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.organization_name = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -574,6 +592,12 @@ impl IntegrationsCreateBodyVariant8 {
 
     /// Sets `tailnet`, which `new` leaves unset.
     pub fn with_tailnet(mut self, value: impl Into<String>) -> Self {
+        self.tailnet = Some(value.into());
+        self
+    }
+
+    /// Sets `tailnet` in place; the `&mut self` form of `with_tailnet`.
+    pub fn set_tailnet(&mut self, value: impl Into<String>) -> &mut Self {
         self.tailnet = Some(value.into());
         self
     }
@@ -791,8 +815,22 @@ impl IntegrationsUpdateBodyVariant1Settings {
         self
     }
 
+    /// Sets `default_repository_id` in place; the `&mut self` form of `with_default_repository_id`.
+    ///
+    /// To send an explicit `null` instead, assign `default_repository_id = Some(None)` on the built value.
+    pub fn set_default_repository_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.default_repository_id = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `disallowed_slack_channel_ids`, which `new` leaves unset.
     pub fn with_disallowed_slack_channel_ids(mut self, value: Vec<String>) -> Self {
+        self.disallowed_slack_channel_ids = Some(value);
+        self
+    }
+
+    /// Sets `disallowed_slack_channel_ids` in place; the `&mut self` form of `with_disallowed_slack_channel_ids`.
+    pub fn set_disallowed_slack_channel_ids(&mut self, value: Vec<String>) -> &mut Self {
         self.disallowed_slack_channel_ids = Some(value);
         self
     }
@@ -803,8 +841,20 @@ impl IntegrationsUpdateBodyVariant1Settings {
         self
     }
 
+    /// Sets `instant_solve` in place; the `&mut self` form of `with_instant_solve`.
+    pub fn set_instant_solve(&mut self, value: bool) -> &mut Self {
+        self.instant_solve = Some(value);
+        self
+    }
+
     /// Sets `sentry_environments`, which `new` leaves unset.
     pub fn with_sentry_environments(mut self, value: Vec<String>) -> Self {
+        self.sentry_environments = Some(value);
+        self
+    }
+
+    /// Sets `sentry_environments` in place; the `&mut self` form of `with_sentry_environments`.
+    pub fn set_sentry_environments(&mut self, value: Vec<String>) -> &mut Self {
         self.sentry_environments = Some(value);
         self
     }
@@ -906,6 +956,12 @@ impl IntegrationsUpdateBodyVariant3Postgres {
 
     /// Sets `ca_certificate`, which `new` leaves unset.
     pub fn with_ca_certificate(mut self, value: impl Into<String>) -> Self {
+        self.ca_certificate = Some(value.into());
+        self
+    }
+
+    /// Sets `ca_certificate` in place; the `&mut self` form of `with_ca_certificate`.
+    pub fn set_ca_certificate(&mut self, value: impl Into<String>) -> &mut Self {
         self.ca_certificate = Some(value.into());
         self
     }
@@ -1150,6 +1206,12 @@ impl IntegrationsSyncBody {
 
     /// Sets `mode`, which `new` leaves unset.
     pub fn with_mode(mut self, value: IntegrationsSyncBodyMode) -> Self {
+        self.mode = Some(value);
+        self
+    }
+
+    /// Sets `mode` in place; the `&mut self` form of `with_mode`.
+    pub fn set_mode(&mut self, value: IntegrationsSyncBodyMode) -> &mut Self {
         self.mode = Some(value);
         self
     }

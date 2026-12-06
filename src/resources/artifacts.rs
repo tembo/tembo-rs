@@ -196,7 +196,7 @@ impl ListRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ArtifactsListResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -216,6 +216,15 @@ impl ListRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ArtifactsListResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ArtifactsListResponse>>, crate::error::Error> {
         let path = "/v1/artifacts".to_string();
         let mut query: Vec<(String, String)> = Vec::new();
         if let Some(value) = &self.cursor {
@@ -248,7 +257,7 @@ impl ListRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ArtifactsListResponse, _>(
+            .send::<Box<crate::models::ArtifactsListResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -264,7 +273,7 @@ impl ListRequestBuilder {
 #[must_use = "a request builder does nothing until `.send().await` is called"]
 pub struct CreateRequestBuilder {
     client: crate::client::Tembo,
-    body: crate::models::ArtifactsCreateBody,
+    body: Box<crate::models::ArtifactsCreateBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -277,7 +286,7 @@ impl CreateRequestBuilder {
     fn new(client: crate::client::Tembo, body: crate::models::ArtifactsCreateBody) -> Self {
         Self {
             client,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -353,7 +362,7 @@ impl CreateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ArtifactsCreateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -373,6 +382,15 @@ impl CreateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ArtifactsCreateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ArtifactsCreateResponse>>, crate::error::Error> {
         let path = "/v1/artifacts".to_string();
         let query: Vec<(String, String)> = Vec::new();
         let mut headers: Vec<(String, String)> = Vec::new();
@@ -388,7 +406,7 @@ impl CreateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ArtifactsCreateResponse, _>(
+            .send::<Box<crate::models::ArtifactsCreateResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -485,7 +503,7 @@ impl RetrieveRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ArtifactsRetrieveResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -505,6 +523,15 @@ impl RetrieveRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ArtifactsRetrieveResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ArtifactsRetrieveResponse>>, crate::error::Error> {
         let path = format!("/v1/artifacts/{}", crate::http::path_param(&self.artifact_id)?);
         let query: Vec<(String, String)> = Vec::new();
         let headers: Vec<(String, String)> = Vec::new();
@@ -517,7 +544,7 @@ impl RetrieveRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ArtifactsRetrieveResponse, _>(
+            .send::<Box<crate::models::ArtifactsRetrieveResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -614,7 +641,7 @@ impl RetrieveAssetUrlRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ArtifactsRetrieveAssetUrlResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -634,6 +661,16 @@ impl RetrieveAssetUrlRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ArtifactsRetrieveAssetUrlResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ArtifactsRetrieveAssetUrlResponse>>, crate::error::Error>
+    {
         let path = format!("/v1/artifacts/assets/{}", crate::http::path_param(&self.asset_id)?);
         let query: Vec<(String, String)> = Vec::new();
         let headers: Vec<(String, String)> = Vec::new();
@@ -646,7 +683,7 @@ impl RetrieveAssetUrlRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ArtifactsRetrieveAssetUrlResponse, _>(
+            .send::<Box<crate::models::ArtifactsRetrieveAssetUrlResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -751,7 +788,7 @@ impl DeleteRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ArtifactsDeleteResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -771,6 +808,15 @@ impl DeleteRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ArtifactsDeleteResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ArtifactsDeleteResponse>>, crate::error::Error> {
         let path = format!("/v1/artifacts/{}", crate::http::path_param(&self.artifact_id)?);
         let query: Vec<(String, String)> = Vec::new();
         let mut headers: Vec<(String, String)> = Vec::new();
@@ -786,7 +832,7 @@ impl DeleteRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ArtifactsDeleteResponse, _>(
+            .send::<Box<crate::models::ArtifactsDeleteResponse>, _>(
                 http::Method::DELETE,
                 &path,
                 &query,
@@ -899,7 +945,7 @@ impl ListOutputsRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ArtifactsListOutputsResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -919,6 +965,15 @@ impl ListOutputsRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ArtifactsListOutputsResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ArtifactsListOutputsResponse>>, crate::error::Error> {
         let path = "/v1/artifacts/outputs".to_string();
         let mut query: Vec<(String, String)> = Vec::new();
         if let Some(value) = &self.cursor {
@@ -939,7 +994,7 @@ impl ListOutputsRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ArtifactsListOutputsResponse, _>(
+            .send::<Box<crate::models::ArtifactsListOutputsResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -1036,7 +1091,7 @@ impl RetrieveOutputRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ArtifactsRetrieveOutputResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -1056,6 +1111,15 @@ impl RetrieveOutputRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ArtifactsRetrieveOutputResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ArtifactsRetrieveOutputResponse>>, crate::error::Error> {
         let path = format!("/v1/artifacts/{}/output", crate::http::path_param(&self.artifact_id)?);
         let query: Vec<(String, String)> = Vec::new();
         let headers: Vec<(String, String)> = Vec::new();
@@ -1068,7 +1132,7 @@ impl RetrieveOutputRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ArtifactsRetrieveOutputResponse, _>(
+            .send::<Box<crate::models::ArtifactsRetrieveOutputResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -1288,7 +1352,7 @@ impl CreateDownloadRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ArtifactsCreateDownloadResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -1308,6 +1372,15 @@ impl CreateDownloadRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ArtifactsCreateDownloadResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ArtifactsCreateDownloadResponse>>, crate::error::Error> {
         let path = format!("/v1/artifacts/{}/download", crate::http::path_param(&self.artifact_id)?);
         let query: Vec<(String, String)> = Vec::new();
         let mut headers: Vec<(String, String)> = Vec::new();
@@ -1323,7 +1396,7 @@ impl CreateDownloadRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ArtifactsCreateDownloadResponse, _>(
+            .send::<Box<crate::models::ArtifactsCreateDownloadResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,

@@ -188,8 +188,22 @@ impl ApiKeysCreateBody {
         self
     }
 
+    /// Sets `expires_at` in place; the `&mut self` form of `with_expires_at`.
+    ///
+    /// To send an explicit `null` instead, assign `expires_at = Some(None)` on the built value.
+    pub fn set_expires_at(&mut self, value: chrono::DateTime<chrono::FixedOffset>) -> &mut Self {
+        self.expires_at = Some(Some(value));
+        self
+    }
+
     /// Sets `name`, which `new` leaves unset.
     pub fn with_name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
+        self
+    }
+
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
         self.name = Some(value.into());
         self
     }

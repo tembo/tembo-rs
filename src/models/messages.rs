@@ -40,8 +40,20 @@ impl TipTapLinkMark {
         self
     }
 
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: TipTapLinkMarkAttrs) -> &mut Self {
+        self.attrs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -81,8 +93,20 @@ impl TipTapMark {
         self
     }
 
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> &mut Self {
+        self.attrs = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -172,10 +196,26 @@ impl TipTapImageAttributes {
         self
     }
 
+    /// Sets `src` in place; the `&mut self` form of `with_src`.
+    ///
+    /// To send an explicit `null` instead, assign `src = Some(None)` on the built value.
+    pub fn set_src(&mut self, value: impl Into<String>) -> &mut Self {
+        self.src = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `alt`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `alt = Some(None)` on the built value.
     pub fn with_alt(mut self, value: impl Into<String>) -> Self {
+        self.alt = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `alt` in place; the `&mut self` form of `with_alt`.
+    ///
+    /// To send an explicit `null` instead, assign `alt = Some(None)` on the built value.
+    pub fn set_alt(&mut self, value: impl Into<String>) -> &mut Self {
         self.alt = Some(Some(value.into()));
         self
     }
@@ -188,10 +228,26 @@ impl TipTapImageAttributes {
         self
     }
 
+    /// Sets `title` in place; the `&mut self` form of `with_title`.
+    ///
+    /// To send an explicit `null` instead, assign `title = Some(None)` on the built value.
+    pub fn set_title(&mut self, value: impl Into<String>) -> &mut Self {
+        self.title = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `width`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `width = Some(None)` on the built value.
     pub fn with_width(mut self, value: impl Into<String>) -> Self {
+        self.width = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `width` in place; the `&mut self` form of `with_width`.
+    ///
+    /// To send an explicit `null` instead, assign `width = Some(None)` on the built value.
+    pub fn set_width(&mut self, value: impl Into<String>) -> &mut Self {
         self.width = Some(Some(value.into()));
         self
     }
@@ -204,10 +260,26 @@ impl TipTapImageAttributes {
         self
     }
 
+    /// Sets `data_uploading` in place; the `&mut self` form of `with_data_uploading`.
+    ///
+    /// To send an explicit `null` instead, assign `data_uploading = Some(None)` on the built value.
+    pub fn set_data_uploading(&mut self, value: impl Into<String>) -> &mut Self {
+        self.data_uploading = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `data_placeholder_id`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `data_placeholder_id = Some(None)` on the built value.
     pub fn with_data_placeholder_id(mut self, value: impl Into<String>) -> Self {
+        self.data_placeholder_id = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `data_placeholder_id` in place; the `&mut self` form of `with_data_placeholder_id`.
+    ///
+    /// To send an explicit `null` instead, assign `data_placeholder_id = Some(None)` on the built value.
+    pub fn set_data_placeholder_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.data_placeholder_id = Some(Some(value.into()));
         self
     }
@@ -220,8 +292,22 @@ impl TipTapImageAttributes {
         self
     }
 
+    /// Sets `upload_progress` in place; the `&mut self` form of `with_upload_progress`.
+    ///
+    /// To send an explicit `null` instead, assign `upload_progress = Some(None)` on the built value.
+    pub fn set_upload_progress(&mut self, value: impl Into<String>) -> &mut Self {
+        self.upload_progress = Some(Some(value.into()));
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -296,10 +382,26 @@ impl TipTapMentionAttributes {
         self
     }
 
+    /// Sets `id` in place; the `&mut self` form of `with_id`.
+    ///
+    /// To send an explicit `null` instead, assign `id = Some(None)` on the built value.
+    pub fn set_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.id = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `label`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `label = Some(None)` on the built value.
     pub fn with_label(mut self, value: impl Into<String>) -> Self {
+        self.label = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `label` in place; the `&mut self` form of `with_label`.
+    ///
+    /// To send an explicit `null` instead, assign `label = Some(None)` on the built value.
+    pub fn set_label(&mut self, value: impl Into<String>) -> &mut Self {
         self.label = Some(Some(value.into()));
         self
     }
@@ -312,10 +414,26 @@ impl TipTapMentionAttributes {
         self
     }
 
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    ///
+    /// To send an explicit `null` instead, assign `r#type = Some(None)` on the built value.
+    pub fn set_type(&mut self, value: impl Into<String>) -> &mut Self {
+        self.r#type = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `mention_suggestion_char`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `mention_suggestion_char = Some(None)` on the built value.
     pub fn with_mention_suggestion_char(mut self, value: impl Into<String>) -> Self {
+        self.mention_suggestion_char = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `mention_suggestion_char` in place; the `&mut self` form of `with_mention_suggestion_char`.
+    ///
+    /// To send an explicit `null` instead, assign `mention_suggestion_char = Some(None)` on the built value.
+    pub fn set_mention_suggestion_char(&mut self, value: impl Into<String>) -> &mut Self {
         self.mention_suggestion_char = Some(Some(value.into()));
         self
     }
@@ -328,8 +446,22 @@ impl TipTapMentionAttributes {
         self
     }
 
+    /// Sets `metadata` in place; the `&mut self` form of `with_metadata`.
+    ///
+    /// To send an explicit `null` instead, assign `metadata = Some(None)` on the built value.
+    pub fn set_metadata(&mut self, value: TipTapMentionAttributesMetadata) -> &mut Self {
+        self.metadata = Some(Some(value));
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -396,8 +528,20 @@ impl TipTapImageNode {
         self
     }
 
+    /// Sets `text` in place; the `&mut self` form of `with_text`.
+    pub fn set_text(&mut self, value: impl Into<String>) -> &mut Self {
+        self.text = Some(value.into());
+        self
+    }
+
     /// Sets `marks`, which `new` leaves unset.
     pub fn with_marks(mut self, value: Vec<TipTapImageNodeMark>) -> Self {
+        self.marks = Some(value);
+        self
+    }
+
+    /// Sets `marks` in place; the `&mut self` form of `with_marks`.
+    pub fn set_marks(&mut self, value: Vec<TipTapImageNodeMark>) -> &mut Self {
         self.marks = Some(value);
         self
     }
@@ -408,14 +552,32 @@ impl TipTapImageNode {
         self
     }
 
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: TipTapImageAttributes) -> &mut Self {
+        self.attrs = Some(value);
+        self
+    }
+
     /// Sets `content`, which `new` leaves unset.
     pub fn with_content(mut self, value: Vec<TipTapNode>) -> Self {
         self.content = Some(value);
         self
     }
 
+    /// Sets `content` in place; the `&mut self` form of `with_content`.
+    pub fn set_content(&mut self, value: Vec<TipTapNode>) -> &mut Self {
+        self.content = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -462,8 +624,20 @@ impl TipTapMentionNode {
         self
     }
 
+    /// Sets `text` in place; the `&mut self` form of `with_text`.
+    pub fn set_text(&mut self, value: impl Into<String>) -> &mut Self {
+        self.text = Some(value.into());
+        self
+    }
+
     /// Sets `marks`, which `new` leaves unset.
     pub fn with_marks(mut self, value: Vec<TipTapMentionNodeMark>) -> Self {
+        self.marks = Some(value);
+        self
+    }
+
+    /// Sets `marks` in place; the `&mut self` form of `with_marks`.
+    pub fn set_marks(&mut self, value: Vec<TipTapMentionNodeMark>) -> &mut Self {
         self.marks = Some(value);
         self
     }
@@ -474,14 +648,32 @@ impl TipTapMentionNode {
         self
     }
 
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: TipTapMentionAttributes) -> &mut Self {
+        self.attrs = Some(value);
+        self
+    }
+
     /// Sets `content`, which `new` leaves unset.
     pub fn with_content(mut self, value: Vec<TipTapNode>) -> Self {
         self.content = Some(value);
         self
     }
 
+    /// Sets `content` in place; the `&mut self` form of `with_content`.
+    pub fn set_content(&mut self, value: Vec<TipTapNode>) -> &mut Self {
+        self.content = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -528,8 +720,20 @@ impl TipTapHeadingNode {
         self
     }
 
+    /// Sets `text` in place; the `&mut self` form of `with_text`.
+    pub fn set_text(&mut self, value: impl Into<String>) -> &mut Self {
+        self.text = Some(value.into());
+        self
+    }
+
     /// Sets `marks`, which `new` leaves unset.
     pub fn with_marks(mut self, value: Vec<TipTapHeadingNodeMark>) -> Self {
+        self.marks = Some(value);
+        self
+    }
+
+    /// Sets `marks` in place; the `&mut self` form of `with_marks`.
+    pub fn set_marks(&mut self, value: Vec<TipTapHeadingNodeMark>) -> &mut Self {
         self.marks = Some(value);
         self
     }
@@ -540,14 +744,32 @@ impl TipTapHeadingNode {
         self
     }
 
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: TipTapHeadingNodeAttrs) -> &mut Self {
+        self.attrs = Some(value);
+        self
+    }
+
     /// Sets `content`, which `new` leaves unset.
     pub fn with_content(mut self, value: Vec<TipTapNode>) -> Self {
         self.content = Some(value);
         self
     }
 
+    /// Sets `content` in place; the `&mut self` form of `with_content`.
+    pub fn set_content(&mut self, value: Vec<TipTapNode>) -> &mut Self {
+        self.content = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -594,8 +816,20 @@ impl TipTapOrderedListNode {
         self
     }
 
+    /// Sets `text` in place; the `&mut self` form of `with_text`.
+    pub fn set_text(&mut self, value: impl Into<String>) -> &mut Self {
+        self.text = Some(value.into());
+        self
+    }
+
     /// Sets `marks`, which `new` leaves unset.
     pub fn with_marks(mut self, value: Vec<TipTapOrderedListNodeMark>) -> Self {
+        self.marks = Some(value);
+        self
+    }
+
+    /// Sets `marks` in place; the `&mut self` form of `with_marks`.
+    pub fn set_marks(&mut self, value: Vec<TipTapOrderedListNodeMark>) -> &mut Self {
         self.marks = Some(value);
         self
     }
@@ -606,14 +840,32 @@ impl TipTapOrderedListNode {
         self
     }
 
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: TipTapOrderedListNodeAttrs) -> &mut Self {
+        self.attrs = Some(value);
+        self
+    }
+
     /// Sets `content`, which `new` leaves unset.
     pub fn with_content(mut self, value: Vec<TipTapNode>) -> Self {
         self.content = Some(value);
         self
     }
 
+    /// Sets `content` in place; the `&mut self` form of `with_content`.
+    pub fn set_content(&mut self, value: Vec<TipTapNode>) -> &mut Self {
+        self.content = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -660,8 +912,20 @@ impl TipTapTaskItemNode {
         self
     }
 
+    /// Sets `text` in place; the `&mut self` form of `with_text`.
+    pub fn set_text(&mut self, value: impl Into<String>) -> &mut Self {
+        self.text = Some(value.into());
+        self
+    }
+
     /// Sets `marks`, which `new` leaves unset.
     pub fn with_marks(mut self, value: Vec<TipTapTaskItemNodeMark>) -> Self {
+        self.marks = Some(value);
+        self
+    }
+
+    /// Sets `marks` in place; the `&mut self` form of `with_marks`.
+    pub fn set_marks(&mut self, value: Vec<TipTapTaskItemNodeMark>) -> &mut Self {
         self.marks = Some(value);
         self
     }
@@ -672,14 +936,32 @@ impl TipTapTaskItemNode {
         self
     }
 
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: TipTapTaskItemNodeAttrs) -> &mut Self {
+        self.attrs = Some(value);
+        self
+    }
+
     /// Sets `content`, which `new` leaves unset.
     pub fn with_content(mut self, value: Vec<TipTapNode>) -> Self {
         self.content = Some(value);
         self
     }
 
+    /// Sets `content` in place; the `&mut self` form of `with_content`.
+    pub fn set_content(&mut self, value: Vec<TipTapNode>) -> &mut Self {
+        self.content = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -726,8 +1008,20 @@ impl TipTapCodeBlockNode {
         self
     }
 
+    /// Sets `text` in place; the `&mut self` form of `with_text`.
+    pub fn set_text(&mut self, value: impl Into<String>) -> &mut Self {
+        self.text = Some(value.into());
+        self
+    }
+
     /// Sets `marks`, which `new` leaves unset.
     pub fn with_marks(mut self, value: Vec<TipTapCodeBlockNodeMark>) -> Self {
+        self.marks = Some(value);
+        self
+    }
+
+    /// Sets `marks` in place; the `&mut self` form of `with_marks`.
+    pub fn set_marks(&mut self, value: Vec<TipTapCodeBlockNodeMark>) -> &mut Self {
         self.marks = Some(value);
         self
     }
@@ -738,14 +1032,32 @@ impl TipTapCodeBlockNode {
         self
     }
 
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: TipTapCodeBlockNodeAttrs) -> &mut Self {
+        self.attrs = Some(value);
+        self
+    }
+
     /// Sets `content`, which `new` leaves unset.
     pub fn with_content(mut self, value: Vec<TipTapNode>) -> Self {
         self.content = Some(value);
         self
     }
 
+    /// Sets `content` in place; the `&mut self` form of `with_content`.
+    pub fn set_content(&mut self, value: Vec<TipTapNode>) -> &mut Self {
+        self.content = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -796,8 +1108,20 @@ impl TipTapContentNode {
         self
     }
 
+    /// Sets `text` in place; the `&mut self` form of `with_text`.
+    pub fn set_text(&mut self, value: impl Into<String>) -> &mut Self {
+        self.text = Some(value.into());
+        self
+    }
+
     /// Sets `marks`, which `new` leaves unset.
     pub fn with_marks(mut self, value: Vec<TipTapContentNodeMark>) -> Self {
+        self.marks = Some(value);
+        self
+    }
+
+    /// Sets `marks` in place; the `&mut self` form of `with_marks`.
+    pub fn set_marks(&mut self, value: Vec<TipTapContentNodeMark>) -> &mut Self {
         self.marks = Some(value);
         self
     }
@@ -808,8 +1132,20 @@ impl TipTapContentNode {
         self
     }
 
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    pub fn set_type(&mut self, value: impl Into<String>) -> &mut Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
     /// Sets `attrs`, which `new` leaves unset.
     pub fn with_attrs(mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> Self {
+        self.attrs = Some(value);
+        self
+    }
+
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> &mut Self {
         self.attrs = Some(value);
         self
     }
@@ -820,8 +1156,20 @@ impl TipTapContentNode {
         self
     }
 
+    /// Sets `content` in place; the `&mut self` form of `with_content`.
+    pub fn set_content(&mut self, value: Vec<TipTapNode>) -> &mut Self {
+        self.content = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -1029,6 +1377,12 @@ impl MessagesListResponseItemSlashCommand {
         self.arguments = Some(value.into());
         self
     }
+
+    /// Sets `arguments` in place; the `&mut self` form of `with_arguments`.
+    pub fn set_arguments(&mut self, value: impl Into<String>) -> &mut Self {
+        self.arguments = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -1106,8 +1460,20 @@ impl MessagesCreateResponseHotPath {
         self
     }
 
+    /// Sets `active_provider_turn_id` in place; the `&mut self` form of `with_active_provider_turn_id`.
+    pub fn set_active_provider_turn_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.active_provider_turn_id = Some(value.into());
+        self
+    }
+
     /// Sets `mode`, which `new` leaves unset.
     pub fn with_mode(mut self, value: MessagesCreateResponseHotPathMode) -> Self {
+        self.mode = Some(value);
+        self
+    }
+
+    /// Sets `mode` in place; the `&mut self` form of `with_mode`.
+    pub fn set_mode(&mut self, value: MessagesCreateResponseHotPathMode) -> &mut Self {
         self.mode = Some(value);
         self
     }
@@ -1118,14 +1484,32 @@ impl MessagesCreateResponseHotPath {
         self
     }
 
+    /// Sets `provider_session_id` in place; the `&mut self` form of `with_provider_session_id`.
+    pub fn set_provider_session_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.provider_session_id = Some(value.into());
+        self
+    }
+
     /// Sets `queued_turn_id`, which `new` leaves unset.
     pub fn with_queued_turn_id(mut self, value: impl Into<String>) -> Self {
         self.queued_turn_id = Some(value.into());
         self
     }
 
+    /// Sets `queued_turn_id` in place; the `&mut self` form of `with_queued_turn_id`.
+    pub fn set_queued_turn_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.queued_turn_id = Some(value.into());
+        self
+    }
+
     /// Sets `transport`, which `new` leaves unset.
     pub fn with_transport(mut self, value: impl Into<String>) -> Self {
+        self.transport = Some(value.into());
+        self
+    }
+
+    /// Sets `transport` in place; the `&mut self` form of `with_transport`.
+    pub fn set_transport(&mut self, value: impl Into<String>) -> &mut Self {
         self.transport = Some(value.into());
         self
     }
@@ -1363,6 +1747,12 @@ impl MessagesCreateResponseMessageSlashCommand {
         self.arguments = Some(value.into());
         self
     }
+
+    /// Sets `arguments` in place; the `&mut self` form of `with_arguments`.
+    pub fn set_arguments(&mut self, value: impl Into<String>) -> &mut Self {
+        self.arguments = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -1449,8 +1839,20 @@ impl MessagesCreateBody {
         self
     }
 
+    /// Sets `artifact_id` in place; the `&mut self` form of `with_artifact_id`.
+    pub fn set_artifact_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.artifact_id = Some(value.into());
+        self
+    }
+
     /// Sets `mcp_servers`, which `new` leaves unset.
     pub fn with_mcp_servers(mut self, value: Vec<String>) -> Self {
+        self.mcp_servers = Some(value);
+        self
+    }
+
+    /// Sets `mcp_servers` in place; the `&mut self` form of `with_mcp_servers`.
+    pub fn set_mcp_servers(&mut self, value: Vec<String>) -> &mut Self {
         self.mcp_servers = Some(value);
         self
     }
@@ -1461,8 +1863,20 @@ impl MessagesCreateBody {
         self
     }
 
+    /// Sets `pull_request_id` in place; the `&mut self` form of `with_pull_request_id`.
+    pub fn set_pull_request_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.pull_request_id = Some(value.into());
+        self
+    }
+
     /// Sets `agent_options`, which `new` leaves unset.
     pub fn with_agent_options(mut self, value: AgentOptionsInput) -> Self {
+        self.agent_options = Some(value);
+        self
+    }
+
+    /// Sets `agent_options` in place; the `&mut self` form of `with_agent_options`.
+    pub fn set_agent_options(&mut self, value: AgentOptionsInput) -> &mut Self {
         self.agent_options = Some(value);
         self
     }
@@ -1473,14 +1887,32 @@ impl MessagesCreateBody {
         self
     }
 
+    /// Sets `delivery_mode` in place; the `&mut self` form of `with_delivery_mode`.
+    pub fn set_delivery_mode(&mut self, value: MessagesCreateBodyDeliveryMode) -> &mut Self {
+        self.delivery_mode = Some(value);
+        self
+    }
+
     /// Sets `rich_content`, which `new` leaves unset.
     pub fn with_rich_content(mut self, value: TipTapDocument) -> Self {
         self.rich_content = Some(value);
         self
     }
 
+    /// Sets `rich_content` in place; the `&mut self` form of `with_rich_content`.
+    pub fn set_rich_content(&mut self, value: TipTapDocument) -> &mut Self {
+        self.rich_content = Some(value);
+        self
+    }
+
     /// Sets `slash_command`, which `new` leaves unset.
     pub fn with_slash_command(mut self, value: MessagesCreateBodySlashCommand) -> Self {
+        self.slash_command = Some(value);
+        self
+    }
+
+    /// Sets `slash_command` in place; the `&mut self` form of `with_slash_command`.
+    pub fn set_slash_command(&mut self, value: MessagesCreateBodySlashCommand) -> &mut Self {
         self.slash_command = Some(value);
         self
     }
@@ -1554,6 +1986,12 @@ impl MessagesCreateBodySlashCommand {
 
     /// Sets `arguments`, which `new` leaves unset.
     pub fn with_arguments(mut self, value: impl Into<String>) -> Self {
+        self.arguments = Some(value.into());
+        self
+    }
+
+    /// Sets `arguments` in place; the `&mut self` form of `with_arguments`.
+    pub fn set_arguments(&mut self, value: impl Into<String>) -> &mut Self {
         self.arguments = Some(value.into());
         self
     }
@@ -1716,6 +2154,12 @@ impl MessagesRetrieveResponseSlashCommand {
         self.arguments = Some(value.into());
         self
     }
+
+    /// Sets `arguments` in place; the `&mut self` form of `with_arguments`.
+    pub fn set_arguments(&mut self, value: impl Into<String>) -> &mut Self {
+        self.arguments = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -1874,6 +2318,12 @@ impl MessagesUpdateResponseSlashCommand {
         self.arguments = Some(value.into());
         self
     }
+
+    /// Sets `arguments` in place; the `&mut self` form of `with_arguments`.
+    pub fn set_arguments(&mut self, value: impl Into<String>) -> &mut Self {
+        self.arguments = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -1915,10 +2365,24 @@ impl MessagesUpdateBody {
         self
     }
 
+    /// Sets `content` in place; the `&mut self` form of `with_content`.
+    pub fn set_content(&mut self, value: impl Into<String>) -> &mut Self {
+        self.content = Some(value.into());
+        self
+    }
+
     /// Sets `rich_content`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `rich_content = Some(None)` on the built value.
     pub fn with_rich_content(mut self, value: TipTapDocument) -> Self {
+        self.rich_content = Some(Some(value));
+        self
+    }
+
+    /// Sets `rich_content` in place; the `&mut self` form of `with_rich_content`.
+    ///
+    /// To send an explicit `null` instead, assign `rich_content = Some(None)` on the built value.
+    pub fn set_rich_content(&mut self, value: TipTapDocument) -> &mut Self {
         self.rich_content = Some(Some(value));
         self
     }
@@ -2028,10 +2492,26 @@ impl TipTapLinkMarkAttrs {
         self
     }
 
+    /// Sets `href` in place; the `&mut self` form of `with_href`.
+    ///
+    /// To send an explicit `null` instead, assign `href = Some(None)` on the built value.
+    pub fn set_href(&mut self, value: impl Into<String>) -> &mut Self {
+        self.href = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `target`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `target = Some(None)` on the built value.
     pub fn with_target(mut self, value: impl Into<String>) -> Self {
+        self.target = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `target` in place; the `&mut self` form of `with_target`.
+    ///
+    /// To send an explicit `null` instead, assign `target = Some(None)` on the built value.
+    pub fn set_target(&mut self, value: impl Into<String>) -> &mut Self {
         self.target = Some(Some(value.into()));
         self
     }
@@ -2044,10 +2524,26 @@ impl TipTapLinkMarkAttrs {
         self
     }
 
+    /// Sets `rel` in place; the `&mut self` form of `with_rel`.
+    ///
+    /// To send an explicit `null` instead, assign `rel = Some(None)` on the built value.
+    pub fn set_rel(&mut self, value: impl Into<String>) -> &mut Self {
+        self.rel = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `class`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `class = Some(None)` on the built value.
     pub fn with_class(mut self, value: impl Into<String>) -> Self {
+        self.class = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `class` in place; the `&mut self` form of `with_class`.
+    ///
+    /// To send an explicit `null` instead, assign `class = Some(None)` on the built value.
+    pub fn set_class(&mut self, value: impl Into<String>) -> &mut Self {
         self.class = Some(Some(value.into()));
         self
     }
@@ -2060,8 +2556,22 @@ impl TipTapLinkMarkAttrs {
         self
     }
 
+    /// Sets `title` in place; the `&mut self` form of `with_title`.
+    ///
+    /// To send an explicit `null` instead, assign `title = Some(None)` on the built value.
+    pub fn set_title(&mut self, value: impl Into<String>) -> &mut Self {
+        self.title = Some(Some(value.into()));
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2116,8 +2626,20 @@ impl TipTapMentionAttributesMetadata {
         self
     }
 
+    /// Sets `integration_type` in place; the `&mut self` form of `with_integration_type`.
+    pub fn set_integration_type(&mut self, value: impl Into<String>) -> &mut Self {
+        self.integration_type = Some(value.into());
+        self
+    }
+
     /// Sets `code_repository_id`, which `new` leaves unset.
     pub fn with_code_repository_id(mut self, value: impl Into<String>) -> Self {
+        self.code_repository_id = Some(value.into());
+        self
+    }
+
+    /// Sets `code_repository_id` in place; the `&mut self` form of `with_code_repository_id`.
+    pub fn set_code_repository_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.code_repository_id = Some(value.into());
         self
     }
@@ -2128,8 +2650,20 @@ impl TipTapMentionAttributesMetadata {
         self
     }
 
+    /// Sets `is_header` in place; the `&mut self` form of `with_is_header`.
+    pub fn set_is_header(&mut self, value: bool) -> &mut Self {
+        self.is_header = Some(value);
+        self
+    }
+
     /// Sets `argument_hint`, which `new` leaves unset.
     pub fn with_argument_hint(mut self, value: impl Into<String>) -> Self {
+        self.argument_hint = Some(value.into());
+        self
+    }
+
+    /// Sets `argument_hint` in place; the `&mut self` form of `with_argument_hint`.
+    pub fn set_argument_hint(&mut self, value: impl Into<String>) -> &mut Self {
         self.argument_hint = Some(value.into());
         self
     }
@@ -2140,14 +2674,32 @@ impl TipTapMentionAttributesMetadata {
         self
     }
 
+    /// Sets `command_name` in place; the `&mut self` form of `with_command_name`.
+    pub fn set_command_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.command_name = Some(value.into());
+        self
+    }
+
     /// Sets `source`, which `new` leaves unset.
     pub fn with_source(mut self, value: impl Into<String>) -> Self {
         self.source = Some(value.into());
         self
     }
 
+    /// Sets `source` in place; the `&mut self` form of `with_source`.
+    pub fn set_source(&mut self, value: impl Into<String>) -> &mut Self {
+        self.source = Some(value.into());
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2231,8 +2783,20 @@ impl TipTapHeadingNodeAttrs {
         self
     }
 
+    /// Sets `level` in place; the `&mut self` form of `with_level`.
+    pub fn set_level(&mut self, value: i64) -> &mut Self {
+        self.level = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2294,6 +2858,12 @@ impl TipTapOrderedListNodeAttrs {
         self
     }
 
+    /// Sets `start` in place; the `&mut self` form of `with_start`.
+    pub fn set_start(&mut self, value: i64) -> &mut Self {
+        self.start = Some(value);
+        self
+    }
+
     /// Sets `type`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `r#type = Some(None)` on the built value.
@@ -2302,8 +2872,22 @@ impl TipTapOrderedListNodeAttrs {
         self
     }
 
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    ///
+    /// To send an explicit `null` instead, assign `r#type = Some(None)` on the built value.
+    pub fn set_type(&mut self, value: impl Into<String>) -> &mut Self {
+        self.r#type = Some(Some(value.into()));
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2358,8 +2942,20 @@ impl TipTapTaskItemNodeAttrs {
         self
     }
 
+    /// Sets `checked` in place; the `&mut self` form of `with_checked`.
+    pub fn set_checked(&mut self, value: bool) -> &mut Self {
+        self.checked = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }
@@ -2420,8 +3016,22 @@ impl TipTapCodeBlockNodeAttrs {
         self
     }
 
+    /// Sets `language` in place; the `&mut self` form of `with_language`.
+    ///
+    /// To send an explicit `null` instead, assign `language = Some(None)` on the built value.
+    pub fn set_language(&mut self, value: impl Into<String>) -> &mut Self {
+        self.language = Some(Some(value.into()));
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
         self.additional_properties.insert(key.into(), value);
         self
     }

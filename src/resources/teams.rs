@@ -175,7 +175,7 @@ impl ListRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsListResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -195,6 +195,15 @@ impl ListRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TeamsListResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TeamsListResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams",
             crate::http::path_param(&self.organization_id)?
@@ -219,7 +228,7 @@ impl ListRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TeamsListResponse, _>(
+            .send::<Box<crate::models::TeamsListResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -236,7 +245,7 @@ impl ListRequestBuilder {
 pub struct CreateRequestBuilder {
     client: crate::client::Tembo,
     organization_id: String,
-    body: crate::models::TeamsCreateBody,
+    body: Box<crate::models::TeamsCreateBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -250,7 +259,7 @@ impl CreateRequestBuilder {
         Self {
             client,
             organization_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -326,7 +335,7 @@ impl CreateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsCreateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -346,6 +355,15 @@ impl CreateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TeamsCreateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TeamsCreateResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams",
             crate::http::path_param(&self.organization_id)?
@@ -364,7 +382,7 @@ impl CreateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TeamsCreateResponse, _>(
+            .send::<Box<crate::models::TeamsCreateResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -463,7 +481,7 @@ impl RetrieveRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsRetrieveResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -483,6 +501,15 @@ impl RetrieveRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TeamsRetrieveResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TeamsRetrieveResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -499,7 +526,7 @@ impl RetrieveRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TeamsRetrieveResponse, _>(
+            .send::<Box<crate::models::TeamsRetrieveResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -517,7 +544,7 @@ pub struct UpdateRequestBuilder {
     client: crate::client::Tembo,
     organization_id: String,
     team_id: String,
-    body: Option<crate::models::TeamsUpdateBody>,
+    body: Option<Box<crate::models::TeamsUpdateBody>>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -543,7 +570,7 @@ impl UpdateRequestBuilder {
     }
 
     pub fn body(mut self, value: crate::models::TeamsUpdateBody) -> Self {
-        self.body = Some(value);
+        self.body = Some(Box::new(value));
         self
     }
 
@@ -613,7 +640,7 @@ impl UpdateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsUpdateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -633,6 +660,15 @@ impl UpdateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TeamsUpdateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TeamsUpdateResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -652,7 +688,7 @@ impl UpdateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TeamsUpdateResponse, _>(
+            .send::<Box<crate::models::TeamsUpdateResponse>, _>(
                 http::Method::PATCH,
                 &path,
                 &query,
@@ -759,7 +795,7 @@ impl DeleteRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsDeleteResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -779,6 +815,15 @@ impl DeleteRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TeamsDeleteResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TeamsDeleteResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -798,7 +843,7 @@ impl DeleteRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TeamsDeleteResponse, _>(
+            .send::<Box<crate::models::TeamsDeleteResponse>, _>(
                 http::Method::DELETE,
                 &path,
                 &query,
@@ -816,7 +861,7 @@ pub struct AddMemberRequestBuilder {
     client: crate::client::Tembo,
     organization_id: String,
     team_id: String,
-    body: crate::models::TeamsAddMemberBody,
+    body: Box<crate::models::TeamsAddMemberBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -836,7 +881,7 @@ impl AddMemberRequestBuilder {
             client,
             organization_id,
             team_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -912,7 +957,7 @@ impl AddMemberRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsAddMemberResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -932,6 +977,15 @@ impl AddMemberRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TeamsAddMemberResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TeamsAddMemberResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams/{}/members",
             crate::http::path_param(&self.organization_id)?,
@@ -951,7 +1005,7 @@ impl AddMemberRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TeamsAddMemberResponse, _>(
+            .send::<Box<crate::models::TeamsAddMemberResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -1060,7 +1114,7 @@ impl RemoveMemberRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TeamsRemoveMemberResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -1080,6 +1134,15 @@ impl RemoveMemberRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TeamsRemoveMemberResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TeamsRemoveMemberResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/teams/{}/members/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -1100,7 +1163,7 @@ impl RemoveMemberRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TeamsRemoveMemberResponse, _>(
+            .send::<Box<crate::models::TeamsRemoveMemberResponse>, _>(
                 http::Method::DELETE,
                 &path,
                 &query,

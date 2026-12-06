@@ -34,6 +34,7 @@ async fn list_all_params() {
             .include_total(false)
             .in_folder(true)
             .parent_session_id("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+            .parent_session_ids(vec!["7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string()])
             .participant(vec!["participant".to_string()])
             .pending_reviewer_keys(vec!["pendingReviewerKey".to_string()])
             .project_ids(vec!["projectId".to_string()])
@@ -82,35 +83,32 @@ async fn create_required_params() {
 #[tokio::test]
 async fn create_all_params() {
     crate::smoke_case("sessions.create:all", "create", "/v1/sessions", |client| async move {
-        let _ = client
-            .sessions()
-            .create(
-                SessionsCreateBody::new("Fix the authentication bug in the login component".to_string())
-                    .with_agent("claudeCode:claude-fable-5-1".to_string())
-                    .with_base_branch("main".to_string())
-                    .with_mcp_servers(vec![])
-                    .with_project_id("your-project-id".to_string())
-                    .with_sandbox_size(SessionsCreateBodySandboxSize::Nano)
-                    .with_target_branch("main".to_string())
-                    .with_agent_options(AgentOptions::new())
-                    .with_branch_name("x".to_string())
-                    .with_code_repository_ids(vec!["123e4567-e89b-12d3-a456-426614174000".to_string()])
-                    .with_id("7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string())
-                    .with_pull_request_id("7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string())
-                    .with_queue_right_away(false)
-                    .with_automatic_sizing(false)
-                    .with_session_mode(SessionsCreateBodySessionMode::Chat)
-                    .with_startup_agent(SessionsCreateBodyStartupAgent::ClaudeCode)
-                    .with_visibility(SessionsCreateBodyVisibility::Private)
-                    .with_shared_with(vec![
-                        SessionsCreateBodySharedWith::SessionsCreateBodySharedWithVariant1(
-                            SessionsCreateBodySharedWithVariant1::new("user".to_string(), "x".to_string()),
-                        ),
-                    ])
-                    .with_team_id("7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string()),
-            )
-            .send()
-            .await?;
+        let mut sessions_create_body =
+            SessionsCreateBody::new("Fix the authentication bug in the login component".to_string());
+        sessions_create_body
+            .set_agent("claudeCode:claude-fable-5-1".to_string())
+            .set_base_branch("main".to_string())
+            .set_mcp_servers(vec![])
+            .set_project_id("your-project-id".to_string())
+            .set_sandbox_size(SessionsCreateBodySandboxSize::Nano)
+            .set_target_branch("main".to_string())
+            .set_agent_options(AgentOptions::new())
+            .set_branch_name("x".to_string())
+            .set_code_repository_ids(vec!["123e4567-e89b-12d3-a456-426614174000".to_string()])
+            .set_id("7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string())
+            .set_pull_request_id("7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string())
+            .set_queue_right_away(false)
+            .set_automatic_sizing(false)
+            .set_session_mode(SessionsCreateBodySessionMode::Chat)
+            .set_startup_agent(SessionsCreateBodyStartupAgent::ClaudeCode)
+            .set_visibility(SessionsCreateBodyVisibility::Private)
+            .set_shared_with(vec![
+                SessionsCreateBodySharedWith::SessionsCreateBodySharedWithVariant1(
+                    SessionsCreateBodySharedWithVariant1::new("user".to_string(), "x".to_string()),
+                ),
+            ])
+            .set_team_id("7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string());
+        let _ = client.sessions().create(sessions_create_body).send().await?;
         Ok(())
     })
     .await;

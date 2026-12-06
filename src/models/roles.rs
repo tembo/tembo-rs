@@ -131,6 +131,10 @@ pub enum RolesListResponsePermission {
     OrganizationSlackConnectRead,
     #[serde(rename = "organization:slack_connect:write")]
     OrganizationSlackConnectWrite,
+    #[serde(rename = "budget:read")]
+    BudgetRead,
+    #[serde(rename = "budget:write")]
+    BudgetWrite,
     #[serde(rename = "billing:read")]
     BillingRead,
     #[serde(rename = "billing:write")]
@@ -622,6 +626,8 @@ impl RolesListResponsePermission {
             Self::OrganizationLogoWrite => "organization:logo:write",
             Self::OrganizationSlackConnectRead => "organization:slack_connect:read",
             Self::OrganizationSlackConnectWrite => "organization:slack_connect:write",
+            Self::BudgetRead => "budget:read",
+            Self::BudgetWrite => "budget:write",
             Self::BillingRead => "billing:read",
             Self::BillingWrite => "billing:write",
             Self::BillingTrialRead => "billing:trial:read",
@@ -894,6 +900,8 @@ impl From<&str> for RolesListResponsePermission {
             "organization:logo:write" => Self::OrganizationLogoWrite,
             "organization:slack_connect:read" => Self::OrganizationSlackConnectRead,
             "organization:slack_connect:write" => Self::OrganizationSlackConnectWrite,
+            "budget:read" => Self::BudgetRead,
+            "budget:write" => Self::BudgetWrite,
             "billing:read" => Self::BillingRead,
             "billing:write" => Self::BillingWrite,
             "billing:trial:read" => Self::BillingTrialRead,
@@ -1181,6 +1189,12 @@ impl RolesCreateBody {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
+
     /// Sets `icon`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `icon = Some(None)` on the built value.
@@ -1189,8 +1203,22 @@ impl RolesCreateBody {
         self
     }
 
+    /// Sets `icon` in place; the `&mut self` form of `with_icon`.
+    ///
+    /// To send an explicit `null` instead, assign `icon = Some(None)` on the built value.
+    pub fn set_icon(&mut self, value: RolesCreateBodyIcon) -> &mut Self {
+        self.icon = Some(Some(value));
+        self
+    }
+
     /// Sets `color`, which `new` leaves unset.
     pub fn with_color(mut self, value: RolesCreateBodyColor) -> Self {
+        self.color = Some(value);
+        self
+    }
+
+    /// Sets `color` in place; the `&mut self` form of `with_color`.
+    pub fn set_color(&mut self, value: RolesCreateBodyColor) -> &mut Self {
         self.color = Some(value);
         self
     }
@@ -1449,6 +1477,10 @@ pub enum RolesCreateBodyPermission {
     OrganizationSlackConnectRead,
     #[serde(rename = "organization:slack_connect:write")]
     OrganizationSlackConnectWrite,
+    #[serde(rename = "budget:read")]
+    BudgetRead,
+    #[serde(rename = "budget:write")]
+    BudgetWrite,
     #[serde(rename = "billing:read")]
     BillingRead,
     #[serde(rename = "billing:write")]
@@ -1940,6 +1972,8 @@ impl RolesCreateBodyPermission {
             Self::OrganizationLogoWrite => "organization:logo:write",
             Self::OrganizationSlackConnectRead => "organization:slack_connect:read",
             Self::OrganizationSlackConnectWrite => "organization:slack_connect:write",
+            Self::BudgetRead => "budget:read",
+            Self::BudgetWrite => "budget:write",
             Self::BillingRead => "billing:read",
             Self::BillingWrite => "billing:write",
             Self::BillingTrialRead => "billing:trial:read",
@@ -2212,6 +2246,8 @@ impl From<&str> for RolesCreateBodyPermission {
             "organization:logo:write" => Self::OrganizationLogoWrite,
             "organization:slack_connect:read" => Self::OrganizationSlackConnectRead,
             "organization:slack_connect:write" => Self::OrganizationSlackConnectWrite,
+            "budget:read" => Self::BudgetRead,
+            "budget:write" => Self::BudgetWrite,
             "billing:read" => Self::BillingRead,
             "billing:write" => Self::BillingWrite,
             "billing:trial:read" => Self::BillingTrialRead,
@@ -2567,6 +2603,10 @@ pub enum RolesRetrieveResponsePermission {
     OrganizationSlackConnectRead,
     #[serde(rename = "organization:slack_connect:write")]
     OrganizationSlackConnectWrite,
+    #[serde(rename = "budget:read")]
+    BudgetRead,
+    #[serde(rename = "budget:write")]
+    BudgetWrite,
     #[serde(rename = "billing:read")]
     BillingRead,
     #[serde(rename = "billing:write")]
@@ -3058,6 +3098,8 @@ impl RolesRetrieveResponsePermission {
             Self::OrganizationLogoWrite => "organization:logo:write",
             Self::OrganizationSlackConnectRead => "organization:slack_connect:read",
             Self::OrganizationSlackConnectWrite => "organization:slack_connect:write",
+            Self::BudgetRead => "budget:read",
+            Self::BudgetWrite => "budget:write",
             Self::BillingRead => "billing:read",
             Self::BillingWrite => "billing:write",
             Self::BillingTrialRead => "billing:trial:read",
@@ -3330,6 +3372,8 @@ impl From<&str> for RolesRetrieveResponsePermission {
             "organization:logo:write" => Self::OrganizationLogoWrite,
             "organization:slack_connect:read" => Self::OrganizationSlackConnectRead,
             "organization:slack_connect:write" => Self::OrganizationSlackConnectWrite,
+            "budget:read" => Self::BudgetRead,
+            "budget:write" => Self::BudgetWrite,
             "billing:read" => Self::BillingRead,
             "billing:write" => Self::BillingWrite,
             "billing:trial:read" => Self::BillingTrialRead,
@@ -3622,8 +3666,20 @@ impl RolesUpdateBody {
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
+        self
+    }
+
     /// Sets `description`, which `new` leaves unset.
     pub fn with_description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
+        self
+    }
+
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
         self.description = Some(value.into());
         self
     }
@@ -3636,8 +3692,22 @@ impl RolesUpdateBody {
         self
     }
 
+    /// Sets `icon` in place; the `&mut self` form of `with_icon`.
+    ///
+    /// To send an explicit `null` instead, assign `icon = Some(None)` on the built value.
+    pub fn set_icon(&mut self, value: RolesUpdateBodyIcon) -> &mut Self {
+        self.icon = Some(Some(value));
+        self
+    }
+
     /// Sets `color`, which `new` leaves unset.
     pub fn with_color(mut self, value: RolesUpdateBodyColor) -> Self {
+        self.color = Some(value);
+        self
+    }
+
+    /// Sets `color` in place; the `&mut self` form of `with_color`.
+    pub fn set_color(&mut self, value: RolesUpdateBodyColor) -> &mut Self {
         self.color = Some(value);
         self
     }
@@ -3648,8 +3718,20 @@ impl RolesUpdateBody {
         self
     }
 
+    /// Sets `permissions` in place; the `&mut self` form of `with_permissions`.
+    pub fn set_permissions(&mut self, value: Vec<RolesUpdateBodyPermission>) -> &mut Self {
+        self.permissions = Some(value);
+        self
+    }
+
     /// Sets `is_default`, which `new` leaves unset.
     pub fn with_is_default(mut self, value: bool) -> Self {
+        self.is_default = Some(value);
+        self
+    }
+
+    /// Sets `is_default` in place; the `&mut self` form of `with_is_default`.
+    pub fn set_is_default(&mut self, value: bool) -> &mut Self {
         self.is_default = Some(value);
         self
     }
@@ -3908,6 +3990,10 @@ pub enum RolesUpdateBodyPermission {
     OrganizationSlackConnectRead,
     #[serde(rename = "organization:slack_connect:write")]
     OrganizationSlackConnectWrite,
+    #[serde(rename = "budget:read")]
+    BudgetRead,
+    #[serde(rename = "budget:write")]
+    BudgetWrite,
     #[serde(rename = "billing:read")]
     BillingRead,
     #[serde(rename = "billing:write")]
@@ -4399,6 +4485,8 @@ impl RolesUpdateBodyPermission {
             Self::OrganizationLogoWrite => "organization:logo:write",
             Self::OrganizationSlackConnectRead => "organization:slack_connect:read",
             Self::OrganizationSlackConnectWrite => "organization:slack_connect:write",
+            Self::BudgetRead => "budget:read",
+            Self::BudgetWrite => "budget:write",
             Self::BillingRead => "billing:read",
             Self::BillingWrite => "billing:write",
             Self::BillingTrialRead => "billing:trial:read",
@@ -4671,6 +4759,8 @@ impl From<&str> for RolesUpdateBodyPermission {
             "organization:logo:write" => Self::OrganizationLogoWrite,
             "organization:slack_connect:read" => Self::OrganizationSlackConnectRead,
             "organization:slack_connect:write" => Self::OrganizationSlackConnectWrite,
+            "budget:read" => Self::BudgetRead,
+            "budget:write" => Self::BudgetWrite,
             "billing:read" => Self::BillingRead,
             "billing:write" => Self::BillingWrite,
             "billing:trial:read" => Self::BillingTrialRead,

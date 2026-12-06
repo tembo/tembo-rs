@@ -427,6 +427,12 @@ impl MembersCreateBody {
         self.team_ids = Some(value);
         self
     }
+
+    /// Sets `team_ids` in place; the `&mut self` form of `with_team_ids`.
+    pub fn set_team_ids(&mut self, value: Vec<String>) -> &mut Self {
+        self.team_ids = Some(value);
+        self
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -818,6 +824,12 @@ impl MembersUpdateBody {
 
     /// Sets `role_id`, which `new` leaves unset.
     pub fn with_role_id(mut self, value: impl Into<String>) -> Self {
+        self.role_id = Some(value.into());
+        self
+    }
+
+    /// Sets `role_id` in place; the `&mut self` form of `with_role_id`.
+    pub fn set_role_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.role_id = Some(value.into());
         self
     }

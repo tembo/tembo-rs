@@ -2246,10 +2246,24 @@ impl ModelsUpdateBody {
         self
     }
 
+    /// Sets `enabled` in place; the `&mut self` form of `with_enabled`.
+    pub fn set_enabled(&mut self, value: bool) -> &mut Self {
+        self.enabled = Some(value);
+        self
+    }
+
     /// Sets `inference_provider`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `inference_provider = Some(None)` on the built value.
     pub fn with_inference_provider(mut self, value: ModelsUpdateBodyInferenceProvider) -> Self {
+        self.inference_provider = Some(Some(value));
+        self
+    }
+
+    /// Sets `inference_provider` in place; the `&mut self` form of `with_inference_provider`.
+    ///
+    /// To send an explicit `null` instead, assign `inference_provider = Some(None)` on the built value.
+    pub fn set_inference_provider(&mut self, value: ModelsUpdateBodyInferenceProvider) -> &mut Self {
         self.inference_provider = Some(Some(value));
         self
     }

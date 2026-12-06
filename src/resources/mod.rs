@@ -10,6 +10,7 @@ pub mod automations_schedules;
 pub mod automations_shares;
 pub mod automations_triggers;
 pub mod billing;
+pub mod budgets;
 pub mod builds;
 pub mod commands;
 pub mod comments;
@@ -149,5 +150,9 @@ impl crate::client::Tembo {
 
     pub fn live(&self) -> crate::resources::live::LiveResource {
         crate::resources::live::LiveResource::new(self.clone())
+    }
+
+    pub fn budgets(&self) -> crate::resources::budgets::BudgetsResource {
+        crate::resources::budgets::BudgetsResource::new(self.clone())
     }
 }

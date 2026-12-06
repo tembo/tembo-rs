@@ -71,6 +71,12 @@ impl MemoriesListResponseItem {
         self.snippet = Some(value.into());
         self
     }
+
+    /// Sets `snippet` in place; the `&mut self` form of `with_snippet`.
+    pub fn set_snippet(&mut self, value: impl Into<String>) -> &mut Self {
+        self.snippet = Some(value.into());
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -514,14 +520,32 @@ impl MemoriesUpdateBody {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
+
     /// Sets `type`, which `new` leaves unset.
     pub fn with_type(mut self, value: MemoriesUpdateBodyType) -> Self {
         self.r#type = Some(value);
         self
     }
 
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    pub fn set_type(&mut self, value: MemoriesUpdateBodyType) -> &mut Self {
+        self.r#type = Some(value);
+        self
+    }
+
     /// Sets `content`, which `new` leaves unset.
     pub fn with_content(mut self, value: impl Into<String>) -> Self {
+        self.content = Some(value.into());
+        self
+    }
+
+    /// Sets `content` in place; the `&mut self` form of `with_content`.
+    pub fn set_content(&mut self, value: impl Into<String>) -> &mut Self {
         self.content = Some(value.into());
         self
     }

@@ -350,6 +350,12 @@ impl RepositoriesUpdateBody {
         self
     }
 
+    /// Sets `enabled` in place; the `&mut self` form of `with_enabled`.
+    pub fn set_enabled(&mut self, value: bool) -> &mut Self {
+        self.enabled = Some(value);
+        self
+    }
+
     /// Sets `base_branch`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `base_branch = Some(None)` on the built value.
@@ -358,10 +364,26 @@ impl RepositoriesUpdateBody {
         self
     }
 
+    /// Sets `base_branch` in place; the `&mut self` form of `with_base_branch`.
+    ///
+    /// To send an explicit `null` instead, assign `base_branch = Some(None)` on the built value.
+    pub fn set_base_branch(&mut self, value: impl Into<String>) -> &mut Self {
+        self.base_branch = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `target_branch`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `target_branch = Some(None)` on the built value.
     pub fn with_target_branch(mut self, value: impl Into<String>) -> Self {
+        self.target_branch = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `target_branch` in place; the `&mut self` form of `with_target_branch`.
+    ///
+    /// To send an explicit `null` instead, assign `target_branch = Some(None)` on the built value.
+    pub fn set_target_branch(&mut self, value: impl Into<String>) -> &mut Self {
         self.target_branch = Some(Some(value.into()));
         self
     }
