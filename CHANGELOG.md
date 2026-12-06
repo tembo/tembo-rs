@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.20.0](https://github.com/tembo/tembo-rs/compare/v0.19.0...v0.20.0) (2026-12-06)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 14 breaking changes to the SDK surface.
+    - params `models::BillingListUsageResponseItemVariant1.new` — argument 10 (`provider_inference_credits`) retyped (breaking: changed in a way existing callers can observe)
+    - params `models::BillingListUsageResponseItemVariant1.new` — new required argument 11 (`subscription_inference`) in after; existing calls lack it (breaking: changed in a way existing callers can observe)
+    - params `models::BillingListUsageResponseItemVariant1.new` — new required argument 12 (`r#type`) in after; existing calls lack it (breaking: changed in a way existing callers can observe)
+    - …and 11 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (1185 changes) ([7bfba3d](https://github.com/tembo/tembo-rs/commit/7bfba3dca507fbf7a0a95861f3ca5f0274be0ea5))
+
 ## [0.19.0](https://github.com/tembo/tembo-rs/compare/v0.18.0...v0.19.0) (2026-12-04)
 
 
