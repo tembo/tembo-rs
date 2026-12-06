@@ -143,7 +143,7 @@ impl ListRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TriggersListResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -163,6 +163,15 @@ impl ListRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TriggersListResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TriggersListResponse>>, crate::error::Error> {
         let path = format!("/v1/automations/{}/triggers", crate::http::path_param(&self.agent_id)?);
         let mut query: Vec<(String, String)> = Vec::new();
         if let Some(value) = &self.cursor {
@@ -181,7 +190,7 @@ impl ListRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TriggersListResponse, _>(
+            .send::<Box<crate::models::TriggersListResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -198,7 +207,7 @@ impl ListRequestBuilder {
 pub struct CreateRequestBuilder {
     client: crate::client::Tembo,
     agent_id: String,
-    body: crate::models::TriggersCreateBody,
+    body: Box<crate::models::TriggersCreateBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -212,7 +221,7 @@ impl CreateRequestBuilder {
         Self {
             client,
             agent_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -288,7 +297,7 @@ impl CreateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TriggersCreateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -308,6 +317,15 @@ impl CreateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TriggersCreateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TriggersCreateResponse>>, crate::error::Error> {
         let path = format!("/v1/automations/{}/triggers", crate::http::path_param(&self.agent_id)?);
         let query: Vec<(String, String)> = Vec::new();
         let mut headers: Vec<(String, String)> = Vec::new();
@@ -323,7 +341,7 @@ impl CreateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TriggersCreateResponse, _>(
+            .send::<Box<crate::models::TriggersCreateResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -422,7 +440,7 @@ impl RetrieveRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TriggersRetrieveResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -442,6 +460,15 @@ impl RetrieveRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TriggersRetrieveResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TriggersRetrieveResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/automations/{}/triggers/{}",
             crate::http::path_param(&self.agent_id)?,
@@ -458,7 +485,7 @@ impl RetrieveRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TriggersRetrieveResponse, _>(
+            .send::<Box<crate::models::TriggersRetrieveResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -476,7 +503,7 @@ pub struct UpdateRequestBuilder {
     client: crate::client::Tembo,
     agent_id: String,
     trigger_id: String,
-    body: crate::models::TriggersUpdateBody,
+    body: Box<crate::models::TriggersUpdateBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -496,7 +523,7 @@ impl UpdateRequestBuilder {
             client,
             agent_id,
             trigger_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -572,7 +599,7 @@ impl UpdateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TriggersUpdateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -592,6 +619,15 @@ impl UpdateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TriggersUpdateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TriggersUpdateResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/automations/{}/triggers/{}",
             crate::http::path_param(&self.agent_id)?,
@@ -611,7 +647,7 @@ impl UpdateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TriggersUpdateResponse, _>(
+            .send::<Box<crate::models::TriggersUpdateResponse>, _>(
                 http::Method::PATCH,
                 &path,
                 &query,
@@ -718,7 +754,7 @@ impl DeleteRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::TriggersDeleteResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -738,6 +774,15 @@ impl DeleteRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::TriggersDeleteResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::TriggersDeleteResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/automations/{}/triggers/{}",
             crate::http::path_param(&self.agent_id)?,
@@ -757,7 +802,7 @@ impl DeleteRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::TriggersDeleteResponse, _>(
+            .send::<Box<crate::models::TriggersDeleteResponse>, _>(
                 http::Method::DELETE,
                 &path,
                 &query,

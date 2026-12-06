@@ -69,8 +69,20 @@ impl CommandsListResponseItem {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
+
     /// Sets `argument_hint`, which `new` leaves unset.
     pub fn with_argument_hint(mut self, value: impl Into<String>) -> Self {
+        self.argument_hint = Some(value.into());
+        self
+    }
+
+    /// Sets `argument_hint` in place; the `&mut self` form of `with_argument_hint`.
+    pub fn set_argument_hint(&mut self, value: impl Into<String>) -> &mut Self {
         self.argument_hint = Some(value.into());
         self
     }

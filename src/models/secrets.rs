@@ -234,8 +234,20 @@ impl SecretsUpdateBody {
         self
     }
 
+    /// Sets `key` in place; the `&mut self` form of `with_key`.
+    pub fn set_key(&mut self, value: impl Into<String>) -> &mut Self {
+        self.key = Some(value.into());
+        self
+    }
+
     /// Sets `value`, which `new` leaves unset.
     pub fn with_value(mut self, value: impl Into<String>) -> Self {
+        self.value = Some(value.into());
+        self
+    }
+
+    /// Sets `value` in place; the `&mut self` form of `with_value`.
+    pub fn set_value(&mut self, value: impl Into<String>) -> &mut Self {
         self.value = Some(value.into());
         self
     }

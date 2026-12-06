@@ -143,6 +143,12 @@ impl CommentsCreateBody {
         self.quote = Some(value.into());
         self
     }
+
+    /// Sets `quote` in place; the `&mut self` form of `with_quote`.
+    pub fn set_quote(&mut self, value: impl Into<String>) -> &mut Self {
+        self.quote = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with

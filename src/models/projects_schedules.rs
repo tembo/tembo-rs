@@ -188,6 +188,12 @@ impl SchedulesCreateBody {
         self.timezone = Some(value.into());
         self
     }
+
+    /// Sets `timezone` in place; the `&mut self` form of `with_timezone`.
+    pub fn set_timezone(&mut self, value: impl Into<String>) -> &mut Self {
+        self.timezone = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -366,8 +372,20 @@ impl SchedulesUpdateBody {
         self
     }
 
+    /// Sets `cron` in place; the `&mut self` form of `with_cron`.
+    pub fn set_cron(&mut self, value: impl Into<String>) -> &mut Self {
+        self.cron = Some(value.into());
+        self
+    }
+
     /// Sets `enabled`, which `new` leaves unset.
     pub fn with_enabled(mut self, value: bool) -> Self {
+        self.enabled = Some(value);
+        self
+    }
+
+    /// Sets `enabled` in place; the `&mut self` form of `with_enabled`.
+    pub fn set_enabled(&mut self, value: bool) -> &mut Self {
         self.enabled = Some(value);
         self
     }
@@ -376,6 +394,14 @@ impl SchedulesUpdateBody {
     ///
     /// To send an explicit `null` instead, assign `timezone = Some(None)` on the built value.
     pub fn with_timezone(mut self, value: impl Into<String>) -> Self {
+        self.timezone = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `timezone` in place; the `&mut self` form of `with_timezone`.
+    ///
+    /// To send an explicit `null` instead, assign `timezone = Some(None)` on the built value.
+    pub fn set_timezone(&mut self, value: impl Into<String>) -> &mut Self {
         self.timezone = Some(Some(value.into()));
         self
     }

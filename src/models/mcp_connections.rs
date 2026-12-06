@@ -538,8 +538,20 @@ impl McpConnectionsCreateBodyVariant1 {
         self
     }
 
+    /// Sets `args` in place; the `&mut self` form of `with_args`.
+    pub fn set_args(&mut self, value: Vec<String>) -> &mut Self {
+        self.args = Some(value);
+        self
+    }
+
     /// Sets `env`, which `new` leaves unset.
     pub fn with_env(mut self, value: std::collections::BTreeMap<String, String>) -> Self {
+        self.env = Some(value);
+        self
+    }
+
+    /// Sets `env` in place; the `&mut self` form of `with_env`.
+    pub fn set_env(&mut self, value: std::collections::BTreeMap<String, String>) -> &mut Self {
         self.env = Some(value);
         self
     }
@@ -550,8 +562,20 @@ impl McpConnectionsCreateBodyVariant1 {
         self
     }
 
+    /// Sets `personal` in place; the `&mut self` form of `with_personal`.
+    pub fn set_personal(&mut self, value: bool) -> &mut Self {
+        self.personal = Some(value);
+        self
+    }
+
     /// Sets `share`, which `new` leaves unset.
     pub fn with_share(mut self, value: Vec<McpConnectionsCreateBodyVariant1Share>) -> Self {
+        self.share = Some(value);
+        self
+    }
+
+    /// Sets `share` in place; the `&mut self` form of `with_share`.
+    pub fn set_share(&mut self, value: Vec<McpConnectionsCreateBodyVariant1Share>) -> &mut Self {
         self.share = Some(value);
         self
     }
@@ -559,6 +583,13 @@ impl McpConnectionsCreateBodyVariant1 {
     /// Sets `visibility`, which `new` leaves unset.
     #[deprecated]
     pub fn with_visibility(mut self, value: McpConnectionsCreateBodyVariant1Visibility) -> Self {
+        self.visibility = Some(value);
+        self
+    }
+
+    /// Sets `visibility` in place; the `&mut self` form of `with_visibility`.
+    #[deprecated]
+    pub fn set_visibility(&mut self, value: McpConnectionsCreateBodyVariant1Visibility) -> &mut Self {
         self.visibility = Some(value);
         self
     }
@@ -776,8 +807,20 @@ impl McpConnectionsCreateBodyVariant2 {
         self
     }
 
+    /// Sets `audience` in place; the `&mut self` form of `with_audience`.
+    pub fn set_audience(&mut self, value: impl Into<String>) -> &mut Self {
+        self.audience = Some(value.into());
+        self
+    }
+
     /// Sets `auth_type`, which `new` leaves unset.
     pub fn with_auth_type(mut self, value: McpConnectionsCreateBodyVariant2AuthType) -> Self {
+        self.auth_type = Some(value);
+        self
+    }
+
+    /// Sets `auth_type` in place; the `&mut self` form of `with_auth_type`.
+    pub fn set_auth_type(&mut self, value: McpConnectionsCreateBodyVariant2AuthType) -> &mut Self {
         self.auth_type = Some(value);
         self
     }
@@ -788,8 +831,20 @@ impl McpConnectionsCreateBodyVariant2 {
         self
     }
 
+    /// Sets `client_id` in place; the `&mut self` form of `with_client_id`.
+    pub fn set_client_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.client_id = Some(value.into());
+        self
+    }
+
     /// Sets `client_secret`, which `new` leaves unset.
     pub fn with_client_secret(mut self, value: impl Into<String>) -> Self {
+        self.client_secret = Some(value.into());
+        self
+    }
+
+    /// Sets `client_secret` in place; the `&mut self` form of `with_client_secret`.
+    pub fn set_client_secret(&mut self, value: impl Into<String>) -> &mut Self {
         self.client_secret = Some(value.into());
         self
     }
@@ -800,8 +855,20 @@ impl McpConnectionsCreateBodyVariant2 {
         self
     }
 
+    /// Sets `headers` in place; the `&mut self` form of `with_headers`.
+    pub fn set_headers(&mut self, value: std::collections::BTreeMap<String, String>) -> &mut Self {
+        self.headers = Some(value);
+        self
+    }
+
     /// Sets `network`, which `new` leaves unset.
     pub fn with_network(mut self, value: McpConnectionsCreateBodyVariant2Network) -> Self {
+        self.network = Some(value);
+        self
+    }
+
+    /// Sets `network` in place; the `&mut self` form of `with_network`.
+    pub fn set_network(&mut self, value: McpConnectionsCreateBodyVariant2Network) -> &mut Self {
         self.network = Some(value);
         self
     }
@@ -812,8 +879,20 @@ impl McpConnectionsCreateBodyVariant2 {
         self
     }
 
+    /// Sets `oauth_registration` in place; the `&mut self` form of `with_oauth_registration`.
+    pub fn set_oauth_registration(&mut self, value: McpConnectionsCreateBodyVariant2OauthRegistration) -> &mut Self {
+        self.oauth_registration = Some(value);
+        self
+    }
+
     /// Sets `scope`, which `new` leaves unset.
     pub fn with_scope(mut self, value: impl Into<String>) -> Self {
+        self.scope = Some(value.into());
+        self
+    }
+
+    /// Sets `scope` in place; the `&mut self` form of `with_scope`.
+    pub fn set_scope(&mut self, value: impl Into<String>) -> &mut Self {
         self.scope = Some(value.into());
         self
     }
@@ -824,8 +903,20 @@ impl McpConnectionsCreateBodyVariant2 {
         self
     }
 
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    pub fn set_type(&mut self, value: impl Into<String>) -> &mut Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
     /// Sets `personal`, which `new` leaves unset.
     pub fn with_personal(mut self, value: bool) -> Self {
+        self.personal = Some(value);
+        self
+    }
+
+    /// Sets `personal` in place; the `&mut self` form of `with_personal`.
+    pub fn set_personal(&mut self, value: bool) -> &mut Self {
         self.personal = Some(value);
         self
     }
@@ -836,9 +927,22 @@ impl McpConnectionsCreateBodyVariant2 {
         self
     }
 
+    /// Sets `share` in place; the `&mut self` form of `with_share`.
+    pub fn set_share(&mut self, value: Vec<McpConnectionsCreateBodyVariant2Share>) -> &mut Self {
+        self.share = Some(value);
+        self
+    }
+
     /// Sets `visibility`, which `new` leaves unset.
     #[deprecated]
     pub fn with_visibility(mut self, value: McpConnectionsCreateBodyVariant2Visibility) -> Self {
+        self.visibility = Some(value);
+        self
+    }
+
+    /// Sets `visibility` in place; the `&mut self` form of `with_visibility`.
+    #[deprecated]
+    pub fn set_visibility(&mut self, value: McpConnectionsCreateBodyVariant2Visibility) -> &mut Self {
         self.visibility = Some(value);
         self
     }
@@ -1740,8 +1844,20 @@ impl McpConnectionsUpdateBodyVariant1 {
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
+        self
+    }
+
     /// Sets `server_url`, which `new` leaves unset.
     pub fn with_server_url(mut self, value: impl Into<String>) -> Self {
+        self.server_url = Some(value.into());
+        self
+    }
+
+    /// Sets `server_url` in place; the `&mut self` form of `with_server_url`.
+    pub fn set_server_url(&mut self, value: impl Into<String>) -> &mut Self {
         self.server_url = Some(value.into());
         self
     }
@@ -1752,8 +1868,20 @@ impl McpConnectionsUpdateBodyVariant1 {
         self
     }
 
+    /// Sets `audience` in place; the `&mut self` form of `with_audience`.
+    pub fn set_audience(&mut self, value: impl Into<String>) -> &mut Self {
+        self.audience = Some(value.into());
+        self
+    }
+
     /// Sets `auth_type`, which `new` leaves unset.
     pub fn with_auth_type(mut self, value: McpConnectionsUpdateBodyVariant1AuthType) -> Self {
+        self.auth_type = Some(value);
+        self
+    }
+
+    /// Sets `auth_type` in place; the `&mut self` form of `with_auth_type`.
+    pub fn set_auth_type(&mut self, value: McpConnectionsUpdateBodyVariant1AuthType) -> &mut Self {
         self.auth_type = Some(value);
         self
     }
@@ -1764,8 +1892,20 @@ impl McpConnectionsUpdateBodyVariant1 {
         self
     }
 
+    /// Sets `client_id` in place; the `&mut self` form of `with_client_id`.
+    pub fn set_client_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.client_id = Some(value.into());
+        self
+    }
+
     /// Sets `client_secret`, which `new` leaves unset.
     pub fn with_client_secret(mut self, value: impl Into<String>) -> Self {
+        self.client_secret = Some(value.into());
+        self
+    }
+
+    /// Sets `client_secret` in place; the `&mut self` form of `with_client_secret`.
+    pub fn set_client_secret(&mut self, value: impl Into<String>) -> &mut Self {
         self.client_secret = Some(value.into());
         self
     }
@@ -1778,14 +1918,34 @@ impl McpConnectionsUpdateBodyVariant1 {
         self
     }
 
+    /// Sets `headers` in place; the `&mut self` form of `with_headers`.
+    ///
+    /// To send an explicit `null` instead, assign `headers = Some(None)` on the built value.
+    pub fn set_headers(&mut self, value: std::collections::BTreeMap<String, Option<String>>) -> &mut Self {
+        self.headers = Some(Some(value));
+        self
+    }
+
     /// Sets `oauth_registration`, which `new` leaves unset.
     pub fn with_oauth_registration(mut self, value: McpConnectionsUpdateBodyVariant1OauthRegistration) -> Self {
         self.oauth_registration = Some(value);
         self
     }
 
+    /// Sets `oauth_registration` in place; the `&mut self` form of `with_oauth_registration`.
+    pub fn set_oauth_registration(&mut self, value: McpConnectionsUpdateBodyVariant1OauthRegistration) -> &mut Self {
+        self.oauth_registration = Some(value);
+        self
+    }
+
     /// Sets `scope`, which `new` leaves unset.
     pub fn with_scope(mut self, value: impl Into<String>) -> Self {
+        self.scope = Some(value.into());
+        self
+    }
+
+    /// Sets `scope` in place; the `&mut self` form of `with_scope`.
+    pub fn set_scope(&mut self, value: impl Into<String>) -> &mut Self {
         self.scope = Some(value.into());
         self
     }
@@ -1936,8 +2096,20 @@ impl McpConnectionsUpdateBodyVariant2 {
         self
     }
 
+    /// Sets `command` in place; the `&mut self` form of `with_command`.
+    pub fn set_command(&mut self, value: impl Into<String>) -> &mut Self {
+        self.command = Some(value.into());
+        self
+    }
+
     /// Sets `name`, which `new` leaves unset.
     pub fn with_name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
+        self
+    }
+
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
         self.name = Some(value.into());
         self
     }
@@ -1950,10 +2122,26 @@ impl McpConnectionsUpdateBodyVariant2 {
         self
     }
 
+    /// Sets `args` in place; the `&mut self` form of `with_args`.
+    ///
+    /// To send an explicit `null` instead, assign `args = Some(None)` on the built value.
+    pub fn set_args(&mut self, value: Vec<String>) -> &mut Self {
+        self.args = Some(Some(value));
+        self
+    }
+
     /// Sets `env`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `env = Some(None)` on the built value.
     pub fn with_env(mut self, value: std::collections::BTreeMap<String, Option<String>>) -> Self {
+        self.env = Some(Some(value));
+        self
+    }
+
+    /// Sets `env` in place; the `&mut self` form of `with_env`.
+    ///
+    /// To send an explicit `null` instead, assign `env = Some(None)` on the built value.
+    pub fn set_env(&mut self, value: std::collections::BTreeMap<String, Option<String>>) -> &mut Self {
         self.env = Some(Some(value));
         self
     }

@@ -138,36 +138,35 @@ async fn update_all_params() {
         "update",
         "/v1/automations/{agentId}",
         |client| async move {
+            let mut automations_update_body = AutomationsUpdateBody::new();
+            automations_update_body
+                .set_expected_updated_at(chrono::Utc::now().fixed_offset())
+                .set_name("x".to_string())
+                .set_key("x".to_string())
+                .set_instructions(TipTapDocument::CustomDocument(std::collections::BTreeMap::from([
+                    ("type".to_string(), serde_json::json!("doc")),
+                    (
+                        "content".to_string(),
+                        serde_json::json!([{"type":"paragraph","content":[{"type":"text","text":"Hello"}]}]),
+                    ),
+                ])))
+                .set_mcp_servers(vec!["x".to_string()])
+                .set_agent("x".to_string())
+                .set_agent_options(AgentOptionsInput::Variant1(serde_json::json!(null)))
+                .set_user_state(std::collections::BTreeMap::new())
+                .set_sandbox_size(AutomationsUpdateBodySandboxSize::Nano)
+                .set_project_id(AutomationsUpdateBodyProjectId::Variant1(
+                    "7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string(),
+                ))
+                .set_template_id("".to_string())
+                .set_script("".to_string())
+                .set_artifact_type(AutomationsUpdateBodyArtifactType::PullRequest)
+                .set_repository_ids(vec!["7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string()])
+                .set_enabled(false)
+                .set_archived(false);
             let _ = client
                 .automations()
-                .update(
-                    "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-                    AutomationsUpdateBody::new()
-                        .with_expected_updated_at(chrono::Utc::now().fixed_offset())
-                        .with_name("x".to_string())
-                        .with_key("x".to_string())
-                        .with_instructions(TipTapDocument::CustomDocument(std::collections::BTreeMap::from([
-                            ("type".to_string(), serde_json::json!("doc")),
-                            (
-                                "content".to_string(),
-                                serde_json::json!([{"type":"paragraph","content":[{"type":"text","text":"Hello"}]}]),
-                            ),
-                        ])))
-                        .with_mcp_servers(vec!["x".to_string()])
-                        .with_agent("x".to_string())
-                        .with_agent_options(AgentOptionsInput::Variant1(serde_json::json!(null)))
-                        .with_user_state(std::collections::BTreeMap::new())
-                        .with_sandbox_size(AutomationsUpdateBodySandboxSize::Nano)
-                        .with_project_id(AutomationsUpdateBodyProjectId::Variant1(
-                            "7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string(),
-                        ))
-                        .with_template_id("".to_string())
-                        .with_script("".to_string())
-                        .with_artifact_type(AutomationsUpdateBodyArtifactType::PullRequest)
-                        .with_repository_ids(vec!["7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string()])
-                        .with_enabled(false)
-                        .with_archived(false),
-                )
+                .update("7c9e6679-7425-40de-944b-e07fc1f90ae7", automations_update_body)
                 .send()
                 .await?;
             Ok(())

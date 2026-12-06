@@ -791,8 +791,22 @@ impl SnapshotsUpdateBody {
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    ///
+    /// To send an explicit `null` instead, assign `name = Some(None)` on the built value.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `pinned`, which `new` leaves unset.
     pub fn with_pinned(mut self, value: bool) -> Self {
+        self.pinned = Some(value);
+        self
+    }
+
+    /// Sets `pinned` in place; the `&mut self` form of `with_pinned`.
+    pub fn set_pinned(&mut self, value: bool) -> &mut Self {
         self.pinned = Some(value);
         self
     }

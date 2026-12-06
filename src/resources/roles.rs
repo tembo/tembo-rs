@@ -183,7 +183,7 @@ impl ListRequestBuilder {
 pub struct CreateRequestBuilder {
     client: crate::client::Tembo,
     organization_id: String,
-    body: crate::models::RolesCreateBody,
+    body: Box<crate::models::RolesCreateBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -197,7 +197,7 @@ impl CreateRequestBuilder {
         Self {
             client,
             organization_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -273,7 +273,7 @@ impl CreateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::RolesCreateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -293,6 +293,15 @@ impl CreateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::RolesCreateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::RolesCreateResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/roles",
             crate::http::path_param(&self.organization_id)?
@@ -311,7 +320,7 @@ impl CreateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::RolesCreateResponse, _>(
+            .send::<Box<crate::models::RolesCreateResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
@@ -410,7 +419,7 @@ impl RetrieveRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::RolesRetrieveResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -430,6 +439,15 @@ impl RetrieveRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::RolesRetrieveResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::RolesRetrieveResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/roles/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -446,7 +464,7 @@ impl RetrieveRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::RolesRetrieveResponse, _>(
+            .send::<Box<crate::models::RolesRetrieveResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -464,7 +482,7 @@ pub struct UpdateRequestBuilder {
     client: crate::client::Tembo,
     organization_id: String,
     role_id: String,
-    body: Option<crate::models::RolesUpdateBody>,
+    body: Option<Box<crate::models::RolesUpdateBody>>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -490,7 +508,7 @@ impl UpdateRequestBuilder {
     }
 
     pub fn body(mut self, value: crate::models::RolesUpdateBody) -> Self {
-        self.body = Some(value);
+        self.body = Some(Box::new(value));
         self
     }
 
@@ -560,7 +578,7 @@ impl UpdateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::RolesUpdateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -580,6 +598,15 @@ impl UpdateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::RolesUpdateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::RolesUpdateResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/roles/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -599,7 +626,7 @@ impl UpdateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::RolesUpdateResponse, _>(
+            .send::<Box<crate::models::RolesUpdateResponse>, _>(
                 http::Method::PATCH,
                 &path,
                 &query,
@@ -617,7 +644,7 @@ pub struct DeleteRequestBuilder {
     client: crate::client::Tembo,
     organization_id: String,
     role_id: String,
-    body: crate::models::RolesDeleteBody,
+    body: Box<crate::models::RolesDeleteBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -637,7 +664,7 @@ impl DeleteRequestBuilder {
             client,
             organization_id,
             role_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -713,7 +740,7 @@ impl DeleteRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::RolesDeleteResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -733,6 +760,15 @@ impl DeleteRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::RolesDeleteResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::RolesDeleteResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/roles/{}",
             crate::http::path_param(&self.organization_id)?,
@@ -752,7 +788,7 @@ impl DeleteRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::RolesDeleteResponse, _>(
+            .send::<Box<crate::models::RolesDeleteResponse>, _>(
                 http::Method::DELETE,
                 &path,
                 &query,
