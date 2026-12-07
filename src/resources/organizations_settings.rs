@@ -120,7 +120,7 @@ impl RetrieveRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::SettingsRetrieveResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -140,6 +140,15 @@ impl RetrieveRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::SettingsRetrieveResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::SettingsRetrieveResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/settings",
             crate::http::path_param(&self.organization_id)?
@@ -155,7 +164,7 @@ impl RetrieveRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::SettingsRetrieveResponse, _>(
+            .send::<Box<crate::models::SettingsRetrieveResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -167,12 +176,12 @@ impl RetrieveRequestBuilder {
             .await
     }
 }
-/// Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed.
+/// Configure organization defaults for agent/model, VM size and keep-alive; inference credentials and subscription fallback; agent prompts and commit/PR instructions; bot feedback, signing, reports, and insights. Only supplied settings are changed. `egressPolicy` replaces the whole policy: `mode` is required, and sending the `revision` you read makes the write fail with 409 if the policy has changed since.
 #[must_use = "a request builder does nothing until `.send().await` is called"]
 pub struct UpdateRequestBuilder {
     client: crate::client::Tembo,
     organization_id: String,
-    body: crate::models::SettingsUpdateBody,
+    body: Box<crate::models::SettingsUpdateBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -186,7 +195,7 @@ impl UpdateRequestBuilder {
         Self {
             client,
             organization_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -262,7 +271,7 @@ impl UpdateRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::SettingsUpdateResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -282,6 +291,15 @@ impl UpdateRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::SettingsUpdateResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::SettingsUpdateResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/organizations/{}/settings",
             crate::http::path_param(&self.organization_id)?
@@ -300,7 +318,7 @@ impl UpdateRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::SettingsUpdateResponse, _>(
+            .send::<Box<crate::models::SettingsUpdateResponse>, _>(
                 http::Method::PATCH,
                 &path,
                 &query,
@@ -317,7 +335,7 @@ impl UpdateRequestBuilder {
 pub struct ValidateCredentialsRequestBuilder {
     client: crate::client::Tembo,
     organization_id: String,
-    body: crate::models::SettingsValidateCredentialsBody,
+    body: Box<crate::models::SettingsValidateCredentialsBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -335,7 +353,7 @@ impl ValidateCredentialsRequestBuilder {
         Self {
             client,
             organization_id,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -411,7 +429,7 @@ impl ValidateCredentialsRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::SettingsValidateCredentialsResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -431,6 +449,16 @@ impl ValidateCredentialsRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::SettingsValidateCredentialsResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::SettingsValidateCredentialsResponse>>, crate::error::Error>
+    {
         let path = format!(
             "/v1/organizations/{}/settings/validate-credentials",
             crate::http::path_param(&self.organization_id)?
@@ -449,7 +477,7 @@ impl ValidateCredentialsRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::SettingsValidateCredentialsResponse, _>(
+            .send::<Box<crate::models::SettingsValidateCredentialsResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,

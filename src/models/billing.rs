@@ -648,6 +648,12 @@ pub struct BillingListUsageResponseItemVariant1 {
     pub compute_credits: f64,
     #[serde(rename = "totalCredits", serialize_with = "crate::number::serialize")]
     pub total_credits: f64,
+    /// Inference paid directly to the workspace's own provider (BYOK, AWS Bedrock, Vertex AI or OpenRouter) at list price. Not billed by Tembo and not included in totalCredits.
+    #[serde(rename = "providerInferenceCredits", serialize_with = "crate::number::serialize")]
+    pub provider_inference_credits: f64,
+    /// Subscription accounts that served inference in this session. Subscriptions are not billed per token, so usage is reported as tokens rather than cost.
+    #[serde(rename = "subscriptionInference")]
+    pub subscription_inference: Vec<BillingListUsageResponseItemVariant1SubscriptionInference>,
     pub r#type: String,
 }
 
@@ -667,6 +673,8 @@ impl BillingListUsageResponseItemVariant1 {
         cloud_device_credits: f64,
         compute_credits: f64,
         total_credits: f64,
+        provider_inference_credits: f64,
+        subscription_inference: Vec<BillingListUsageResponseItemVariant1SubscriptionInference>,
         r#type: impl Into<String>,
     ) -> Self {
         Self {
@@ -679,7 +687,88 @@ impl BillingListUsageResponseItemVariant1 {
             cloud_device_credits,
             compute_credits,
             total_credits,
+            provider_inference_credits,
+            subscription_inference,
             r#type: r#type.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BillingListUsageResponseItemVariant1SubscriptionInference::new` and the `with_*` setters rather than a struct
+/// literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BillingListUsageResponseItemVariant1SubscriptionInference {
+    pub subscription: BillingListUsageResponseItemVariant1SubscriptionInferenceSubscription,
+    /// Email of the subscription account, when the provider shares it.
+    #[serde(default)]
+    pub account: Option<String>,
+    pub tokens: i64,
+}
+
+impl BillingListUsageResponseItemVariant1SubscriptionInference {
+    /// Creates a new `BillingListUsageResponseItemVariant1SubscriptionInference` from its required fields, leaving
+    /// every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        subscription: BillingListUsageResponseItemVariant1SubscriptionInferenceSubscription,
+        account: Option<String>,
+        tokens: i64,
+    ) -> Self {
+        Self {
+            subscription,
+            account,
+            tokens,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum BillingListUsageResponseItemVariant1SubscriptionInferenceSubscription {
+    #[serde(rename = "chatgpt")]
+    Chatgpt,
+    #[serde(rename = "claude")]
+    Claude,
+    #[serde(rename = "supergrok")]
+    Supergrok,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl BillingListUsageResponseItemVariant1SubscriptionInferenceSubscription {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Chatgpt => "chatgpt",
+            Self::Claude => "claude",
+            Self::Supergrok => "supergrok",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BillingListUsageResponseItemVariant1SubscriptionInferenceSubscription {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for BillingListUsageResponseItemVariant1SubscriptionInferenceSubscription {
+    fn from(value: &str) -> Self {
+        match value {
+            "chatgpt" => Self::Chatgpt,
+            "claude" => Self::Claude,
+            "supergrok" => Self::Supergrok,
+            other => Self::Unknown(other.to_owned()),
         }
     }
 }

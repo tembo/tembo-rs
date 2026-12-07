@@ -15,8 +15,10 @@
 //!
 //! Every model struct is `#[non_exhaustive]`, so a field the API adds is not a
 //! breaking change. Build one with `new`, which takes the required fields, and
-//! a `with_*` setter per optional field. A struct literal does not compile
-//! outside this crate:
+//! a `with_*` setter per optional field. Each `with_*` has a `set_*` twin taking
+//! `&mut self`, for a model with many fields built on a `let mut` binding, where
+//! a long by-value chain can overflow the stack in a debug build. A struct
+//! literal does not compile outside this crate:
 //!
 //! ```
 //! let _ = tembo_rs::models::TipTapImageAttributes::new();
@@ -35,6 +37,7 @@ mod automations_schedules;
 mod automations_shares;
 mod automations_triggers;
 mod billing;
+mod budgets;
 mod builds;
 mod commands;
 mod comments;
@@ -96,6 +99,7 @@ pub use automations_schedules::*;
 pub use automations_shares::*;
 pub use automations_triggers::*;
 pub use billing::*;
+pub use budgets::*;
 pub use builds::*;
 pub use commands::*;
 pub use comments::*;

@@ -69,7 +69,7 @@ pub struct SettingsRetrieveResponseSettings {
     /// Create agent pull requests as drafts by default.
     #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
     pub draft_prs: Option<bool>,
-    /// Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
+    /// Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced. Writes replace the whole policy, require `mode`, and should send the `revision` they were based on.
     #[serde(rename = "egressPolicy", default, skip_serializing_if = "Option::is_none")]
     pub egress_policy: Option<SettingsRetrieveResponseSettingsEgressPolicy>,
     /// Enable handling of CodeRabbit bot feedback.
@@ -209,8 +209,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `clone_depth` in place; the `&mut self` form of `with_clone_depth`.
+    pub fn set_clone_depth(&mut self, value: i64) -> &mut Self {
+        self.clone_depth = Some(value);
+        self
+    }
+
     /// Sets `commit_instructions`, which `new` leaves unset.
     pub fn with_commit_instructions(mut self, value: impl Into<String>) -> Self {
+        self.commit_instructions = Some(value.into());
+        self
+    }
+
+    /// Sets `commit_instructions` in place; the `&mut self` form of `with_commit_instructions`.
+    pub fn set_commit_instructions(&mut self, value: impl Into<String>) -> &mut Self {
         self.commit_instructions = Some(value.into());
         self
     }
@@ -221,8 +233,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `custom_review_bots` in place; the `&mut self` form of `with_custom_review_bots`.
+    pub fn set_custom_review_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.custom_review_bots = Some(value);
+        self
+    }
+
     /// Sets `custom_system_prompt`, which `new` leaves unset.
     pub fn with_custom_system_prompt(mut self, value: impl Into<String>) -> Self {
+        self.custom_system_prompt = Some(value.into());
+        self
+    }
+
+    /// Sets `custom_system_prompt` in place; the `&mut self` form of `with_custom_system_prompt`.
+    pub fn set_custom_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
         self.custom_system_prompt = Some(value.into());
         self
     }
@@ -233,8 +257,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `default_agent` in place; the `&mut self` form of `with_default_agent`.
+    pub fn set_default_agent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.default_agent = Some(value.into());
+        self
+    }
+
     /// Sets `default_keep_alive_minutes`, which `new` leaves unset.
     pub fn with_default_keep_alive_minutes(mut self, value: i64) -> Self {
+        self.default_keep_alive_minutes = Some(value);
+        self
+    }
+
+    /// Sets `default_keep_alive_minutes` in place; the `&mut self` form of `with_default_keep_alive_minutes`.
+    pub fn set_default_keep_alive_minutes(&mut self, value: i64) -> &mut Self {
         self.default_keep_alive_minutes = Some(value);
         self
     }
@@ -245,8 +281,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `default_sandbox_size` in place; the `&mut self` form of `with_default_sandbox_size`.
+    pub fn set_default_sandbox_size(&mut self, value: SettingsRetrieveResponseSettingsDefaultSandboxSize) -> &mut Self {
+        self.default_sandbox_size = Some(value);
+        self
+    }
+
     /// Sets `delete_branch_when_pr_closed`, which `new` leaves unset.
     pub fn with_delete_branch_when_pr_closed(mut self, value: bool) -> Self {
+        self.delete_branch_when_pr_closed = Some(value);
+        self
+    }
+
+    /// Sets `delete_branch_when_pr_closed` in place; the `&mut self` form of `with_delete_branch_when_pr_closed`.
+    pub fn set_delete_branch_when_pr_closed(&mut self, value: bool) -> &mut Self {
         self.delete_branch_when_pr_closed = Some(value);
         self
     }
@@ -257,8 +305,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `draft_prs` in place; the `&mut self` form of `with_draft_prs`.
+    pub fn set_draft_prs(&mut self, value: bool) -> &mut Self {
+        self.draft_prs = Some(value);
+        self
+    }
+
     /// Sets `egress_policy`, which `new` leaves unset.
     pub fn with_egress_policy(mut self, value: SettingsRetrieveResponseSettingsEgressPolicy) -> Self {
+        self.egress_policy = Some(value);
+        self
+    }
+
+    /// Sets `egress_policy` in place; the `&mut self` form of `with_egress_policy`.
+    pub fn set_egress_policy(&mut self, value: SettingsRetrieveResponseSettingsEgressPolicy) -> &mut Self {
         self.egress_policy = Some(value);
         self
     }
@@ -269,8 +329,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `enable_coderabbit_bot` in place; the `&mut self` form of `with_enable_coderabbit_bot`.
+    pub fn set_enable_coderabbit_bot(&mut self, value: bool) -> &mut Self {
+        self.enable_coderabbit_bot = Some(value);
+        self
+    }
+
     /// Sets `enable_cursor_bot`, which `new` leaves unset.
     pub fn with_enable_cursor_bot(mut self, value: bool) -> Self {
+        self.enable_cursor_bot = Some(value);
+        self
+    }
+
+    /// Sets `enable_cursor_bot` in place; the `&mut self` form of `with_enable_cursor_bot`.
+    pub fn set_enable_cursor_bot(&mut self, value: bool) -> &mut Self {
         self.enable_cursor_bot = Some(value);
         self
     }
@@ -281,8 +353,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `enable_gemini_code_assist_bot` in place; the `&mut self` form of `with_enable_gemini_code_assist_bot`.
+    pub fn set_enable_gemini_code_assist_bot(&mut self, value: bool) -> &mut Self {
+        self.enable_gemini_code_assist_bot = Some(value);
+        self
+    }
+
     /// Sets `enable_github_actions_bot`, which `new` leaves unset.
     pub fn with_enable_github_actions_bot(mut self, value: bool) -> Self {
+        self.enable_github_actions_bot = Some(value);
+        self
+    }
+
+    /// Sets `enable_github_actions_bot` in place; the `&mut self` form of `with_enable_github_actions_bot`.
+    pub fn set_enable_github_actions_bot(&mut self, value: bool) -> &mut Self {
         self.enable_github_actions_bot = Some(value);
         self
     }
@@ -293,8 +377,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `enable_graphite_bot` in place; the `&mut self` form of `with_enable_graphite_bot`.
+    pub fn set_enable_graphite_bot(&mut self, value: bool) -> &mut Self {
+        self.enable_graphite_bot = Some(value);
+        self
+    }
+
     /// Sets `enable_greptile_bot`, which `new` leaves unset.
     pub fn with_enable_greptile_bot(mut self, value: bool) -> Self {
+        self.enable_greptile_bot = Some(value);
+        self
+    }
+
+    /// Sets `enable_greptile_bot` in place; the `&mut self` form of `with_enable_greptile_bot`.
+    pub fn set_enable_greptile_bot(&mut self, value: bool) -> &mut Self {
         self.enable_greptile_bot = Some(value);
         self
     }
@@ -305,8 +401,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `experimental_mcp` in place; the `&mut self` form of `with_experimental_mcp`.
+    pub fn set_experimental_mcp(&mut self, value: bool) -> &mut Self {
+        self.experimental_mcp = Some(value);
+        self
+    }
+
     /// Sets `fallback_to_api_on_subscription_limit`, which `new` leaves unset.
     pub fn with_fallback_to_api_on_subscription_limit(mut self, value: bool) -> Self {
+        self.fallback_to_api_on_subscription_limit = Some(value);
+        self
+    }
+
+    /// Sets `fallback_to_api_on_subscription_limit` in place; the `&mut self` form of `with_fallback_to_api_on_subscription_limit`.
+    pub fn set_fallback_to_api_on_subscription_limit(&mut self, value: bool) -> &mut Self {
         self.fallback_to_api_on_subscription_limit = Some(value);
         self
     }
@@ -317,8 +425,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `feature_mention_author` in place; the `&mut self` form of `with_feature_mention_author`.
+    pub fn set_feature_mention_author(&mut self, value: bool) -> &mut Self {
+        self.feature_mention_author = Some(value);
+        self
+    }
+
     /// Sets `max_bot_reviews`, which `new` leaves unset.
     pub fn with_max_bot_reviews(mut self, value: i64) -> Self {
+        self.max_bot_reviews = Some(value);
+        self
+    }
+
+    /// Sets `max_bot_reviews` in place; the `&mut self` form of `with_max_bot_reviews`.
+    pub fn set_max_bot_reviews(&mut self, value: i64) -> &mut Self {
         self.max_bot_reviews = Some(value);
         self
     }
@@ -329,8 +449,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `max_solutions` in place; the `&mut self` form of `with_max_solutions`.
+    pub fn set_max_solutions(&mut self, value: i64) -> &mut Self {
+        self.max_solutions = Some(value);
+        self
+    }
+
     /// Sets `on_demand_max_credit_usage`, which `new` leaves unset.
     pub fn with_on_demand_max_credit_usage(mut self, value: f64) -> Self {
+        self.on_demand_max_credit_usage = Some(value);
+        self
+    }
+
+    /// Sets `on_demand_max_credit_usage` in place; the `&mut self` form of `with_on_demand_max_credit_usage`.
+    pub fn set_on_demand_max_credit_usage(&mut self, value: f64) -> &mut Self {
         self.on_demand_max_credit_usage = Some(value);
         self
     }
@@ -341,8 +473,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `pg_stat_statements_reset_frequency` in place; the `&mut self` form of `with_pg_stat_statements_reset_frequency`.
+    pub fn set_pg_stat_statements_reset_frequency(&mut self, value: impl Into<String>) -> &mut Self {
+        self.pg_stat_statements_reset_frequency = Some(value.into());
+        self
+    }
+
     /// Sets `pm_system_prompt`, which `new` leaves unset.
     pub fn with_pm_system_prompt(mut self, value: impl Into<String>) -> Self {
+        self.pm_system_prompt = Some(value.into());
+        self
+    }
+
+    /// Sets `pm_system_prompt` in place; the `&mut self` form of `with_pm_system_prompt`.
+    pub fn set_pm_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
         self.pm_system_prompt = Some(value.into());
         self
     }
@@ -353,8 +497,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `pr_title_instructions` in place; the `&mut self` form of `with_pr_title_instructions`.
+    pub fn set_pr_title_instructions(&mut self, value: impl Into<String>) -> &mut Self {
+        self.pr_title_instructions = Some(value.into());
+        self
+    }
+
     /// Sets `pull_request_insights_enabled`, which `new` leaves unset.
     pub fn with_pull_request_insights_enabled(mut self, value: bool) -> Self {
+        self.pull_request_insights_enabled = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_insights_enabled` in place; the `&mut self` form of `with_pull_request_insights_enabled`.
+    pub fn set_pull_request_insights_enabled(&mut self, value: bool) -> &mut Self {
         self.pull_request_insights_enabled = Some(value);
         self
     }
@@ -365,8 +521,20 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `should_sign_commits` in place; the `&mut self` form of `with_should_sign_commits`.
+    pub fn set_should_sign_commits(&mut self, value: bool) -> &mut Self {
+        self.should_sign_commits = Some(value);
+        self
+    }
+
     /// Sets `slack_review_on_tembo`, which `new` leaves unset.
     pub fn with_slack_review_on_tembo(mut self, value: bool) -> Self {
+        self.slack_review_on_tembo = Some(value);
+        self
+    }
+
+    /// Sets `slack_review_on_tembo` in place; the `&mut self` form of `with_slack_review_on_tembo`.
+    pub fn set_slack_review_on_tembo(&mut self, value: bool) -> &mut Self {
         self.slack_review_on_tembo = Some(value);
         self
     }
@@ -377,14 +545,32 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `slow_query_threshold_ms` in place; the `&mut self` form of `with_slow_query_threshold_ms`.
+    pub fn set_slow_query_threshold_ms(&mut self, value: f64) -> &mut Self {
+        self.slow_query_threshold_ms = Some(value);
+        self
+    }
+
     /// Sets `ssh_public_keys`, which `new` leaves unset.
     pub fn with_ssh_public_keys(mut self, value: impl Into<String>) -> Self {
         self.ssh_public_keys = Some(value.into());
         self
     }
 
+    /// Sets `ssh_public_keys` in place; the `&mut self` form of `with_ssh_public_keys`.
+    pub fn set_ssh_public_keys(&mut self, value: impl Into<String>) -> &mut Self {
+        self.ssh_public_keys = Some(value.into());
+        self
+    }
+
     /// Sets `weekly_report_enabled`, which `new` leaves unset.
     pub fn with_weekly_report_enabled(mut self, value: bool) -> Self {
+        self.weekly_report_enabled = Some(value);
+        self
+    }
+
+    /// Sets `weekly_report_enabled` in place; the `&mut self` form of `with_weekly_report_enabled`.
+    pub fn set_weekly_report_enabled(&mut self, value: bool) -> &mut Self {
         self.weekly_report_enabled = Some(value);
         self
     }
@@ -468,6 +654,11 @@ pub struct SettingsRetrieveResponseSettingsEgressPolicy {
     pub allow_integration_hosts: bool,
     /// Custom allowed hosts.
     pub rules: Vec<SettingsRetrieveResponseSettingsEgressPolicyRule>,
+    /// Increments on every write. Send it back as `revision` to detect concurrent changes.
+    pub revision: i64,
+    /// Stored entries that no longer pass validation and are ignored. Saving the policy removes them.
+    #[serde(rename = "droppedEntries")]
+    pub dropped_entries: Vec<SettingsRetrieveResponseSettingsEgressPolicyDroppedEntry>,
 }
 
 impl SettingsRetrieveResponseSettingsEgressPolicy {
@@ -481,12 +672,16 @@ impl SettingsRetrieveResponseSettingsEgressPolicy {
         presets: Vec<SettingsRetrieveResponseSettingsEgressPolicyPreset>,
         allow_integration_hosts: bool,
         rules: Vec<SettingsRetrieveResponseSettingsEgressPolicyRule>,
+        revision: i64,
+        dropped_entries: Vec<SettingsRetrieveResponseSettingsEgressPolicyDroppedEntry>,
     ) -> Self {
         Self {
             mode,
             presets,
             allow_integration_hosts,
             rules,
+            revision,
+            dropped_entries,
         }
     }
 }
@@ -636,6 +831,89 @@ impl SettingsRetrieveResponseSettingsEgressPolicyRule {
         self.ports = Some(value);
         self
     }
+
+    /// Sets `ports` in place; the `&mut self` form of `with_ports`.
+    pub fn set_ports(&mut self, value: Vec<i64>) -> &mut Self {
+        self.ports = Some(value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsRetrieveResponseSettingsEgressPolicyDroppedEntry::new` and the `with_*` setters rather than a struct
+/// literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsRetrieveResponseSettingsEgressPolicyDroppedEntry {
+    pub kind: SettingsRetrieveResponseSettingsEgressPolicyDroppedEntryKind,
+    pub value: String,
+    pub reason: String,
+}
+
+impl SettingsRetrieveResponseSettingsEgressPolicyDroppedEntry {
+    /// Creates a new `SettingsRetrieveResponseSettingsEgressPolicyDroppedEntry` from its required fields, leaving every
+    /// optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        kind: SettingsRetrieveResponseSettingsEgressPolicyDroppedEntryKind,
+        value: impl Into<String>,
+        reason: impl Into<String>,
+    ) -> Self {
+        Self {
+            kind,
+            value: value.into(),
+            reason: reason.into(),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsRetrieveResponseSettingsEgressPolicyDroppedEntryKind {
+    #[serde(rename = "rule")]
+    Rule,
+    #[serde(rename = "preset")]
+    Preset,
+    #[serde(rename = "setting")]
+    Setting,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsRetrieveResponseSettingsEgressPolicyDroppedEntryKind {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Rule => "rule",
+            Self::Preset => "preset",
+            Self::Setting => "setting",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsRetrieveResponseSettingsEgressPolicyDroppedEntryKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsRetrieveResponseSettingsEgressPolicyDroppedEntryKind {
+    fn from(value: &str) -> Self {
+        match value {
+            "rule" => Self::Rule,
+            "preset" => Self::Preset,
+            "setting" => Self::Setting,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -701,7 +979,7 @@ pub struct SettingsUpdateResponseSettings {
     /// Create agent pull requests as drafts by default.
     #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
     pub draft_prs: Option<bool>,
-    /// Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
+    /// Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced. Writes replace the whole policy, require `mode`, and should send the `revision` they were based on.
     #[serde(rename = "egressPolicy", default, skip_serializing_if = "Option::is_none")]
     pub egress_policy: Option<SettingsUpdateResponseSettingsEgressPolicy>,
     /// Enable handling of CodeRabbit bot feedback.
@@ -841,8 +1119,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `clone_depth` in place; the `&mut self` form of `with_clone_depth`.
+    pub fn set_clone_depth(&mut self, value: i64) -> &mut Self {
+        self.clone_depth = Some(value);
+        self
+    }
+
     /// Sets `commit_instructions`, which `new` leaves unset.
     pub fn with_commit_instructions(mut self, value: impl Into<String>) -> Self {
+        self.commit_instructions = Some(value.into());
+        self
+    }
+
+    /// Sets `commit_instructions` in place; the `&mut self` form of `with_commit_instructions`.
+    pub fn set_commit_instructions(&mut self, value: impl Into<String>) -> &mut Self {
         self.commit_instructions = Some(value.into());
         self
     }
@@ -853,8 +1143,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `custom_review_bots` in place; the `&mut self` form of `with_custom_review_bots`.
+    pub fn set_custom_review_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.custom_review_bots = Some(value);
+        self
+    }
+
     /// Sets `custom_system_prompt`, which `new` leaves unset.
     pub fn with_custom_system_prompt(mut self, value: impl Into<String>) -> Self {
+        self.custom_system_prompt = Some(value.into());
+        self
+    }
+
+    /// Sets `custom_system_prompt` in place; the `&mut self` form of `with_custom_system_prompt`.
+    pub fn set_custom_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
         self.custom_system_prompt = Some(value.into());
         self
     }
@@ -865,8 +1167,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `default_agent` in place; the `&mut self` form of `with_default_agent`.
+    pub fn set_default_agent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.default_agent = Some(value.into());
+        self
+    }
+
     /// Sets `default_keep_alive_minutes`, which `new` leaves unset.
     pub fn with_default_keep_alive_minutes(mut self, value: i64) -> Self {
+        self.default_keep_alive_minutes = Some(value);
+        self
+    }
+
+    /// Sets `default_keep_alive_minutes` in place; the `&mut self` form of `with_default_keep_alive_minutes`.
+    pub fn set_default_keep_alive_minutes(&mut self, value: i64) -> &mut Self {
         self.default_keep_alive_minutes = Some(value);
         self
     }
@@ -877,8 +1191,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `default_sandbox_size` in place; the `&mut self` form of `with_default_sandbox_size`.
+    pub fn set_default_sandbox_size(&mut self, value: SettingsUpdateResponseSettingsDefaultSandboxSize) -> &mut Self {
+        self.default_sandbox_size = Some(value);
+        self
+    }
+
     /// Sets `delete_branch_when_pr_closed`, which `new` leaves unset.
     pub fn with_delete_branch_when_pr_closed(mut self, value: bool) -> Self {
+        self.delete_branch_when_pr_closed = Some(value);
+        self
+    }
+
+    /// Sets `delete_branch_when_pr_closed` in place; the `&mut self` form of `with_delete_branch_when_pr_closed`.
+    pub fn set_delete_branch_when_pr_closed(&mut self, value: bool) -> &mut Self {
         self.delete_branch_when_pr_closed = Some(value);
         self
     }
@@ -889,8 +1215,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `draft_prs` in place; the `&mut self` form of `with_draft_prs`.
+    pub fn set_draft_prs(&mut self, value: bool) -> &mut Self {
+        self.draft_prs = Some(value);
+        self
+    }
+
     /// Sets `egress_policy`, which `new` leaves unset.
     pub fn with_egress_policy(mut self, value: SettingsUpdateResponseSettingsEgressPolicy) -> Self {
+        self.egress_policy = Some(value);
+        self
+    }
+
+    /// Sets `egress_policy` in place; the `&mut self` form of `with_egress_policy`.
+    pub fn set_egress_policy(&mut self, value: SettingsUpdateResponseSettingsEgressPolicy) -> &mut Self {
         self.egress_policy = Some(value);
         self
     }
@@ -901,8 +1239,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `enable_coderabbit_bot` in place; the `&mut self` form of `with_enable_coderabbit_bot`.
+    pub fn set_enable_coderabbit_bot(&mut self, value: bool) -> &mut Self {
+        self.enable_coderabbit_bot = Some(value);
+        self
+    }
+
     /// Sets `enable_cursor_bot`, which `new` leaves unset.
     pub fn with_enable_cursor_bot(mut self, value: bool) -> Self {
+        self.enable_cursor_bot = Some(value);
+        self
+    }
+
+    /// Sets `enable_cursor_bot` in place; the `&mut self` form of `with_enable_cursor_bot`.
+    pub fn set_enable_cursor_bot(&mut self, value: bool) -> &mut Self {
         self.enable_cursor_bot = Some(value);
         self
     }
@@ -913,8 +1263,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `enable_gemini_code_assist_bot` in place; the `&mut self` form of `with_enable_gemini_code_assist_bot`.
+    pub fn set_enable_gemini_code_assist_bot(&mut self, value: bool) -> &mut Self {
+        self.enable_gemini_code_assist_bot = Some(value);
+        self
+    }
+
     /// Sets `enable_github_actions_bot`, which `new` leaves unset.
     pub fn with_enable_github_actions_bot(mut self, value: bool) -> Self {
+        self.enable_github_actions_bot = Some(value);
+        self
+    }
+
+    /// Sets `enable_github_actions_bot` in place; the `&mut self` form of `with_enable_github_actions_bot`.
+    pub fn set_enable_github_actions_bot(&mut self, value: bool) -> &mut Self {
         self.enable_github_actions_bot = Some(value);
         self
     }
@@ -925,8 +1287,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `enable_graphite_bot` in place; the `&mut self` form of `with_enable_graphite_bot`.
+    pub fn set_enable_graphite_bot(&mut self, value: bool) -> &mut Self {
+        self.enable_graphite_bot = Some(value);
+        self
+    }
+
     /// Sets `enable_greptile_bot`, which `new` leaves unset.
     pub fn with_enable_greptile_bot(mut self, value: bool) -> Self {
+        self.enable_greptile_bot = Some(value);
+        self
+    }
+
+    /// Sets `enable_greptile_bot` in place; the `&mut self` form of `with_enable_greptile_bot`.
+    pub fn set_enable_greptile_bot(&mut self, value: bool) -> &mut Self {
         self.enable_greptile_bot = Some(value);
         self
     }
@@ -937,8 +1311,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `experimental_mcp` in place; the `&mut self` form of `with_experimental_mcp`.
+    pub fn set_experimental_mcp(&mut self, value: bool) -> &mut Self {
+        self.experimental_mcp = Some(value);
+        self
+    }
+
     /// Sets `fallback_to_api_on_subscription_limit`, which `new` leaves unset.
     pub fn with_fallback_to_api_on_subscription_limit(mut self, value: bool) -> Self {
+        self.fallback_to_api_on_subscription_limit = Some(value);
+        self
+    }
+
+    /// Sets `fallback_to_api_on_subscription_limit` in place; the `&mut self` form of `with_fallback_to_api_on_subscription_limit`.
+    pub fn set_fallback_to_api_on_subscription_limit(&mut self, value: bool) -> &mut Self {
         self.fallback_to_api_on_subscription_limit = Some(value);
         self
     }
@@ -949,8 +1335,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `feature_mention_author` in place; the `&mut self` form of `with_feature_mention_author`.
+    pub fn set_feature_mention_author(&mut self, value: bool) -> &mut Self {
+        self.feature_mention_author = Some(value);
+        self
+    }
+
     /// Sets `max_bot_reviews`, which `new` leaves unset.
     pub fn with_max_bot_reviews(mut self, value: i64) -> Self {
+        self.max_bot_reviews = Some(value);
+        self
+    }
+
+    /// Sets `max_bot_reviews` in place; the `&mut self` form of `with_max_bot_reviews`.
+    pub fn set_max_bot_reviews(&mut self, value: i64) -> &mut Self {
         self.max_bot_reviews = Some(value);
         self
     }
@@ -961,8 +1359,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `max_solutions` in place; the `&mut self` form of `with_max_solutions`.
+    pub fn set_max_solutions(&mut self, value: i64) -> &mut Self {
+        self.max_solutions = Some(value);
+        self
+    }
+
     /// Sets `on_demand_max_credit_usage`, which `new` leaves unset.
     pub fn with_on_demand_max_credit_usage(mut self, value: f64) -> Self {
+        self.on_demand_max_credit_usage = Some(value);
+        self
+    }
+
+    /// Sets `on_demand_max_credit_usage` in place; the `&mut self` form of `with_on_demand_max_credit_usage`.
+    pub fn set_on_demand_max_credit_usage(&mut self, value: f64) -> &mut Self {
         self.on_demand_max_credit_usage = Some(value);
         self
     }
@@ -973,8 +1383,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `pg_stat_statements_reset_frequency` in place; the `&mut self` form of `with_pg_stat_statements_reset_frequency`.
+    pub fn set_pg_stat_statements_reset_frequency(&mut self, value: impl Into<String>) -> &mut Self {
+        self.pg_stat_statements_reset_frequency = Some(value.into());
+        self
+    }
+
     /// Sets `pm_system_prompt`, which `new` leaves unset.
     pub fn with_pm_system_prompt(mut self, value: impl Into<String>) -> Self {
+        self.pm_system_prompt = Some(value.into());
+        self
+    }
+
+    /// Sets `pm_system_prompt` in place; the `&mut self` form of `with_pm_system_prompt`.
+    pub fn set_pm_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
         self.pm_system_prompt = Some(value.into());
         self
     }
@@ -985,8 +1407,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `pr_title_instructions` in place; the `&mut self` form of `with_pr_title_instructions`.
+    pub fn set_pr_title_instructions(&mut self, value: impl Into<String>) -> &mut Self {
+        self.pr_title_instructions = Some(value.into());
+        self
+    }
+
     /// Sets `pull_request_insights_enabled`, which `new` leaves unset.
     pub fn with_pull_request_insights_enabled(mut self, value: bool) -> Self {
+        self.pull_request_insights_enabled = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_insights_enabled` in place; the `&mut self` form of `with_pull_request_insights_enabled`.
+    pub fn set_pull_request_insights_enabled(&mut self, value: bool) -> &mut Self {
         self.pull_request_insights_enabled = Some(value);
         self
     }
@@ -997,8 +1431,20 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `should_sign_commits` in place; the `&mut self` form of `with_should_sign_commits`.
+    pub fn set_should_sign_commits(&mut self, value: bool) -> &mut Self {
+        self.should_sign_commits = Some(value);
+        self
+    }
+
     /// Sets `slack_review_on_tembo`, which `new` leaves unset.
     pub fn with_slack_review_on_tembo(mut self, value: bool) -> Self {
+        self.slack_review_on_tembo = Some(value);
+        self
+    }
+
+    /// Sets `slack_review_on_tembo` in place; the `&mut self` form of `with_slack_review_on_tembo`.
+    pub fn set_slack_review_on_tembo(&mut self, value: bool) -> &mut Self {
         self.slack_review_on_tembo = Some(value);
         self
     }
@@ -1009,14 +1455,32 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `slow_query_threshold_ms` in place; the `&mut self` form of `with_slow_query_threshold_ms`.
+    pub fn set_slow_query_threshold_ms(&mut self, value: f64) -> &mut Self {
+        self.slow_query_threshold_ms = Some(value);
+        self
+    }
+
     /// Sets `ssh_public_keys`, which `new` leaves unset.
     pub fn with_ssh_public_keys(mut self, value: impl Into<String>) -> Self {
         self.ssh_public_keys = Some(value.into());
         self
     }
 
+    /// Sets `ssh_public_keys` in place; the `&mut self` form of `with_ssh_public_keys`.
+    pub fn set_ssh_public_keys(&mut self, value: impl Into<String>) -> &mut Self {
+        self.ssh_public_keys = Some(value.into());
+        self
+    }
+
     /// Sets `weekly_report_enabled`, which `new` leaves unset.
     pub fn with_weekly_report_enabled(mut self, value: bool) -> Self {
+        self.weekly_report_enabled = Some(value);
+        self
+    }
+
+    /// Sets `weekly_report_enabled` in place; the `&mut self` form of `with_weekly_report_enabled`.
+    pub fn set_weekly_report_enabled(&mut self, value: bool) -> &mut Self {
         self.weekly_report_enabled = Some(value);
         self
     }
@@ -1100,6 +1564,11 @@ pub struct SettingsUpdateResponseSettingsEgressPolicy {
     pub allow_integration_hosts: bool,
     /// Custom allowed hosts.
     pub rules: Vec<SettingsUpdateResponseSettingsEgressPolicyRule>,
+    /// Increments on every write. Send it back as `revision` to detect concurrent changes.
+    pub revision: i64,
+    /// Stored entries that no longer pass validation and are ignored. Saving the policy removes them.
+    #[serde(rename = "droppedEntries")]
+    pub dropped_entries: Vec<SettingsUpdateResponseSettingsEgressPolicyDroppedEntry>,
 }
 
 impl SettingsUpdateResponseSettingsEgressPolicy {
@@ -1113,12 +1582,16 @@ impl SettingsUpdateResponseSettingsEgressPolicy {
         presets: Vec<SettingsUpdateResponseSettingsEgressPolicyPreset>,
         allow_integration_hosts: bool,
         rules: Vec<SettingsUpdateResponseSettingsEgressPolicyRule>,
+        revision: i64,
+        dropped_entries: Vec<SettingsUpdateResponseSettingsEgressPolicyDroppedEntry>,
     ) -> Self {
         Self {
             mode,
             presets,
             allow_integration_hosts,
             rules,
+            revision,
+            dropped_entries,
         }
     }
 }
@@ -1268,6 +1741,89 @@ impl SettingsUpdateResponseSettingsEgressPolicyRule {
         self.ports = Some(value);
         self
     }
+
+    /// Sets `ports` in place; the `&mut self` form of `with_ports`.
+    pub fn set_ports(&mut self, value: Vec<i64>) -> &mut Self {
+        self.ports = Some(value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateResponseSettingsEgressPolicyDroppedEntry::new` and the `with_*` setters rather than a struct literal.
+/// Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateResponseSettingsEgressPolicyDroppedEntry {
+    pub kind: SettingsUpdateResponseSettingsEgressPolicyDroppedEntryKind,
+    pub value: String,
+    pub reason: String,
+}
+
+impl SettingsUpdateResponseSettingsEgressPolicyDroppedEntry {
+    /// Creates a new `SettingsUpdateResponseSettingsEgressPolicyDroppedEntry` from its required fields, leaving every
+    /// optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        kind: SettingsUpdateResponseSettingsEgressPolicyDroppedEntryKind,
+        value: impl Into<String>,
+        reason: impl Into<String>,
+    ) -> Self {
+        Self {
+            kind,
+            value: value.into(),
+            reason: reason.into(),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsUpdateResponseSettingsEgressPolicyDroppedEntryKind {
+    #[serde(rename = "rule")]
+    Rule,
+    #[serde(rename = "preset")]
+    Preset,
+    #[serde(rename = "setting")]
+    Setting,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsUpdateResponseSettingsEgressPolicyDroppedEntryKind {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Rule => "rule",
+            Self::Preset => "preset",
+            Self::Setting => "setting",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsUpdateResponseSettingsEgressPolicyDroppedEntryKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsUpdateResponseSettingsEgressPolicyDroppedEntryKind {
+    fn from(value: &str) -> Self {
+        match value {
+            "rule" => Self::Rule,
+            "preset" => Self::Preset,
+            "setting" => Self::Setting,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -1331,7 +1887,6 @@ pub struct SettingsUpdateBody {
     /// Create agent pull requests as drafts by default.
     #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
     pub draft_prs: Option<bool>,
-    /// Outbound network access rules for organization sandboxes. Beta: stored but not yet enforced.
     #[serde(rename = "egressPolicy", default, skip_serializing_if = "Option::is_none")]
     pub egress_policy: Option<SettingsUpdateBodyEgressPolicy>,
     /// Enable handling of CodeRabbit bot feedback.
@@ -1493,8 +2048,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `amp_api_key` in place; the `&mut self` form of `with_amp_api_key`.
+    pub fn set_amp_api_key(&mut self, value: impl Into<String>) -> &mut Self {
+        self.amp_api_key = Some(value.into());
+        self
+    }
+
     /// Sets `anthropic_api_key`, which `new` leaves unset.
     pub fn with_anthropic_api_key(mut self, value: impl Into<String>) -> Self {
+        self.anthropic_api_key = Some(value.into());
+        self
+    }
+
+    /// Sets `anthropic_api_key` in place; the `&mut self` form of `with_anthropic_api_key`.
+    pub fn set_anthropic_api_key(&mut self, value: impl Into<String>) -> &mut Self {
         self.anthropic_api_key = Some(value.into());
         self
     }
@@ -1505,8 +2072,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `aws_bedrock_access_key_id` in place; the `&mut self` form of `with_aws_bedrock_access_key_id`.
+    pub fn set_aws_bedrock_access_key_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.aws_bedrock_access_key_id = Some(value.into());
+        self
+    }
+
     /// Sets `aws_bedrock_region`, which `new` leaves unset.
     pub fn with_aws_bedrock_region(mut self, value: impl Into<String>) -> Self {
+        self.aws_bedrock_region = Some(value.into());
+        self
+    }
+
+    /// Sets `aws_bedrock_region` in place; the `&mut self` form of `with_aws_bedrock_region`.
+    pub fn set_aws_bedrock_region(&mut self, value: impl Into<String>) -> &mut Self {
         self.aws_bedrock_region = Some(value.into());
         self
     }
@@ -1517,8 +2096,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `aws_bedrock_secret_access_key` in place; the `&mut self` form of `with_aws_bedrock_secret_access_key`.
+    pub fn set_aws_bedrock_secret_access_key(&mut self, value: impl Into<String>) -> &mut Self {
+        self.aws_bedrock_secret_access_key = Some(value.into());
+        self
+    }
+
     /// Sets `clone_depth`, which `new` leaves unset.
     pub fn with_clone_depth(mut self, value: i64) -> Self {
+        self.clone_depth = Some(value);
+        self
+    }
+
+    /// Sets `clone_depth` in place; the `&mut self` form of `with_clone_depth`.
+    pub fn set_clone_depth(&mut self, value: i64) -> &mut Self {
         self.clone_depth = Some(value);
         self
     }
@@ -1529,8 +2120,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `commit_instructions` in place; the `&mut self` form of `with_commit_instructions`.
+    pub fn set_commit_instructions(&mut self, value: impl Into<String>) -> &mut Self {
+        self.commit_instructions = Some(value.into());
+        self
+    }
+
     /// Sets `cursor_api_key`, which `new` leaves unset.
     pub fn with_cursor_api_key(mut self, value: impl Into<String>) -> Self {
+        self.cursor_api_key = Some(value.into());
+        self
+    }
+
+    /// Sets `cursor_api_key` in place; the `&mut self` form of `with_cursor_api_key`.
+    pub fn set_cursor_api_key(&mut self, value: impl Into<String>) -> &mut Self {
         self.cursor_api_key = Some(value.into());
         self
     }
@@ -1541,8 +2144,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `custom_review_bots` in place; the `&mut self` form of `with_custom_review_bots`.
+    pub fn set_custom_review_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.custom_review_bots = Some(value);
+        self
+    }
+
     /// Sets `custom_system_prompt`, which `new` leaves unset.
     pub fn with_custom_system_prompt(mut self, value: impl Into<String>) -> Self {
+        self.custom_system_prompt = Some(value.into());
+        self
+    }
+
+    /// Sets `custom_system_prompt` in place; the `&mut self` form of `with_custom_system_prompt`.
+    pub fn set_custom_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
         self.custom_system_prompt = Some(value.into());
         self
     }
@@ -1553,8 +2168,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `default_agent` in place; the `&mut self` form of `with_default_agent`.
+    pub fn set_default_agent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.default_agent = Some(value.into());
+        self
+    }
+
     /// Sets `default_keep_alive_minutes`, which `new` leaves unset.
     pub fn with_default_keep_alive_minutes(mut self, value: i64) -> Self {
+        self.default_keep_alive_minutes = Some(value);
+        self
+    }
+
+    /// Sets `default_keep_alive_minutes` in place; the `&mut self` form of `with_default_keep_alive_minutes`.
+    pub fn set_default_keep_alive_minutes(&mut self, value: i64) -> &mut Self {
         self.default_keep_alive_minutes = Some(value);
         self
     }
@@ -1565,8 +2192,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `default_sandbox_size` in place; the `&mut self` form of `with_default_sandbox_size`.
+    pub fn set_default_sandbox_size(&mut self, value: SettingsUpdateBodyDefaultSandboxSize) -> &mut Self {
+        self.default_sandbox_size = Some(value);
+        self
+    }
+
     /// Sets `delete_branch_when_pr_closed`, which `new` leaves unset.
     pub fn with_delete_branch_when_pr_closed(mut self, value: bool) -> Self {
+        self.delete_branch_when_pr_closed = Some(value);
+        self
+    }
+
+    /// Sets `delete_branch_when_pr_closed` in place; the `&mut self` form of `with_delete_branch_when_pr_closed`.
+    pub fn set_delete_branch_when_pr_closed(&mut self, value: bool) -> &mut Self {
         self.delete_branch_when_pr_closed = Some(value);
         self
     }
@@ -1577,8 +2216,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `draft_prs` in place; the `&mut self` form of `with_draft_prs`.
+    pub fn set_draft_prs(&mut self, value: bool) -> &mut Self {
+        self.draft_prs = Some(value);
+        self
+    }
+
     /// Sets `egress_policy`, which `new` leaves unset.
     pub fn with_egress_policy(mut self, value: SettingsUpdateBodyEgressPolicy) -> Self {
+        self.egress_policy = Some(value);
+        self
+    }
+
+    /// Sets `egress_policy` in place; the `&mut self` form of `with_egress_policy`.
+    pub fn set_egress_policy(&mut self, value: SettingsUpdateBodyEgressPolicy) -> &mut Self {
         self.egress_policy = Some(value);
         self
     }
@@ -1589,8 +2240,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `enable_coderabbit_bot` in place; the `&mut self` form of `with_enable_coderabbit_bot`.
+    pub fn set_enable_coderabbit_bot(&mut self, value: bool) -> &mut Self {
+        self.enable_coderabbit_bot = Some(value);
+        self
+    }
+
     /// Sets `enable_cursor_bot`, which `new` leaves unset.
     pub fn with_enable_cursor_bot(mut self, value: bool) -> Self {
+        self.enable_cursor_bot = Some(value);
+        self
+    }
+
+    /// Sets `enable_cursor_bot` in place; the `&mut self` form of `with_enable_cursor_bot`.
+    pub fn set_enable_cursor_bot(&mut self, value: bool) -> &mut Self {
         self.enable_cursor_bot = Some(value);
         self
     }
@@ -1601,8 +2264,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `enable_gemini_code_assist_bot` in place; the `&mut self` form of `with_enable_gemini_code_assist_bot`.
+    pub fn set_enable_gemini_code_assist_bot(&mut self, value: bool) -> &mut Self {
+        self.enable_gemini_code_assist_bot = Some(value);
+        self
+    }
+
     /// Sets `enable_github_actions_bot`, which `new` leaves unset.
     pub fn with_enable_github_actions_bot(mut self, value: bool) -> Self {
+        self.enable_github_actions_bot = Some(value);
+        self
+    }
+
+    /// Sets `enable_github_actions_bot` in place; the `&mut self` form of `with_enable_github_actions_bot`.
+    pub fn set_enable_github_actions_bot(&mut self, value: bool) -> &mut Self {
         self.enable_github_actions_bot = Some(value);
         self
     }
@@ -1613,8 +2288,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `enable_graphite_bot` in place; the `&mut self` form of `with_enable_graphite_bot`.
+    pub fn set_enable_graphite_bot(&mut self, value: bool) -> &mut Self {
+        self.enable_graphite_bot = Some(value);
+        self
+    }
+
     /// Sets `enable_greptile_bot`, which `new` leaves unset.
     pub fn with_enable_greptile_bot(mut self, value: bool) -> Self {
+        self.enable_greptile_bot = Some(value);
+        self
+    }
+
+    /// Sets `enable_greptile_bot` in place; the `&mut self` form of `with_enable_greptile_bot`.
+    pub fn set_enable_greptile_bot(&mut self, value: bool) -> &mut Self {
         self.enable_greptile_bot = Some(value);
         self
     }
@@ -1625,8 +2312,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `experimental_mcp` in place; the `&mut self` form of `with_experimental_mcp`.
+    pub fn set_experimental_mcp(&mut self, value: bool) -> &mut Self {
+        self.experimental_mcp = Some(value);
+        self
+    }
+
     /// Sets `feature_mention_author`, which `new` leaves unset.
     pub fn with_feature_mention_author(mut self, value: bool) -> Self {
+        self.feature_mention_author = Some(value);
+        self
+    }
+
+    /// Sets `feature_mention_author` in place; the `&mut self` form of `with_feature_mention_author`.
+    pub fn set_feature_mention_author(&mut self, value: bool) -> &mut Self {
         self.feature_mention_author = Some(value);
         self
     }
@@ -1637,8 +2336,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `gcp_vertex_ai_location` in place; the `&mut self` form of `with_gcp_vertex_ai_location`.
+    pub fn set_gcp_vertex_ai_location(&mut self, value: impl Into<String>) -> &mut Self {
+        self.gcp_vertex_ai_location = Some(value.into());
+        self
+    }
+
     /// Sets `gcp_vertex_ai_project`, which `new` leaves unset.
     pub fn with_gcp_vertex_ai_project(mut self, value: impl Into<String>) -> Self {
+        self.gcp_vertex_ai_project = Some(value.into());
+        self
+    }
+
+    /// Sets `gcp_vertex_ai_project` in place; the `&mut self` form of `with_gcp_vertex_ai_project`.
+    pub fn set_gcp_vertex_ai_project(&mut self, value: impl Into<String>) -> &mut Self {
         self.gcp_vertex_ai_project = Some(value.into());
         self
     }
@@ -1649,8 +2360,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `gcp_vertex_ai_service_account_json` in place; the `&mut self` form of `with_gcp_vertex_ai_service_account_json`.
+    pub fn set_gcp_vertex_ai_service_account_json(&mut self, value: impl Into<String>) -> &mut Self {
+        self.gcp_vertex_ai_service_account_json = Some(value.into());
+        self
+    }
+
     /// Sets `kernel_api_key`, which `new` leaves unset.
     pub fn with_kernel_api_key(mut self, value: impl Into<String>) -> Self {
+        self.kernel_api_key = Some(value.into());
+        self
+    }
+
+    /// Sets `kernel_api_key` in place; the `&mut self` form of `with_kernel_api_key`.
+    pub fn set_kernel_api_key(&mut self, value: impl Into<String>) -> &mut Self {
         self.kernel_api_key = Some(value.into());
         self
     }
@@ -1661,8 +2384,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `max_bot_reviews` in place; the `&mut self` form of `with_max_bot_reviews`.
+    pub fn set_max_bot_reviews(&mut self, value: i64) -> &mut Self {
+        self.max_bot_reviews = Some(value);
+        self
+    }
+
     /// Sets `max_solutions`, which `new` leaves unset.
     pub fn with_max_solutions(mut self, value: i64) -> Self {
+        self.max_solutions = Some(value);
+        self
+    }
+
+    /// Sets `max_solutions` in place; the `&mut self` form of `with_max_solutions`.
+    pub fn set_max_solutions(&mut self, value: i64) -> &mut Self {
         self.max_solutions = Some(value);
         self
     }
@@ -1673,8 +2408,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `openai_api_key` in place; the `&mut self` form of `with_openai_api_key`.
+    pub fn set_openai_api_key(&mut self, value: impl Into<String>) -> &mut Self {
+        self.openai_api_key = Some(value.into());
+        self
+    }
+
     /// Sets `xai_api_key`, which `new` leaves unset.
     pub fn with_xai_api_key(mut self, value: impl Into<String>) -> Self {
+        self.xai_api_key = Some(value.into());
+        self
+    }
+
+    /// Sets `xai_api_key` in place; the `&mut self` form of `with_xai_api_key`.
+    pub fn set_xai_api_key(&mut self, value: impl Into<String>) -> &mut Self {
         self.xai_api_key = Some(value.into());
         self
     }
@@ -1685,8 +2432,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `openrouter_api_key` in place; the `&mut self` form of `with_openrouter_api_key`.
+    pub fn set_openrouter_api_key(&mut self, value: impl Into<String>) -> &mut Self {
+        self.openrouter_api_key = Some(value.into());
+        self
+    }
+
     /// Sets `pg_stat_statements_reset_frequency`, which `new` leaves unset.
     pub fn with_pg_stat_statements_reset_frequency(mut self, value: impl Into<String>) -> Self {
+        self.pg_stat_statements_reset_frequency = Some(value.into());
+        self
+    }
+
+    /// Sets `pg_stat_statements_reset_frequency` in place; the `&mut self` form of `with_pg_stat_statements_reset_frequency`.
+    pub fn set_pg_stat_statements_reset_frequency(&mut self, value: impl Into<String>) -> &mut Self {
         self.pg_stat_statements_reset_frequency = Some(value.into());
         self
     }
@@ -1697,8 +2456,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `pm_system_prompt` in place; the `&mut self` form of `with_pm_system_prompt`.
+    pub fn set_pm_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
+        self.pm_system_prompt = Some(value.into());
+        self
+    }
+
     /// Sets `pr_title_instructions`, which `new` leaves unset.
     pub fn with_pr_title_instructions(mut self, value: impl Into<String>) -> Self {
+        self.pr_title_instructions = Some(value.into());
+        self
+    }
+
+    /// Sets `pr_title_instructions` in place; the `&mut self` form of `with_pr_title_instructions`.
+    pub fn set_pr_title_instructions(&mut self, value: impl Into<String>) -> &mut Self {
         self.pr_title_instructions = Some(value.into());
         self
     }
@@ -1709,8 +2480,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `pull_request_insights_enabled` in place; the `&mut self` form of `with_pull_request_insights_enabled`.
+    pub fn set_pull_request_insights_enabled(&mut self, value: bool) -> &mut Self {
+        self.pull_request_insights_enabled = Some(value);
+        self
+    }
+
     /// Sets `should_sign_commits`, which `new` leaves unset.
     pub fn with_should_sign_commits(mut self, value: bool) -> Self {
+        self.should_sign_commits = Some(value);
+        self
+    }
+
+    /// Sets `should_sign_commits` in place; the `&mut self` form of `with_should_sign_commits`.
+    pub fn set_should_sign_commits(&mut self, value: bool) -> &mut Self {
         self.should_sign_commits = Some(value);
         self
     }
@@ -1721,8 +2504,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `slack_review_on_tembo` in place; the `&mut self` form of `with_slack_review_on_tembo`.
+    pub fn set_slack_review_on_tembo(&mut self, value: bool) -> &mut Self {
+        self.slack_review_on_tembo = Some(value);
+        self
+    }
+
     /// Sets `slow_query_threshold_ms`, which `new` leaves unset.
     pub fn with_slow_query_threshold_ms(mut self, value: f64) -> Self {
+        self.slow_query_threshold_ms = Some(value);
+        self
+    }
+
+    /// Sets `slow_query_threshold_ms` in place; the `&mut self` form of `with_slow_query_threshold_ms`.
+    pub fn set_slow_query_threshold_ms(&mut self, value: f64) -> &mut Self {
         self.slow_query_threshold_ms = Some(value);
         self
     }
@@ -1733,8 +2528,20 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `ssh_public_keys` in place; the `&mut self` form of `with_ssh_public_keys`.
+    pub fn set_ssh_public_keys(&mut self, value: impl Into<String>) -> &mut Self {
+        self.ssh_public_keys = Some(value.into());
+        self
+    }
+
     /// Sets `weekly_report_enabled`, which `new` leaves unset.
     pub fn with_weekly_report_enabled(mut self, value: bool) -> Self {
+        self.weekly_report_enabled = Some(value);
+        self
+    }
+
+    /// Sets `weekly_report_enabled` in place; the `&mut self` form of `with_weekly_report_enabled`.
+    pub fn set_weekly_report_enabled(&mut self, value: bool) -> &mut Self {
         self.weekly_report_enabled = Some(value);
         self
     }
@@ -1806,15 +2613,11 @@ impl From<&str> for SettingsUpdateBodyDefaultSandboxSize {
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `SettingsUpdateBodyEgressPolicy::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
-///
-/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
-/// breaks callers through `new` as well.
-#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct SettingsUpdateBodyEgressPolicy {
-    /// `restricted` denies outbound traffic not allowed below.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub mode: Option<SettingsUpdateBodyEgressPolicyMode>,
+    /// Required. `restricted` denies outbound traffic not allowed below; `unrestricted` allows everything.
+    pub mode: SettingsUpdateBodyEgressPolicyMode,
     /// Built-in host lists to allow.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub presets: Option<Vec<SettingsUpdateBodyEgressPolicyPreset>>,
@@ -1824,30 +2627,34 @@ pub struct SettingsUpdateBodyEgressPolicy {
     /// Custom allowed hosts.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub rules: Option<Vec<SettingsUpdateBodyEgressPolicyRule>>,
+    /// The policy revision this change is based on, from a previous read. If the stored policy has changed since, the write fails with 409.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub revision: Option<i64>,
 }
 
 impl SettingsUpdateBodyEgressPolicy {
     /// Creates a new `SettingsUpdateBodyEgressPolicy` from its required fields, leaving every optional one unset.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `SettingsUpdateBodyEgressPolicy::new().with_mode(…)`.
-    pub fn new() -> Self {
+    /// `SettingsUpdateBodyEgressPolicy::new(mode).with_presets(…)`.
+    pub fn new(mode: SettingsUpdateBodyEgressPolicyMode) -> Self {
         Self {
-            mode: None,
+            mode,
             presets: None,
             allow_integration_hosts: None,
             rules: None,
+            revision: None,
         }
-    }
-
-    /// Sets `mode`, which `new` leaves unset.
-    pub fn with_mode(mut self, value: SettingsUpdateBodyEgressPolicyMode) -> Self {
-        self.mode = Some(value);
-        self
     }
 
     /// Sets `presets`, which `new` leaves unset.
     pub fn with_presets(mut self, value: Vec<SettingsUpdateBodyEgressPolicyPreset>) -> Self {
+        self.presets = Some(value);
+        self
+    }
+
+    /// Sets `presets` in place; the `&mut self` form of `with_presets`.
+    pub fn set_presets(&mut self, value: Vec<SettingsUpdateBodyEgressPolicyPreset>) -> &mut Self {
         self.presets = Some(value);
         self
     }
@@ -1858,9 +2665,33 @@ impl SettingsUpdateBodyEgressPolicy {
         self
     }
 
+    /// Sets `allow_integration_hosts` in place; the `&mut self` form of `with_allow_integration_hosts`.
+    pub fn set_allow_integration_hosts(&mut self, value: bool) -> &mut Self {
+        self.allow_integration_hosts = Some(value);
+        self
+    }
+
     /// Sets `rules`, which `new` leaves unset.
     pub fn with_rules(mut self, value: Vec<SettingsUpdateBodyEgressPolicyRule>) -> Self {
         self.rules = Some(value);
+        self
+    }
+
+    /// Sets `rules` in place; the `&mut self` form of `with_rules`.
+    pub fn set_rules(&mut self, value: Vec<SettingsUpdateBodyEgressPolicyRule>) -> &mut Self {
+        self.rules = Some(value);
+        self
+    }
+
+    /// Sets `revision`, which `new` leaves unset.
+    pub fn with_revision(mut self, value: i64) -> Self {
+        self.revision = Some(value);
+        self
+    }
+
+    /// Sets `revision` in place; the `&mut self` form of `with_revision`.
+    pub fn set_revision(&mut self, value: i64) -> &mut Self {
+        self.revision = Some(value);
         self
     }
 }
@@ -2006,6 +2837,12 @@ impl SettingsUpdateBodyEgressPolicyRule {
 
     /// Sets `ports`, which `new` leaves unset.
     pub fn with_ports(mut self, value: Vec<i64>) -> Self {
+        self.ports = Some(value);
+        self
+    }
+
+    /// Sets `ports` in place; the `&mut self` form of `with_ports`.
+    pub fn set_ports(&mut self, value: Vec<i64>) -> &mut Self {
         self.ports = Some(value);
         self
     }

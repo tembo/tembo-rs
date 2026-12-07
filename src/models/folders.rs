@@ -267,6 +267,12 @@ impl FoldersCreateBody {
         self.color = Some(value);
         self
     }
+
+    /// Sets `color` in place; the `&mut self` form of `with_color`.
+    pub fn set_color(&mut self, value: FoldersCreateBodyColor) -> &mut Self {
+        self.color = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -494,8 +500,20 @@ impl FoldersUpdateBody {
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
+        self
+    }
+
     /// Sets `color`, which `new` leaves unset.
     pub fn with_color(mut self, value: FoldersUpdateBodyColor) -> Self {
+        self.color = Some(value);
+        self
+    }
+
+    /// Sets `color` in place; the `&mut self` form of `with_color`.
+    pub fn set_color(&mut self, value: FoldersUpdateBodyColor) -> &mut Self {
         self.color = Some(value);
         self
     }
@@ -506,14 +524,32 @@ impl FoldersUpdateBody {
         self
     }
 
+    /// Sets `placement` in place; the `&mut self` form of `with_placement`.
+    pub fn set_placement(&mut self, value: FoldersUpdateBodyPlacement) -> &mut Self {
+        self.placement = Some(value);
+        self
+    }
+
     /// Sets `add_session`, which `new` leaves unset.
     pub fn with_add_session(mut self, value: FoldersUpdateBodyAddSession) -> Self {
         self.add_session = Some(value);
         self
     }
 
+    /// Sets `add_session` in place; the `&mut self` form of `with_add_session`.
+    pub fn set_add_session(&mut self, value: FoldersUpdateBodyAddSession) -> &mut Self {
+        self.add_session = Some(value);
+        self
+    }
+
     /// Sets `remove_session`, which `new` leaves unset.
     pub fn with_remove_session(mut self, value: FoldersUpdateBodyRemoveSession) -> Self {
+        self.remove_session = Some(value);
+        self
+    }
+
+    /// Sets `remove_session` in place; the `&mut self` form of `with_remove_session`.
+    pub fn set_remove_session(&mut self, value: FoldersUpdateBodyRemoveSession) -> &mut Self {
         self.remove_session = Some(value);
         self
     }
@@ -684,6 +720,12 @@ impl FoldersUpdateBodyAddSession {
 
     /// Sets `placement`, which `new` leaves unset.
     pub fn with_placement(mut self, value: FoldersUpdateBodyAddSessionPlacement) -> Self {
+        self.placement = Some(value);
+        self
+    }
+
+    /// Sets `placement` in place; the `&mut self` form of `with_placement`.
+    pub fn set_placement(&mut self, value: FoldersUpdateBodyAddSessionPlacement) -> &mut Self {
         self.placement = Some(value);
         self
     }

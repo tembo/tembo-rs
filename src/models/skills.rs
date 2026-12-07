@@ -282,6 +282,12 @@ impl SkillsCreateBodyFile {
         self.encoding = Some(value);
         self
     }
+
+    /// Sets `encoding` in place; the `&mut self` form of `with_encoding`.
+    pub fn set_encoding(&mut self, value: SkillsCreateBodyFileEncoding) -> &mut Self {
+        self.encoding = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -601,14 +607,32 @@ impl SkillsUpdateBody {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
+
     /// Sets `name`, which `new` leaves unset.
     pub fn with_name(mut self, value: impl Into<String>) -> Self {
         self.name = Some(value.into());
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
+        self
+    }
+
     /// Sets `files`, which `new` leaves unset.
     pub fn with_files(mut self, value: Vec<SkillsUpdateBodyFile>) -> Self {
+        self.files = Some(value);
+        self
+    }
+
+    /// Sets `files` in place; the `&mut self` form of `with_files`.
+    pub fn set_files(&mut self, value: Vec<SkillsUpdateBodyFile>) -> &mut Self {
         self.files = Some(value);
         self
     }
@@ -646,6 +670,12 @@ impl SkillsUpdateBodyFile {
 
     /// Sets `encoding`, which `new` leaves unset.
     pub fn with_encoding(mut self, value: SkillsUpdateBodyFileEncoding) -> Self {
+        self.encoding = Some(value);
+        self
+    }
+
+    /// Sets `encoding` in place; the `&mut self` form of `with_encoding`.
+    pub fn set_encoding(&mut self, value: SkillsUpdateBodyFileEncoding) -> &mut Self {
         self.encoding = Some(value);
         self
     }

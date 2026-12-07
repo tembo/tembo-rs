@@ -28,6 +28,7 @@ mod resources {
     mod automations_shares;
     mod automations_triggers;
     mod billing;
+    mod budgets;
     mod builds;
     mod commands;
     mod comments;
@@ -91,7 +92,7 @@ use ::tembo_rs::*;
 /// Fingerprint of the case list the generator's smoke runner checks this suite
 /// against (written only for generator tooling). The runner refuses a list whose
 /// digest differs, so a list left by an earlier generation is never trusted.
-const SMOKE_CASE_LIST_DIGEST: &str = "971c8909f97be76b";
+const SMOKE_CASE_LIST_DIGEST: &str = "16df5ce609a5ad7d";
 
 /// The variable naming the server the smoke tests call.
 const TEST_BASE_URL_ENV: &str = "TEST_API_BASE_URL";

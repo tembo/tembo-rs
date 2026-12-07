@@ -114,7 +114,7 @@ impl AuthorizeRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::LiveAuthorizeResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -134,6 +134,15 @@ impl AuthorizeRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::LiveAuthorizeResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::LiveAuthorizeResponse>>, crate::error::Error> {
         let path = "/v1/live".to_string();
         let query: Vec<(String, String)> = Vec::new();
         let mut headers: Vec<(String, String)> = Vec::new();
@@ -149,7 +158,7 @@ impl AuthorizeRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::LiveAuthorizeResponse, _>(
+            .send::<Box<crate::models::LiveAuthorizeResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,

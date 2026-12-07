@@ -109,8 +109,20 @@ impl ProvidersListResponseItem {
         self
     }
 
+    /// Sets `oidc_issuer_host` in place; the `&mut self` form of `with_oidc_issuer_host`.
+    pub fn set_oidc_issuer_host(&mut self, value: impl Into<String>) -> &mut Self {
+        self.oidc_issuer_host = Some(value.into());
+        self
+    }
+
     /// Sets `redirect_url`, which `new` leaves unset.
     pub fn with_redirect_url(mut self, value: impl Into<String>) -> Self {
+        self.redirect_url = Some(value.into());
+        self
+    }
+
+    /// Sets `redirect_url` in place; the `&mut self` form of `with_redirect_url`.
+    pub fn set_redirect_url(&mut self, value: impl Into<String>) -> &mut Self {
         self.redirect_url = Some(value.into());
         self
     }
@@ -121,8 +133,20 @@ impl ProvidersListResponseItem {
         self
     }
 
+    /// Sets `template_url` in place; the `&mut self` form of `with_template_url`.
+    pub fn set_template_url(&mut self, value: impl Into<String>) -> &mut Self {
+        self.template_url = Some(value.into());
+        self
+    }
+
     /// Sets `webhook_url`, which `new` leaves unset.
     pub fn with_webhook_url(mut self, value: impl Into<String>) -> Self {
+        self.webhook_url = Some(value.into());
+        self
+    }
+
+    /// Sets `webhook_url` in place; the `&mut self` form of `with_webhook_url`.
+    pub fn set_webhook_url(&mut self, value: impl Into<String>) -> &mut Self {
         self.webhook_url = Some(value.into());
         self
     }
@@ -333,8 +357,20 @@ impl ProvidersDiscoverSnykOrganizationsBody {
         self
     }
 
+    /// Sets `cursor` in place; the `&mut self` form of `with_cursor`.
+    pub fn set_cursor(&mut self, value: impl Into<String>) -> &mut Self {
+        self.cursor = Some(value.into());
+        self
+    }
+
     /// Sets `limit`, which `new` leaves unset.
     pub fn with_limit(mut self, value: i64) -> Self {
+        self.limit = Some(value);
+        self
+    }
+
+    /// Sets `limit` in place; the `&mut self` form of `with_limit`.
+    pub fn set_limit(&mut self, value: i64) -> &mut Self {
         self.limit = Some(value);
         self
     }

@@ -1832,6 +1832,48 @@ Live resource subscriptions
 - HTTP: `GET /v1/live`
 - Errors: `401`
 
+### client.budgets().list()
+
+List budgets
+
+- HTTP: `GET /v1/budgets`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.budgets().create(…)
+
+Create a budget
+
+- HTTP: `POST /v1/budgets`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.budgets().retrieve(…)
+
+Read a budget with current usage
+
+- HTTP: `GET /v1/budgets/{budgetId}`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.budgets().update(…)
+
+Update a budget
+
+- HTTP: `PATCH /v1/budgets/{budgetId}`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.budgets().delete(…)
+
+Delete a budget
+
+- HTTP: `DELETE /v1/budgets/{budgetId}`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
 ## Models
 
 - `RuntimeAgentOptions`

@@ -85,6 +85,12 @@ impl OrganizationsCreateBody {
         self.slug = Some(value.into());
         self
     }
+
+    /// Sets `slug` in place; the `&mut self` form of `with_slug`.
+    pub fn set_slug(&mut self, value: impl Into<String>) -> &mut Self {
+        self.slug = Some(value.into());
+        self
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -267,6 +273,10 @@ pub enum OrganizationsRetrieveResponseVariant1CurrentMembershipPermission {
     OrganizationSlackConnectRead,
     #[serde(rename = "organization:slack_connect:write")]
     OrganizationSlackConnectWrite,
+    #[serde(rename = "budget:read")]
+    BudgetRead,
+    #[serde(rename = "budget:write")]
+    BudgetWrite,
     #[serde(rename = "billing:read")]
     BillingRead,
     #[serde(rename = "billing:write")]
@@ -758,6 +768,8 @@ impl OrganizationsRetrieveResponseVariant1CurrentMembershipPermission {
             Self::OrganizationLogoWrite => "organization:logo:write",
             Self::OrganizationSlackConnectRead => "organization:slack_connect:read",
             Self::OrganizationSlackConnectWrite => "organization:slack_connect:write",
+            Self::BudgetRead => "budget:read",
+            Self::BudgetWrite => "budget:write",
             Self::BillingRead => "billing:read",
             Self::BillingWrite => "billing:write",
             Self::BillingTrialRead => "billing:trial:read",
@@ -1030,6 +1042,8 @@ impl From<&str> for OrganizationsRetrieveResponseVariant1CurrentMembershipPermis
             "organization:logo:write" => Self::OrganizationLogoWrite,
             "organization:slack_connect:read" => Self::OrganizationSlackConnectRead,
             "organization:slack_connect:write" => Self::OrganizationSlackConnectWrite,
+            "budget:read" => Self::BudgetRead,
+            "budget:write" => Self::BudgetWrite,
             "billing:read" => Self::BillingRead,
             "billing:write" => Self::BillingWrite,
             "billing:trial:read" => Self::BillingTrialRead,
@@ -1356,6 +1370,7 @@ pub struct OrganizationsRetrieveResponseVariant1CapabilitiesFeatures {
     pub teams: bool,
     #[serde(rename = "customRoles")]
     pub custom_roles: bool,
+    pub budgets: bool,
 }
 
 impl OrganizationsRetrieveResponseVariant1CapabilitiesFeatures {
@@ -1364,11 +1379,12 @@ impl OrganizationsRetrieveResponseVariant1CapabilitiesFeatures {
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
-    pub fn new(golden_snapshots: bool, teams: bool, custom_roles: bool) -> Self {
+    pub fn new(golden_snapshots: bool, teams: bool, custom_roles: bool, budgets: bool) -> Self {
         Self {
             golden_snapshots,
             teams,
             custom_roles,
+            budgets,
         }
     }
 }
@@ -1510,6 +1526,10 @@ pub enum OrganizationsRetrieveResponseVariant2CurrentMembershipPermission {
     OrganizationSlackConnectRead,
     #[serde(rename = "organization:slack_connect:write")]
     OrganizationSlackConnectWrite,
+    #[serde(rename = "budget:read")]
+    BudgetRead,
+    #[serde(rename = "budget:write")]
+    BudgetWrite,
     #[serde(rename = "billing:read")]
     BillingRead,
     #[serde(rename = "billing:write")]
@@ -2001,6 +2021,8 @@ impl OrganizationsRetrieveResponseVariant2CurrentMembershipPermission {
             Self::OrganizationLogoWrite => "organization:logo:write",
             Self::OrganizationSlackConnectRead => "organization:slack_connect:read",
             Self::OrganizationSlackConnectWrite => "organization:slack_connect:write",
+            Self::BudgetRead => "budget:read",
+            Self::BudgetWrite => "budget:write",
             Self::BillingRead => "billing:read",
             Self::BillingWrite => "billing:write",
             Self::BillingTrialRead => "billing:trial:read",
@@ -2273,6 +2295,8 @@ impl From<&str> for OrganizationsRetrieveResponseVariant2CurrentMembershipPermis
             "organization:logo:write" => Self::OrganizationLogoWrite,
             "organization:slack_connect:read" => Self::OrganizationSlackConnectRead,
             "organization:slack_connect:write" => Self::OrganizationSlackConnectWrite,
+            "budget:read" => Self::BudgetRead,
+            "budget:write" => Self::BudgetWrite,
             "billing:read" => Self::BillingRead,
             "billing:write" => Self::BillingWrite,
             "billing:trial:read" => Self::BillingTrialRead,
@@ -2599,6 +2623,7 @@ pub struct OrganizationsRetrieveResponseVariant2CapabilitiesFeatures {
     pub teams: bool,
     #[serde(rename = "customRoles")]
     pub custom_roles: bool,
+    pub budgets: bool,
 }
 
 impl OrganizationsRetrieveResponseVariant2CapabilitiesFeatures {
@@ -2607,11 +2632,12 @@ impl OrganizationsRetrieveResponseVariant2CapabilitiesFeatures {
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
-    pub fn new(golden_snapshots: bool, teams: bool, custom_roles: bool) -> Self {
+    pub fn new(golden_snapshots: bool, teams: bool, custom_roles: bool, budgets: bool) -> Self {
         Self {
             golden_snapshots,
             teams,
             custom_roles,
+            budgets,
         }
     }
 }
@@ -2705,14 +2731,32 @@ impl OrganizationsUpdateBody {
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
+        self
+    }
+
     /// Sets `slug`, which `new` leaves unset.
     pub fn with_slug(mut self, value: impl Into<String>) -> Self {
         self.slug = Some(value.into());
         self
     }
 
+    /// Sets `slug` in place; the `&mut self` form of `with_slug`.
+    pub fn set_slug(&mut self, value: impl Into<String>) -> &mut Self {
+        self.slug = Some(value.into());
+        self
+    }
+
     /// Sets `onboarding_completed`, which `new` leaves unset.
     pub fn with_onboarding_completed(mut self, value: bool) -> Self {
+        self.onboarding_completed = Some(value);
+        self
+    }
+
+    /// Sets `onboarding_completed` in place; the `&mut self` form of `with_onboarding_completed`.
+    pub fn set_onboarding_completed(&mut self, value: bool) -> &mut Self {
         self.onboarding_completed = Some(value);
         self
     }

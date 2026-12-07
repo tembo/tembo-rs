@@ -318,8 +318,20 @@ impl TeamsCreateBody {
         self
     }
 
+    /// Sets `icon` in place; the `&mut self` form of `with_icon`.
+    pub fn set_icon(&mut self, value: TeamsCreateBodyIcon) -> &mut Self {
+        self.icon = Some(value);
+        self
+    }
+
     /// Sets `color`, which `new` leaves unset.
     pub fn with_color(mut self, value: TeamsCreateBodyColor) -> Self {
+        self.color = Some(value);
+        self
+    }
+
+    /// Sets `color` in place; the `&mut self` form of `with_color`.
+    pub fn set_color(&mut self, value: TeamsCreateBodyColor) -> &mut Self {
         self.color = Some(value);
         self
     }
@@ -852,14 +864,32 @@ impl TeamsUpdateBody {
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
+        self
+    }
+
     /// Sets `icon`, which `new` leaves unset.
     pub fn with_icon(mut self, value: TeamsUpdateBodyIcon) -> Self {
         self.icon = Some(value);
         self
     }
 
+    /// Sets `icon` in place; the `&mut self` form of `with_icon`.
+    pub fn set_icon(&mut self, value: TeamsUpdateBodyIcon) -> &mut Self {
+        self.icon = Some(value);
+        self
+    }
+
     /// Sets `color`, which `new` leaves unset.
     pub fn with_color(mut self, value: TeamsUpdateBodyColor) -> Self {
+        self.color = Some(value);
+        self
+    }
+
+    /// Sets `color` in place; the `&mut self` form of `with_color`.
+    pub fn set_color(&mut self, value: TeamsUpdateBodyColor) -> &mut Self {
         self.color = Some(value);
         self
     }

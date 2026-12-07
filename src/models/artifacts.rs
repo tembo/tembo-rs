@@ -898,14 +898,32 @@ impl ArtifactsCreateBody {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
+
     /// Sets `category`, which `new` leaves unset.
     pub fn with_category(mut self, value: ArtifactsCreateBodyCategory) -> Self {
         self.category = Some(value);
         self
     }
 
+    /// Sets `category` in place; the `&mut self` form of `with_category`.
+    pub fn set_category(&mut self, value: ArtifactsCreateBodyCategory) -> &mut Self {
+        self.category = Some(value);
+        self
+    }
+
     /// Sets `related_pull_request_urls`, which `new` leaves unset.
     pub fn with_related_pull_request_urls(mut self, value: Vec<String>) -> Self {
+        self.related_pull_request_urls = Some(value);
+        self
+    }
+
+    /// Sets `related_pull_request_urls` in place; the `&mut self` form of `with_related_pull_request_urls`.
+    pub fn set_related_pull_request_urls(&mut self, value: Vec<String>) -> &mut Self {
         self.related_pull_request_urls = Some(value);
         self
     }
@@ -1075,6 +1093,12 @@ impl ArtifactsCreateBodyOutputVariant1 {
         self.file_name = Some(value.into());
         self
     }
+
+    /// Sets `file_name` in place; the `&mut self` form of `with_file_name`.
+    pub fn set_file_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.file_name = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -1109,6 +1133,12 @@ impl ArtifactsCreateBodyOutputVariant2 {
 
     /// Sets `file_name`, which `new` leaves unset.
     pub fn with_file_name(mut self, value: impl Into<String>) -> Self {
+        self.file_name = Some(value.into());
+        self
+    }
+
+    /// Sets `file_name` in place; the `&mut self` form of `with_file_name`.
+    pub fn set_file_name(&mut self, value: impl Into<String>) -> &mut Self {
         self.file_name = Some(value.into());
         self
     }
@@ -1149,6 +1179,12 @@ impl ArtifactsCreateBodyOutputVariant3 {
         self.file_name = Some(value.into());
         self
     }
+
+    /// Sets `file_name` in place; the `&mut self` form of `with_file_name`.
+    pub fn set_file_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.file_name = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -1183,6 +1219,12 @@ impl ArtifactsCreateBodyOutputVariant4 {
 
     /// Sets `file_name`, which `new` leaves unset.
     pub fn with_file_name(mut self, value: impl Into<String>) -> Self {
+        self.file_name = Some(value.into());
+        self
+    }
+
+    /// Sets `file_name` in place; the `&mut self` form of `with_file_name`.
+    pub fn set_file_name(&mut self, value: impl Into<String>) -> &mut Self {
         self.file_name = Some(value.into());
         self
     }
@@ -1221,6 +1263,12 @@ impl ArtifactsCreateBodyOutputVariant5 {
 
     /// Sets `file_name`, which `new` leaves unset.
     pub fn with_file_name(mut self, value: impl Into<String>) -> Self {
+        self.file_name = Some(value.into());
+        self
+    }
+
+    /// Sets `file_name` in place; the `&mut self` form of `with_file_name`.
+    pub fn set_file_name(&mut self, value: impl Into<String>) -> &mut Self {
         self.file_name = Some(value.into());
         self
     }

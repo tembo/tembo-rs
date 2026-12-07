@@ -36,7 +36,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-tembo-rs = "0.19.0" # x-release-please-version
+tembo-rs = "0.20.0" # x-release-please-version
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -410,10 +410,10 @@ Response bodies are untrusted, so the runtime bounds them by default:
   server that sends headers and then stalls cannot hang the call. The default
   skips streamed and multipart uploads and the body of a binary download (a
   timeout you set bounds that body across all of its reads), and streaming
-  responses are always exempt. The error body of a buffered response or a
-  binary download always gets the deadline: one that stalls is cut short, and
-  the call still returns `Error::Api` with the bytes that arrived and
-  `truncated` set.
+  responses are always exempt once they start. The error body of a buffered,
+  streaming or binary-download response always gets the deadline: one that
+  stalls is cut short, and the call still returns `Error::Api` with the bytes
+  that arrived and `truncated` set.
 - Redirects (301, 302, 303, 307, 308) are followed by the client, not the
   HTTP backend, at most 20 per request. A redirect to another origin (scheme,
   host, or port) drops `Authorization`, `Cookie`, `Proxy-Authorization`, and

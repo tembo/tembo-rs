@@ -140,14 +140,35 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `default_session_audience_by_workspace` in place; the `&mut self` form of `with_default_session_audience_by_workspace`.
+    pub fn set_default_session_audience_by_workspace(
+        &mut self,
+        value: std::collections::BTreeMap<String, Vec<SettingsRetrieveResponse2DefaultSessionAudienceByWorkspace>>,
+    ) -> &mut Self {
+        self.default_session_audience_by_workspace = Some(value);
+        self
+    }
+
     /// Sets `auto_restart_vm`, which `new` leaves unset.
     pub fn with_auto_restart_vm(mut self, value: bool) -> Self {
         self.auto_restart_vm = Some(value);
         self
     }
 
+    /// Sets `auto_restart_vm` in place; the `&mut self` form of `with_auto_restart_vm`.
+    pub fn set_auto_restart_vm(&mut self, value: bool) -> &mut Self {
+        self.auto_restart_vm = Some(value);
+        self
+    }
+
     /// Sets `default_project_id`, which `new` leaves unset.
     pub fn with_default_project_id(mut self, value: impl Into<String>) -> Self {
+        self.default_project_id = Some(value.into());
+        self
+    }
+
+    /// Sets `default_project_id` in place; the `&mut self` form of `with_default_project_id`.
+    pub fn set_default_project_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.default_project_id = Some(value.into());
         self
     }
@@ -161,8 +182,23 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `default_session_visibility_by_workspace` in place; the `&mut self` form of `with_default_session_visibility_by_workspace`.
+    pub fn set_default_session_visibility_by_workspace(
+        &mut self,
+        value: std::collections::BTreeMap<String, SettingsRetrieveResponse2DefaultSessionVisibilityByWorkspace>,
+    ) -> &mut Self {
+        self.default_session_visibility_by_workspace = Some(value);
+        self
+    }
+
     /// Sets `gpg_key`, which `new` leaves unset.
     pub fn with_gpg_key(mut self, value: impl Into<String>) -> Self {
+        self.gpg_key = Some(value.into());
+        self
+    }
+
+    /// Sets `gpg_key` in place; the `&mut self` form of `with_gpg_key`.
+    pub fn set_gpg_key(&mut self, value: impl Into<String>) -> &mut Self {
         self.gpg_key = Some(value.into());
         self
     }
@@ -173,14 +209,32 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `include_tembo_commit_attribution` in place; the `&mut self` form of `with_include_tembo_commit_attribution`.
+    pub fn set_include_tembo_commit_attribution(&mut self, value: bool) -> &mut Self {
+        self.include_tembo_commit_attribution = Some(value);
+        self
+    }
+
     /// Sets `open_pull_requests_as_bot`, which `new` leaves unset.
     pub fn with_open_pull_requests_as_bot(mut self, value: bool) -> Self {
         self.open_pull_requests_as_bot = Some(value);
         self
     }
 
+    /// Sets `open_pull_requests_as_bot` in place; the `&mut self` form of `with_open_pull_requests_as_bot`.
+    pub fn set_open_pull_requests_as_bot(&mut self, value: bool) -> &mut Self {
+        self.open_pull_requests_as_bot = Some(value);
+        self
+    }
+
     /// Sets `desktop_notifications_enabled`, which `new` leaves unset.
     pub fn with_desktop_notifications_enabled(mut self, value: bool) -> Self {
+        self.desktop_notifications_enabled = Some(value);
+        self
+    }
+
+    /// Sets `desktop_notifications_enabled` in place; the `&mut self` form of `with_desktop_notifications_enabled`.
+    pub fn set_desktop_notifications_enabled(&mut self, value: bool) -> &mut Self {
         self.desktop_notifications_enabled = Some(value);
         self
     }
@@ -194,8 +248,23 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `desktop_notification_preferences` in place; the `&mut self` form of `with_desktop_notification_preferences`.
+    pub fn set_desktop_notification_preferences(
+        &mut self,
+        value: SettingsRetrieveResponse2DesktopNotificationPreferences,
+    ) -> &mut Self {
+        self.desktop_notification_preferences = Some(value);
+        self
+    }
+
     /// Sets `has_desktop_app`, which `new` leaves unset.
     pub fn with_has_desktop_app(mut self, value: bool) -> Self {
+        self.has_desktop_app = Some(value);
+        self
+    }
+
+    /// Sets `has_desktop_app` in place; the `&mut self` form of `with_has_desktop_app`.
+    pub fn set_has_desktop_app(&mut self, value: bool) -> &mut Self {
         self.has_desktop_app = Some(value);
         self
     }
@@ -206,8 +275,20 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `open_links_in_desktop_app` in place; the `&mut self` form of `with_open_links_in_desktop_app`.
+    pub fn set_open_links_in_desktop_app(&mut self, value: bool) -> &mut Self {
+        self.open_links_in_desktop_app = Some(value);
+        self
+    }
+
     /// Sets `open_pull_request_links_in_tembo`, which `new` leaves unset.
     pub fn with_open_pull_request_links_in_tembo(mut self, value: bool) -> Self {
+        self.open_pull_request_links_in_tembo = Some(value);
+        self
+    }
+
+    /// Sets `open_pull_request_links_in_tembo` in place; the `&mut self` form of `with_open_pull_request_links_in_tembo`.
+    pub fn set_open_pull_request_links_in_tembo(&mut self, value: bool) -> &mut Self {
         self.open_pull_request_links_in_tembo = Some(value);
         self
     }
@@ -218,8 +299,20 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `appearance_preferences` in place; the `&mut self` form of `with_appearance_preferences`.
+    pub fn set_appearance_preferences(&mut self, value: SettingsRetrieveResponse2AppearancePreferences) -> &mut Self {
+        self.appearance_preferences = Some(value);
+        self
+    }
+
     /// Sets `app_sidebar_preferences`, which `new` leaves unset.
     pub fn with_app_sidebar_preferences(mut self, value: SettingsRetrieveResponse2AppSidebarPreferences) -> Self {
+        self.app_sidebar_preferences = Some(value);
+        self
+    }
+
+    /// Sets `app_sidebar_preferences` in place; the `&mut self` form of `with_app_sidebar_preferences`.
+    pub fn set_app_sidebar_preferences(&mut self, value: SettingsRetrieveResponse2AppSidebarPreferences) -> &mut Self {
         self.app_sidebar_preferences = Some(value);
         self
     }
@@ -230,8 +323,20 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `diff_preferences` in place; the `&mut self` form of `with_diff_preferences`.
+    pub fn set_diff_preferences(&mut self, value: SettingsRetrieveResponse2DiffPreferences) -> &mut Self {
+        self.diff_preferences = Some(value);
+        self
+    }
+
     /// Sets `dashboard_preferences`, which `new` leaves unset.
     pub fn with_dashboard_preferences(mut self, value: SettingsRetrieveResponse2DashboardPreferences) -> Self {
+        self.dashboard_preferences = Some(value);
+        self
+    }
+
+    /// Sets `dashboard_preferences` in place; the `&mut self` form of `with_dashboard_preferences`.
+    pub fn set_dashboard_preferences(&mut self, value: SettingsRetrieveResponse2DashboardPreferences) -> &mut Self {
         self.dashboard_preferences = Some(value);
         self
     }
@@ -242,8 +347,20 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `composer_preferences` in place; the `&mut self` form of `with_composer_preferences`.
+    pub fn set_composer_preferences(&mut self, value: SettingsRetrieveResponse2ComposerPreferences) -> &mut Self {
+        self.composer_preferences = Some(value);
+        self
+    }
+
     /// Sets `review_preferences`, which `new` leaves unset.
     pub fn with_review_preferences(mut self, value: SettingsRetrieveResponse2ReviewPreferences) -> Self {
+        self.review_preferences = Some(value);
+        self
+    }
+
+    /// Sets `review_preferences` in place; the `&mut self` form of `with_review_preferences`.
+    pub fn set_review_preferences(&mut self, value: SettingsRetrieveResponse2ReviewPreferences) -> &mut Self {
         self.review_preferences = Some(value);
         self
     }
@@ -254,8 +371,20 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `diff_light_theme` in place; the `&mut self` form of `with_diff_light_theme`.
+    pub fn set_diff_light_theme(&mut self, value: impl Into<String>) -> &mut Self {
+        self.diff_light_theme = Some(value.into());
+        self
+    }
+
     /// Sets `diff_dark_theme`, which `new` leaves unset.
     pub fn with_diff_dark_theme(mut self, value: impl Into<String>) -> Self {
+        self.diff_dark_theme = Some(value.into());
+        self
+    }
+
+    /// Sets `diff_dark_theme` in place; the `&mut self` form of `with_diff_dark_theme`.
+    pub fn set_diff_dark_theme(&mut self, value: impl Into<String>) -> &mut Self {
         self.diff_dark_theme = Some(value.into());
         self
     }
@@ -266,8 +395,20 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `default_agent` in place; the `&mut self` form of `with_default_agent`.
+    pub fn set_default_agent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.default_agent = Some(value.into());
+        self
+    }
+
     /// Sets `default_fast_mode`, which `new` leaves unset.
     pub fn with_default_fast_mode(mut self, value: bool) -> Self {
+        self.default_fast_mode = Some(value);
+        self
+    }
+
+    /// Sets `default_fast_mode` in place; the `&mut self` form of `with_default_fast_mode`.
+    pub fn set_default_fast_mode(&mut self, value: bool) -> &mut Self {
         self.default_fast_mode = Some(value);
         self
     }
@@ -278,14 +419,32 @@ impl SettingsRetrieveResponse2 {
         self
     }
 
+    /// Sets `follow_up_behavior` in place; the `&mut self` form of `with_follow_up_behavior`.
+    pub fn set_follow_up_behavior(&mut self, value: SettingsRetrieveResponse2FollowUpBehavior) -> &mut Self {
+        self.follow_up_behavior = Some(value);
+        self
+    }
+
     /// Sets `custom_system_prompt`, which `new` leaves unset.
     pub fn with_custom_system_prompt(mut self, value: impl Into<String>) -> Self {
         self.custom_system_prompt = Some(value.into());
         self
     }
 
+    /// Sets `custom_system_prompt` in place; the `&mut self` form of `with_custom_system_prompt`.
+    pub fn set_custom_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
+        self.custom_system_prompt = Some(value.into());
+        self
+    }
+
     /// Sets `fallback_to_api_on_subscription_limit`, which `new` leaves unset.
     pub fn with_fallback_to_api_on_subscription_limit(mut self, value: bool) -> Self {
+        self.fallback_to_api_on_subscription_limit = Some(value);
+        self
+    }
+
+    /// Sets `fallback_to_api_on_subscription_limit` in place; the `&mut self` form of `with_fallback_to_api_on_subscription_limit`.
+    pub fn set_fallback_to_api_on_subscription_limit(&mut self, value: bool) -> &mut Self {
         self.fallback_to_api_on_subscription_limit = Some(value);
         self
     }
@@ -467,14 +626,32 @@ impl SettingsRetrieveResponse2DesktopNotificationPreferences {
         self
     }
 
+    /// Sets `awaiting_approval` in place; the `&mut self` form of `with_awaiting_approval`.
+    pub fn set_awaiting_approval(&mut self, value: bool) -> &mut Self {
+        self.awaiting_approval = Some(value);
+        self
+    }
+
     /// Sets `pull_request_opened`, which `new` leaves unset.
     pub fn with_pull_request_opened(mut self, value: bool) -> Self {
         self.pull_request_opened = Some(value);
         self
     }
 
+    /// Sets `pull_request_opened` in place; the `&mut self` form of `with_pull_request_opened`.
+    pub fn set_pull_request_opened(&mut self, value: bool) -> &mut Self {
+        self.pull_request_opened = Some(value);
+        self
+    }
+
     /// Sets `pull_request_review_requested`, which `new` leaves unset.
     pub fn with_pull_request_review_requested(mut self, value: bool) -> Self {
+        self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_review_requested` in place; the `&mut self` form of `with_pull_request_review_requested`.
+    pub fn set_pull_request_review_requested(&mut self, value: bool) -> &mut Self {
         self.pull_request_review_requested = Some(value);
         self
     }
@@ -514,8 +691,20 @@ impl SettingsRetrieveResponse2AppearancePreferences {
         self
     }
 
+    /// Sets `app_theme` in place; the `&mut self` form of `with_app_theme`.
+    pub fn set_app_theme(&mut self, value: SettingsRetrieveResponse2AppearancePreferencesAppTheme) -> &mut Self {
+        self.app_theme = Some(value);
+        self
+    }
+
     /// Sets `accent_theme`, which `new` leaves unset.
     pub fn with_accent_theme(mut self, value: SettingsRetrieveResponse2AppearancePreferencesAccentTheme) -> Self {
+        self.accent_theme = Some(value);
+        self
+    }
+
+    /// Sets `accent_theme` in place; the `&mut self` form of `with_accent_theme`.
+    pub fn set_accent_theme(&mut self, value: SettingsRetrieveResponse2AppearancePreferencesAccentTheme) -> &mut Self {
         self.accent_theme = Some(value);
         self
     }
@@ -619,8 +808,20 @@ impl SettingsRetrieveResponse2AppearancePreferencesAccentTheme {
         self
     }
 
+    /// Sets `theme_id` in place; the `&mut self` form of `with_theme_id`.
+    pub fn set_theme_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.theme_id = Some(value.into());
+        self
+    }
+
     /// Sets `custom_surface`, which `new` leaves unset.
     pub fn with_custom_surface(mut self, value: impl Into<String>) -> Self {
+        self.custom_surface = Some(value.into());
+        self
+    }
+
+    /// Sets `custom_surface` in place; the `&mut self` form of `with_custom_surface`.
+    pub fn set_custom_surface(&mut self, value: impl Into<String>) -> &mut Self {
         self.custom_surface = Some(value.into());
         self
     }
@@ -631,8 +832,20 @@ impl SettingsRetrieveResponse2AppearancePreferencesAccentTheme {
         self
     }
 
+    /// Sets `custom_accent` in place; the `&mut self` form of `with_custom_accent`.
+    pub fn set_custom_accent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.custom_accent = Some(value.into());
+        self
+    }
+
     /// Sets `custom_intensity`, which `new` leaves unset.
     pub fn with_custom_intensity(mut self, value: f64) -> Self {
+        self.custom_intensity = Some(value);
+        self
+    }
+
+    /// Sets `custom_intensity` in place; the `&mut self` form of `with_custom_intensity`.
+    pub fn set_custom_intensity(&mut self, value: f64) -> &mut Self {
         self.custom_intensity = Some(value);
         self
     }
@@ -643,8 +856,20 @@ impl SettingsRetrieveResponse2AppearancePreferencesAccentTheme {
         self
     }
 
+    /// Sets `system_light` in place; the `&mut self` form of `with_system_light`.
+    pub fn set_system_light(&mut self, value: impl Into<String>) -> &mut Self {
+        self.system_light = Some(value.into());
+        self
+    }
+
     /// Sets `system_dark`, which `new` leaves unset.
     pub fn with_system_dark(mut self, value: impl Into<String>) -> Self {
+        self.system_dark = Some(value.into());
+        self
+    }
+
+    /// Sets `system_dark` in place; the `&mut self` form of `with_system_dark`.
+    pub fn set_system_dark(&mut self, value: impl Into<String>) -> &mut Self {
         self.system_dark = Some(value.into());
         self
     }
@@ -686,6 +911,10 @@ pub struct SettingsRetrieveResponse2AppSidebarPreferences {
     pub bot_order: Option<Vec<String>>,
     #[serde(rename = "hiddenBots", default, skip_serializing_if = "Option::is_none")]
     pub hidden_bots: Option<Vec<String>>,
+    #[serde(rename = "pinnedBots", default, skip_serializing_if = "Option::is_none")]
+    pub pinned_bots: Option<Vec<String>>,
+    #[serde(rename = "showPinnedBots", default, skip_serializing_if = "Option::is_none")]
+    pub show_pinned_bots: Option<bool>,
     #[serde(rename = "railItems", default, skip_serializing_if = "Option::is_none")]
     pub rail_items: Option<Vec<String>>,
     #[serde(rename = "sessionFilters", default, skip_serializing_if = "Option::is_none")]
@@ -711,6 +940,8 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
             right_sidebar: None,
             bot_order: None,
             hidden_bots: None,
+            pinned_bots: None,
+            show_pinned_bots: None,
             rail_items: None,
             session_filters: None,
         }
@@ -718,6 +949,12 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
 
     /// Sets `open`, which `new` leaves unset.
     pub fn with_open(mut self, value: bool) -> Self {
+        self.open = Some(value);
+        self
+    }
+
+    /// Sets `open` in place; the `&mut self` form of `with_open`.
+    pub fn set_open(&mut self, value: bool) -> &mut Self {
         self.open = Some(value);
         self
     }
@@ -731,8 +968,26 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `session_owner_scope` in place; the `&mut self` form of `with_session_owner_scope`.
+    pub fn set_session_owner_scope(
+        &mut self,
+        value: SettingsRetrieveResponse2AppSidebarPreferencesSessionOwnerScope,
+    ) -> &mut Self {
+        self.session_owner_scope = Some(value);
+        self
+    }
+
     /// Sets `session_sort_by`, which `new` leaves unset.
     pub fn with_session_sort_by(mut self, value: SettingsRetrieveResponse2AppSidebarPreferencesSessionSortBy) -> Self {
+        self.session_sort_by = Some(value);
+        self
+    }
+
+    /// Sets `session_sort_by` in place; the `&mut self` form of `with_session_sort_by`.
+    pub fn set_session_sort_by(
+        &mut self,
+        value: SettingsRetrieveResponse2AppSidebarPreferencesSessionSortBy,
+    ) -> &mut Self {
         self.session_sort_by = Some(value);
         self
     }
@@ -746,8 +1001,23 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `session_organization` in place; the `&mut self` form of `with_session_organization`.
+    pub fn set_session_organization(
+        &mut self,
+        value: SettingsRetrieveResponse2AppSidebarPreferencesSessionOrganization,
+    ) -> &mut Self {
+        self.session_organization = Some(value);
+        self
+    }
+
     /// Sets `show_archived_sessions`, which `new` leaves unset.
     pub fn with_show_archived_sessions(mut self, value: bool) -> Self {
+        self.show_archived_sessions = Some(value);
+        self
+    }
+
+    /// Sets `show_archived_sessions` in place; the `&mut self` form of `with_show_archived_sessions`.
+    pub fn set_show_archived_sessions(&mut self, value: bool) -> &mut Self {
         self.show_archived_sessions = Some(value);
         self
     }
@@ -758,14 +1028,32 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `nest_sub_sessions` in place; the `&mut self` form of `with_nest_sub_sessions`.
+    pub fn set_nest_sub_sessions(&mut self, value: bool) -> &mut Self {
+        self.nest_sub_sessions = Some(value);
+        self
+    }
+
     /// Sets `show_activity`, which `new` leaves unset.
     pub fn with_show_activity(mut self, value: bool) -> Self {
         self.show_activity = Some(value);
         self
     }
 
+    /// Sets `show_activity` in place; the `&mut self` form of `with_show_activity`.
+    pub fn set_show_activity(&mut self, value: bool) -> &mut Self {
+        self.show_activity = Some(value);
+        self
+    }
+
     /// Sets `width`, which `new` leaves unset.
     pub fn with_width(mut self, value: f64) -> Self {
+        self.width = Some(value);
+        self
+    }
+
+    /// Sets `width` in place; the `&mut self` form of `with_width`.
+    pub fn set_width(&mut self, value: f64) -> &mut Self {
         self.width = Some(value);
         self
     }
@@ -779,8 +1067,23 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `right_sidebar` in place; the `&mut self` form of `with_right_sidebar`.
+    pub fn set_right_sidebar(
+        &mut self,
+        value: std::collections::BTreeMap<String, SettingsRetrieveResponse2AppSidebarPreferencesRightSidebar>,
+    ) -> &mut Self {
+        self.right_sidebar = Some(value);
+        self
+    }
+
     /// Sets `bot_order`, which `new` leaves unset.
     pub fn with_bot_order(mut self, value: Vec<String>) -> Self {
+        self.bot_order = Some(value);
+        self
+    }
+
+    /// Sets `bot_order` in place; the `&mut self` form of `with_bot_order`.
+    pub fn set_bot_order(&mut self, value: Vec<String>) -> &mut Self {
         self.bot_order = Some(value);
         self
     }
@@ -791,14 +1094,56 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `hidden_bots` in place; the `&mut self` form of `with_hidden_bots`.
+    pub fn set_hidden_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.hidden_bots = Some(value);
+        self
+    }
+
+    /// Sets `pinned_bots`, which `new` leaves unset.
+    pub fn with_pinned_bots(mut self, value: Vec<String>) -> Self {
+        self.pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `pinned_bots` in place; the `&mut self` form of `with_pinned_bots`.
+    pub fn set_pinned_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `show_pinned_bots`, which `new` leaves unset.
+    pub fn with_show_pinned_bots(mut self, value: bool) -> Self {
+        self.show_pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `show_pinned_bots` in place; the `&mut self` form of `with_show_pinned_bots`.
+    pub fn set_show_pinned_bots(&mut self, value: bool) -> &mut Self {
+        self.show_pinned_bots = Some(value);
+        self
+    }
+
     /// Sets `rail_items`, which `new` leaves unset.
     pub fn with_rail_items(mut self, value: Vec<String>) -> Self {
         self.rail_items = Some(value);
         self
     }
 
+    /// Sets `rail_items` in place; the `&mut self` form of `with_rail_items`.
+    pub fn set_rail_items(&mut self, value: Vec<String>) -> &mut Self {
+        self.rail_items = Some(value);
+        self
+    }
+
     /// Sets `session_filters`, which `new` leaves unset.
     pub fn with_session_filters(mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> Self {
+        self.session_filters = Some(value);
+        self
+    }
+
+    /// Sets `session_filters` in place; the `&mut self` form of `with_session_filters`.
+    pub fn set_session_filters(&mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> &mut Self {
         self.session_filters = Some(value);
         self
     }
@@ -971,8 +1316,20 @@ impl SettingsRetrieveResponse2AppSidebarPreferencesRightSidebar {
         self
     }
 
+    /// Sets `open` in place; the `&mut self` form of `with_open`.
+    pub fn set_open(&mut self, value: bool) -> &mut Self {
+        self.open = Some(value);
+        self
+    }
+
     /// Sets `width`, which `new` leaves unset.
     pub fn with_width(mut self, value: impl Into<String>) -> Self {
+        self.width = Some(value.into());
+        self
+    }
+
+    /// Sets `width` in place; the `&mut self` form of `with_width`.
+    pub fn set_width(&mut self, value: impl Into<String>) -> &mut Self {
         self.width = Some(value.into());
         self
     }
@@ -1036,8 +1393,20 @@ impl SettingsRetrieveResponse2DiffPreferences {
         self
     }
 
+    /// Sets `style` in place; the `&mut self` form of `with_style`.
+    pub fn set_style(&mut self, value: SettingsRetrieveResponse2DiffPreferencesStyle) -> &mut Self {
+        self.style = Some(value);
+        self
+    }
+
     /// Sets `indicators`, which `new` leaves unset.
     pub fn with_indicators(mut self, value: SettingsRetrieveResponse2DiffPreferencesIndicators) -> Self {
+        self.indicators = Some(value);
+        self
+    }
+
+    /// Sets `indicators` in place; the `&mut self` form of `with_indicators`.
+    pub fn set_indicators(&mut self, value: SettingsRetrieveResponse2DiffPreferencesIndicators) -> &mut Self {
         self.indicators = Some(value);
         self
     }
@@ -1048,8 +1417,20 @@ impl SettingsRetrieveResponse2DiffPreferences {
         self
     }
 
+    /// Sets `overflow` in place; the `&mut self` form of `with_overflow`.
+    pub fn set_overflow(&mut self, value: SettingsRetrieveResponse2DiffPreferencesOverflow) -> &mut Self {
+        self.overflow = Some(value);
+        self
+    }
+
     /// Sets `show_line_numbers`, which `new` leaves unset.
     pub fn with_show_line_numbers(mut self, value: bool) -> Self {
+        self.show_line_numbers = Some(value);
+        self
+    }
+
+    /// Sets `show_line_numbers` in place; the `&mut self` form of `with_show_line_numbers`.
+    pub fn set_show_line_numbers(&mut self, value: bool) -> &mut Self {
         self.show_line_numbers = Some(value);
         self
     }
@@ -1060,8 +1441,20 @@ impl SettingsRetrieveResponse2DiffPreferences {
         self
     }
 
+    /// Sets `expand_unchanged` in place; the `&mut self` form of `with_expand_unchanged`.
+    pub fn set_expand_unchanged(&mut self, value: bool) -> &mut Self {
+        self.expand_unchanged = Some(value);
+        self
+    }
+
     /// Sets `show_file_tree`, which `new` leaves unset.
     pub fn with_show_file_tree(mut self, value: bool) -> Self {
+        self.show_file_tree = Some(value);
+        self
+    }
+
+    /// Sets `show_file_tree` in place; the `&mut self` form of `with_show_file_tree`.
+    pub fn set_show_file_tree(&mut self, value: bool) -> &mut Self {
         self.show_file_tree = Some(value);
         self
     }
@@ -1072,8 +1465,23 @@ impl SettingsRetrieveResponse2DiffPreferences {
         self
     }
 
+    /// Sets `file_tree_position` in place; the `&mut self` form of `with_file_tree_position`.
+    pub fn set_file_tree_position(
+        &mut self,
+        value: SettingsRetrieveResponse2DiffPreferencesFileTreePosition,
+    ) -> &mut Self {
+        self.file_tree_position = Some(value);
+        self
+    }
+
     /// Sets `file_tree_view`, which `new` leaves unset.
     pub fn with_file_tree_view(mut self, value: SettingsRetrieveResponse2DiffPreferencesFileTreeView) -> Self {
+        self.file_tree_view = Some(value);
+        self
+    }
+
+    /// Sets `file_tree_view` in place; the `&mut self` form of `with_file_tree_view`.
+    pub fn set_file_tree_view(&mut self, value: SettingsRetrieveResponse2DiffPreferencesFileTreeView) -> &mut Self {
         self.file_tree_view = Some(value);
         self
     }
@@ -1084,8 +1492,20 @@ impl SettingsRetrieveResponse2DiffPreferences {
         self
     }
 
+    /// Sets `light_theme` in place; the `&mut self` form of `with_light_theme`.
+    pub fn set_light_theme(&mut self, value: impl Into<String>) -> &mut Self {
+        self.light_theme = Some(value.into());
+        self
+    }
+
     /// Sets `dark_theme`, which `new` leaves unset.
     pub fn with_dark_theme(mut self, value: impl Into<String>) -> Self {
+        self.dark_theme = Some(value.into());
+        self
+    }
+
+    /// Sets `dark_theme` in place; the `&mut self` form of `with_dark_theme`.
+    pub fn set_dark_theme(&mut self, value: impl Into<String>) -> &mut Self {
         self.dark_theme = Some(value.into());
         self
     }
@@ -1338,6 +1758,12 @@ impl SettingsRetrieveResponse2DashboardPreferences {
         self.task_filters = Some(value);
         self
     }
+
+    /// Sets `task_filters` in place; the `&mut self` form of `with_task_filters`.
+    pub fn set_task_filters(&mut self, value: SettingsRetrieveResponse2DashboardPreferencesTaskFilters) -> &mut Self {
+        self.task_filters = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -1395,8 +1821,20 @@ impl SettingsRetrieveResponse2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `status_filter` in place; the `&mut self` form of `with_status_filter`.
+    pub fn set_status_filter(&mut self, value: Vec<String>) -> &mut Self {
+        self.status_filter = Some(value);
+        self
+    }
+
     /// Sets `sort_by`, which `new` leaves unset.
     pub fn with_sort_by(mut self, value: SettingsRetrieveResponse2DashboardPreferencesTaskFiltersSortBy) -> Self {
+        self.sort_by = Some(value);
+        self
+    }
+
+    /// Sets `sort_by` in place; the `&mut self` form of `with_sort_by`.
+    pub fn set_sort_by(&mut self, value: SettingsRetrieveResponse2DashboardPreferencesTaskFiltersSortBy) -> &mut Self {
         self.sort_by = Some(value);
         self
     }
@@ -1407,8 +1845,20 @@ impl SettingsRetrieveResponse2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `search_query` in place; the `&mut self` form of `with_search_query`.
+    pub fn set_search_query(&mut self, value: impl Into<String>) -> &mut Self {
+        self.search_query = Some(value.into());
+        self
+    }
+
     /// Sets `integration_type`, which `new` leaves unset.
     pub fn with_integration_type(mut self, value: Vec<String>) -> Self {
+        self.integration_type = Some(value);
+        self
+    }
+
+    /// Sets `integration_type` in place; the `&mut self` form of `with_integration_type`.
+    pub fn set_integration_type(&mut self, value: Vec<String>) -> &mut Self {
         self.integration_type = Some(value);
         self
     }
@@ -1419,8 +1869,20 @@ impl SettingsRetrieveResponse2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `external_id` in place; the `&mut self` form of `with_external_id`.
+    pub fn set_external_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.external_id = Some(value.into());
+        self
+    }
+
     /// Sets `project_filter`, which `new` leaves unset.
     pub fn with_project_filter(mut self, value: Vec<String>) -> Self {
+        self.project_filter = Some(value);
+        self
+    }
+
+    /// Sets `project_filter` in place; the `&mut self` form of `with_project_filter`.
+    pub fn set_project_filter(&mut self, value: Vec<String>) -> &mut Self {
         self.project_filter = Some(value);
         self
     }
@@ -1431,14 +1893,32 @@ impl SettingsRetrieveResponse2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `author_filter` in place; the `&mut self` form of `with_author_filter`.
+    pub fn set_author_filter(&mut self, value: Vec<String>) -> &mut Self {
+        self.author_filter = Some(value);
+        self
+    }
+
     /// Sets `pr_status_filter`, which `new` leaves unset.
     pub fn with_pr_status_filter(mut self, value: Vec<String>) -> Self {
         self.pr_status_filter = Some(value);
         self
     }
 
+    /// Sets `pr_status_filter` in place; the `&mut self` form of `with_pr_status_filter`.
+    pub fn set_pr_status_filter(&mut self, value: Vec<String>) -> &mut Self {
+        self.pr_status_filter = Some(value);
+        self
+    }
+
     /// Sets `automation_filter`, which `new` leaves unset.
     pub fn with_automation_filter(mut self, value: Vec<String>) -> Self {
+        self.automation_filter = Some(value);
+        self
+    }
+
+    /// Sets `automation_filter` in place; the `&mut self` form of `with_automation_filter`.
+    pub fn set_automation_filter(&mut self, value: Vec<String>) -> &mut Self {
         self.automation_filter = Some(value);
         self
     }
@@ -1524,6 +2004,15 @@ impl SettingsRetrieveResponse2ComposerPreferences {
         self.last_selected_repositories = Some(value);
         self
     }
+
+    /// Sets `last_selected_repositories` in place; the `&mut self` form of `with_last_selected_repositories`.
+    pub fn set_last_selected_repositories(
+        &mut self,
+        value: Vec<SettingsRetrieveResponse2ComposerPreferencesLastSelectedRepository>,
+    ) -> &mut Self {
+        self.last_selected_repositories = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -1559,8 +2048,20 @@ impl SettingsRetrieveResponse2ComposerPreferencesLastSelectedRepository {
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
+        self
+    }
+
     /// Sets `type`, which `new` leaves unset.
     pub fn with_type(mut self, value: impl Into<String>) -> Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    pub fn set_type(&mut self, value: impl Into<String>) -> &mut Self {
         self.r#type = Some(value.into());
         self
     }
@@ -1609,8 +2110,20 @@ impl SettingsRetrieveResponse2ReviewPreferences {
         self
     }
 
+    /// Sets `file_sort_mode` in place; the `&mut self` form of `with_file_sort_mode`.
+    pub fn set_file_sort_mode(&mut self, value: SettingsRetrieveResponse2ReviewPreferencesFileSortMode) -> &mut Self {
+        self.file_sort_mode = Some(value);
+        self
+    }
+
     /// Sets `excluded_file_patterns`, which `new` leaves unset.
     pub fn with_excluded_file_patterns(mut self, value: Vec<String>) -> Self {
+        self.excluded_file_patterns = Some(value);
+        self
+    }
+
+    /// Sets `excluded_file_patterns` in place; the `&mut self` form of `with_excluded_file_patterns`.
+    pub fn set_excluded_file_patterns(&mut self, value: Vec<String>) -> &mut Self {
         self.excluded_file_patterns = Some(value);
         self
     }
@@ -1621,14 +2134,32 @@ impl SettingsRetrieveResponse2ReviewPreferences {
         self
     }
 
+    /// Sets `sections` in place; the `&mut self` form of `with_sections`.
+    pub fn set_sections(&mut self, value: std::collections::BTreeMap<String, bool>) -> &mut Self {
+        self.sections = Some(value);
+        self
+    }
+
     /// Sets `hide_bot_comments`, which `new` leaves unset.
     pub fn with_hide_bot_comments(mut self, value: bool) -> Self {
         self.hide_bot_comments = Some(value);
         self
     }
 
+    /// Sets `hide_bot_comments` in place; the `&mut self` form of `with_hide_bot_comments`.
+    pub fn set_hide_bot_comments(&mut self, value: bool) -> &mut Self {
+        self.hide_bot_comments = Some(value);
+        self
+    }
+
     /// Sets `layout`, which `new` leaves unset.
     pub fn with_layout(mut self, value: SettingsRetrieveResponse2ReviewPreferencesLayout) -> Self {
+        self.layout = Some(value);
+        self
+    }
+
+    /// Sets `layout` in place; the `&mut self` form of `with_layout`.
+    pub fn set_layout(&mut self, value: SettingsRetrieveResponse2ReviewPreferencesLayout) -> &mut Self {
         self.layout = Some(value);
         self
     }
@@ -1759,8 +2290,20 @@ impl SettingsRetrieveResponse2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `focus_chat_height` in place; the `&mut self` form of `with_focus_chat_height`.
+    pub fn set_focus_chat_height(&mut self, value: f64) -> &mut Self {
+        self.focus_chat_height = Some(value);
+        self
+    }
+
     /// Sets `active_tab`, which `new` leaves unset.
     pub fn with_active_tab(mut self, value: impl Into<String>) -> Self {
+        self.active_tab = Some(value.into());
+        self
+    }
+
+    /// Sets `active_tab` in place; the `&mut self` form of `with_active_tab`.
+    pub fn set_active_tab(&mut self, value: impl Into<String>) -> &mut Self {
         self.active_tab = Some(value.into());
         self
     }
@@ -1771,8 +2314,20 @@ impl SettingsRetrieveResponse2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `active_view_mode` in place; the `&mut self` form of `with_active_view_mode`.
+    pub fn set_active_view_mode(&mut self, value: impl Into<String>) -> &mut Self {
+        self.active_view_mode = Some(value.into());
+        self
+    }
+
     /// Sets `focus_chat_open`, which `new` leaves unset.
     pub fn with_focus_chat_open(mut self, value: bool) -> Self {
+        self.focus_chat_open = Some(value);
+        self
+    }
+
+    /// Sets `focus_chat_open` in place; the `&mut self` form of `with_focus_chat_open`.
+    pub fn set_focus_chat_open(&mut self, value: bool) -> &mut Self {
         self.focus_chat_open = Some(value);
         self
     }
@@ -1783,8 +2338,20 @@ impl SettingsRetrieveResponse2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `focus_mode` in place; the `&mut self` form of `with_focus_mode`.
+    pub fn set_focus_mode(&mut self, value: bool) -> &mut Self {
+        self.focus_mode = Some(value);
+        self
+    }
+
     /// Sets `left_desktop_sidebar_open`, which `new` leaves unset.
     pub fn with_left_desktop_sidebar_open(mut self, value: bool) -> Self {
+        self.left_desktop_sidebar_open = Some(value);
+        self
+    }
+
+    /// Sets `left_desktop_sidebar_open` in place; the `&mut self` form of `with_left_desktop_sidebar_open`.
+    pub fn set_left_desktop_sidebar_open(&mut self, value: bool) -> &mut Self {
         self.left_desktop_sidebar_open = Some(value);
         self
     }
@@ -1795,14 +2362,32 @@ impl SettingsRetrieveResponse2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `left_desktop_sidebar_width` in place; the `&mut self` form of `with_left_desktop_sidebar_width`.
+    pub fn set_left_desktop_sidebar_width(&mut self, value: f64) -> &mut Self {
+        self.left_desktop_sidebar_width = Some(value);
+        self
+    }
+
     /// Sets `right_desktop_sidebar_open`, which `new` leaves unset.
     pub fn with_right_desktop_sidebar_open(mut self, value: bool) -> Self {
         self.right_desktop_sidebar_open = Some(value);
         self
     }
 
+    /// Sets `right_desktop_sidebar_open` in place; the `&mut self` form of `with_right_desktop_sidebar_open`.
+    pub fn set_right_desktop_sidebar_open(&mut self, value: bool) -> &mut Self {
+        self.right_desktop_sidebar_open = Some(value);
+        self
+    }
+
     /// Sets `right_desktop_sidebar_width`, which `new` leaves unset.
     pub fn with_right_desktop_sidebar_width(mut self, value: f64) -> Self {
+        self.right_desktop_sidebar_width = Some(value);
+        self
+    }
+
+    /// Sets `right_desktop_sidebar_width` in place; the `&mut self` form of `with_right_desktop_sidebar_width`.
+    pub fn set_right_desktop_sidebar_width(&mut self, value: f64) -> &mut Self {
         self.right_desktop_sidebar_width = Some(value);
         self
     }
@@ -1986,14 +2571,35 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `default_session_audience_by_workspace` in place; the `&mut self` form of `with_default_session_audience_by_workspace`.
+    pub fn set_default_session_audience_by_workspace(
+        &mut self,
+        value: std::collections::BTreeMap<String, Vec<SettingsUpdateResponse2DefaultSessionAudienceByWorkspace>>,
+    ) -> &mut Self {
+        self.default_session_audience_by_workspace = Some(value);
+        self
+    }
+
     /// Sets `auto_restart_vm`, which `new` leaves unset.
     pub fn with_auto_restart_vm(mut self, value: bool) -> Self {
         self.auto_restart_vm = Some(value);
         self
     }
 
+    /// Sets `auto_restart_vm` in place; the `&mut self` form of `with_auto_restart_vm`.
+    pub fn set_auto_restart_vm(&mut self, value: bool) -> &mut Self {
+        self.auto_restart_vm = Some(value);
+        self
+    }
+
     /// Sets `default_project_id`, which `new` leaves unset.
     pub fn with_default_project_id(mut self, value: impl Into<String>) -> Self {
+        self.default_project_id = Some(value.into());
+        self
+    }
+
+    /// Sets `default_project_id` in place; the `&mut self` form of `with_default_project_id`.
+    pub fn set_default_project_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.default_project_id = Some(value.into());
         self
     }
@@ -2007,8 +2613,23 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `default_session_visibility_by_workspace` in place; the `&mut self` form of `with_default_session_visibility_by_workspace`.
+    pub fn set_default_session_visibility_by_workspace(
+        &mut self,
+        value: std::collections::BTreeMap<String, SettingsUpdateResponse2DefaultSessionVisibilityByWorkspace>,
+    ) -> &mut Self {
+        self.default_session_visibility_by_workspace = Some(value);
+        self
+    }
+
     /// Sets `gpg_key`, which `new` leaves unset.
     pub fn with_gpg_key(mut self, value: impl Into<String>) -> Self {
+        self.gpg_key = Some(value.into());
+        self
+    }
+
+    /// Sets `gpg_key` in place; the `&mut self` form of `with_gpg_key`.
+    pub fn set_gpg_key(&mut self, value: impl Into<String>) -> &mut Self {
         self.gpg_key = Some(value.into());
         self
     }
@@ -2019,14 +2640,32 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `include_tembo_commit_attribution` in place; the `&mut self` form of `with_include_tembo_commit_attribution`.
+    pub fn set_include_tembo_commit_attribution(&mut self, value: bool) -> &mut Self {
+        self.include_tembo_commit_attribution = Some(value);
+        self
+    }
+
     /// Sets `open_pull_requests_as_bot`, which `new` leaves unset.
     pub fn with_open_pull_requests_as_bot(mut self, value: bool) -> Self {
         self.open_pull_requests_as_bot = Some(value);
         self
     }
 
+    /// Sets `open_pull_requests_as_bot` in place; the `&mut self` form of `with_open_pull_requests_as_bot`.
+    pub fn set_open_pull_requests_as_bot(&mut self, value: bool) -> &mut Self {
+        self.open_pull_requests_as_bot = Some(value);
+        self
+    }
+
     /// Sets `desktop_notifications_enabled`, which `new` leaves unset.
     pub fn with_desktop_notifications_enabled(mut self, value: bool) -> Self {
+        self.desktop_notifications_enabled = Some(value);
+        self
+    }
+
+    /// Sets `desktop_notifications_enabled` in place; the `&mut self` form of `with_desktop_notifications_enabled`.
+    pub fn set_desktop_notifications_enabled(&mut self, value: bool) -> &mut Self {
         self.desktop_notifications_enabled = Some(value);
         self
     }
@@ -2040,8 +2679,23 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `desktop_notification_preferences` in place; the `&mut self` form of `with_desktop_notification_preferences`.
+    pub fn set_desktop_notification_preferences(
+        &mut self,
+        value: SettingsUpdateResponse2DesktopNotificationPreferences,
+    ) -> &mut Self {
+        self.desktop_notification_preferences = Some(value);
+        self
+    }
+
     /// Sets `has_desktop_app`, which `new` leaves unset.
     pub fn with_has_desktop_app(mut self, value: bool) -> Self {
+        self.has_desktop_app = Some(value);
+        self
+    }
+
+    /// Sets `has_desktop_app` in place; the `&mut self` form of `with_has_desktop_app`.
+    pub fn set_has_desktop_app(&mut self, value: bool) -> &mut Self {
         self.has_desktop_app = Some(value);
         self
     }
@@ -2052,8 +2706,20 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `open_links_in_desktop_app` in place; the `&mut self` form of `with_open_links_in_desktop_app`.
+    pub fn set_open_links_in_desktop_app(&mut self, value: bool) -> &mut Self {
+        self.open_links_in_desktop_app = Some(value);
+        self
+    }
+
     /// Sets `open_pull_request_links_in_tembo`, which `new` leaves unset.
     pub fn with_open_pull_request_links_in_tembo(mut self, value: bool) -> Self {
+        self.open_pull_request_links_in_tembo = Some(value);
+        self
+    }
+
+    /// Sets `open_pull_request_links_in_tembo` in place; the `&mut self` form of `with_open_pull_request_links_in_tembo`.
+    pub fn set_open_pull_request_links_in_tembo(&mut self, value: bool) -> &mut Self {
         self.open_pull_request_links_in_tembo = Some(value);
         self
     }
@@ -2064,8 +2730,20 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `appearance_preferences` in place; the `&mut self` form of `with_appearance_preferences`.
+    pub fn set_appearance_preferences(&mut self, value: SettingsUpdateResponse2AppearancePreferences) -> &mut Self {
+        self.appearance_preferences = Some(value);
+        self
+    }
+
     /// Sets `app_sidebar_preferences`, which `new` leaves unset.
     pub fn with_app_sidebar_preferences(mut self, value: SettingsUpdateResponse2AppSidebarPreferences) -> Self {
+        self.app_sidebar_preferences = Some(value);
+        self
+    }
+
+    /// Sets `app_sidebar_preferences` in place; the `&mut self` form of `with_app_sidebar_preferences`.
+    pub fn set_app_sidebar_preferences(&mut self, value: SettingsUpdateResponse2AppSidebarPreferences) -> &mut Self {
         self.app_sidebar_preferences = Some(value);
         self
     }
@@ -2076,8 +2754,20 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `diff_preferences` in place; the `&mut self` form of `with_diff_preferences`.
+    pub fn set_diff_preferences(&mut self, value: SettingsUpdateResponse2DiffPreferences) -> &mut Self {
+        self.diff_preferences = Some(value);
+        self
+    }
+
     /// Sets `dashboard_preferences`, which `new` leaves unset.
     pub fn with_dashboard_preferences(mut self, value: SettingsUpdateResponse2DashboardPreferences) -> Self {
+        self.dashboard_preferences = Some(value);
+        self
+    }
+
+    /// Sets `dashboard_preferences` in place; the `&mut self` form of `with_dashboard_preferences`.
+    pub fn set_dashboard_preferences(&mut self, value: SettingsUpdateResponse2DashboardPreferences) -> &mut Self {
         self.dashboard_preferences = Some(value);
         self
     }
@@ -2088,8 +2778,20 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `composer_preferences` in place; the `&mut self` form of `with_composer_preferences`.
+    pub fn set_composer_preferences(&mut self, value: SettingsUpdateResponse2ComposerPreferences) -> &mut Self {
+        self.composer_preferences = Some(value);
+        self
+    }
+
     /// Sets `review_preferences`, which `new` leaves unset.
     pub fn with_review_preferences(mut self, value: SettingsUpdateResponse2ReviewPreferences) -> Self {
+        self.review_preferences = Some(value);
+        self
+    }
+
+    /// Sets `review_preferences` in place; the `&mut self` form of `with_review_preferences`.
+    pub fn set_review_preferences(&mut self, value: SettingsUpdateResponse2ReviewPreferences) -> &mut Self {
         self.review_preferences = Some(value);
         self
     }
@@ -2100,8 +2802,20 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `diff_light_theme` in place; the `&mut self` form of `with_diff_light_theme`.
+    pub fn set_diff_light_theme(&mut self, value: impl Into<String>) -> &mut Self {
+        self.diff_light_theme = Some(value.into());
+        self
+    }
+
     /// Sets `diff_dark_theme`, which `new` leaves unset.
     pub fn with_diff_dark_theme(mut self, value: impl Into<String>) -> Self {
+        self.diff_dark_theme = Some(value.into());
+        self
+    }
+
+    /// Sets `diff_dark_theme` in place; the `&mut self` form of `with_diff_dark_theme`.
+    pub fn set_diff_dark_theme(&mut self, value: impl Into<String>) -> &mut Self {
         self.diff_dark_theme = Some(value.into());
         self
     }
@@ -2112,8 +2826,20 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `default_agent` in place; the `&mut self` form of `with_default_agent`.
+    pub fn set_default_agent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.default_agent = Some(value.into());
+        self
+    }
+
     /// Sets `default_fast_mode`, which `new` leaves unset.
     pub fn with_default_fast_mode(mut self, value: bool) -> Self {
+        self.default_fast_mode = Some(value);
+        self
+    }
+
+    /// Sets `default_fast_mode` in place; the `&mut self` form of `with_default_fast_mode`.
+    pub fn set_default_fast_mode(&mut self, value: bool) -> &mut Self {
         self.default_fast_mode = Some(value);
         self
     }
@@ -2124,14 +2850,32 @@ impl SettingsUpdateResponse2 {
         self
     }
 
+    /// Sets `follow_up_behavior` in place; the `&mut self` form of `with_follow_up_behavior`.
+    pub fn set_follow_up_behavior(&mut self, value: SettingsUpdateResponse2FollowUpBehavior) -> &mut Self {
+        self.follow_up_behavior = Some(value);
+        self
+    }
+
     /// Sets `custom_system_prompt`, which `new` leaves unset.
     pub fn with_custom_system_prompt(mut self, value: impl Into<String>) -> Self {
         self.custom_system_prompt = Some(value.into());
         self
     }
 
+    /// Sets `custom_system_prompt` in place; the `&mut self` form of `with_custom_system_prompt`.
+    pub fn set_custom_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
+        self.custom_system_prompt = Some(value.into());
+        self
+    }
+
     /// Sets `fallback_to_api_on_subscription_limit`, which `new` leaves unset.
     pub fn with_fallback_to_api_on_subscription_limit(mut self, value: bool) -> Self {
+        self.fallback_to_api_on_subscription_limit = Some(value);
+        self
+    }
+
+    /// Sets `fallback_to_api_on_subscription_limit` in place; the `&mut self` form of `with_fallback_to_api_on_subscription_limit`.
+    pub fn set_fallback_to_api_on_subscription_limit(&mut self, value: bool) -> &mut Self {
         self.fallback_to_api_on_subscription_limit = Some(value);
         self
     }
@@ -2313,14 +3057,32 @@ impl SettingsUpdateResponse2DesktopNotificationPreferences {
         self
     }
 
+    /// Sets `awaiting_approval` in place; the `&mut self` form of `with_awaiting_approval`.
+    pub fn set_awaiting_approval(&mut self, value: bool) -> &mut Self {
+        self.awaiting_approval = Some(value);
+        self
+    }
+
     /// Sets `pull_request_opened`, which `new` leaves unset.
     pub fn with_pull_request_opened(mut self, value: bool) -> Self {
         self.pull_request_opened = Some(value);
         self
     }
 
+    /// Sets `pull_request_opened` in place; the `&mut self` form of `with_pull_request_opened`.
+    pub fn set_pull_request_opened(&mut self, value: bool) -> &mut Self {
+        self.pull_request_opened = Some(value);
+        self
+    }
+
     /// Sets `pull_request_review_requested`, which `new` leaves unset.
     pub fn with_pull_request_review_requested(mut self, value: bool) -> Self {
+        self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_review_requested` in place; the `&mut self` form of `with_pull_request_review_requested`.
+    pub fn set_pull_request_review_requested(&mut self, value: bool) -> &mut Self {
         self.pull_request_review_requested = Some(value);
         self
     }
@@ -2360,8 +3122,20 @@ impl SettingsUpdateResponse2AppearancePreferences {
         self
     }
 
+    /// Sets `app_theme` in place; the `&mut self` form of `with_app_theme`.
+    pub fn set_app_theme(&mut self, value: SettingsUpdateResponse2AppearancePreferencesAppTheme) -> &mut Self {
+        self.app_theme = Some(value);
+        self
+    }
+
     /// Sets `accent_theme`, which `new` leaves unset.
     pub fn with_accent_theme(mut self, value: SettingsUpdateResponse2AppearancePreferencesAccentTheme) -> Self {
+        self.accent_theme = Some(value);
+        self
+    }
+
+    /// Sets `accent_theme` in place; the `&mut self` form of `with_accent_theme`.
+    pub fn set_accent_theme(&mut self, value: SettingsUpdateResponse2AppearancePreferencesAccentTheme) -> &mut Self {
         self.accent_theme = Some(value);
         self
     }
@@ -2465,8 +3239,20 @@ impl SettingsUpdateResponse2AppearancePreferencesAccentTheme {
         self
     }
 
+    /// Sets `theme_id` in place; the `&mut self` form of `with_theme_id`.
+    pub fn set_theme_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.theme_id = Some(value.into());
+        self
+    }
+
     /// Sets `custom_surface`, which `new` leaves unset.
     pub fn with_custom_surface(mut self, value: impl Into<String>) -> Self {
+        self.custom_surface = Some(value.into());
+        self
+    }
+
+    /// Sets `custom_surface` in place; the `&mut self` form of `with_custom_surface`.
+    pub fn set_custom_surface(&mut self, value: impl Into<String>) -> &mut Self {
         self.custom_surface = Some(value.into());
         self
     }
@@ -2477,8 +3263,20 @@ impl SettingsUpdateResponse2AppearancePreferencesAccentTheme {
         self
     }
 
+    /// Sets `custom_accent` in place; the `&mut self` form of `with_custom_accent`.
+    pub fn set_custom_accent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.custom_accent = Some(value.into());
+        self
+    }
+
     /// Sets `custom_intensity`, which `new` leaves unset.
     pub fn with_custom_intensity(mut self, value: f64) -> Self {
+        self.custom_intensity = Some(value);
+        self
+    }
+
+    /// Sets `custom_intensity` in place; the `&mut self` form of `with_custom_intensity`.
+    pub fn set_custom_intensity(&mut self, value: f64) -> &mut Self {
         self.custom_intensity = Some(value);
         self
     }
@@ -2489,8 +3287,20 @@ impl SettingsUpdateResponse2AppearancePreferencesAccentTheme {
         self
     }
 
+    /// Sets `system_light` in place; the `&mut self` form of `with_system_light`.
+    pub fn set_system_light(&mut self, value: impl Into<String>) -> &mut Self {
+        self.system_light = Some(value.into());
+        self
+    }
+
     /// Sets `system_dark`, which `new` leaves unset.
     pub fn with_system_dark(mut self, value: impl Into<String>) -> Self {
+        self.system_dark = Some(value.into());
+        self
+    }
+
+    /// Sets `system_dark` in place; the `&mut self` form of `with_system_dark`.
+    pub fn set_system_dark(&mut self, value: impl Into<String>) -> &mut Self {
         self.system_dark = Some(value.into());
         self
     }
@@ -2532,6 +3342,10 @@ pub struct SettingsUpdateResponse2AppSidebarPreferences {
     pub bot_order: Option<Vec<String>>,
     #[serde(rename = "hiddenBots", default, skip_serializing_if = "Option::is_none")]
     pub hidden_bots: Option<Vec<String>>,
+    #[serde(rename = "pinnedBots", default, skip_serializing_if = "Option::is_none")]
+    pub pinned_bots: Option<Vec<String>>,
+    #[serde(rename = "showPinnedBots", default, skip_serializing_if = "Option::is_none")]
+    pub show_pinned_bots: Option<bool>,
     #[serde(rename = "railItems", default, skip_serializing_if = "Option::is_none")]
     pub rail_items: Option<Vec<String>>,
     #[serde(rename = "sessionFilters", default, skip_serializing_if = "Option::is_none")]
@@ -2557,6 +3371,8 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
             right_sidebar: None,
             bot_order: None,
             hidden_bots: None,
+            pinned_bots: None,
+            show_pinned_bots: None,
             rail_items: None,
             session_filters: None,
         }
@@ -2564,6 +3380,12 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
 
     /// Sets `open`, which `new` leaves unset.
     pub fn with_open(mut self, value: bool) -> Self {
+        self.open = Some(value);
+        self
+    }
+
+    /// Sets `open` in place; the `&mut self` form of `with_open`.
+    pub fn set_open(&mut self, value: bool) -> &mut Self {
         self.open = Some(value);
         self
     }
@@ -2577,8 +3399,26 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `session_owner_scope` in place; the `&mut self` form of `with_session_owner_scope`.
+    pub fn set_session_owner_scope(
+        &mut self,
+        value: SettingsUpdateResponse2AppSidebarPreferencesSessionOwnerScope,
+    ) -> &mut Self {
+        self.session_owner_scope = Some(value);
+        self
+    }
+
     /// Sets `session_sort_by`, which `new` leaves unset.
     pub fn with_session_sort_by(mut self, value: SettingsUpdateResponse2AppSidebarPreferencesSessionSortBy) -> Self {
+        self.session_sort_by = Some(value);
+        self
+    }
+
+    /// Sets `session_sort_by` in place; the `&mut self` form of `with_session_sort_by`.
+    pub fn set_session_sort_by(
+        &mut self,
+        value: SettingsUpdateResponse2AppSidebarPreferencesSessionSortBy,
+    ) -> &mut Self {
         self.session_sort_by = Some(value);
         self
     }
@@ -2592,8 +3432,23 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `session_organization` in place; the `&mut self` form of `with_session_organization`.
+    pub fn set_session_organization(
+        &mut self,
+        value: SettingsUpdateResponse2AppSidebarPreferencesSessionOrganization,
+    ) -> &mut Self {
+        self.session_organization = Some(value);
+        self
+    }
+
     /// Sets `show_archived_sessions`, which `new` leaves unset.
     pub fn with_show_archived_sessions(mut self, value: bool) -> Self {
+        self.show_archived_sessions = Some(value);
+        self
+    }
+
+    /// Sets `show_archived_sessions` in place; the `&mut self` form of `with_show_archived_sessions`.
+    pub fn set_show_archived_sessions(&mut self, value: bool) -> &mut Self {
         self.show_archived_sessions = Some(value);
         self
     }
@@ -2604,14 +3459,32 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `nest_sub_sessions` in place; the `&mut self` form of `with_nest_sub_sessions`.
+    pub fn set_nest_sub_sessions(&mut self, value: bool) -> &mut Self {
+        self.nest_sub_sessions = Some(value);
+        self
+    }
+
     /// Sets `show_activity`, which `new` leaves unset.
     pub fn with_show_activity(mut self, value: bool) -> Self {
         self.show_activity = Some(value);
         self
     }
 
+    /// Sets `show_activity` in place; the `&mut self` form of `with_show_activity`.
+    pub fn set_show_activity(&mut self, value: bool) -> &mut Self {
+        self.show_activity = Some(value);
+        self
+    }
+
     /// Sets `width`, which `new` leaves unset.
     pub fn with_width(mut self, value: f64) -> Self {
+        self.width = Some(value);
+        self
+    }
+
+    /// Sets `width` in place; the `&mut self` form of `with_width`.
+    pub fn set_width(&mut self, value: f64) -> &mut Self {
         self.width = Some(value);
         self
     }
@@ -2625,8 +3498,23 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `right_sidebar` in place; the `&mut self` form of `with_right_sidebar`.
+    pub fn set_right_sidebar(
+        &mut self,
+        value: std::collections::BTreeMap<String, SettingsUpdateResponse2AppSidebarPreferencesRightSidebar>,
+    ) -> &mut Self {
+        self.right_sidebar = Some(value);
+        self
+    }
+
     /// Sets `bot_order`, which `new` leaves unset.
     pub fn with_bot_order(mut self, value: Vec<String>) -> Self {
+        self.bot_order = Some(value);
+        self
+    }
+
+    /// Sets `bot_order` in place; the `&mut self` form of `with_bot_order`.
+    pub fn set_bot_order(&mut self, value: Vec<String>) -> &mut Self {
         self.bot_order = Some(value);
         self
     }
@@ -2637,14 +3525,56 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
         self
     }
 
+    /// Sets `hidden_bots` in place; the `&mut self` form of `with_hidden_bots`.
+    pub fn set_hidden_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.hidden_bots = Some(value);
+        self
+    }
+
+    /// Sets `pinned_bots`, which `new` leaves unset.
+    pub fn with_pinned_bots(mut self, value: Vec<String>) -> Self {
+        self.pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `pinned_bots` in place; the `&mut self` form of `with_pinned_bots`.
+    pub fn set_pinned_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `show_pinned_bots`, which `new` leaves unset.
+    pub fn with_show_pinned_bots(mut self, value: bool) -> Self {
+        self.show_pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `show_pinned_bots` in place; the `&mut self` form of `with_show_pinned_bots`.
+    pub fn set_show_pinned_bots(&mut self, value: bool) -> &mut Self {
+        self.show_pinned_bots = Some(value);
+        self
+    }
+
     /// Sets `rail_items`, which `new` leaves unset.
     pub fn with_rail_items(mut self, value: Vec<String>) -> Self {
         self.rail_items = Some(value);
         self
     }
 
+    /// Sets `rail_items` in place; the `&mut self` form of `with_rail_items`.
+    pub fn set_rail_items(&mut self, value: Vec<String>) -> &mut Self {
+        self.rail_items = Some(value);
+        self
+    }
+
     /// Sets `session_filters`, which `new` leaves unset.
     pub fn with_session_filters(mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> Self {
+        self.session_filters = Some(value);
+        self
+    }
+
+    /// Sets `session_filters` in place; the `&mut self` form of `with_session_filters`.
+    pub fn set_session_filters(&mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> &mut Self {
         self.session_filters = Some(value);
         self
     }
@@ -2817,8 +3747,20 @@ impl SettingsUpdateResponse2AppSidebarPreferencesRightSidebar {
         self
     }
 
+    /// Sets `open` in place; the `&mut self` form of `with_open`.
+    pub fn set_open(&mut self, value: bool) -> &mut Self {
+        self.open = Some(value);
+        self
+    }
+
     /// Sets `width`, which `new` leaves unset.
     pub fn with_width(mut self, value: impl Into<String>) -> Self {
+        self.width = Some(value.into());
+        self
+    }
+
+    /// Sets `width` in place; the `&mut self` form of `with_width`.
+    pub fn set_width(&mut self, value: impl Into<String>) -> &mut Self {
         self.width = Some(value.into());
         self
     }
@@ -2882,8 +3824,20 @@ impl SettingsUpdateResponse2DiffPreferences {
         self
     }
 
+    /// Sets `style` in place; the `&mut self` form of `with_style`.
+    pub fn set_style(&mut self, value: SettingsUpdateResponse2DiffPreferencesStyle) -> &mut Self {
+        self.style = Some(value);
+        self
+    }
+
     /// Sets `indicators`, which `new` leaves unset.
     pub fn with_indicators(mut self, value: SettingsUpdateResponse2DiffPreferencesIndicators) -> Self {
+        self.indicators = Some(value);
+        self
+    }
+
+    /// Sets `indicators` in place; the `&mut self` form of `with_indicators`.
+    pub fn set_indicators(&mut self, value: SettingsUpdateResponse2DiffPreferencesIndicators) -> &mut Self {
         self.indicators = Some(value);
         self
     }
@@ -2894,8 +3848,20 @@ impl SettingsUpdateResponse2DiffPreferences {
         self
     }
 
+    /// Sets `overflow` in place; the `&mut self` form of `with_overflow`.
+    pub fn set_overflow(&mut self, value: SettingsUpdateResponse2DiffPreferencesOverflow) -> &mut Self {
+        self.overflow = Some(value);
+        self
+    }
+
     /// Sets `show_line_numbers`, which `new` leaves unset.
     pub fn with_show_line_numbers(mut self, value: bool) -> Self {
+        self.show_line_numbers = Some(value);
+        self
+    }
+
+    /// Sets `show_line_numbers` in place; the `&mut self` form of `with_show_line_numbers`.
+    pub fn set_show_line_numbers(&mut self, value: bool) -> &mut Self {
         self.show_line_numbers = Some(value);
         self
     }
@@ -2906,8 +3872,20 @@ impl SettingsUpdateResponse2DiffPreferences {
         self
     }
 
+    /// Sets `expand_unchanged` in place; the `&mut self` form of `with_expand_unchanged`.
+    pub fn set_expand_unchanged(&mut self, value: bool) -> &mut Self {
+        self.expand_unchanged = Some(value);
+        self
+    }
+
     /// Sets `show_file_tree`, which `new` leaves unset.
     pub fn with_show_file_tree(mut self, value: bool) -> Self {
+        self.show_file_tree = Some(value);
+        self
+    }
+
+    /// Sets `show_file_tree` in place; the `&mut self` form of `with_show_file_tree`.
+    pub fn set_show_file_tree(&mut self, value: bool) -> &mut Self {
         self.show_file_tree = Some(value);
         self
     }
@@ -2918,8 +3896,23 @@ impl SettingsUpdateResponse2DiffPreferences {
         self
     }
 
+    /// Sets `file_tree_position` in place; the `&mut self` form of `with_file_tree_position`.
+    pub fn set_file_tree_position(
+        &mut self,
+        value: SettingsUpdateResponse2DiffPreferencesFileTreePosition,
+    ) -> &mut Self {
+        self.file_tree_position = Some(value);
+        self
+    }
+
     /// Sets `file_tree_view`, which `new` leaves unset.
     pub fn with_file_tree_view(mut self, value: SettingsUpdateResponse2DiffPreferencesFileTreeView) -> Self {
+        self.file_tree_view = Some(value);
+        self
+    }
+
+    /// Sets `file_tree_view` in place; the `&mut self` form of `with_file_tree_view`.
+    pub fn set_file_tree_view(&mut self, value: SettingsUpdateResponse2DiffPreferencesFileTreeView) -> &mut Self {
         self.file_tree_view = Some(value);
         self
     }
@@ -2930,8 +3923,20 @@ impl SettingsUpdateResponse2DiffPreferences {
         self
     }
 
+    /// Sets `light_theme` in place; the `&mut self` form of `with_light_theme`.
+    pub fn set_light_theme(&mut self, value: impl Into<String>) -> &mut Self {
+        self.light_theme = Some(value.into());
+        self
+    }
+
     /// Sets `dark_theme`, which `new` leaves unset.
     pub fn with_dark_theme(mut self, value: impl Into<String>) -> Self {
+        self.dark_theme = Some(value.into());
+        self
+    }
+
+    /// Sets `dark_theme` in place; the `&mut self` form of `with_dark_theme`.
+    pub fn set_dark_theme(&mut self, value: impl Into<String>) -> &mut Self {
         self.dark_theme = Some(value.into());
         self
     }
@@ -3184,6 +4189,12 @@ impl SettingsUpdateResponse2DashboardPreferences {
         self.task_filters = Some(value);
         self
     }
+
+    /// Sets `task_filters` in place; the `&mut self` form of `with_task_filters`.
+    pub fn set_task_filters(&mut self, value: SettingsUpdateResponse2DashboardPreferencesTaskFilters) -> &mut Self {
+        self.task_filters = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -3241,8 +4252,20 @@ impl SettingsUpdateResponse2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `status_filter` in place; the `&mut self` form of `with_status_filter`.
+    pub fn set_status_filter(&mut self, value: Vec<String>) -> &mut Self {
+        self.status_filter = Some(value);
+        self
+    }
+
     /// Sets `sort_by`, which `new` leaves unset.
     pub fn with_sort_by(mut self, value: SettingsUpdateResponse2DashboardPreferencesTaskFiltersSortBy) -> Self {
+        self.sort_by = Some(value);
+        self
+    }
+
+    /// Sets `sort_by` in place; the `&mut self` form of `with_sort_by`.
+    pub fn set_sort_by(&mut self, value: SettingsUpdateResponse2DashboardPreferencesTaskFiltersSortBy) -> &mut Self {
         self.sort_by = Some(value);
         self
     }
@@ -3253,8 +4276,20 @@ impl SettingsUpdateResponse2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `search_query` in place; the `&mut self` form of `with_search_query`.
+    pub fn set_search_query(&mut self, value: impl Into<String>) -> &mut Self {
+        self.search_query = Some(value.into());
+        self
+    }
+
     /// Sets `integration_type`, which `new` leaves unset.
     pub fn with_integration_type(mut self, value: Vec<String>) -> Self {
+        self.integration_type = Some(value);
+        self
+    }
+
+    /// Sets `integration_type` in place; the `&mut self` form of `with_integration_type`.
+    pub fn set_integration_type(&mut self, value: Vec<String>) -> &mut Self {
         self.integration_type = Some(value);
         self
     }
@@ -3265,8 +4300,20 @@ impl SettingsUpdateResponse2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `external_id` in place; the `&mut self` form of `with_external_id`.
+    pub fn set_external_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.external_id = Some(value.into());
+        self
+    }
+
     /// Sets `project_filter`, which `new` leaves unset.
     pub fn with_project_filter(mut self, value: Vec<String>) -> Self {
+        self.project_filter = Some(value);
+        self
+    }
+
+    /// Sets `project_filter` in place; the `&mut self` form of `with_project_filter`.
+    pub fn set_project_filter(&mut self, value: Vec<String>) -> &mut Self {
         self.project_filter = Some(value);
         self
     }
@@ -3277,14 +4324,32 @@ impl SettingsUpdateResponse2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `author_filter` in place; the `&mut self` form of `with_author_filter`.
+    pub fn set_author_filter(&mut self, value: Vec<String>) -> &mut Self {
+        self.author_filter = Some(value);
+        self
+    }
+
     /// Sets `pr_status_filter`, which `new` leaves unset.
     pub fn with_pr_status_filter(mut self, value: Vec<String>) -> Self {
         self.pr_status_filter = Some(value);
         self
     }
 
+    /// Sets `pr_status_filter` in place; the `&mut self` form of `with_pr_status_filter`.
+    pub fn set_pr_status_filter(&mut self, value: Vec<String>) -> &mut Self {
+        self.pr_status_filter = Some(value);
+        self
+    }
+
     /// Sets `automation_filter`, which `new` leaves unset.
     pub fn with_automation_filter(mut self, value: Vec<String>) -> Self {
+        self.automation_filter = Some(value);
+        self
+    }
+
+    /// Sets `automation_filter` in place; the `&mut self` form of `with_automation_filter`.
+    pub fn set_automation_filter(&mut self, value: Vec<String>) -> &mut Self {
         self.automation_filter = Some(value);
         self
     }
@@ -3370,6 +4435,15 @@ impl SettingsUpdateResponse2ComposerPreferences {
         self.last_selected_repositories = Some(value);
         self
     }
+
+    /// Sets `last_selected_repositories` in place; the `&mut self` form of `with_last_selected_repositories`.
+    pub fn set_last_selected_repositories(
+        &mut self,
+        value: Vec<SettingsUpdateResponse2ComposerPreferencesLastSelectedRepository>,
+    ) -> &mut Self {
+        self.last_selected_repositories = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -3405,8 +4479,20 @@ impl SettingsUpdateResponse2ComposerPreferencesLastSelectedRepository {
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
+        self
+    }
+
     /// Sets `type`, which `new` leaves unset.
     pub fn with_type(mut self, value: impl Into<String>) -> Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    pub fn set_type(&mut self, value: impl Into<String>) -> &mut Self {
         self.r#type = Some(value.into());
         self
     }
@@ -3455,8 +4541,20 @@ impl SettingsUpdateResponse2ReviewPreferences {
         self
     }
 
+    /// Sets `file_sort_mode` in place; the `&mut self` form of `with_file_sort_mode`.
+    pub fn set_file_sort_mode(&mut self, value: SettingsUpdateResponse2ReviewPreferencesFileSortMode) -> &mut Self {
+        self.file_sort_mode = Some(value);
+        self
+    }
+
     /// Sets `excluded_file_patterns`, which `new` leaves unset.
     pub fn with_excluded_file_patterns(mut self, value: Vec<String>) -> Self {
+        self.excluded_file_patterns = Some(value);
+        self
+    }
+
+    /// Sets `excluded_file_patterns` in place; the `&mut self` form of `with_excluded_file_patterns`.
+    pub fn set_excluded_file_patterns(&mut self, value: Vec<String>) -> &mut Self {
         self.excluded_file_patterns = Some(value);
         self
     }
@@ -3467,14 +4565,32 @@ impl SettingsUpdateResponse2ReviewPreferences {
         self
     }
 
+    /// Sets `sections` in place; the `&mut self` form of `with_sections`.
+    pub fn set_sections(&mut self, value: std::collections::BTreeMap<String, bool>) -> &mut Self {
+        self.sections = Some(value);
+        self
+    }
+
     /// Sets `hide_bot_comments`, which `new` leaves unset.
     pub fn with_hide_bot_comments(mut self, value: bool) -> Self {
         self.hide_bot_comments = Some(value);
         self
     }
 
+    /// Sets `hide_bot_comments` in place; the `&mut self` form of `with_hide_bot_comments`.
+    pub fn set_hide_bot_comments(&mut self, value: bool) -> &mut Self {
+        self.hide_bot_comments = Some(value);
+        self
+    }
+
     /// Sets `layout`, which `new` leaves unset.
     pub fn with_layout(mut self, value: SettingsUpdateResponse2ReviewPreferencesLayout) -> Self {
+        self.layout = Some(value);
+        self
+    }
+
+    /// Sets `layout` in place; the `&mut self` form of `with_layout`.
+    pub fn set_layout(&mut self, value: SettingsUpdateResponse2ReviewPreferencesLayout) -> &mut Self {
         self.layout = Some(value);
         self
     }
@@ -3605,8 +4721,20 @@ impl SettingsUpdateResponse2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `focus_chat_height` in place; the `&mut self` form of `with_focus_chat_height`.
+    pub fn set_focus_chat_height(&mut self, value: f64) -> &mut Self {
+        self.focus_chat_height = Some(value);
+        self
+    }
+
     /// Sets `active_tab`, which `new` leaves unset.
     pub fn with_active_tab(mut self, value: impl Into<String>) -> Self {
+        self.active_tab = Some(value.into());
+        self
+    }
+
+    /// Sets `active_tab` in place; the `&mut self` form of `with_active_tab`.
+    pub fn set_active_tab(&mut self, value: impl Into<String>) -> &mut Self {
         self.active_tab = Some(value.into());
         self
     }
@@ -3617,8 +4745,20 @@ impl SettingsUpdateResponse2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `active_view_mode` in place; the `&mut self` form of `with_active_view_mode`.
+    pub fn set_active_view_mode(&mut self, value: impl Into<String>) -> &mut Self {
+        self.active_view_mode = Some(value.into());
+        self
+    }
+
     /// Sets `focus_chat_open`, which `new` leaves unset.
     pub fn with_focus_chat_open(mut self, value: bool) -> Self {
+        self.focus_chat_open = Some(value);
+        self
+    }
+
+    /// Sets `focus_chat_open` in place; the `&mut self` form of `with_focus_chat_open`.
+    pub fn set_focus_chat_open(&mut self, value: bool) -> &mut Self {
         self.focus_chat_open = Some(value);
         self
     }
@@ -3629,8 +4769,20 @@ impl SettingsUpdateResponse2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `focus_mode` in place; the `&mut self` form of `with_focus_mode`.
+    pub fn set_focus_mode(&mut self, value: bool) -> &mut Self {
+        self.focus_mode = Some(value);
+        self
+    }
+
     /// Sets `left_desktop_sidebar_open`, which `new` leaves unset.
     pub fn with_left_desktop_sidebar_open(mut self, value: bool) -> Self {
+        self.left_desktop_sidebar_open = Some(value);
+        self
+    }
+
+    /// Sets `left_desktop_sidebar_open` in place; the `&mut self` form of `with_left_desktop_sidebar_open`.
+    pub fn set_left_desktop_sidebar_open(&mut self, value: bool) -> &mut Self {
         self.left_desktop_sidebar_open = Some(value);
         self
     }
@@ -3641,14 +4793,32 @@ impl SettingsUpdateResponse2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `left_desktop_sidebar_width` in place; the `&mut self` form of `with_left_desktop_sidebar_width`.
+    pub fn set_left_desktop_sidebar_width(&mut self, value: f64) -> &mut Self {
+        self.left_desktop_sidebar_width = Some(value);
+        self
+    }
+
     /// Sets `right_desktop_sidebar_open`, which `new` leaves unset.
     pub fn with_right_desktop_sidebar_open(mut self, value: bool) -> Self {
         self.right_desktop_sidebar_open = Some(value);
         self
     }
 
+    /// Sets `right_desktop_sidebar_open` in place; the `&mut self` form of `with_right_desktop_sidebar_open`.
+    pub fn set_right_desktop_sidebar_open(&mut self, value: bool) -> &mut Self {
+        self.right_desktop_sidebar_open = Some(value);
+        self
+    }
+
     /// Sets `right_desktop_sidebar_width`, which `new` leaves unset.
     pub fn with_right_desktop_sidebar_width(mut self, value: f64) -> Self {
+        self.right_desktop_sidebar_width = Some(value);
+        self
+    }
+
+    /// Sets `right_desktop_sidebar_width` in place; the `&mut self` form of `with_right_desktop_sidebar_width`.
+    pub fn set_right_desktop_sidebar_width(&mut self, value: f64) -> &mut Self {
         self.right_desktop_sidebar_width = Some(value);
         self
     }
@@ -3867,6 +5037,15 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `default_session_audience_by_workspace` in place; the `&mut self` form of `with_default_session_audience_by_workspace`.
+    pub fn set_default_session_audience_by_workspace(
+        &mut self,
+        value: std::collections::BTreeMap<String, Vec<SettingsUpdateBody2DefaultSessionAudienceByWorkspace>>,
+    ) -> &mut Self {
+        self.default_session_audience_by_workspace = Some(value);
+        self
+    }
+
     /// Sets `default_session_visibility_by_workspace`, which `new` leaves unset.
     pub fn with_default_session_visibility_by_workspace(
         mut self,
@@ -3876,8 +5055,23 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `default_session_visibility_by_workspace` in place; the `&mut self` form of `with_default_session_visibility_by_workspace`.
+    pub fn set_default_session_visibility_by_workspace(
+        &mut self,
+        value: std::collections::BTreeMap<String, SettingsUpdateBody2DefaultSessionVisibilityByWorkspace>,
+    ) -> &mut Self {
+        self.default_session_visibility_by_workspace = Some(value);
+        self
+    }
+
     /// Sets `auto_restart_vm`, which `new` leaves unset.
     pub fn with_auto_restart_vm(mut self, value: bool) -> Self {
+        self.auto_restart_vm = Some(value);
+        self
+    }
+
+    /// Sets `auto_restart_vm` in place; the `&mut self` form of `with_auto_restart_vm`.
+    pub fn set_auto_restart_vm(&mut self, value: bool) -> &mut Self {
         self.auto_restart_vm = Some(value);
         self
     }
@@ -3890,8 +5084,22 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `default_project_id` in place; the `&mut self` form of `with_default_project_id`.
+    ///
+    /// To send an explicit `null` instead, assign `default_project_id = Some(None)` on the built value.
+    pub fn set_default_project_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.default_project_id = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `gpg_key`, which `new` leaves unset.
     pub fn with_gpg_key(mut self, value: impl Into<String>) -> Self {
+        self.gpg_key = Some(value.into());
+        self
+    }
+
+    /// Sets `gpg_key` in place; the `&mut self` form of `with_gpg_key`.
+    pub fn set_gpg_key(&mut self, value: impl Into<String>) -> &mut Self {
         self.gpg_key = Some(value.into());
         self
     }
@@ -3902,14 +5110,32 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `include_tembo_commit_attribution` in place; the `&mut self` form of `with_include_tembo_commit_attribution`.
+    pub fn set_include_tembo_commit_attribution(&mut self, value: bool) -> &mut Self {
+        self.include_tembo_commit_attribution = Some(value);
+        self
+    }
+
     /// Sets `open_pull_requests_as_bot`, which `new` leaves unset.
     pub fn with_open_pull_requests_as_bot(mut self, value: bool) -> Self {
         self.open_pull_requests_as_bot = Some(value);
         self
     }
 
+    /// Sets `open_pull_requests_as_bot` in place; the `&mut self` form of `with_open_pull_requests_as_bot`.
+    pub fn set_open_pull_requests_as_bot(&mut self, value: bool) -> &mut Self {
+        self.open_pull_requests_as_bot = Some(value);
+        self
+    }
+
     /// Sets `desktop_notifications_enabled`, which `new` leaves unset.
     pub fn with_desktop_notifications_enabled(mut self, value: bool) -> Self {
+        self.desktop_notifications_enabled = Some(value);
+        self
+    }
+
+    /// Sets `desktop_notifications_enabled` in place; the `&mut self` form of `with_desktop_notifications_enabled`.
+    pub fn set_desktop_notifications_enabled(&mut self, value: bool) -> &mut Self {
         self.desktop_notifications_enabled = Some(value);
         self
     }
@@ -3923,8 +5149,23 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `desktop_notification_preferences` in place; the `&mut self` form of `with_desktop_notification_preferences`.
+    pub fn set_desktop_notification_preferences(
+        &mut self,
+        value: SettingsUpdateBody2DesktopNotificationPreferences,
+    ) -> &mut Self {
+        self.desktop_notification_preferences = Some(value);
+        self
+    }
+
     /// Sets `has_desktop_app`, which `new` leaves unset.
     pub fn with_has_desktop_app(mut self, value: bool) -> Self {
+        self.has_desktop_app = Some(value);
+        self
+    }
+
+    /// Sets `has_desktop_app` in place; the `&mut self` form of `with_has_desktop_app`.
+    pub fn set_has_desktop_app(&mut self, value: bool) -> &mut Self {
         self.has_desktop_app = Some(value);
         self
     }
@@ -3935,8 +5176,20 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `open_links_in_desktop_app` in place; the `&mut self` form of `with_open_links_in_desktop_app`.
+    pub fn set_open_links_in_desktop_app(&mut self, value: bool) -> &mut Self {
+        self.open_links_in_desktop_app = Some(value);
+        self
+    }
+
     /// Sets `open_pull_request_links_in_tembo`, which `new` leaves unset.
     pub fn with_open_pull_request_links_in_tembo(mut self, value: bool) -> Self {
+        self.open_pull_request_links_in_tembo = Some(value);
+        self
+    }
+
+    /// Sets `open_pull_request_links_in_tembo` in place; the `&mut self` form of `with_open_pull_request_links_in_tembo`.
+    pub fn set_open_pull_request_links_in_tembo(&mut self, value: bool) -> &mut Self {
         self.open_pull_request_links_in_tembo = Some(value);
         self
     }
@@ -3947,8 +5200,20 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `appearance_preferences` in place; the `&mut self` form of `with_appearance_preferences`.
+    pub fn set_appearance_preferences(&mut self, value: SettingsUpdateBody2AppearancePreferences) -> &mut Self {
+        self.appearance_preferences = Some(value);
+        self
+    }
+
     /// Sets `app_sidebar_preferences`, which `new` leaves unset.
     pub fn with_app_sidebar_preferences(mut self, value: SettingsUpdateBody2AppSidebarPreferences) -> Self {
+        self.app_sidebar_preferences = Some(value);
+        self
+    }
+
+    /// Sets `app_sidebar_preferences` in place; the `&mut self` form of `with_app_sidebar_preferences`.
+    pub fn set_app_sidebar_preferences(&mut self, value: SettingsUpdateBody2AppSidebarPreferences) -> &mut Self {
         self.app_sidebar_preferences = Some(value);
         self
     }
@@ -3959,8 +5224,20 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `diff_preferences` in place; the `&mut self` form of `with_diff_preferences`.
+    pub fn set_diff_preferences(&mut self, value: SettingsUpdateBody2DiffPreferences) -> &mut Self {
+        self.diff_preferences = Some(value);
+        self
+    }
+
     /// Sets `dashboard_preferences`, which `new` leaves unset.
     pub fn with_dashboard_preferences(mut self, value: SettingsUpdateBody2DashboardPreferences) -> Self {
+        self.dashboard_preferences = Some(value);
+        self
+    }
+
+    /// Sets `dashboard_preferences` in place; the `&mut self` form of `with_dashboard_preferences`.
+    pub fn set_dashboard_preferences(&mut self, value: SettingsUpdateBody2DashboardPreferences) -> &mut Self {
         self.dashboard_preferences = Some(value);
         self
     }
@@ -3971,8 +5248,20 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `composer_preferences` in place; the `&mut self` form of `with_composer_preferences`.
+    pub fn set_composer_preferences(&mut self, value: SettingsUpdateBody2ComposerPreferences) -> &mut Self {
+        self.composer_preferences = Some(value);
+        self
+    }
+
     /// Sets `review_preferences`, which `new` leaves unset.
     pub fn with_review_preferences(mut self, value: SettingsUpdateBody2ReviewPreferences) -> Self {
+        self.review_preferences = Some(value);
+        self
+    }
+
+    /// Sets `review_preferences` in place; the `&mut self` form of `with_review_preferences`.
+    pub fn set_review_preferences(&mut self, value: SettingsUpdateBody2ReviewPreferences) -> &mut Self {
         self.review_preferences = Some(value);
         self
     }
@@ -3983,8 +5272,20 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `diff_light_theme` in place; the `&mut self` form of `with_diff_light_theme`.
+    pub fn set_diff_light_theme(&mut self, value: impl Into<String>) -> &mut Self {
+        self.diff_light_theme = Some(value.into());
+        self
+    }
+
     /// Sets `diff_dark_theme`, which `new` leaves unset.
     pub fn with_diff_dark_theme(mut self, value: impl Into<String>) -> Self {
+        self.diff_dark_theme = Some(value.into());
+        self
+    }
+
+    /// Sets `diff_dark_theme` in place; the `&mut self` form of `with_diff_dark_theme`.
+    pub fn set_diff_dark_theme(&mut self, value: impl Into<String>) -> &mut Self {
         self.diff_dark_theme = Some(value.into());
         self
     }
@@ -3997,8 +5298,22 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `default_agent` in place; the `&mut self` form of `with_default_agent`.
+    ///
+    /// To send an explicit `null` instead, assign `default_agent = Some(None)` on the built value.
+    pub fn set_default_agent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.default_agent = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `default_fast_mode`, which `new` leaves unset.
     pub fn with_default_fast_mode(mut self, value: bool) -> Self {
+        self.default_fast_mode = Some(value);
+        self
+    }
+
+    /// Sets `default_fast_mode` in place; the `&mut self` form of `with_default_fast_mode`.
+    pub fn set_default_fast_mode(&mut self, value: bool) -> &mut Self {
         self.default_fast_mode = Some(value);
         self
     }
@@ -4009,8 +5324,20 @@ impl SettingsUpdateBody2 {
         self
     }
 
+    /// Sets `follow_up_behavior` in place; the `&mut self` form of `with_follow_up_behavior`.
+    pub fn set_follow_up_behavior(&mut self, value: SettingsUpdateBody2FollowUpBehavior) -> &mut Self {
+        self.follow_up_behavior = Some(value);
+        self
+    }
+
     /// Sets `custom_system_prompt`, which `new` leaves unset.
     pub fn with_custom_system_prompt(mut self, value: impl Into<String>) -> Self {
+        self.custom_system_prompt = Some(value.into());
+        self
+    }
+
+    /// Sets `custom_system_prompt` in place; the `&mut self` form of `with_custom_system_prompt`.
+    pub fn set_custom_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
         self.custom_system_prompt = Some(value.into());
         self
     }
@@ -4020,6 +5347,15 @@ impl SettingsUpdateBody2 {
     /// To send an explicit `null` instead, assign `fallback_to_api_on_subscription_limit = Some(None)` on the built
     /// value.
     pub fn with_fallback_to_api_on_subscription_limit(mut self, value: bool) -> Self {
+        self.fallback_to_api_on_subscription_limit = Some(Some(value));
+        self
+    }
+
+    /// Sets `fallback_to_api_on_subscription_limit` in place; the `&mut self` form of `with_fallback_to_api_on_subscription_limit`.
+    ///
+    /// To send an explicit `null` instead, assign `fallback_to_api_on_subscription_limit = Some(None)` on the built
+    /// value.
+    pub fn set_fallback_to_api_on_subscription_limit(&mut self, value: bool) -> &mut Self {
         self.fallback_to_api_on_subscription_limit = Some(Some(value));
         self
     }
@@ -4201,14 +5537,32 @@ impl SettingsUpdateBody2DesktopNotificationPreferences {
         self
     }
 
+    /// Sets `awaiting_approval` in place; the `&mut self` form of `with_awaiting_approval`.
+    pub fn set_awaiting_approval(&mut self, value: bool) -> &mut Self {
+        self.awaiting_approval = Some(value);
+        self
+    }
+
     /// Sets `pull_request_opened`, which `new` leaves unset.
     pub fn with_pull_request_opened(mut self, value: bool) -> Self {
         self.pull_request_opened = Some(value);
         self
     }
 
+    /// Sets `pull_request_opened` in place; the `&mut self` form of `with_pull_request_opened`.
+    pub fn set_pull_request_opened(&mut self, value: bool) -> &mut Self {
+        self.pull_request_opened = Some(value);
+        self
+    }
+
     /// Sets `pull_request_review_requested`, which `new` leaves unset.
     pub fn with_pull_request_review_requested(mut self, value: bool) -> Self {
+        self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_review_requested` in place; the `&mut self` form of `with_pull_request_review_requested`.
+    pub fn set_pull_request_review_requested(&mut self, value: bool) -> &mut Self {
         self.pull_request_review_requested = Some(value);
         self
     }
@@ -4248,8 +5602,20 @@ impl SettingsUpdateBody2AppearancePreferences {
         self
     }
 
+    /// Sets `app_theme` in place; the `&mut self` form of `with_app_theme`.
+    pub fn set_app_theme(&mut self, value: SettingsUpdateBody2AppearancePreferencesAppTheme) -> &mut Self {
+        self.app_theme = Some(value);
+        self
+    }
+
     /// Sets `accent_theme`, which `new` leaves unset.
     pub fn with_accent_theme(mut self, value: SettingsUpdateBody2AppearancePreferencesAccentTheme) -> Self {
+        self.accent_theme = Some(value);
+        self
+    }
+
+    /// Sets `accent_theme` in place; the `&mut self` form of `with_accent_theme`.
+    pub fn set_accent_theme(&mut self, value: SettingsUpdateBody2AppearancePreferencesAccentTheme) -> &mut Self {
         self.accent_theme = Some(value);
         self
     }
@@ -4363,10 +5729,24 @@ impl SettingsUpdateBody2AppearancePreferencesAccentTheme {
         self
     }
 
+    /// Sets `theme_id` in place; the `&mut self` form of `with_theme_id`.
+    pub fn set_theme_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.theme_id = Some(value.into());
+        self
+    }
+
     /// Sets `custom_surface`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `custom_surface = Some(None)` on the built value.
     pub fn with_custom_surface(mut self, value: impl Into<String>) -> Self {
+        self.custom_surface = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `custom_surface` in place; the `&mut self` form of `with_custom_surface`.
+    ///
+    /// To send an explicit `null` instead, assign `custom_surface = Some(None)` on the built value.
+    pub fn set_custom_surface(&mut self, value: impl Into<String>) -> &mut Self {
         self.custom_surface = Some(Some(value.into()));
         self
     }
@@ -4379,8 +5759,22 @@ impl SettingsUpdateBody2AppearancePreferencesAccentTheme {
         self
     }
 
+    /// Sets `custom_accent` in place; the `&mut self` form of `with_custom_accent`.
+    ///
+    /// To send an explicit `null` instead, assign `custom_accent = Some(None)` on the built value.
+    pub fn set_custom_accent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.custom_accent = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `custom_intensity`, which `new` leaves unset.
     pub fn with_custom_intensity(mut self, value: f64) -> Self {
+        self.custom_intensity = Some(value);
+        self
+    }
+
+    /// Sets `custom_intensity` in place; the `&mut self` form of `with_custom_intensity`.
+    pub fn set_custom_intensity(&mut self, value: f64) -> &mut Self {
         self.custom_intensity = Some(value);
         self
     }
@@ -4391,8 +5785,20 @@ impl SettingsUpdateBody2AppearancePreferencesAccentTheme {
         self
     }
 
+    /// Sets `system_light` in place; the `&mut self` form of `with_system_light`.
+    pub fn set_system_light(&mut self, value: impl Into<String>) -> &mut Self {
+        self.system_light = Some(value.into());
+        self
+    }
+
     /// Sets `system_dark`, which `new` leaves unset.
     pub fn with_system_dark(mut self, value: impl Into<String>) -> Self {
+        self.system_dark = Some(value.into());
+        self
+    }
+
+    /// Sets `system_dark` in place; the `&mut self` form of `with_system_dark`.
+    pub fn set_system_dark(&mut self, value: impl Into<String>) -> &mut Self {
         self.system_dark = Some(value.into());
         self
     }
@@ -4433,6 +5839,10 @@ pub struct SettingsUpdateBody2AppSidebarPreferences {
     pub bot_order: Option<Vec<String>>,
     #[serde(rename = "hiddenBots", default, skip_serializing_if = "Option::is_none")]
     pub hidden_bots: Option<Vec<String>>,
+    #[serde(rename = "pinnedBots", default, skip_serializing_if = "Option::is_none")]
+    pub pinned_bots: Option<Vec<String>>,
+    #[serde(rename = "showPinnedBots", default, skip_serializing_if = "Option::is_none")]
+    pub show_pinned_bots: Option<bool>,
     #[serde(rename = "railItems", default, skip_serializing_if = "Option::is_none")]
     pub rail_items: Option<Vec<String>>,
     #[serde(rename = "sessionFilters", default, skip_serializing_if = "Option::is_none")]
@@ -4458,6 +5868,8 @@ impl SettingsUpdateBody2AppSidebarPreferences {
             right_sidebar: None,
             bot_order: None,
             hidden_bots: None,
+            pinned_bots: None,
+            show_pinned_bots: None,
             rail_items: None,
             session_filters: None,
         }
@@ -4465,6 +5877,12 @@ impl SettingsUpdateBody2AppSidebarPreferences {
 
     /// Sets `open`, which `new` leaves unset.
     pub fn with_open(mut self, value: bool) -> Self {
+        self.open = Some(value);
+        self
+    }
+
+    /// Sets `open` in place; the `&mut self` form of `with_open`.
+    pub fn set_open(&mut self, value: bool) -> &mut Self {
         self.open = Some(value);
         self
     }
@@ -4478,8 +5896,23 @@ impl SettingsUpdateBody2AppSidebarPreferences {
         self
     }
 
+    /// Sets `session_owner_scope` in place; the `&mut self` form of `with_session_owner_scope`.
+    pub fn set_session_owner_scope(
+        &mut self,
+        value: SettingsUpdateBody2AppSidebarPreferencesSessionOwnerScope,
+    ) -> &mut Self {
+        self.session_owner_scope = Some(value);
+        self
+    }
+
     /// Sets `session_sort_by`, which `new` leaves unset.
     pub fn with_session_sort_by(mut self, value: SettingsUpdateBody2AppSidebarPreferencesSessionSortBy) -> Self {
+        self.session_sort_by = Some(value);
+        self
+    }
+
+    /// Sets `session_sort_by` in place; the `&mut self` form of `with_session_sort_by`.
+    pub fn set_session_sort_by(&mut self, value: SettingsUpdateBody2AppSidebarPreferencesSessionSortBy) -> &mut Self {
         self.session_sort_by = Some(value);
         self
     }
@@ -4493,8 +5926,23 @@ impl SettingsUpdateBody2AppSidebarPreferences {
         self
     }
 
+    /// Sets `session_organization` in place; the `&mut self` form of `with_session_organization`.
+    pub fn set_session_organization(
+        &mut self,
+        value: SettingsUpdateBody2AppSidebarPreferencesSessionOrganization,
+    ) -> &mut Self {
+        self.session_organization = Some(value);
+        self
+    }
+
     /// Sets `show_archived_sessions`, which `new` leaves unset.
     pub fn with_show_archived_sessions(mut self, value: bool) -> Self {
+        self.show_archived_sessions = Some(value);
+        self
+    }
+
+    /// Sets `show_archived_sessions` in place; the `&mut self` form of `with_show_archived_sessions`.
+    pub fn set_show_archived_sessions(&mut self, value: bool) -> &mut Self {
         self.show_archived_sessions = Some(value);
         self
     }
@@ -4505,14 +5953,32 @@ impl SettingsUpdateBody2AppSidebarPreferences {
         self
     }
 
+    /// Sets `nest_sub_sessions` in place; the `&mut self` form of `with_nest_sub_sessions`.
+    pub fn set_nest_sub_sessions(&mut self, value: bool) -> &mut Self {
+        self.nest_sub_sessions = Some(value);
+        self
+    }
+
     /// Sets `show_activity`, which `new` leaves unset.
     pub fn with_show_activity(mut self, value: bool) -> Self {
         self.show_activity = Some(value);
         self
     }
 
+    /// Sets `show_activity` in place; the `&mut self` form of `with_show_activity`.
+    pub fn set_show_activity(&mut self, value: bool) -> &mut Self {
+        self.show_activity = Some(value);
+        self
+    }
+
     /// Sets `width`, which `new` leaves unset.
     pub fn with_width(mut self, value: f64) -> Self {
+        self.width = Some(value);
+        self
+    }
+
+    /// Sets `width` in place; the `&mut self` form of `with_width`.
+    pub fn set_width(&mut self, value: f64) -> &mut Self {
         self.width = Some(value);
         self
     }
@@ -4526,8 +5992,23 @@ impl SettingsUpdateBody2AppSidebarPreferences {
         self
     }
 
+    /// Sets `right_sidebar` in place; the `&mut self` form of `with_right_sidebar`.
+    pub fn set_right_sidebar(
+        &mut self,
+        value: std::collections::BTreeMap<String, SettingsUpdateBody2AppSidebarPreferencesRightSidebar>,
+    ) -> &mut Self {
+        self.right_sidebar = Some(value);
+        self
+    }
+
     /// Sets `bot_order`, which `new` leaves unset.
     pub fn with_bot_order(mut self, value: Vec<String>) -> Self {
+        self.bot_order = Some(value);
+        self
+    }
+
+    /// Sets `bot_order` in place; the `&mut self` form of `with_bot_order`.
+    pub fn set_bot_order(&mut self, value: Vec<String>) -> &mut Self {
         self.bot_order = Some(value);
         self
     }
@@ -4538,14 +6019,56 @@ impl SettingsUpdateBody2AppSidebarPreferences {
         self
     }
 
+    /// Sets `hidden_bots` in place; the `&mut self` form of `with_hidden_bots`.
+    pub fn set_hidden_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.hidden_bots = Some(value);
+        self
+    }
+
+    /// Sets `pinned_bots`, which `new` leaves unset.
+    pub fn with_pinned_bots(mut self, value: Vec<String>) -> Self {
+        self.pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `pinned_bots` in place; the `&mut self` form of `with_pinned_bots`.
+    pub fn set_pinned_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `show_pinned_bots`, which `new` leaves unset.
+    pub fn with_show_pinned_bots(mut self, value: bool) -> Self {
+        self.show_pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `show_pinned_bots` in place; the `&mut self` form of `with_show_pinned_bots`.
+    pub fn set_show_pinned_bots(&mut self, value: bool) -> &mut Self {
+        self.show_pinned_bots = Some(value);
+        self
+    }
+
     /// Sets `rail_items`, which `new` leaves unset.
     pub fn with_rail_items(mut self, value: Vec<String>) -> Self {
         self.rail_items = Some(value);
         self
     }
 
+    /// Sets `rail_items` in place; the `&mut self` form of `with_rail_items`.
+    pub fn set_rail_items(&mut self, value: Vec<String>) -> &mut Self {
+        self.rail_items = Some(value);
+        self
+    }
+
     /// Sets `session_filters`, which `new` leaves unset.
     pub fn with_session_filters(mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> Self {
+        self.session_filters = Some(value);
+        self
+    }
+
+    /// Sets `session_filters` in place; the `&mut self` form of `with_session_filters`.
+    pub fn set_session_filters(&mut self, value: std::collections::BTreeMap<String, Vec<String>>) -> &mut Self {
         self.session_filters = Some(value);
         self
     }
@@ -4718,8 +6241,20 @@ impl SettingsUpdateBody2AppSidebarPreferencesRightSidebar {
         self
     }
 
+    /// Sets `open` in place; the `&mut self` form of `with_open`.
+    pub fn set_open(&mut self, value: bool) -> &mut Self {
+        self.open = Some(value);
+        self
+    }
+
     /// Sets `width`, which `new` leaves unset.
     pub fn with_width(mut self, value: impl Into<String>) -> Self {
+        self.width = Some(value.into());
+        self
+    }
+
+    /// Sets `width` in place; the `&mut self` form of `with_width`.
+    pub fn set_width(&mut self, value: impl Into<String>) -> &mut Self {
         self.width = Some(value.into());
         self
     }
@@ -4782,8 +6317,20 @@ impl SettingsUpdateBody2DiffPreferences {
         self
     }
 
+    /// Sets `style` in place; the `&mut self` form of `with_style`.
+    pub fn set_style(&mut self, value: SettingsUpdateBody2DiffPreferencesStyle) -> &mut Self {
+        self.style = Some(value);
+        self
+    }
+
     /// Sets `indicators`, which `new` leaves unset.
     pub fn with_indicators(mut self, value: SettingsUpdateBody2DiffPreferencesIndicators) -> Self {
+        self.indicators = Some(value);
+        self
+    }
+
+    /// Sets `indicators` in place; the `&mut self` form of `with_indicators`.
+    pub fn set_indicators(&mut self, value: SettingsUpdateBody2DiffPreferencesIndicators) -> &mut Self {
         self.indicators = Some(value);
         self
     }
@@ -4794,8 +6341,20 @@ impl SettingsUpdateBody2DiffPreferences {
         self
     }
 
+    /// Sets `overflow` in place; the `&mut self` form of `with_overflow`.
+    pub fn set_overflow(&mut self, value: SettingsUpdateBody2DiffPreferencesOverflow) -> &mut Self {
+        self.overflow = Some(value);
+        self
+    }
+
     /// Sets `show_line_numbers`, which `new` leaves unset.
     pub fn with_show_line_numbers(mut self, value: bool) -> Self {
+        self.show_line_numbers = Some(value);
+        self
+    }
+
+    /// Sets `show_line_numbers` in place; the `&mut self` form of `with_show_line_numbers`.
+    pub fn set_show_line_numbers(&mut self, value: bool) -> &mut Self {
         self.show_line_numbers = Some(value);
         self
     }
@@ -4806,8 +6365,20 @@ impl SettingsUpdateBody2DiffPreferences {
         self
     }
 
+    /// Sets `expand_unchanged` in place; the `&mut self` form of `with_expand_unchanged`.
+    pub fn set_expand_unchanged(&mut self, value: bool) -> &mut Self {
+        self.expand_unchanged = Some(value);
+        self
+    }
+
     /// Sets `show_file_tree`, which `new` leaves unset.
     pub fn with_show_file_tree(mut self, value: bool) -> Self {
+        self.show_file_tree = Some(value);
+        self
+    }
+
+    /// Sets `show_file_tree` in place; the `&mut self` form of `with_show_file_tree`.
+    pub fn set_show_file_tree(&mut self, value: bool) -> &mut Self {
         self.show_file_tree = Some(value);
         self
     }
@@ -4818,8 +6389,20 @@ impl SettingsUpdateBody2DiffPreferences {
         self
     }
 
+    /// Sets `file_tree_position` in place; the `&mut self` form of `with_file_tree_position`.
+    pub fn set_file_tree_position(&mut self, value: SettingsUpdateBody2DiffPreferencesFileTreePosition) -> &mut Self {
+        self.file_tree_position = Some(value);
+        self
+    }
+
     /// Sets `file_tree_view`, which `new` leaves unset.
     pub fn with_file_tree_view(mut self, value: SettingsUpdateBody2DiffPreferencesFileTreeView) -> Self {
+        self.file_tree_view = Some(value);
+        self
+    }
+
+    /// Sets `file_tree_view` in place; the `&mut self` form of `with_file_tree_view`.
+    pub fn set_file_tree_view(&mut self, value: SettingsUpdateBody2DiffPreferencesFileTreeView) -> &mut Self {
         self.file_tree_view = Some(value);
         self
     }
@@ -4830,8 +6413,20 @@ impl SettingsUpdateBody2DiffPreferences {
         self
     }
 
+    /// Sets `light_theme` in place; the `&mut self` form of `with_light_theme`.
+    pub fn set_light_theme(&mut self, value: impl Into<String>) -> &mut Self {
+        self.light_theme = Some(value.into());
+        self
+    }
+
     /// Sets `dark_theme`, which `new` leaves unset.
     pub fn with_dark_theme(mut self, value: impl Into<String>) -> Self {
+        self.dark_theme = Some(value.into());
+        self
+    }
+
+    /// Sets `dark_theme` in place; the `&mut self` form of `with_dark_theme`.
+    pub fn set_dark_theme(&mut self, value: impl Into<String>) -> &mut Self {
         self.dark_theme = Some(value.into());
         self
     }
@@ -5084,6 +6679,12 @@ impl SettingsUpdateBody2DashboardPreferences {
         self.task_filters = Some(value);
         self
     }
+
+    /// Sets `task_filters` in place; the `&mut self` form of `with_task_filters`.
+    pub fn set_task_filters(&mut self, value: SettingsUpdateBody2DashboardPreferencesTaskFilters) -> &mut Self {
+        self.task_filters = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -5141,8 +6742,20 @@ impl SettingsUpdateBody2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `status_filter` in place; the `&mut self` form of `with_status_filter`.
+    pub fn set_status_filter(&mut self, value: Vec<String>) -> &mut Self {
+        self.status_filter = Some(value);
+        self
+    }
+
     /// Sets `sort_by`, which `new` leaves unset.
     pub fn with_sort_by(mut self, value: SettingsUpdateBody2DashboardPreferencesTaskFiltersSortBy) -> Self {
+        self.sort_by = Some(value);
+        self
+    }
+
+    /// Sets `sort_by` in place; the `&mut self` form of `with_sort_by`.
+    pub fn set_sort_by(&mut self, value: SettingsUpdateBody2DashboardPreferencesTaskFiltersSortBy) -> &mut Self {
         self.sort_by = Some(value);
         self
     }
@@ -5153,8 +6766,20 @@ impl SettingsUpdateBody2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `search_query` in place; the `&mut self` form of `with_search_query`.
+    pub fn set_search_query(&mut self, value: impl Into<String>) -> &mut Self {
+        self.search_query = Some(value.into());
+        self
+    }
+
     /// Sets `integration_type`, which `new` leaves unset.
     pub fn with_integration_type(mut self, value: Vec<String>) -> Self {
+        self.integration_type = Some(value);
+        self
+    }
+
+    /// Sets `integration_type` in place; the `&mut self` form of `with_integration_type`.
+    pub fn set_integration_type(&mut self, value: Vec<String>) -> &mut Self {
         self.integration_type = Some(value);
         self
     }
@@ -5165,8 +6790,20 @@ impl SettingsUpdateBody2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `external_id` in place; the `&mut self` form of `with_external_id`.
+    pub fn set_external_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.external_id = Some(value.into());
+        self
+    }
+
     /// Sets `project_filter`, which `new` leaves unset.
     pub fn with_project_filter(mut self, value: Vec<String>) -> Self {
+        self.project_filter = Some(value);
+        self
+    }
+
+    /// Sets `project_filter` in place; the `&mut self` form of `with_project_filter`.
+    pub fn set_project_filter(&mut self, value: Vec<String>) -> &mut Self {
         self.project_filter = Some(value);
         self
     }
@@ -5177,14 +6814,32 @@ impl SettingsUpdateBody2DashboardPreferencesTaskFilters {
         self
     }
 
+    /// Sets `author_filter` in place; the `&mut self` form of `with_author_filter`.
+    pub fn set_author_filter(&mut self, value: Vec<String>) -> &mut Self {
+        self.author_filter = Some(value);
+        self
+    }
+
     /// Sets `pr_status_filter`, which `new` leaves unset.
     pub fn with_pr_status_filter(mut self, value: Vec<String>) -> Self {
         self.pr_status_filter = Some(value);
         self
     }
 
+    /// Sets `pr_status_filter` in place; the `&mut self` form of `with_pr_status_filter`.
+    pub fn set_pr_status_filter(&mut self, value: Vec<String>) -> &mut Self {
+        self.pr_status_filter = Some(value);
+        self
+    }
+
     /// Sets `automation_filter`, which `new` leaves unset.
     pub fn with_automation_filter(mut self, value: Vec<String>) -> Self {
+        self.automation_filter = Some(value);
+        self
+    }
+
+    /// Sets `automation_filter` in place; the `&mut self` form of `with_automation_filter`.
+    pub fn set_automation_filter(&mut self, value: Vec<String>) -> &mut Self {
         self.automation_filter = Some(value);
         self
     }
@@ -5270,6 +6925,15 @@ impl SettingsUpdateBody2ComposerPreferences {
         self.last_selected_repositories = Some(value);
         self
     }
+
+    /// Sets `last_selected_repositories` in place; the `&mut self` form of `with_last_selected_repositories`.
+    pub fn set_last_selected_repositories(
+        &mut self,
+        value: Vec<SettingsUpdateBody2ComposerPreferencesLastSelectedRepository>,
+    ) -> &mut Self {
+        self.last_selected_repositories = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -5305,8 +6969,20 @@ impl SettingsUpdateBody2ComposerPreferencesLastSelectedRepository {
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
+        self
+    }
+
     /// Sets `type`, which `new` leaves unset.
     pub fn with_type(mut self, value: impl Into<String>) -> Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    pub fn set_type(&mut self, value: impl Into<String>) -> &mut Self {
         self.r#type = Some(value.into());
         self
     }
@@ -5354,8 +7030,20 @@ impl SettingsUpdateBody2ReviewPreferences {
         self
     }
 
+    /// Sets `file_sort_mode` in place; the `&mut self` form of `with_file_sort_mode`.
+    pub fn set_file_sort_mode(&mut self, value: SettingsUpdateBody2ReviewPreferencesFileSortMode) -> &mut Self {
+        self.file_sort_mode = Some(value);
+        self
+    }
+
     /// Sets `excluded_file_patterns`, which `new` leaves unset.
     pub fn with_excluded_file_patterns(mut self, value: Vec<String>) -> Self {
+        self.excluded_file_patterns = Some(value);
+        self
+    }
+
+    /// Sets `excluded_file_patterns` in place; the `&mut self` form of `with_excluded_file_patterns`.
+    pub fn set_excluded_file_patterns(&mut self, value: Vec<String>) -> &mut Self {
         self.excluded_file_patterns = Some(value);
         self
     }
@@ -5366,14 +7054,32 @@ impl SettingsUpdateBody2ReviewPreferences {
         self
     }
 
+    /// Sets `sections` in place; the `&mut self` form of `with_sections`.
+    pub fn set_sections(&mut self, value: std::collections::BTreeMap<String, bool>) -> &mut Self {
+        self.sections = Some(value);
+        self
+    }
+
     /// Sets `hide_bot_comments`, which `new` leaves unset.
     pub fn with_hide_bot_comments(mut self, value: bool) -> Self {
         self.hide_bot_comments = Some(value);
         self
     }
 
+    /// Sets `hide_bot_comments` in place; the `&mut self` form of `with_hide_bot_comments`.
+    pub fn set_hide_bot_comments(&mut self, value: bool) -> &mut Self {
+        self.hide_bot_comments = Some(value);
+        self
+    }
+
     /// Sets `layout`, which `new` leaves unset.
     pub fn with_layout(mut self, value: SettingsUpdateBody2ReviewPreferencesLayout) -> Self {
+        self.layout = Some(value);
+        self
+    }
+
+    /// Sets `layout` in place; the `&mut self` form of `with_layout`.
+    pub fn set_layout(&mut self, value: SettingsUpdateBody2ReviewPreferencesLayout) -> &mut Self {
         self.layout = Some(value);
         self
     }
@@ -5504,8 +7210,20 @@ impl SettingsUpdateBody2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `focus_chat_height` in place; the `&mut self` form of `with_focus_chat_height`.
+    pub fn set_focus_chat_height(&mut self, value: f64) -> &mut Self {
+        self.focus_chat_height = Some(value);
+        self
+    }
+
     /// Sets `active_tab`, which `new` leaves unset.
     pub fn with_active_tab(mut self, value: impl Into<String>) -> Self {
+        self.active_tab = Some(value.into());
+        self
+    }
+
+    /// Sets `active_tab` in place; the `&mut self` form of `with_active_tab`.
+    pub fn set_active_tab(&mut self, value: impl Into<String>) -> &mut Self {
         self.active_tab = Some(value.into());
         self
     }
@@ -5516,8 +7234,20 @@ impl SettingsUpdateBody2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `active_view_mode` in place; the `&mut self` form of `with_active_view_mode`.
+    pub fn set_active_view_mode(&mut self, value: impl Into<String>) -> &mut Self {
+        self.active_view_mode = Some(value.into());
+        self
+    }
+
     /// Sets `focus_chat_open`, which `new` leaves unset.
     pub fn with_focus_chat_open(mut self, value: bool) -> Self {
+        self.focus_chat_open = Some(value);
+        self
+    }
+
+    /// Sets `focus_chat_open` in place; the `&mut self` form of `with_focus_chat_open`.
+    pub fn set_focus_chat_open(&mut self, value: bool) -> &mut Self {
         self.focus_chat_open = Some(value);
         self
     }
@@ -5528,8 +7258,20 @@ impl SettingsUpdateBody2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `focus_mode` in place; the `&mut self` form of `with_focus_mode`.
+    pub fn set_focus_mode(&mut self, value: bool) -> &mut Self {
+        self.focus_mode = Some(value);
+        self
+    }
+
     /// Sets `left_desktop_sidebar_open`, which `new` leaves unset.
     pub fn with_left_desktop_sidebar_open(mut self, value: bool) -> Self {
+        self.left_desktop_sidebar_open = Some(value);
+        self
+    }
+
+    /// Sets `left_desktop_sidebar_open` in place; the `&mut self` form of `with_left_desktop_sidebar_open`.
+    pub fn set_left_desktop_sidebar_open(&mut self, value: bool) -> &mut Self {
         self.left_desktop_sidebar_open = Some(value);
         self
     }
@@ -5540,14 +7282,32 @@ impl SettingsUpdateBody2ReviewPreferencesLayout {
         self
     }
 
+    /// Sets `left_desktop_sidebar_width` in place; the `&mut self` form of `with_left_desktop_sidebar_width`.
+    pub fn set_left_desktop_sidebar_width(&mut self, value: f64) -> &mut Self {
+        self.left_desktop_sidebar_width = Some(value);
+        self
+    }
+
     /// Sets `right_desktop_sidebar_open`, which `new` leaves unset.
     pub fn with_right_desktop_sidebar_open(mut self, value: bool) -> Self {
         self.right_desktop_sidebar_open = Some(value);
         self
     }
 
+    /// Sets `right_desktop_sidebar_open` in place; the `&mut self` form of `with_right_desktop_sidebar_open`.
+    pub fn set_right_desktop_sidebar_open(&mut self, value: bool) -> &mut Self {
+        self.right_desktop_sidebar_open = Some(value);
+        self
+    }
+
     /// Sets `right_desktop_sidebar_width`, which `new` leaves unset.
     pub fn with_right_desktop_sidebar_width(mut self, value: f64) -> Self {
+        self.right_desktop_sidebar_width = Some(value);
+        self
+    }
+
+    /// Sets `right_desktop_sidebar_width` in place; the `&mut self` form of `with_right_desktop_sidebar_width`.
+    pub fn set_right_desktop_sidebar_width(&mut self, value: f64) -> &mut Self {
         self.right_desktop_sidebar_width = Some(value);
         self
     }

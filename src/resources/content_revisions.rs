@@ -133,7 +133,7 @@ impl ListRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ContentRevisionsListResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -153,6 +153,15 @@ impl ListRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ContentRevisionsListResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ContentRevisionsListResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/automations/{}/content-revisions",
             crate::http::path_param(&self.agent_id)?
@@ -174,7 +183,7 @@ impl ListRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ContentRevisionsListResponse, _>(
+            .send::<Box<crate::models::ContentRevisionsListResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -273,7 +282,7 @@ impl RetrieveRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ContentRevisionsRetrieveResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -293,6 +302,16 @@ impl RetrieveRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ContentRevisionsRetrieveResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ContentRevisionsRetrieveResponse>>, crate::error::Error>
+    {
         let path = format!(
             "/v1/automations/{}/content-revisions/{}",
             crate::http::path_param(&self.agent_id)?,
@@ -309,7 +328,7 @@ impl RetrieveRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ContentRevisionsRetrieveResponse, _>(
+            .send::<Box<crate::models::ContentRevisionsRetrieveResponse>, _>(
                 http::Method::GET,
                 &path,
                 &query,
@@ -327,7 +346,7 @@ pub struct RestoreRequestBuilder {
     client: crate::client::Tembo,
     agent_id: String,
     version: i64,
-    body: crate::models::ContentRevisionsRestoreBody,
+    body: Box<crate::models::ContentRevisionsRestoreBody>,
     idempotency_key: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
@@ -347,7 +366,7 @@ impl RestoreRequestBuilder {
             client,
             agent_id,
             version,
-            body,
+            body: Box::new(body),
             idempotency_key: None,
             timeout: None,
             max_retries: None,
@@ -423,7 +442,7 @@ impl RestoreRequestBuilder {
     /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
     ///   match the generated model.
     pub async fn send(self) -> Result<crate::models::ContentRevisionsRestoreResponse, crate::error::Error> {
-        self.send_with_response().await.map(|response| response.data)
+        self.send_boxed().await.map(|response| *response.data)
     }
 
     /// Sends the request and returns the decoded response together with its
@@ -443,6 +462,15 @@ impl RestoreRequestBuilder {
     pub async fn send_with_response(
         self,
     ) -> Result<crate::client::Response<crate::models::ContentRevisionsRestoreResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::ContentRevisionsRestoreResponse>>, crate::error::Error> {
         let path = format!(
             "/v1/automations/{}/content-revisions/{}/restore",
             crate::http::path_param(&self.agent_id)?,
@@ -462,7 +490,7 @@ impl RestoreRequestBuilder {
             extra_body: self.extra_body,
         };
         self.client
-            .send::<crate::models::ContentRevisionsRestoreResponse, _>(
+            .send::<Box<crate::models::ContentRevisionsRestoreResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,

@@ -207,6 +207,12 @@ impl TriggersListResponse2ItemTrigger {
         self.filters = Some(value);
         self
     }
+
+    /// Sets `filters` in place; the `&mut self` form of `with_filters`.
+    pub fn set_filters(&mut self, value: TriggersListResponse2ItemTriggerFilters) -> &mut Self {
+        self.filters = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -283,8 +289,20 @@ impl TriggersListResponse2ItemTriggerFiltersPropertiesVariant1 {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
+
     /// Sets `default`, which `new` leaves unset.
     pub fn with_default(mut self, value: bool) -> Self {
+        self.default = Some(value);
+        self
+    }
+
+    /// Sets `default` in place; the `&mut self` form of `with_default`.
+    pub fn set_default(&mut self, value: bool) -> &mut Self {
         self.default = Some(value);
         self
     }
@@ -323,8 +341,20 @@ impl TriggersListResponse2ItemTriggerFiltersPropertiesVariant2 {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
+
     /// Sets `enum`, which `new` leaves unset.
     pub fn with_enum(mut self, value: Vec<String>) -> Self {
+        self.r#enum = Some(value);
+        self
+    }
+
+    /// Sets `enum` in place; the `&mut self` form of `with_enum`.
+    pub fn set_enum(&mut self, value: Vec<String>) -> &mut Self {
         self.r#enum = Some(value);
         self
     }
@@ -367,6 +397,12 @@ impl TriggersListResponse2ItemTriggerFiltersPropertiesVariant3 {
         self.description = Some(value.into());
         self
     }
+
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -395,6 +431,12 @@ impl TriggersListResponse2ItemTriggerFiltersPropertiesVariant3Items {
 
     /// Sets `enum`, which `new` leaves unset.
     pub fn with_enum(mut self, value: Vec<String>) -> Self {
+        self.r#enum = Some(value);
+        self
+    }
+
+    /// Sets `enum` in place; the `&mut self` form of `with_enum`.
+    pub fn set_enum(&mut self, value: Vec<String>) -> &mut Self {
         self.r#enum = Some(value);
         self
     }
@@ -453,6 +495,12 @@ impl TriggersRetrieveResponse2 {
 
     /// Sets `filters`, which `new` leaves unset.
     pub fn with_filters(mut self, value: TriggersRetrieveResponse2Filters) -> Self {
+        self.filters = Some(value);
+        self
+    }
+
+    /// Sets `filters` in place; the `&mut self` form of `with_filters`.
+    pub fn set_filters(&mut self, value: TriggersRetrieveResponse2Filters) -> &mut Self {
         self.filters = Some(value);
         self
     }
@@ -523,8 +571,20 @@ impl TriggersRetrieveResponse2FiltersPropertiesVariant1 {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
+
     /// Sets `default`, which `new` leaves unset.
     pub fn with_default(mut self, value: bool) -> Self {
+        self.default = Some(value);
+        self
+    }
+
+    /// Sets `default` in place; the `&mut self` form of `with_default`.
+    pub fn set_default(&mut self, value: bool) -> &mut Self {
         self.default = Some(value);
         self
     }
@@ -563,8 +623,20 @@ impl TriggersRetrieveResponse2FiltersPropertiesVariant2 {
         self
     }
 
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
+
     /// Sets `enum`, which `new` leaves unset.
     pub fn with_enum(mut self, value: Vec<String>) -> Self {
+        self.r#enum = Some(value);
+        self
+    }
+
+    /// Sets `enum` in place; the `&mut self` form of `with_enum`.
+    pub fn set_enum(&mut self, value: Vec<String>) -> &mut Self {
         self.r#enum = Some(value);
         self
     }
@@ -604,6 +676,12 @@ impl TriggersRetrieveResponse2FiltersPropertiesVariant3 {
         self.description = Some(value.into());
         self
     }
+
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
+        self.description = Some(value.into());
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -632,6 +710,12 @@ impl TriggersRetrieveResponse2FiltersPropertiesVariant3Items {
 
     /// Sets `enum`, which `new` leaves unset.
     pub fn with_enum(mut self, value: Vec<String>) -> Self {
+        self.r#enum = Some(value);
+        self
+    }
+
+    /// Sets `enum` in place; the `&mut self` form of `with_enum`.
+    pub fn set_enum(&mut self, value: Vec<String>) -> &mut Self {
         self.r#enum = Some(value);
         self
     }

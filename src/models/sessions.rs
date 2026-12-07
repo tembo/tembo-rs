@@ -49,8 +49,20 @@ impl AgentOptions {
         self
     }
 
+    /// Sets `reasoning_level` in place; the `&mut self` form of `with_reasoning_level`.
+    pub fn set_reasoning_level(&mut self, value: impl Into<String>) -> &mut Self {
+        self.reasoning_level = Some(value.into());
+        self
+    }
+
     /// Sets `mode`, which `new` leaves unset.
     pub fn with_mode(mut self, value: AgentOptionsMode) -> Self {
+        self.mode = Some(value);
+        self
+    }
+
+    /// Sets `mode` in place; the `&mut self` form of `with_mode`.
+    pub fn set_mode(&mut self, value: AgentOptionsMode) -> &mut Self {
         self.mode = Some(value);
         self
     }
@@ -61,14 +73,32 @@ impl AgentOptions {
         self
     }
 
+    /// Sets `speed` in place; the `&mut self` form of `with_speed`.
+    pub fn set_speed(&mut self, value: AgentOptionsSpeed) -> &mut Self {
+        self.speed = Some(value);
+        self
+    }
+
     /// Sets `goal`, which `new` leaves unset.
     pub fn with_goal(mut self, value: AgentOptionsGoal) -> Self {
         self.goal = Some(value);
         self
     }
 
+    /// Sets `goal` in place; the `&mut self` form of `with_goal`.
+    pub fn set_goal(&mut self, value: AgentOptionsGoal) -> &mut Self {
+        self.goal = Some(value);
+        self
+    }
+
     /// Sets `ultracode`, which `new` leaves unset.
     pub fn with_ultracode(mut self, value: bool) -> Self {
+        self.ultracode = Some(value);
+        self
+    }
+
+    /// Sets `ultracode` in place; the `&mut self` form of `with_ultracode`.
+    pub fn set_ultracode(&mut self, value: bool) -> &mut Self {
         self.ultracode = Some(value);
         self
     }
@@ -115,8 +145,20 @@ impl SessionDocumentNode {
         self
     }
 
+    /// Sets `type` in place; the `&mut self` form of `with_type`.
+    pub fn set_type(&mut self, value: impl Into<String>) -> &mut Self {
+        self.r#type = Some(value.into());
+        self
+    }
+
     /// Sets `text`, which `new` leaves unset.
     pub fn with_text(mut self, value: impl Into<String>) -> Self {
+        self.text = Some(value.into());
+        self
+    }
+
+    /// Sets `text` in place; the `&mut self` form of `with_text`.
+    pub fn set_text(&mut self, value: impl Into<String>) -> &mut Self {
         self.text = Some(value.into());
         self
     }
@@ -127,14 +169,32 @@ impl SessionDocumentNode {
         self
     }
 
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> &mut Self {
+        self.attrs = Some(value);
+        self
+    }
+
     /// Sets `marks`, which `new` leaves unset.
     pub fn with_marks(mut self, value: Vec<SessionDocumentNodeMark>) -> Self {
         self.marks = Some(value);
         self
     }
 
+    /// Sets `marks` in place; the `&mut self` form of `with_marks`.
+    pub fn set_marks(&mut self, value: Vec<SessionDocumentNodeMark>) -> &mut Self {
+        self.marks = Some(value);
+        self
+    }
+
     /// Sets `content`, which `new` leaves unset.
     pub fn with_content(mut self, value: Vec<SessionDocumentNode>) -> Self {
+        self.content = Some(value);
+        self
+    }
+
+    /// Sets `content` in place; the `&mut self` form of `with_content`.
+    pub fn set_content(&mut self, value: Vec<SessionDocumentNode>) -> &mut Self {
         self.content = Some(value);
         self
     }
@@ -244,8 +304,20 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `scope` in place; the `&mut self` form of `with_scope`.
+    pub fn set_scope(&mut self, value: SessionEventDataScope) -> &mut Self {
+        self.scope = Some(value);
+        self
+    }
+
     /// Sets `source`, which `new` leaves unset.
     pub fn with_source(mut self, value: impl Into<String>) -> Self {
+        self.source = Some(value.into());
+        self
+    }
+
+    /// Sets `source` in place; the `&mut self` form of `with_source`.
+    pub fn set_source(&mut self, value: impl Into<String>) -> &mut Self {
         self.source = Some(value.into());
         self
     }
@@ -256,8 +328,20 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `provider_event` in place; the `&mut self` form of `with_provider_event`.
+    pub fn set_provider_event(&mut self, value: bool) -> &mut Self {
+        self.provider_event = Some(value);
+        self
+    }
+
     /// Sets `delivery`, which `new` leaves unset.
     pub fn with_delivery(mut self, value: SessionEventDataDelivery) -> Self {
+        self.delivery = Some(value);
+        self
+    }
+
+    /// Sets `delivery` in place; the `&mut self` form of `with_delivery`.
+    pub fn set_delivery(&mut self, value: SessionEventDataDelivery) -> &mut Self {
         self.delivery = Some(value);
         self
     }
@@ -268,8 +352,20 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `event` in place; the `&mut self` form of `with_event`.
+    pub fn set_event(&mut self, value: SessionEventDataEvent) -> &mut Self {
+        self.event = Some(value);
+        self
+    }
+
     /// Sets `index`, which `new` leaves unset.
     pub fn with_index(mut self, value: i64) -> Self {
+        self.index = Some(value);
+        self
+    }
+
+    /// Sets `index` in place; the `&mut self` form of `with_index`.
+    pub fn set_index(&mut self, value: i64) -> &mut Self {
         self.index = Some(value);
         self
     }
@@ -280,8 +376,20 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `item_id` in place; the `&mut self` form of `with_item_id`.
+    pub fn set_item_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.item_id = Some(value.into());
+        self
+    }
+
     /// Sets `sequence_number`, which `new` leaves unset.
     pub fn with_sequence_number(mut self, value: i64) -> Self {
+        self.sequence_number = Some(value);
+        self
+    }
+
+    /// Sets `sequence_number` in place; the `&mut self` form of `with_sequence_number`.
+    pub fn set_sequence_number(&mut self, value: i64) -> &mut Self {
         self.sequence_number = Some(value);
         self
     }
@@ -292,8 +400,20 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `accumulated_text` in place; the `&mut self` form of `with_accumulated_text`.
+    pub fn set_accumulated_text(&mut self, value: impl Into<String>) -> &mut Self {
+        self.accumulated_text = Some(value.into());
+        self
+    }
+
     /// Sets `delta_type`, which `new` leaves unset.
     pub fn with_delta_type(mut self, value: SessionEventDataDeltaType) -> Self {
+        self.delta_type = Some(value);
+        self
+    }
+
+    /// Sets `delta_type` in place; the `&mut self` form of `with_delta_type`.
+    pub fn set_delta_type(&mut self, value: SessionEventDataDeltaType) -> &mut Self {
         self.delta_type = Some(value);
         self
     }
@@ -304,8 +424,20 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `response_phase` in place; the `&mut self` form of `with_response_phase`.
+    pub fn set_response_phase(&mut self, value: SessionEventDataResponsePhase) -> &mut Self {
+        self.response_phase = Some(value);
+        self
+    }
+
     /// Sets `tool_name`, which `new` leaves unset.
     pub fn with_tool_name(mut self, value: impl Into<String>) -> Self {
+        self.tool_name = Some(value.into());
+        self
+    }
+
+    /// Sets `tool_name` in place; the `&mut self` form of `with_tool_name`.
+    pub fn set_tool_name(&mut self, value: impl Into<String>) -> &mut Self {
         self.tool_name = Some(value.into());
         self
     }
@@ -316,8 +448,20 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `tool_result` in place; the `&mut self` form of `with_tool_result`.
+    pub fn set_tool_result(&mut self, value: SessionEventDataToolResult) -> &mut Self {
+        self.tool_result = Some(value);
+        self
+    }
+
     /// Sets `snapshot_id`, which `new` leaves unset.
     pub fn with_snapshot_id(mut self, value: impl Into<String>) -> Self {
+        self.snapshot_id = Some(value.into());
+        self
+    }
+
+    /// Sets `snapshot_id` in place; the `&mut self` form of `with_snapshot_id`.
+    pub fn set_snapshot_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.snapshot_id = Some(value.into());
         self
     }
@@ -328,8 +472,20 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `snapshot_created_at` in place; the `&mut self` form of `with_snapshot_created_at`.
+    pub fn set_snapshot_created_at(&mut self, value: impl Into<String>) -> &mut Self {
+        self.snapshot_created_at = Some(value.into());
+        self
+    }
+
     /// Sets `input_tokens`, which `new` leaves unset.
     pub fn with_input_tokens(mut self, value: i64) -> Self {
+        self.input_tokens = Some(value);
+        self
+    }
+
+    /// Sets `input_tokens` in place; the `&mut self` form of `with_input_tokens`.
+    pub fn set_input_tokens(&mut self, value: i64) -> &mut Self {
         self.input_tokens = Some(value);
         self
     }
@@ -340,8 +496,20 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `context_window` in place; the `&mut self` form of `with_context_window`.
+    pub fn set_context_window(&mut self, value: i64) -> &mut Self {
+        self.context_window = Some(value);
+        self
+    }
+
     /// Sets `model`, which `new` leaves unset.
     pub fn with_model(mut self, value: impl Into<String>) -> Self {
+        self.model = Some(value.into());
+        self
+    }
+
+    /// Sets `model` in place; the `&mut self` form of `with_model`.
+    pub fn set_model(&mut self, value: impl Into<String>) -> &mut Self {
         self.model = Some(value.into());
         self
     }
@@ -352,8 +520,20 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `auxiliary` in place; the `&mut self` form of `with_auxiliary`.
+    pub fn set_auxiliary(&mut self, value: bool) -> &mut Self {
+        self.auxiliary = Some(value);
+        self
+    }
+
     /// Sets `observed_at`, which `new` leaves unset.
     pub fn with_observed_at(mut self, value: i64) -> Self {
+        self.observed_at = Some(value);
+        self
+    }
+
+    /// Sets `observed_at` in place; the `&mut self` form of `with_observed_at`.
+    pub fn set_observed_at(&mut self, value: i64) -> &mut Self {
         self.observed_at = Some(value);
         self
     }
@@ -364,14 +544,32 @@ impl SessionEventData {
         self
     }
 
+    /// Sets `provider_call_id` in place; the `&mut self` form of `with_provider_call_id`.
+    pub fn set_provider_call_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.provider_call_id = Some(value.into());
+        self
+    }
+
     /// Sets `provider_model`, which `new` leaves unset.
     pub fn with_provider_model(mut self, value: impl Into<String>) -> Self {
         self.provider_model = Some(value.into());
         self
     }
 
+    /// Sets `provider_model` in place; the `&mut self` form of `with_provider_model`.
+    pub fn set_provider_model(&mut self, value: impl Into<String>) -> &mut Self {
+        self.provider_model = Some(value.into());
+        self
+    }
+
     /// Sets `usage`, which `new` leaves unset.
     pub fn with_usage(mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> Self {
+        self.usage = Some(value);
+        self
+    }
+
+    /// Sets `usage` in place; the `&mut self` form of `with_usage`.
+    pub fn set_usage(&mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> &mut Self {
         self.usage = Some(value);
         self
     }
@@ -407,6 +605,12 @@ impl SessionsListResponse {
 
     /// Sets `total_count`, which `new` leaves unset.
     pub fn with_total_count(mut self, value: i64) -> Self {
+        self.total_count = Some(value);
+        self
+    }
+
+    /// Sets `total_count` in place; the `&mut self` form of `with_total_count`.
+    pub fn set_total_count(&mut self, value: i64) -> &mut Self {
         self.total_count = Some(value);
         self
     }
@@ -1196,6 +1400,12 @@ impl SessionsListResponseItemState {
         self.current = Some(value);
         self
     }
+
+    /// Sets `current` in place; the `&mut self` form of `with_current`.
+    pub fn set_current(&mut self, value: SessionsListResponseItemStateCurrent) -> &mut Self {
+        self.current = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -1909,14 +2119,32 @@ impl SessionsCreateResponseArtifactPullRequestDiff {
         self
     }
 
+    /// Sets `additions` in place; the `&mut self` form of `with_additions`.
+    pub fn set_additions(&mut self, value: i64) -> &mut Self {
+        self.additions = Some(value);
+        self
+    }
+
     /// Sets `deletions`, which `new` leaves unset.
     pub fn with_deletions(mut self, value: i64) -> Self {
         self.deletions = Some(value);
         self
     }
 
+    /// Sets `deletions` in place; the `&mut self` form of `with_deletions`.
+    pub fn set_deletions(&mut self, value: i64) -> &mut Self {
+        self.deletions = Some(value);
+        self
+    }
+
     /// Sets `data`, which `new` leaves unset.
     pub fn with_data(mut self, value: impl Into<String>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Sets `data` in place; the `&mut self` form of `with_data`.
+    pub fn set_data(&mut self, value: impl Into<String>) -> &mut Self {
         self.data = Some(value.into());
         self
     }
@@ -2428,6 +2656,12 @@ impl SessionsCreateResponseState {
         self.current = Some(value);
         self
     }
+
+    /// Sets `current` in place; the `&mut self` form of `with_current`.
+    pub fn set_current(&mut self, value: SessionsCreateResponseStateCurrent) -> &mut Self {
+        self.current = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -2607,6 +2841,12 @@ impl SessionsCreateBody {
         self
     }
 
+    /// Sets `agent` in place; the `&mut self` form of `with_agent`.
+    pub fn set_agent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.agent = Some(value.into());
+        self
+    }
+
     /// Sets `base_branch`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `base_branch = Some(None)` on the built value.
@@ -2615,8 +2855,22 @@ impl SessionsCreateBody {
         self
     }
 
+    /// Sets `base_branch` in place; the `&mut self` form of `with_base_branch`.
+    ///
+    /// To send an explicit `null` instead, assign `base_branch = Some(None)` on the built value.
+    pub fn set_base_branch(&mut self, value: impl Into<String>) -> &mut Self {
+        self.base_branch = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `mcp_servers`, which `new` leaves unset.
     pub fn with_mcp_servers(mut self, value: Vec<String>) -> Self {
+        self.mcp_servers = Some(value);
+        self
+    }
+
+    /// Sets `mcp_servers` in place; the `&mut self` form of `with_mcp_servers`.
+    pub fn set_mcp_servers(&mut self, value: Vec<String>) -> &mut Self {
         self.mcp_servers = Some(value);
         self
     }
@@ -2629,8 +2883,22 @@ impl SessionsCreateBody {
         self
     }
 
+    /// Sets `project_id` in place; the `&mut self` form of `with_project_id`.
+    ///
+    /// To send an explicit `null` instead, assign `project_id = Some(None)` on the built value.
+    pub fn set_project_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.project_id = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `sandbox_size`, which `new` leaves unset.
     pub fn with_sandbox_size(mut self, value: SessionsCreateBodySandboxSize) -> Self {
+        self.sandbox_size = Some(value);
+        self
+    }
+
+    /// Sets `sandbox_size` in place; the `&mut self` form of `with_sandbox_size`.
+    pub fn set_sandbox_size(&mut self, value: SessionsCreateBodySandboxSize) -> &mut Self {
         self.sandbox_size = Some(value);
         self
     }
@@ -2643,8 +2911,22 @@ impl SessionsCreateBody {
         self
     }
 
+    /// Sets `target_branch` in place; the `&mut self` form of `with_target_branch`.
+    ///
+    /// To send an explicit `null` instead, assign `target_branch = Some(None)` on the built value.
+    pub fn set_target_branch(&mut self, value: impl Into<String>) -> &mut Self {
+        self.target_branch = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `agent_options`, which `new` leaves unset.
     pub fn with_agent_options(mut self, value: AgentOptions) -> Self {
+        self.agent_options = Some(value);
+        self
+    }
+
+    /// Sets `agent_options` in place; the `&mut self` form of `with_agent_options`.
+    pub fn set_agent_options(&mut self, value: AgentOptions) -> &mut Self {
         self.agent_options = Some(value);
         self
     }
@@ -2657,8 +2939,22 @@ impl SessionsCreateBody {
         self
     }
 
+    /// Sets `branch_name` in place; the `&mut self` form of `with_branch_name`.
+    ///
+    /// To send an explicit `null` instead, assign `branch_name = Some(None)` on the built value.
+    pub fn set_branch_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.branch_name = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `code_repository_ids`, which `new` leaves unset.
     pub fn with_code_repository_ids(mut self, value: Vec<String>) -> Self {
+        self.code_repository_ids = Some(value);
+        self
+    }
+
+    /// Sets `code_repository_ids` in place; the `&mut self` form of `with_code_repository_ids`.
+    pub fn set_code_repository_ids(&mut self, value: Vec<String>) -> &mut Self {
         self.code_repository_ids = Some(value);
         self
     }
@@ -2669,8 +2965,20 @@ impl SessionsCreateBody {
         self
     }
 
+    /// Sets `id` in place; the `&mut self` form of `with_id`.
+    pub fn set_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.id = Some(value.into());
+        self
+    }
+
     /// Sets `rich_content`, which `new` leaves unset.
     pub fn with_rich_content(mut self, value: SessionTipTapDocument) -> Self {
+        self.rich_content = Some(value);
+        self
+    }
+
+    /// Sets `rich_content` in place; the `&mut self` form of `with_rich_content`.
+    pub fn set_rich_content(&mut self, value: SessionTipTapDocument) -> &mut Self {
         self.rich_content = Some(value);
         self
     }
@@ -2681,8 +2989,20 @@ impl SessionsCreateBody {
         self
     }
 
+    /// Sets `pull_request_id` in place; the `&mut self` form of `with_pull_request_id`.
+    pub fn set_pull_request_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.pull_request_id = Some(value.into());
+        self
+    }
+
     /// Sets `queue_right_away`, which `new` leaves unset.
     pub fn with_queue_right_away(mut self, value: bool) -> Self {
+        self.queue_right_away = Some(value);
+        self
+    }
+
+    /// Sets `queue_right_away` in place; the `&mut self` form of `with_queue_right_away`.
+    pub fn set_queue_right_away(&mut self, value: bool) -> &mut Self {
         self.queue_right_away = Some(value);
         self
     }
@@ -2693,8 +3013,20 @@ impl SessionsCreateBody {
         self
     }
 
+    /// Sets `automatic_sizing` in place; the `&mut self` form of `with_automatic_sizing`.
+    pub fn set_automatic_sizing(&mut self, value: bool) -> &mut Self {
+        self.automatic_sizing = Some(value);
+        self
+    }
+
     /// Sets `session_mode`, which `new` leaves unset.
     pub fn with_session_mode(mut self, value: SessionsCreateBodySessionMode) -> Self {
+        self.session_mode = Some(value);
+        self
+    }
+
+    /// Sets `session_mode` in place; the `&mut self` form of `with_session_mode`.
+    pub fn set_session_mode(&mut self, value: SessionsCreateBodySessionMode) -> &mut Self {
         self.session_mode = Some(value);
         self
     }
@@ -2705,8 +3037,20 @@ impl SessionsCreateBody {
         self
     }
 
+    /// Sets `startup_agent` in place; the `&mut self` form of `with_startup_agent`.
+    pub fn set_startup_agent(&mut self, value: SessionsCreateBodyStartupAgent) -> &mut Self {
+        self.startup_agent = Some(value);
+        self
+    }
+
     /// Sets `visibility`, which `new` leaves unset.
     pub fn with_visibility(mut self, value: SessionsCreateBodyVisibility) -> Self {
+        self.visibility = Some(value);
+        self
+    }
+
+    /// Sets `visibility` in place; the `&mut self` form of `with_visibility`.
+    pub fn set_visibility(&mut self, value: SessionsCreateBodyVisibility) -> &mut Self {
         self.visibility = Some(value);
         self
     }
@@ -2717,8 +3061,20 @@ impl SessionsCreateBody {
         self
     }
 
+    /// Sets `shared_with` in place; the `&mut self` form of `with_shared_with`.
+    pub fn set_shared_with(&mut self, value: Vec<SessionsCreateBodySharedWith>) -> &mut Self {
+        self.shared_with = Some(value);
+        self
+    }
+
     /// Sets `team_id`, which `new` leaves unset.
     pub fn with_team_id(mut self, value: impl Into<String>) -> Self {
+        self.team_id = Some(value.into());
+        self
+    }
+
+    /// Sets `team_id` in place; the `&mut self` form of `with_team_id`.
+    pub fn set_team_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.team_id = Some(value.into());
         self
     }
@@ -3672,14 +4028,32 @@ impl SessionsRetrieveResponseArtifactPullRequestDiff {
         self
     }
 
+    /// Sets `additions` in place; the `&mut self` form of `with_additions`.
+    pub fn set_additions(&mut self, value: i64) -> &mut Self {
+        self.additions = Some(value);
+        self
+    }
+
     /// Sets `deletions`, which `new` leaves unset.
     pub fn with_deletions(mut self, value: i64) -> Self {
         self.deletions = Some(value);
         self
     }
 
+    /// Sets `deletions` in place; the `&mut self` form of `with_deletions`.
+    pub fn set_deletions(&mut self, value: i64) -> &mut Self {
+        self.deletions = Some(value);
+        self
+    }
+
     /// Sets `data`, which `new` leaves unset.
     pub fn with_data(mut self, value: impl Into<String>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Sets `data` in place; the `&mut self` form of `with_data`.
+    pub fn set_data(&mut self, value: impl Into<String>) -> &mut Self {
         self.data = Some(value.into());
         self
     }
@@ -4189,6 +4563,12 @@ impl SessionsRetrieveResponseState {
 
     /// Sets `current`, which `new` leaves unset.
     pub fn with_current(mut self, value: SessionsRetrieveResponseStateCurrent) -> Self {
+        self.current = Some(value);
+        self
+    }
+
+    /// Sets `current` in place; the `&mut self` form of `with_current`.
+    pub fn set_current(&mut self, value: SessionsRetrieveResponseStateCurrent) -> &mut Self {
         self.current = Some(value);
         self
     }
@@ -4905,14 +5285,32 @@ impl SessionsUpdateResponseArtifactPullRequestDiff {
         self
     }
 
+    /// Sets `additions` in place; the `&mut self` form of `with_additions`.
+    pub fn set_additions(&mut self, value: i64) -> &mut Self {
+        self.additions = Some(value);
+        self
+    }
+
     /// Sets `deletions`, which `new` leaves unset.
     pub fn with_deletions(mut self, value: i64) -> Self {
         self.deletions = Some(value);
         self
     }
 
+    /// Sets `deletions` in place; the `&mut self` form of `with_deletions`.
+    pub fn set_deletions(&mut self, value: i64) -> &mut Self {
+        self.deletions = Some(value);
+        self
+    }
+
     /// Sets `data`, which `new` leaves unset.
     pub fn with_data(mut self, value: impl Into<String>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Sets `data` in place; the `&mut self` form of `with_data`.
+    pub fn set_data(&mut self, value: impl Into<String>) -> &mut Self {
         self.data = Some(value.into());
         self
     }
@@ -5424,6 +5822,12 @@ impl SessionsUpdateResponseState {
         self.current = Some(value);
         self
     }
+
+    /// Sets `current` in place; the `&mut self` form of `with_current`.
+    pub fn set_current(&mut self, value: SessionsUpdateResponseStateCurrent) -> &mut Self {
+        self.current = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -5603,8 +6007,21 @@ impl SessionsUpdateBody {
         self
     }
 
+    /// Sets `visibility` in place; the `&mut self` form of `with_visibility`.
+    #[deprecated]
+    pub fn set_visibility(&mut self, value: SessionsUpdateBodyVisibility) -> &mut Self {
+        self.visibility = Some(value);
+        self
+    }
+
     /// Sets `memory_mb`, which `new` leaves unset.
     pub fn with_memory_mb(mut self, value: i64) -> Self {
+        self.memory_mb = Some(value);
+        self
+    }
+
+    /// Sets `memory_mb` in place; the `&mut self` form of `with_memory_mb`.
+    pub fn set_memory_mb(&mut self, value: i64) -> &mut Self {
         self.memory_mb = Some(value);
         self
     }
@@ -5617,8 +6034,22 @@ impl SessionsUpdateBody {
         self
     }
 
+    /// Sets `agent` in place; the `&mut self` form of `with_agent`.
+    ///
+    /// To send an explicit `null` instead, assign `agent = Some(None)` on the built value.
+    pub fn set_agent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.agent = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `agent_options`, which `new` leaves unset.
     pub fn with_agent_options(mut self, value: AgentOptions) -> Self {
+        self.agent_options = Some(value);
+        self
+    }
+
+    /// Sets `agent_options` in place; the `&mut self` form of `with_agent_options`.
+    pub fn set_agent_options(&mut self, value: AgentOptions) -> &mut Self {
         self.agent_options = Some(value);
         self
     }
@@ -5631,6 +6062,14 @@ impl SessionsUpdateBody {
         self
     }
 
+    /// Sets `base_branch` in place; the `&mut self` form of `with_base_branch`.
+    ///
+    /// To send an explicit `null` instead, assign `base_branch = Some(None)` on the built value.
+    pub fn set_base_branch(&mut self, value: impl Into<String>) -> &mut Self {
+        self.base_branch = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `branch_name`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `branch_name = Some(None)` on the built value.
@@ -5639,8 +6078,22 @@ impl SessionsUpdateBody {
         self
     }
 
+    /// Sets `branch_name` in place; the `&mut self` form of `with_branch_name`.
+    ///
+    /// To send an explicit `null` instead, assign `branch_name = Some(None)` on the built value.
+    pub fn set_branch_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.branch_name = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `description`, which `new` leaves unset.
     pub fn with_description(mut self, value: impl Into<String>) -> Self {
+        self.description = Some(value.into());
+        self
+    }
+
+    /// Sets `description` in place; the `&mut self` form of `with_description`.
+    pub fn set_description(&mut self, value: impl Into<String>) -> &mut Self {
         self.description = Some(value.into());
         self
     }
@@ -5653,8 +6106,22 @@ impl SessionsUpdateBody {
         self
     }
 
+    /// Sets `rich_content` in place; the `&mut self` form of `with_rich_content`.
+    ///
+    /// To send an explicit `null` instead, assign `rich_content = Some(None)` on the built value.
+    pub fn set_rich_content(&mut self, value: SessionTipTapDocument) -> &mut Self {
+        self.rich_content = Some(Some(value));
+        self
+    }
+
     /// Sets `level`, which `new` leaves unset.
     pub fn with_level(mut self, value: i64) -> Self {
+        self.level = Some(value);
+        self
+    }
+
+    /// Sets `level` in place; the `&mut self` form of `with_level`.
+    pub fn set_level(&mut self, value: i64) -> &mut Self {
         self.level = Some(value);
         self
     }
@@ -5665,8 +6132,20 @@ impl SessionsUpdateBody {
         self
     }
 
+    /// Sets `mcp_servers` in place; the `&mut self` form of `with_mcp_servers`.
+    pub fn set_mcp_servers(&mut self, value: Vec<String>) -> &mut Self {
+        self.mcp_servers = Some(value);
+        self
+    }
+
     /// Sets `mode`, which `new` leaves unset.
     pub fn with_mode(mut self, value: SessionsUpdateBodyMode) -> Self {
+        self.mode = Some(value);
+        self
+    }
+
+    /// Sets `mode` in place; the `&mut self` form of `with_mode`.
+    pub fn set_mode(&mut self, value: SessionsUpdateBodyMode) -> &mut Self {
         self.mode = Some(value);
         self
     }
@@ -5679,10 +6158,26 @@ impl SessionsUpdateBody {
         self
     }
 
+    /// Sets `project_id` in place; the `&mut self` form of `with_project_id`.
+    ///
+    /// To send an explicit `null` instead, assign `project_id = Some(None)` on the built value.
+    pub fn set_project_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.project_id = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `sandbox_size`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `sandbox_size = Some(None)` on the built value.
     pub fn with_sandbox_size(mut self, value: SessionsUpdateBodySandboxSize) -> Self {
+        self.sandbox_size = Some(Some(value));
+        self
+    }
+
+    /// Sets `sandbox_size` in place; the `&mut self` form of `with_sandbox_size`.
+    ///
+    /// To send an explicit `null` instead, assign `sandbox_size = Some(None)` on the built value.
+    pub fn set_sandbox_size(&mut self, value: SessionsUpdateBodySandboxSize) -> &mut Self {
         self.sandbox_size = Some(Some(value));
         self
     }
@@ -5695,8 +6190,22 @@ impl SessionsUpdateBody {
         self
     }
 
+    /// Sets `target_branch` in place; the `&mut self` form of `with_target_branch`.
+    ///
+    /// To send an explicit `null` instead, assign `target_branch = Some(None)` on the built value.
+    pub fn set_target_branch(&mut self, value: impl Into<String>) -> &mut Self {
+        self.target_branch = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `title`, which `new` leaves unset.
     pub fn with_title(mut self, value: impl Into<String>) -> Self {
+        self.title = Some(value.into());
+        self
+    }
+
+    /// Sets `title` in place; the `&mut self` form of `with_title`.
+    pub fn set_title(&mut self, value: impl Into<String>) -> &mut Self {
         self.title = Some(value.into());
         self
     }
@@ -6526,14 +7035,32 @@ impl SessionsForkResponseArtifactPullRequestDiff {
         self
     }
 
+    /// Sets `additions` in place; the `&mut self` form of `with_additions`.
+    pub fn set_additions(&mut self, value: i64) -> &mut Self {
+        self.additions = Some(value);
+        self
+    }
+
     /// Sets `deletions`, which `new` leaves unset.
     pub fn with_deletions(mut self, value: i64) -> Self {
         self.deletions = Some(value);
         self
     }
 
+    /// Sets `deletions` in place; the `&mut self` form of `with_deletions`.
+    pub fn set_deletions(&mut self, value: i64) -> &mut Self {
+        self.deletions = Some(value);
+        self
+    }
+
     /// Sets `data`, which `new` leaves unset.
     pub fn with_data(mut self, value: impl Into<String>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Sets `data` in place; the `&mut self` form of `with_data`.
+    pub fn set_data(&mut self, value: impl Into<String>) -> &mut Self {
         self.data = Some(value.into());
         self
     }
@@ -7045,6 +7572,12 @@ impl SessionsForkResponseState {
         self.current = Some(value);
         self
     }
+
+    /// Sets `current` in place; the `&mut self` form of `with_current`.
+    pub fn set_current(&mut self, value: SessionsForkResponseStateCurrent) -> &mut Self {
+        self.current = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -7140,14 +7673,32 @@ impl SessionsForkBody {
         self
     }
 
+    /// Sets `prompt` in place; the `&mut self` form of `with_prompt`.
+    pub fn set_prompt(&mut self, value: impl Into<String>) -> &mut Self {
+        self.prompt = Some(value.into());
+        self
+    }
+
     /// Sets `title`, which `new` leaves unset.
     pub fn with_title(mut self, value: impl Into<String>) -> Self {
         self.title = Some(value.into());
         self
     }
 
+    /// Sets `title` in place; the `&mut self` form of `with_title`.
+    pub fn set_title(&mut self, value: impl Into<String>) -> &mut Self {
+        self.title = Some(value.into());
+        self
+    }
+
     /// Sets `queue_right_away`, which `new` leaves unset.
     pub fn with_queue_right_away(mut self, value: bool) -> Self {
+        self.queue_right_away = Some(value);
+        self
+    }
+
+    /// Sets `queue_right_away` in place; the `&mut self` form of `with_queue_right_away`.
+    pub fn set_queue_right_away(&mut self, value: bool) -> &mut Self {
         self.queue_right_away = Some(value);
         self
     }
@@ -7809,14 +8360,32 @@ impl SessionsImportResponseArtifactPullRequestDiff {
         self
     }
 
+    /// Sets `additions` in place; the `&mut self` form of `with_additions`.
+    pub fn set_additions(&mut self, value: i64) -> &mut Self {
+        self.additions = Some(value);
+        self
+    }
+
     /// Sets `deletions`, which `new` leaves unset.
     pub fn with_deletions(mut self, value: i64) -> Self {
         self.deletions = Some(value);
         self
     }
 
+    /// Sets `deletions` in place; the `&mut self` form of `with_deletions`.
+    pub fn set_deletions(&mut self, value: i64) -> &mut Self {
+        self.deletions = Some(value);
+        self
+    }
+
     /// Sets `data`, which `new` leaves unset.
     pub fn with_data(mut self, value: impl Into<String>) -> Self {
+        self.data = Some(value.into());
+        self
+    }
+
+    /// Sets `data` in place; the `&mut self` form of `with_data`.
+    pub fn set_data(&mut self, value: impl Into<String>) -> &mut Self {
         self.data = Some(value.into());
         self
     }
@@ -8328,6 +8897,12 @@ impl SessionsImportResponseState {
         self.current = Some(value);
         self
     }
+
+    /// Sets `current` in place; the `&mut self` form of `with_current`.
+    pub fn set_current(&mut self, value: SessionsImportResponseStateCurrent) -> &mut Self {
+        self.current = Some(value);
+        self
+    }
 }
 
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
@@ -8603,6 +9178,12 @@ impl SessionsStopResponse {
         self.state = Some(value);
         self
     }
+
+    /// Sets `state` in place; the `&mut self` form of `with_state`.
+    pub fn set_state(&mut self, value: SessionsStopResponseState) -> &mut Self {
+        self.state = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
@@ -8646,6 +9227,12 @@ impl SessionsStopResponseState {
 
     /// Sets `current`, which `new` leaves unset.
     pub fn with_current(mut self, value: SessionsStopResponseStateCurrent) -> Self {
+        self.current = Some(value);
+        self
+    }
+
+    /// Sets `current` in place; the `&mut self` form of `with_current`.
+    pub fn set_current(&mut self, value: SessionsStopResponseStateCurrent) -> &mut Self {
         self.current = Some(value);
         self
     }
@@ -8950,8 +9537,20 @@ impl AgentOptionsGoal {
         self
     }
 
+    /// Sets `enabled` in place; the `&mut self` form of `with_enabled`.
+    pub fn set_enabled(&mut self, value: bool) -> &mut Self {
+        self.enabled = Some(value);
+        self
+    }
+
     /// Sets `objective`, which `new` leaves unset.
     pub fn with_objective(mut self, value: impl Into<String>) -> Self {
+        self.objective = Some(value.into());
+        self
+    }
+
+    /// Sets `objective` in place; the `&mut self` form of `with_objective`.
+    pub fn set_objective(&mut self, value: impl Into<String>) -> &mut Self {
         self.objective = Some(value.into());
         self
     }
@@ -8982,6 +9581,12 @@ impl SessionDocumentNodeMark {
 
     /// Sets `attrs`, which `new` leaves unset.
     pub fn with_attrs(mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> Self {
+        self.attrs = Some(value);
+        self
+    }
+
+    /// Sets `attrs` in place; the `&mut self` form of `with_attrs`.
+    pub fn set_attrs(&mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> &mut Self {
         self.attrs = Some(value);
         self
     }
@@ -9018,8 +9623,20 @@ impl SessionEventDataScope {
         self
     }
 
+    /// Sets `parent_tool_use_id` in place; the `&mut self` form of `with_parent_tool_use_id`.
+    pub fn set_parent_tool_use_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.parent_tool_use_id = Some(value.into());
+        self
+    }
+
     /// Sets `task_id`, which `new` leaves unset.
     pub fn with_task_id(mut self, value: impl Into<String>) -> Self {
+        self.task_id = Some(value.into());
+        self
+    }
+
+    /// Sets `task_id` in place; the `&mut self` form of `with_task_id`.
+    pub fn set_task_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.task_id = Some(value.into());
         self
     }
@@ -9151,8 +9768,20 @@ impl SessionEventDataEvent {
         self
     }
 
+    /// Sets `provider` in place; the `&mut self` form of `with_provider`.
+    pub fn set_provider(&mut self, value: impl Into<String>) -> &mut Self {
+        self.provider = Some(value.into());
+        self
+    }
+
     /// Sets `message_id`, which `new` leaves unset.
     pub fn with_message_id(mut self, value: impl Into<String>) -> Self {
+        self.message_id = Some(value.into());
+        self
+    }
+
+    /// Sets `message_id` in place; the `&mut self` form of `with_message_id`.
+    pub fn set_message_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.message_id = Some(value.into());
         self
     }
@@ -9284,14 +9913,32 @@ impl SessionEventDataToolResult {
         self
     }
 
+    /// Sets `output` in place; the `&mut self` form of `with_output`.
+    pub fn set_output(&mut self, value: impl Into<String>) -> &mut Self {
+        self.output = Some(value.into());
+        self
+    }
+
     /// Sets `exit_code`, which `new` leaves unset.
     pub fn with_exit_code(mut self, value: f64) -> Self {
         self.exit_code = Some(value);
         self
     }
 
+    /// Sets `exit_code` in place; the `&mut self` form of `with_exit_code`.
+    pub fn set_exit_code(&mut self, value: f64) -> &mut Self {
+        self.exit_code = Some(value);
+        self
+    }
+
     /// Sets `error`, which `new` leaves unset.
     pub fn with_error(mut self, value: impl Into<String>) -> Self {
+        self.error = Some(value.into());
+        self
+    }
+
+    /// Sets `error` in place; the `&mut self` form of `with_error`.
+    pub fn set_error(&mut self, value: impl Into<String>) -> &mut Self {
         self.error = Some(value.into());
         self
     }

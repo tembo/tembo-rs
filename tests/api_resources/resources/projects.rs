@@ -172,39 +172,34 @@ async fn update_all_params() {
         "update",
         "/v1/projects/{projectId}",
         |client| async move {
-            let _ = client
-                .projects()
-                .update(
-                    "example",
-                    ProjectsUpdateBody::new()
-                        .with_description("".to_string())
-                        .with_name("x".to_string())
-                        .with_setup_script("".to_string())
-                        .with_code_repository_ids(vec!["x".to_string()])
-                        .with_agent_instructions("".to_string())
-                        .with_color(ProjectsUpdateBodyColor::Neutral)
-                        .with_icon(ProjectsUpdateBodyIcon::Folder)
-                        .with_include_deps(false)
-                        .with_include_skills(false)
-                        .with_resource_settings(
-                            ProjectsUpdateBodyResourceSettings::ProjectsUpdateBodyResourceSettingsVariant1(
-                                ProjectsUpdateBodyResourceSettingsVariant1::new(true),
-                            ),
-                        )
-                        .with_default_for_sizes(vec![ProjectsUpdateBodyDefaultForSiz::Nano])
-                        .with_environment_variables(std::collections::BTreeMap::new())
-                        .with_schedule(ProjectsUpdateBodySchedule::new())
-                        .with_sizes(vec![ProjectsUpdateBodySiz::Nano])
-                        .with_warm_pool_schedule(ProjectsUpdateBodyWarmPoolSchedule::new(
-                            "x".to_string(),
-                            vec![0],
-                            "".to_string(),
-                            "".to_string(),
-                        ))
-                        .with_warm_pool_enabled(false),
+            let mut projects_update_body = ProjectsUpdateBody::new();
+            projects_update_body
+                .set_description("".to_string())
+                .set_name("x".to_string())
+                .set_setup_script("".to_string())
+                .set_code_repository_ids(vec!["x".to_string()])
+                .set_agent_instructions("".to_string())
+                .set_color(ProjectsUpdateBodyColor::Neutral)
+                .set_icon(ProjectsUpdateBodyIcon::Folder)
+                .set_include_deps(false)
+                .set_include_skills(false)
+                .set_resource_settings(
+                    ProjectsUpdateBodyResourceSettings::ProjectsUpdateBodyResourceSettingsVariant1(
+                        ProjectsUpdateBodyResourceSettingsVariant1::new(true),
+                    ),
                 )
-                .send()
-                .await?;
+                .set_default_for_sizes(vec![ProjectsUpdateBodyDefaultForSiz::Nano])
+                .set_environment_variables(std::collections::BTreeMap::new())
+                .set_schedule(ProjectsUpdateBodySchedule::new())
+                .set_sizes(vec![ProjectsUpdateBodySiz::Nano])
+                .set_warm_pool_schedule(ProjectsUpdateBodyWarmPoolSchedule::new(
+                    "x".to_string(),
+                    vec![0],
+                    "".to_string(),
+                    "".to_string(),
+                ))
+                .set_warm_pool_enabled(false);
+            let _ = client.projects().update("example", projects_update_body).send().await?;
             Ok(())
         },
     )

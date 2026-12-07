@@ -743,8 +743,20 @@ impl AutomationsCreateBody {
         self
     }
 
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
+        self
+    }
+
     /// Sets `instructions`, which `new` leaves unset.
     pub fn with_instructions(mut self, value: TipTapDocument) -> Self {
+        self.instructions = Some(value);
+        self
+    }
+
+    /// Sets `instructions` in place; the `&mut self` form of `with_instructions`.
+    pub fn set_instructions(&mut self, value: TipTapDocument) -> &mut Self {
         self.instructions = Some(value);
         self
     }
@@ -755,14 +767,32 @@ impl AutomationsCreateBody {
         self
     }
 
+    /// Sets `mcp_servers` in place; the `&mut self` form of `with_mcp_servers`.
+    pub fn set_mcp_servers(&mut self, value: Vec<String>) -> &mut Self {
+        self.mcp_servers = Some(value);
+        self
+    }
+
     /// Sets `agent`, which `new` leaves unset.
     pub fn with_agent(mut self, value: impl Into<String>) -> Self {
         self.agent = Some(value.into());
         self
     }
 
+    /// Sets `agent` in place; the `&mut self` form of `with_agent`.
+    pub fn set_agent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.agent = Some(value.into());
+        self
+    }
+
     /// Sets `agent_options`, which `new` leaves unset.
     pub fn with_agent_options(mut self, value: AgentOptionsInput) -> Self {
+        self.agent_options = Some(value);
+        self
+    }
+
+    /// Sets `agent_options` in place; the `&mut self` form of `with_agent_options`.
+    pub fn set_agent_options(&mut self, value: AgentOptionsInput) -> &mut Self {
         self.agent_options = Some(value);
         self
     }
@@ -775,10 +805,26 @@ impl AutomationsCreateBody {
         self
     }
 
+    /// Sets `sandbox_size` in place; the `&mut self` form of `with_sandbox_size`.
+    ///
+    /// To send an explicit `null` instead, assign `sandbox_size = Some(None)` on the built value.
+    pub fn set_sandbox_size(&mut self, value: AutomationsCreateBodySandboxSize) -> &mut Self {
+        self.sandbox_size = Some(Some(value));
+        self
+    }
+
     /// Sets `project_id`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `project_id = Some(None)` on the built value.
     pub fn with_project_id(mut self, value: AutomationsCreateBodyProjectId) -> Self {
+        self.project_id = Some(Some(value));
+        self
+    }
+
+    /// Sets `project_id` in place; the `&mut self` form of `with_project_id`.
+    ///
+    /// To send an explicit `null` instead, assign `project_id = Some(None)` on the built value.
+    pub fn set_project_id(&mut self, value: AutomationsCreateBodyProjectId) -> &mut Self {
         self.project_id = Some(Some(value));
         self
     }
@@ -791,8 +837,22 @@ impl AutomationsCreateBody {
         self
     }
 
+    /// Sets `artifact_type` in place; the `&mut self` form of `with_artifact_type`.
+    ///
+    /// To send an explicit `null` instead, assign `artifact_type = Some(None)` on the built value.
+    pub fn set_artifact_type(&mut self, value: AutomationsCreateBodyArtifactType) -> &mut Self {
+        self.artifact_type = Some(Some(value));
+        self
+    }
+
     /// Sets `repository_ids`, which `new` leaves unset.
     pub fn with_repository_ids(mut self, value: Vec<String>) -> Self {
+        self.repository_ids = Some(value);
+        self
+    }
+
+    /// Sets `repository_ids` in place; the `&mut self` form of `with_repository_ids`.
+    pub fn set_repository_ids(&mut self, value: Vec<String>) -> &mut Self {
         self.repository_ids = Some(value);
         self
     }
@@ -803,8 +863,20 @@ impl AutomationsCreateBody {
         self
     }
 
+    /// Sets `triggers` in place; the `&mut self` form of `with_triggers`.
+    pub fn set_triggers(&mut self, value: Vec<AutomationsCreateBodyTrigger>) -> &mut Self {
+        self.triggers = Some(value);
+        self
+    }
+
     /// Sets `schedules`, which `new` leaves unset.
     pub fn with_schedules(mut self, value: Vec<AutomationsCreateBodySchedule>) -> Self {
+        self.schedules = Some(value);
+        self
+    }
+
+    /// Sets `schedules` in place; the `&mut self` form of `with_schedules`.
+    pub fn set_schedules(&mut self, value: Vec<AutomationsCreateBodySchedule>) -> &mut Self {
         self.schedules = Some(value);
         self
     }
@@ -815,8 +887,20 @@ impl AutomationsCreateBody {
         self
     }
 
+    /// Sets `template_name` in place; the `&mut self` form of `with_template_name`.
+    pub fn set_template_name(&mut self, value: AutomationsCreateBodyTemplateName) -> &mut Self {
+        self.template_name = Some(value);
+        self
+    }
+
     /// Sets `source_agent_id`, which `new` leaves unset.
     pub fn with_source_agent_id(mut self, value: impl Into<String>) -> Self {
+        self.source_agent_id = Some(value.into());
+        self
+    }
+
+    /// Sets `source_agent_id` in place; the `&mut self` form of `with_source_agent_id`.
+    pub fn set_source_agent_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.source_agent_id = Some(value.into());
         self
     }
@@ -995,14 +1079,32 @@ impl AutomationsCreateBodyTrigger {
         self
     }
 
+    /// Sets `integration_type` in place; the `&mut self` form of `with_integration_type`.
+    pub fn set_integration_type(&mut self, value: impl Into<String>) -> &mut Self {
+        self.integration_type = Some(value.into());
+        self
+    }
+
     /// Sets `integration_id`, which `new` leaves unset.
     pub fn with_integration_id(mut self, value: impl Into<String>) -> Self {
         self.integration_id = Some(value.into());
         self
     }
 
+    /// Sets `integration_id` in place; the `&mut self` form of `with_integration_id`.
+    pub fn set_integration_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.integration_id = Some(value.into());
+        self
+    }
+
     /// Sets `filters`, which `new` leaves unset.
     pub fn with_filters(mut self, value: TriggerFilters) -> Self {
+        self.filters = Some(value);
+        self
+    }
+
+    /// Sets `filters` in place; the `&mut self` form of `with_filters`.
+    pub fn set_filters(&mut self, value: TriggerFilters) -> &mut Self {
         self.filters = Some(value);
         self
     }
@@ -2053,8 +2155,20 @@ impl AutomationsUpdateBody {
         self
     }
 
+    /// Sets `expected_updated_at` in place; the `&mut self` form of `with_expected_updated_at`.
+    pub fn set_expected_updated_at(&mut self, value: chrono::DateTime<chrono::FixedOffset>) -> &mut Self {
+        self.expected_updated_at = Some(value);
+        self
+    }
+
     /// Sets `name`, which `new` leaves unset.
     pub fn with_name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
+        self
+    }
+
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
         self.name = Some(value.into());
         self
     }
@@ -2067,6 +2181,14 @@ impl AutomationsUpdateBody {
         self
     }
 
+    /// Sets `key` in place; the `&mut self` form of `with_key`.
+    ///
+    /// To send an explicit `null` instead, assign `key = Some(None)` on the built value.
+    pub fn set_key(&mut self, value: impl Into<String>) -> &mut Self {
+        self.key = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `instructions`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `instructions = Some(None)` on the built value.
@@ -2075,8 +2197,22 @@ impl AutomationsUpdateBody {
         self
     }
 
+    /// Sets `instructions` in place; the `&mut self` form of `with_instructions`.
+    ///
+    /// To send an explicit `null` instead, assign `instructions = Some(None)` on the built value.
+    pub fn set_instructions(&mut self, value: TipTapDocument) -> &mut Self {
+        self.instructions = Some(Some(value));
+        self
+    }
+
     /// Sets `mcp_servers`, which `new` leaves unset.
     pub fn with_mcp_servers(mut self, value: Vec<String>) -> Self {
+        self.mcp_servers = Some(value);
+        self
+    }
+
+    /// Sets `mcp_servers` in place; the `&mut self` form of `with_mcp_servers`.
+    pub fn set_mcp_servers(&mut self, value: Vec<String>) -> &mut Self {
         self.mcp_servers = Some(value);
         self
     }
@@ -2089,14 +2225,34 @@ impl AutomationsUpdateBody {
         self
     }
 
+    /// Sets `agent` in place; the `&mut self` form of `with_agent`.
+    ///
+    /// To send an explicit `null` instead, assign `agent = Some(None)` on the built value.
+    pub fn set_agent(&mut self, value: impl Into<String>) -> &mut Self {
+        self.agent = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `agent_options`, which `new` leaves unset.
     pub fn with_agent_options(mut self, value: AgentOptionsInput) -> Self {
         self.agent_options = Some(value);
         self
     }
 
+    /// Sets `agent_options` in place; the `&mut self` form of `with_agent_options`.
+    pub fn set_agent_options(&mut self, value: AgentOptionsInput) -> &mut Self {
+        self.agent_options = Some(value);
+        self
+    }
+
     /// Sets `user_state`, which `new` leaves unset.
     pub fn with_user_state(mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> Self {
+        self.user_state = Some(value);
+        self
+    }
+
+    /// Sets `user_state` in place; the `&mut self` form of `with_user_state`.
+    pub fn set_user_state(&mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> &mut Self {
         self.user_state = Some(value);
         self
     }
@@ -2109,10 +2265,26 @@ impl AutomationsUpdateBody {
         self
     }
 
+    /// Sets `sandbox_size` in place; the `&mut self` form of `with_sandbox_size`.
+    ///
+    /// To send an explicit `null` instead, assign `sandbox_size = Some(None)` on the built value.
+    pub fn set_sandbox_size(&mut self, value: AutomationsUpdateBodySandboxSize) -> &mut Self {
+        self.sandbox_size = Some(Some(value));
+        self
+    }
+
     /// Sets `project_id`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `project_id = Some(None)` on the built value.
     pub fn with_project_id(mut self, value: AutomationsUpdateBodyProjectId) -> Self {
+        self.project_id = Some(Some(value));
+        self
+    }
+
+    /// Sets `project_id` in place; the `&mut self` form of `with_project_id`.
+    ///
+    /// To send an explicit `null` instead, assign `project_id = Some(None)` on the built value.
+    pub fn set_project_id(&mut self, value: AutomationsUpdateBodyProjectId) -> &mut Self {
         self.project_id = Some(Some(value));
         self
     }
@@ -2125,10 +2297,26 @@ impl AutomationsUpdateBody {
         self
     }
 
+    /// Sets `template_id` in place; the `&mut self` form of `with_template_id`.
+    ///
+    /// To send an explicit `null` instead, assign `template_id = Some(None)` on the built value.
+    pub fn set_template_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.template_id = Some(Some(value.into()));
+        self
+    }
+
     /// Sets `script`, which `new` leaves unset.
     ///
     /// To send an explicit `null` instead, assign `script = Some(None)` on the built value.
     pub fn with_script(mut self, value: impl Into<String>) -> Self {
+        self.script = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `script` in place; the `&mut self` form of `with_script`.
+    ///
+    /// To send an explicit `null` instead, assign `script = Some(None)` on the built value.
+    pub fn set_script(&mut self, value: impl Into<String>) -> &mut Self {
         self.script = Some(Some(value.into()));
         self
     }
@@ -2141,8 +2329,22 @@ impl AutomationsUpdateBody {
         self
     }
 
+    /// Sets `artifact_type` in place; the `&mut self` form of `with_artifact_type`.
+    ///
+    /// To send an explicit `null` instead, assign `artifact_type = Some(None)` on the built value.
+    pub fn set_artifact_type(&mut self, value: AutomationsUpdateBodyArtifactType) -> &mut Self {
+        self.artifact_type = Some(Some(value));
+        self
+    }
+
     /// Sets `repository_ids`, which `new` leaves unset.
     pub fn with_repository_ids(mut self, value: Vec<String>) -> Self {
+        self.repository_ids = Some(value);
+        self
+    }
+
+    /// Sets `repository_ids` in place; the `&mut self` form of `with_repository_ids`.
+    pub fn set_repository_ids(&mut self, value: Vec<String>) -> &mut Self {
         self.repository_ids = Some(value);
         self
     }
@@ -2153,8 +2355,20 @@ impl AutomationsUpdateBody {
         self
     }
 
+    /// Sets `enabled` in place; the `&mut self` form of `with_enabled`.
+    pub fn set_enabled(&mut self, value: bool) -> &mut Self {
+        self.enabled = Some(value);
+        self
+    }
+
     /// Sets `archived`, which `new` leaves unset.
     pub fn with_archived(mut self, value: bool) -> Self {
+        self.archived = Some(value);
+        self
+    }
+
+    /// Sets `archived` in place; the `&mut self` form of `with_archived`.
+    pub fn set_archived(&mut self, value: bool) -> &mut Self {
         self.archived = Some(value);
         self
     }

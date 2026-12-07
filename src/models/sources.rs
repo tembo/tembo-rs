@@ -38,6 +38,12 @@ impl SourcesListResponse {
         self.total_count = Some(value);
         self
     }
+
+    /// Sets `total_count` in place; the `&mut self` form of `with_total_count`.
+    pub fn set_total_count(&mut self, value: i64) -> &mut Self {
+        self.total_count = Some(value);
+        self
+    }
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
