@@ -14,6 +14,8 @@ pub struct SubscriptionsRetrieveResponse {
     pub chatgpt: SubscriptionsRetrieveResponseChatgpt,
     pub claude: SubscriptionsRetrieveResponseClaude,
     pub supergrok: SubscriptionsRetrieveResponseSupergrok,
+    /// Personal Antigravity accounts, used only by the Antigravity runtime. Workspaces cannot connect Antigravity, and usage is not reported.
+    pub antigravity: SubscriptionsRetrieveResponseAntigravity,
 }
 
 impl SubscriptionsRetrieveResponse {
@@ -25,11 +27,13 @@ impl SubscriptionsRetrieveResponse {
         chatgpt: SubscriptionsRetrieveResponseChatgpt,
         claude: SubscriptionsRetrieveResponseClaude,
         supergrok: SubscriptionsRetrieveResponseSupergrok,
+        antigravity: SubscriptionsRetrieveResponseAntigravity,
     ) -> Self {
         Self {
             chatgpt,
             claude,
             supergrok,
+            antigravity,
         }
     }
 }
@@ -3212,6 +3216,69 @@ impl From<&str> for SubscriptionsRetrieveResponseSupergrokUsageErrorCode {
             "rateLimited" => Self::RateLimited,
             "unavailable" => Self::Unavailable,
             other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SubscriptionsRetrieveResponseAntigravity::new` and the `with_*` setters rather than a struct literal. Fields stay
+/// public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SubscriptionsRetrieveResponseAntigravity {
+    pub connected: bool,
+    #[serde(rename = "reconnectRequired")]
+    pub reconnect_required: bool,
+    pub accounts: Vec<SubscriptionsRetrieveResponseAntigravityAccount>,
+}
+
+impl SubscriptionsRetrieveResponseAntigravity {
+    /// Creates a new `SubscriptionsRetrieveResponseAntigravity` from its required fields, leaving every optional one
+    /// unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        connected: bool,
+        reconnect_required: bool,
+        accounts: Vec<SubscriptionsRetrieveResponseAntigravityAccount>,
+    ) -> Self {
+        Self {
+            connected,
+            reconnect_required,
+            accounts,
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SubscriptionsRetrieveResponseAntigravityAccount::new` and the `with_*` setters rather than a struct literal. Fields
+/// stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SubscriptionsRetrieveResponseAntigravityAccount {
+    /// Connected account, when an owner has several for one provider.
+    pub slot: i64,
+    /// Email of the provider account, when the provider shares it.
+    #[serde(default)]
+    pub email: Option<String>,
+    pub connected: bool,
+    #[serde(rename = "reconnectRequired")]
+    pub reconnect_required: bool,
+}
+
+impl SubscriptionsRetrieveResponseAntigravityAccount {
+    /// Creates a new `SubscriptionsRetrieveResponseAntigravityAccount` from its required fields, leaving every optional
+    /// one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(slot: i64, email: Option<String>, connected: bool, reconnect_required: bool) -> Self {
+        Self {
+            slot,
+            email,
+            connected,
+            reconnect_required,
         }
     }
 }

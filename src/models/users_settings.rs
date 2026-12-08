@@ -915,6 +915,10 @@ pub struct SettingsRetrieveResponse2AppSidebarPreferences {
     pub pinned_bots: Option<Vec<String>>,
     #[serde(rename = "showPinnedBots", default, skip_serializing_if = "Option::is_none")]
     pub show_pinned_bots: Option<bool>,
+    #[serde(rename = "botFoldersByWorkspace", default, skip_serializing_if = "Option::is_none")]
+    pub bot_folders_by_workspace: Option<
+        std::collections::BTreeMap<String, Vec<SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspace>>,
+    >,
     #[serde(rename = "railItems", default, skip_serializing_if = "Option::is_none")]
     pub rail_items: Option<Vec<String>>,
     #[serde(rename = "sessionFilters", default, skip_serializing_if = "Option::is_none")]
@@ -942,6 +946,7 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
             hidden_bots: None,
             pinned_bots: None,
             show_pinned_bots: None,
+            bot_folders_by_workspace: None,
             rail_items: None,
             session_filters: None,
         }
@@ -1121,6 +1126,30 @@ impl SettingsRetrieveResponse2AppSidebarPreferences {
     /// Sets `show_pinned_bots` in place; the `&mut self` form of `with_show_pinned_bots`.
     pub fn set_show_pinned_bots(&mut self, value: bool) -> &mut Self {
         self.show_pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `bot_folders_by_workspace`, which `new` leaves unset.
+    pub fn with_bot_folders_by_workspace(
+        mut self,
+        value: std::collections::BTreeMap<
+            String,
+            Vec<SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspace>,
+        >,
+    ) -> Self {
+        self.bot_folders_by_workspace = Some(value);
+        self
+    }
+
+    /// Sets `bot_folders_by_workspace` in place; the `&mut self` form of `with_bot_folders_by_workspace`.
+    pub fn set_bot_folders_by_workspace(
+        &mut self,
+        value: std::collections::BTreeMap<
+            String,
+            Vec<SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspace>,
+        >,
+    ) -> &mut Self {
+        self.bot_folders_by_workspace = Some(value);
         self
     }
 
@@ -1332,6 +1361,111 @@ impl SettingsRetrieveResponse2AppSidebarPreferencesRightSidebar {
     pub fn set_width(&mut self, value: impl Into<String>) -> &mut Self {
         self.width = Some(value.into());
         self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspace::new` and the `with_*` setters rather than a
+/// struct literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspace {
+    pub id: String,
+    pub name: String,
+    pub color: SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor,
+    #[serde(rename = "botIds")]
+    pub bot_ids: Vec<String>,
+}
+
+impl SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspace {
+    /// Creates a new `SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspace` from its required fields,
+    /// leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        id: impl Into<String>,
+        name: impl Into<String>,
+        color: SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor,
+        bot_ids: Vec<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            name: name.into(),
+            color,
+            bot_ids,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "red")]
+    Red,
+    #[serde(rename = "orange")]
+    Orange,
+    #[serde(rename = "yellow")]
+    Yellow,
+    #[serde(rename = "green")]
+    Green,
+    #[serde(rename = "teal")]
+    Teal,
+    #[serde(rename = "blue")]
+    Blue,
+    #[serde(rename = "purple")]
+    Purple,
+    #[serde(rename = "pink")]
+    Pink,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Neutral => "neutral",
+            Self::Red => "red",
+            Self::Orange => "orange",
+            Self::Yellow => "yellow",
+            Self::Green => "green",
+            Self::Teal => "teal",
+            Self::Blue => "blue",
+            Self::Purple => "purple",
+            Self::Pink => "pink",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    fn from(value: &str) -> Self {
+        match value {
+            "neutral" => Self::Neutral,
+            "red" => Self::Red,
+            "orange" => Self::Orange,
+            "yellow" => Self::Yellow,
+            "green" => Self::Green,
+            "teal" => Self::Teal,
+            "blue" => Self::Blue,
+            "purple" => Self::Purple,
+            "pink" => Self::Pink,
+            other => Self::Unknown(other.to_owned()),
+        }
     }
 }
 
@@ -3346,6 +3480,10 @@ pub struct SettingsUpdateResponse2AppSidebarPreferences {
     pub pinned_bots: Option<Vec<String>>,
     #[serde(rename = "showPinnedBots", default, skip_serializing_if = "Option::is_none")]
     pub show_pinned_bots: Option<bool>,
+    #[serde(rename = "botFoldersByWorkspace", default, skip_serializing_if = "Option::is_none")]
+    pub bot_folders_by_workspace: Option<
+        std::collections::BTreeMap<String, Vec<SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspace>>,
+    >,
     #[serde(rename = "railItems", default, skip_serializing_if = "Option::is_none")]
     pub rail_items: Option<Vec<String>>,
     #[serde(rename = "sessionFilters", default, skip_serializing_if = "Option::is_none")]
@@ -3373,6 +3511,7 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
             hidden_bots: None,
             pinned_bots: None,
             show_pinned_bots: None,
+            bot_folders_by_workspace: None,
             rail_items: None,
             session_filters: None,
         }
@@ -3552,6 +3691,30 @@ impl SettingsUpdateResponse2AppSidebarPreferences {
     /// Sets `show_pinned_bots` in place; the `&mut self` form of `with_show_pinned_bots`.
     pub fn set_show_pinned_bots(&mut self, value: bool) -> &mut Self {
         self.show_pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `bot_folders_by_workspace`, which `new` leaves unset.
+    pub fn with_bot_folders_by_workspace(
+        mut self,
+        value: std::collections::BTreeMap<
+            String,
+            Vec<SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspace>,
+        >,
+    ) -> Self {
+        self.bot_folders_by_workspace = Some(value);
+        self
+    }
+
+    /// Sets `bot_folders_by_workspace` in place; the `&mut self` form of `with_bot_folders_by_workspace`.
+    pub fn set_bot_folders_by_workspace(
+        &mut self,
+        value: std::collections::BTreeMap<
+            String,
+            Vec<SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspace>,
+        >,
+    ) -> &mut Self {
+        self.bot_folders_by_workspace = Some(value);
         self
     }
 
@@ -3763,6 +3926,111 @@ impl SettingsUpdateResponse2AppSidebarPreferencesRightSidebar {
     pub fn set_width(&mut self, value: impl Into<String>) -> &mut Self {
         self.width = Some(value.into());
         self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspace::new` and the `with_*` setters rather than a
+/// struct literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspace {
+    pub id: String,
+    pub name: String,
+    pub color: SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor,
+    #[serde(rename = "botIds")]
+    pub bot_ids: Vec<String>,
+}
+
+impl SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspace {
+    /// Creates a new `SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspace` from its required fields,
+    /// leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        id: impl Into<String>,
+        name: impl Into<String>,
+        color: SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor,
+        bot_ids: Vec<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            name: name.into(),
+            color,
+            bot_ids,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "red")]
+    Red,
+    #[serde(rename = "orange")]
+    Orange,
+    #[serde(rename = "yellow")]
+    Yellow,
+    #[serde(rename = "green")]
+    Green,
+    #[serde(rename = "teal")]
+    Teal,
+    #[serde(rename = "blue")]
+    Blue,
+    #[serde(rename = "purple")]
+    Purple,
+    #[serde(rename = "pink")]
+    Pink,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Neutral => "neutral",
+            Self::Red => "red",
+            Self::Orange => "orange",
+            Self::Yellow => "yellow",
+            Self::Green => "green",
+            Self::Teal => "teal",
+            Self::Blue => "blue",
+            Self::Purple => "purple",
+            Self::Pink => "pink",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    fn from(value: &str) -> Self {
+        match value {
+            "neutral" => Self::Neutral,
+            "red" => Self::Red,
+            "orange" => Self::Orange,
+            "yellow" => Self::Yellow,
+            "green" => Self::Green,
+            "teal" => Self::Teal,
+            "blue" => Self::Blue,
+            "purple" => Self::Purple,
+            "pink" => Self::Pink,
+            other => Self::Unknown(other.to_owned()),
+        }
     }
 }
 
@@ -5843,6 +6111,9 @@ pub struct SettingsUpdateBody2AppSidebarPreferences {
     pub pinned_bots: Option<Vec<String>>,
     #[serde(rename = "showPinnedBots", default, skip_serializing_if = "Option::is_none")]
     pub show_pinned_bots: Option<bool>,
+    #[serde(rename = "botFoldersByWorkspace", default, skip_serializing_if = "Option::is_none")]
+    pub bot_folders_by_workspace:
+        Option<std::collections::BTreeMap<String, Vec<SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspace>>>,
     #[serde(rename = "railItems", default, skip_serializing_if = "Option::is_none")]
     pub rail_items: Option<Vec<String>>,
     #[serde(rename = "sessionFilters", default, skip_serializing_if = "Option::is_none")]
@@ -5870,6 +6141,7 @@ impl SettingsUpdateBody2AppSidebarPreferences {
             hidden_bots: None,
             pinned_bots: None,
             show_pinned_bots: None,
+            bot_folders_by_workspace: None,
             rail_items: None,
             session_filters: None,
         }
@@ -6046,6 +6318,24 @@ impl SettingsUpdateBody2AppSidebarPreferences {
     /// Sets `show_pinned_bots` in place; the `&mut self` form of `with_show_pinned_bots`.
     pub fn set_show_pinned_bots(&mut self, value: bool) -> &mut Self {
         self.show_pinned_bots = Some(value);
+        self
+    }
+
+    /// Sets `bot_folders_by_workspace`, which `new` leaves unset.
+    pub fn with_bot_folders_by_workspace(
+        mut self,
+        value: std::collections::BTreeMap<String, Vec<SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspace>>,
+    ) -> Self {
+        self.bot_folders_by_workspace = Some(value);
+        self
+    }
+
+    /// Sets `bot_folders_by_workspace` in place; the `&mut self` form of `with_bot_folders_by_workspace`.
+    pub fn set_bot_folders_by_workspace(
+        &mut self,
+        value: std::collections::BTreeMap<String, Vec<SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspace>>,
+    ) -> &mut Self {
+        self.bot_folders_by_workspace = Some(value);
         self
     }
 
@@ -6257,6 +6547,111 @@ impl SettingsUpdateBody2AppSidebarPreferencesRightSidebar {
     pub fn set_width(&mut self, value: impl Into<String>) -> &mut Self {
         self.width = Some(value.into());
         self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspace::new` and the `with_*` setters rather than a struct
+/// literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspace {
+    pub id: String,
+    pub name: String,
+    pub color: SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspaceColor,
+    #[serde(rename = "botIds")]
+    pub bot_ids: Vec<String>,
+}
+
+impl SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspace {
+    /// Creates a new `SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspace` from its required fields, leaving
+    /// every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        id: impl Into<String>,
+        name: impl Into<String>,
+        color: SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspaceColor,
+        bot_ids: Vec<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            name: name.into(),
+            color,
+            bot_ids,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "red")]
+    Red,
+    #[serde(rename = "orange")]
+    Orange,
+    #[serde(rename = "yellow")]
+    Yellow,
+    #[serde(rename = "green")]
+    Green,
+    #[serde(rename = "teal")]
+    Teal,
+    #[serde(rename = "blue")]
+    Blue,
+    #[serde(rename = "purple")]
+    Purple,
+    #[serde(rename = "pink")]
+    Pink,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Neutral => "neutral",
+            Self::Red => "red",
+            Self::Orange => "orange",
+            Self::Yellow => "yellow",
+            Self::Green => "green",
+            Self::Teal => "teal",
+            Self::Blue => "blue",
+            Self::Purple => "purple",
+            Self::Pink => "pink",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspaceColor {
+    fn from(value: &str) -> Self {
+        match value {
+            "neutral" => Self::Neutral,
+            "red" => Self::Red,
+            "orange" => Self::Orange,
+            "yellow" => Self::Yellow,
+            "green" => Self::Green,
+            "teal" => Self::Teal,
+            "blue" => Self::Blue,
+            "purple" => Self::Purple,
+            "pink" => Self::Pink,
+            other => Self::Unknown(other.to_owned()),
+        }
     }
 }
 
