@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.21.0](https://github.com/tembo/tembo-rs/compare/v0.20.0...v0.21.0) (2026-12-08)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 45 breaking changes to the SDK surface.
+    - types `IntegrationsCreateBodyVariant4Protocol` — reexport only in before (breaking: removed; IntegrationsCreateBodyVariant5Protocol, IntegrationsCreateBodyVariant9, SubscriptionsRetrieveResponseAntigravity (and 9 more) appeared in its place, likely a rename)
+    - types `models::IntegrationsCreateBodyVariant4Protocol` — enum only in before (breaking: removed; IntegrationsCreateBodyVariant5Protocol, IntegrationsCreateBodyVariant9, SubscriptionsRetrieveResponseAntigravity (and 9 more) appeared in its place, likely a rename)
+    - fields `models::IntegrationsCreateBodyVariant3.access_token` — field only in before (breaking: removed; signing_secret appeared in its place, likely a rename)
+    - …and 42 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (106 changes) ([a9cd785](https://github.com/tembo/tembo-rs/commit/a9cd78515e50a5701e3ba8d546b7d785579715bf))
+
 ## [0.20.0](https://github.com/tembo/tembo-rs/compare/v0.19.0...v0.20.0) (2026-12-06)
 
 
