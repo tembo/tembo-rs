@@ -3205,6 +3205,8 @@ pub enum SessionsCreateBodyStartupAgent {
     Amp,
     #[serde(rename = "cursor")]
     Cursor,
+    #[serde(rename = "antigravity")]
+    Antigravity,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -3220,6 +3222,7 @@ impl SessionsCreateBodyStartupAgent {
             Self::Pi => "pi",
             Self::Amp => "amp",
             Self::Cursor => "cursor",
+            Self::Antigravity => "antigravity",
             Self::Unknown(value) => value,
         }
     }
@@ -3240,6 +3243,7 @@ impl From<&str> for SessionsCreateBodyStartupAgent {
             "pi" => Self::Pi,
             "amp" => Self::Amp,
             "cursor" => Self::Cursor,
+            "antigravity" => Self::Antigravity,
             other => Self::Unknown(other.to_owned()),
         }
     }

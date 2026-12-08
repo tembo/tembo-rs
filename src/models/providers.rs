@@ -197,6 +197,8 @@ pub enum ProvidersListResponseItemIntegrationType {
     Tailscale,
     #[serde(rename = "sazabi")]
     Sazabi,
+    #[serde(rename = "clerk")]
+    Clerk,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -225,6 +227,7 @@ impl ProvidersListResponseItemIntegrationType {
             Self::Openconnect => "openconnect",
             Self::Tailscale => "tailscale",
             Self::Sazabi => "sazabi",
+            Self::Clerk => "clerk",
             Self::Unknown(value) => value,
         }
     }
@@ -258,6 +261,7 @@ impl From<&str> for ProvidersListResponseItemIntegrationType {
             "openconnect" => Self::Openconnect,
             "tailscale" => Self::Tailscale,
             "sazabi" => Self::Sazabi,
+            "clerk" => Self::Clerk,
             other => Self::Unknown(other.to_owned()),
         }
     }

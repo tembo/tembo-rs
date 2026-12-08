@@ -808,7 +808,7 @@ impl From<&str> for SettingsRetrieveResponseSettingsEgressPolicyPreset {
 pub struct SettingsRetrieveResponseSettingsEgressPolicyRule {
     /// Hostname, `*.example.com` wildcard, or public CIDR.
     pub host: String,
-    /// Allowed TCP ports. Defaults to 443 and 80.
+    /// Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ports: Option<Vec<i64>>,
 }
@@ -1718,7 +1718,7 @@ impl From<&str> for SettingsUpdateResponseSettingsEgressPolicyPreset {
 pub struct SettingsUpdateResponseSettingsEgressPolicyRule {
     /// Hostname, `*.example.com` wildcard, or public CIDR.
     pub host: String,
-    /// Allowed TCP ports. Defaults to 443 and 80.
+    /// Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ports: Option<Vec<i64>>,
 }
@@ -2818,7 +2818,7 @@ impl From<&str> for SettingsUpdateBodyEgressPolicyPreset {
 pub struct SettingsUpdateBodyEgressPolicyRule {
     /// Hostname, `*.example.com` wildcard, or public CIDR.
     pub host: String,
-    /// Allowed TCP ports. Defaults to 443 and 80.
+    /// Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub ports: Option<Vec<i64>>,
 }
