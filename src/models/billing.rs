@@ -739,6 +739,8 @@ pub enum BillingListUsageResponseItemVariant1SubscriptionInferenceSubscription {
     Claude,
     #[serde(rename = "supergrok")]
     Supergrok,
+    #[serde(rename = "antigravity")]
+    Antigravity,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -751,6 +753,7 @@ impl BillingListUsageResponseItemVariant1SubscriptionInferenceSubscription {
             Self::Chatgpt => "chatgpt",
             Self::Claude => "claude",
             Self::Supergrok => "supergrok",
+            Self::Antigravity => "antigravity",
             Self::Unknown(value) => value,
         }
     }
@@ -768,6 +771,7 @@ impl From<&str> for BillingListUsageResponseItemVariant1SubscriptionInferenceSub
             "chatgpt" => Self::Chatgpt,
             "claude" => Self::Claude,
             "supergrok" => Self::Supergrok,
+            "antigravity" => Self::Antigravity,
             other => Self::Unknown(other.to_owned()),
         }
     }

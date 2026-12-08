@@ -97,6 +97,8 @@ pub enum RuntimesListResponseItemName {
     Fx,
     #[serde(rename = "pi")]
     Pi,
+    #[serde(rename = "antigravity")]
+    Antigravity,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -113,6 +115,7 @@ impl RuntimesListResponseItemName {
             Self::Amp => "amp",
             Self::Fx => "fx",
             Self::Pi => "pi",
+            Self::Antigravity => "antigravity",
             Self::Unknown(value) => value,
         }
     }
@@ -134,6 +137,7 @@ impl From<&str> for RuntimesListResponseItemName {
             "amp" => Self::Amp,
             "fx" => Self::Fx,
             "pi" => Self::Pi,
+            "antigravity" => Self::Antigravity,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -579,6 +583,8 @@ pub enum RuntimesListResponseNextCursor {
     Fx,
     #[serde(rename = "pi")]
     Pi,
+    #[serde(rename = "antigravity")]
+    Antigravity,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -595,6 +601,7 @@ impl RuntimesListResponseNextCursor {
             Self::Amp => "amp",
             Self::Fx => "fx",
             Self::Pi => "pi",
+            Self::Antigravity => "antigravity",
             Self::Unknown(value) => value,
         }
     }
@@ -616,6 +623,7 @@ impl From<&str> for RuntimesListResponseNextCursor {
             "amp" => Self::Amp,
             "fx" => Self::Fx,
             "pi" => Self::Pi,
+            "antigravity" => Self::Antigravity,
             other => Self::Unknown(other.to_owned()),
         }
     }
