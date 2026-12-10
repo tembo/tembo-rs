@@ -85,7 +85,7 @@ impl ListRequestBuilder {
         self
     }
 
-    /// Search names, descriptions and content, ranked by relevance.
+    /// Keywords to search names, descriptions and content, ranked by relevance. A memory matches any keyword, so include synonyms and related terms, e.g. "deploy release rollout".
     pub fn query(mut self, value: impl Into<String>) -> Self {
         self.query = Some(value.into());
         self

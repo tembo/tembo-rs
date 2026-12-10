@@ -31,6 +31,8 @@ pub struct ListRequestBuilder {
     cursor: Option<String>,
     limit: Option<i64>,
     exclude_author_ids: Option<Vec<String>>,
+    exclude_approved_author_ids: Option<Vec<String>>,
+    exclude_drafts: Option<bool>,
     exclude_organization_name: Option<String>,
     exclude_returned_author_ids: Option<Vec<String>>,
     exclude_reviewer_ids: Option<Vec<String>>,
@@ -61,6 +63,8 @@ impl ListRequestBuilder {
             cursor: None,
             limit: None,
             exclude_author_ids: None,
+            exclude_approved_author_ids: None,
+            exclude_drafts: None,
             exclude_organization_name: None,
             exclude_returned_author_ids: None,
             exclude_reviewer_ids: None,
@@ -110,6 +114,18 @@ impl ListRequestBuilder {
     /// Exclude authors by comma-separated provider:identifier values.
     pub fn exclude_author_ids(mut self, value: Vec<String>) -> Self {
         self.exclude_author_ids = Some(value);
+        self
+    }
+
+    /// Exclude approved pull requests by these comma-separated provider:identifier author values.
+    pub fn exclude_approved_author_ids(mut self, value: Vec<String>) -> Self {
+        self.exclude_approved_author_ids = Some(value);
+        self
+    }
+
+    /// When true, exclude draft pull requests.
+    pub fn exclude_drafts(mut self, value: bool) -> Self {
+        self.exclude_drafts = Some(value);
         self
     }
 
@@ -306,6 +322,14 @@ impl ListRequestBuilder {
             for item in values {
                 query.push(("excludeAuthorIds".to_string(), crate::http::scalar_value(item)));
             }
+        }
+        if let Some(values) = &self.exclude_approved_author_ids {
+            for item in values {
+                query.push(("excludeApprovedAuthorIds".to_string(), crate::http::scalar_value(item)));
+            }
+        }
+        if let Some(value) = &self.exclude_drafts {
+            query.push(("excludeDrafts".to_string(), crate::http::scalar_value(value)));
         }
         if let Some(value) = &self.exclude_organization_name {
             query.push(("excludeOrganizationName".to_string(), crate::http::scalar_value(value)));

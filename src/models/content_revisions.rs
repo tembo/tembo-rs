@@ -168,6 +168,9 @@ pub struct ContentRevisionsRestoreResponse {
     /// Execution settings for the selected agent runtime, including provider-specific options.
     #[serde(rename = "agentOptions")]
     pub agent_options: AgentOptionsInput,
+    /// Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+    #[serde(rename = "inferenceSource", default)]
+    pub inference_source: Option<ContentRevisionsRestoreResponseInferenceSource>,
     /// Selected MCP server identifiers, including built-in server keys.
     #[serde(rename = "mcpServers")]
     pub mcp_servers: Vec<String>,
@@ -218,6 +221,7 @@ impl ContentRevisionsRestoreResponse {
         instructions: Option<TipTapDocument>,
         agent: Option<String>,
         agent_options: AgentOptionsInput,
+        inference_source: Option<ContentRevisionsRestoreResponseInferenceSource>,
         mcp_servers: Vec<String>,
         user_state: Option<std::collections::BTreeMap<String, serde_json::Value>>,
         code_repositories: Vec<ContentRevisionsRestoreResponseCodeRepository>,
@@ -249,6 +253,7 @@ impl ContentRevisionsRestoreResponse {
             instructions,
             agent,
             agent_options,
+            inference_source,
             mcp_servers,
             user_state,
             code_repositories,
@@ -381,6 +386,57 @@ impl From<&str> for ContentRevisionsRestoreResponseArtifactType {
             "File" => Self::File,
             "Service" => Self::Service,
             "Source" => Self::Source,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum ContentRevisionsRestoreResponseInferenceSource {
+    #[serde(rename = "personal")]
+    Personal,
+    #[serde(rename = "organization")]
+    Organization,
+    #[serde(rename = "api_key")]
+    ApiKey,
+    #[serde(rename = "tembo_inference")]
+    TemboInference,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl ContentRevisionsRestoreResponseInferenceSource {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Personal => "personal",
+            Self::Organization => "organization",
+            Self::ApiKey => "api_key",
+            Self::TemboInference => "tembo_inference",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for ContentRevisionsRestoreResponseInferenceSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for ContentRevisionsRestoreResponseInferenceSource {
+    fn from(value: &str) -> Self {
+        match value {
+            "personal" => Self::Personal,
+            "organization" => Self::Organization,
+            "api_key" => Self::ApiKey,
+            "tembo_inference" => Self::TemboInference,
             other => Self::Unknown(other.to_owned()),
         }
     }
