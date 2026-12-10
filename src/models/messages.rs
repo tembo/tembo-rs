@@ -1255,6 +1255,12 @@ pub struct MessagesListResponseItem {
     pub slash_command: Option<MessagesListResponseItemSlashCommand>,
     #[serde(default)]
     pub source: Option<String>,
+    /// The session whose agent sent this message, when another session's agent sent it.
+    #[serde(rename = "sourceSessionId", default)]
+    pub source_session_id: Option<String>,
+    /// The Bot that sent this message on its owner's behalf, if any.
+    #[serde(default)]
+    pub bot: Option<MessagesListResponseItemBot>,
 }
 
 impl MessagesListResponseItem {
@@ -1280,6 +1286,8 @@ impl MessagesListResponseItem {
         rich_content: Option<TipTapDocument>,
         slash_command: Option<MessagesListResponseItemSlashCommand>,
         source: Option<String>,
+        source_session_id: Option<String>,
+        bot: Option<MessagesListResponseItemBot>,
     ) -> Self {
         Self {
             artifact_id,
@@ -1298,6 +1306,8 @@ impl MessagesListResponseItem {
             rich_content,
             slash_command,
             source,
+            source_session_id,
+            bot,
         }
     }
 }
@@ -1382,6 +1392,29 @@ impl MessagesListResponseItemSlashCommand {
     pub fn set_arguments(&mut self, value: impl Into<String>) -> &mut Self {
         self.arguments = Some(value.into());
         self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `MessagesListResponseItemBot::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct MessagesListResponseItemBot {
+    pub id: String,
+    pub name: String,
+}
+
+impl MessagesListResponseItemBot {
+    /// Creates a new `MessagesListResponseItemBot` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(id: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            id: id.into(),
+            name: name.into(),
+        }
     }
 }
 
@@ -1620,6 +1653,12 @@ pub struct MessagesCreateResponseMessage {
     pub slash_command: Option<MessagesCreateResponseMessageSlashCommand>,
     #[serde(default)]
     pub source: Option<String>,
+    /// The session whose agent sent this message, when another session's agent sent it.
+    #[serde(rename = "sourceSessionId", default)]
+    pub source_session_id: Option<String>,
+    /// The Bot that sent this message on its owner's behalf, if any.
+    #[serde(default)]
+    pub bot: Option<MessagesCreateResponseMessageBot>,
     #[serde(rename = "isQueued")]
     pub is_queued: bool,
 }
@@ -1647,6 +1686,8 @@ impl MessagesCreateResponseMessage {
         rich_content: Option<TipTapDocument>,
         slash_command: Option<MessagesCreateResponseMessageSlashCommand>,
         source: Option<String>,
+        source_session_id: Option<String>,
+        bot: Option<MessagesCreateResponseMessageBot>,
         is_queued: bool,
     ) -> Self {
         Self {
@@ -1666,6 +1707,8 @@ impl MessagesCreateResponseMessage {
             rich_content,
             slash_command,
             source,
+            source_session_id,
+            bot,
             is_queued,
         }
     }
@@ -1752,6 +1795,29 @@ impl MessagesCreateResponseMessageSlashCommand {
     pub fn set_arguments(&mut self, value: impl Into<String>) -> &mut Self {
         self.arguments = Some(value.into());
         self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `MessagesCreateResponseMessageBot::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct MessagesCreateResponseMessageBot {
+    pub id: String,
+    pub name: String,
+}
+
+impl MessagesCreateResponseMessageBot {
+    /// Creates a new `MessagesCreateResponseMessageBot` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(id: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            id: id.into(),
+            name: name.into(),
+        }
     }
 }
 
@@ -2032,6 +2098,12 @@ pub struct MessagesRetrieveResponse {
     pub slash_command: Option<MessagesRetrieveResponseSlashCommand>,
     #[serde(default)]
     pub source: Option<String>,
+    /// The session whose agent sent this message, when another session's agent sent it.
+    #[serde(rename = "sourceSessionId", default)]
+    pub source_session_id: Option<String>,
+    /// The Bot that sent this message on its owner's behalf, if any.
+    #[serde(default)]
+    pub bot: Option<MessagesRetrieveResponseBot>,
 }
 
 impl MessagesRetrieveResponse {
@@ -2057,6 +2129,8 @@ impl MessagesRetrieveResponse {
         rich_content: Option<TipTapDocument>,
         slash_command: Option<MessagesRetrieveResponseSlashCommand>,
         source: Option<String>,
+        source_session_id: Option<String>,
+        bot: Option<MessagesRetrieveResponseBot>,
     ) -> Self {
         Self {
             artifact_id,
@@ -2075,6 +2149,8 @@ impl MessagesRetrieveResponse {
             rich_content,
             slash_command,
             source,
+            source_session_id,
+            bot,
         }
     }
 }
@@ -2163,6 +2239,29 @@ impl MessagesRetrieveResponseSlashCommand {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `MessagesRetrieveResponseBot::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct MessagesRetrieveResponseBot {
+    pub id: String,
+    pub name: String,
+}
+
+impl MessagesRetrieveResponseBot {
+    /// Creates a new `MessagesRetrieveResponseBot` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(id: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            id: id.into(),
+            name: name.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `MessagesUpdateResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
@@ -2196,6 +2295,12 @@ pub struct MessagesUpdateResponse {
     pub slash_command: Option<MessagesUpdateResponseSlashCommand>,
     #[serde(default)]
     pub source: Option<String>,
+    /// The session whose agent sent this message, when another session's agent sent it.
+    #[serde(rename = "sourceSessionId", default)]
+    pub source_session_id: Option<String>,
+    /// The Bot that sent this message on its owner's behalf, if any.
+    #[serde(default)]
+    pub bot: Option<MessagesUpdateResponseBot>,
 }
 
 impl MessagesUpdateResponse {
@@ -2221,6 +2326,8 @@ impl MessagesUpdateResponse {
         rich_content: Option<TipTapDocument>,
         slash_command: Option<MessagesUpdateResponseSlashCommand>,
         source: Option<String>,
+        source_session_id: Option<String>,
+        bot: Option<MessagesUpdateResponseBot>,
     ) -> Self {
         Self {
             artifact_id,
@@ -2239,6 +2346,8 @@ impl MessagesUpdateResponse {
             rich_content,
             slash_command,
             source,
+            source_session_id,
+            bot,
         }
     }
 }
@@ -2323,6 +2432,29 @@ impl MessagesUpdateResponseSlashCommand {
     pub fn set_arguments(&mut self, value: impl Into<String>) -> &mut Self {
         self.arguments = Some(value.into());
         self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `MessagesUpdateResponseBot::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct MessagesUpdateResponseBot {
+    pub id: String,
+    pub name: String,
+}
+
+impl MessagesUpdateResponseBot {
+    /// Creates a new `MessagesUpdateResponseBot` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(id: impl Into<String>, name: impl Into<String>) -> Self {
+        Self {
+            id: id.into(),
+            name: name.into(),
+        }
     }
 }
 

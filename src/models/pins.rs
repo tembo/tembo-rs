@@ -598,6 +598,8 @@ pub struct PinsListResponseResourceVariant1ResourceState {
     pub is_failed: bool,
     #[serde(rename = "inProgress")]
     pub in_progress: bool,
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
 }
 
 impl PinsListResponseResourceVariant1ResourceState {
@@ -609,7 +611,14 @@ impl PinsListResponseResourceVariant1ResourceState {
     ///
     /// Set an optional field with its `with_*` setter:
     /// `PinsListResponseResourceVariant1ResourceState::new(…).with_current(…)`.
-    pub fn new(is_queued: bool, is_cancelled: bool, is_completed: bool, is_failed: bool, in_progress: bool) -> Self {
+    pub fn new(
+        is_queued: bool,
+        is_cancelled: bool,
+        is_completed: bool,
+        is_failed: bool,
+        in_progress: bool,
+        needs_input: bool,
+    ) -> Self {
         Self {
             current: None,
             is_queued,
@@ -617,6 +626,7 @@ impl PinsListResponseResourceVariant1ResourceState {
             is_completed,
             is_failed,
             in_progress,
+            needs_input,
         }
     }
 
@@ -1244,24 +1254,46 @@ impl PinsListResponseResourceVariant4Resource {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum PinsListResponseResourceVariant4ResourceColor {
-    #[serde(rename = "neutral")]
-    Neutral,
     #[serde(rename = "red")]
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "yellow")]
-    Yellow,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "lime")]
+    Lime,
     #[serde(rename = "green")]
     Green,
+    #[serde(rename = "emerald")]
+    Emerald,
     #[serde(rename = "teal")]
     Teal,
+    #[serde(rename = "sky")]
+    Sky,
     #[serde(rename = "blue")]
     Blue,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "violet")]
+    Violet,
     #[serde(rename = "purple")]
     Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "brown")]
+    Brown,
+    #[serde(rename = "olive")]
+    Olive,
+    #[serde(rename = "slate")]
+    Slate,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "yellow")]
+    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1271,15 +1303,26 @@ impl PinsListResponseResourceVariant4ResourceColor {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Neutral => "neutral",
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Yellow => "yellow",
+            Self::Amber => "amber",
+            Self::Lime => "lime",
             Self::Green => "green",
+            Self::Emerald => "emerald",
             Self::Teal => "teal",
+            Self::Sky => "sky",
             Self::Blue => "blue",
+            Self::Indigo => "indigo",
+            Self::Violet => "violet",
             Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Pink => "pink",
+            Self::Brown => "brown",
+            Self::Olive => "olive",
+            Self::Slate => "slate",
+            Self::Graphite => "graphite",
+            Self::Neutral => "neutral",
+            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -1294,15 +1337,26 @@ impl std::fmt::Display for PinsListResponseResourceVariant4ResourceColor {
 impl From<&str> for PinsListResponseResourceVariant4ResourceColor {
     fn from(value: &str) -> Self {
         match value {
-            "neutral" => Self::Neutral,
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "yellow" => Self::Yellow,
+            "amber" => Self::Amber,
+            "lime" => Self::Lime,
             "green" => Self::Green,
+            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
+            "sky" => Self::Sky,
             "blue" => Self::Blue,
+            "indigo" => Self::Indigo,
+            "violet" => Self::Violet,
             "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
+            "brown" => Self::Brown,
+            "olive" => Self::Olive,
+            "slate" => Self::Slate,
+            "graphite" => Self::Graphite,
+            "neutral" => Self::Neutral,
+            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1876,6 +1930,8 @@ pub struct PinsCreateResponseVariant1ResourceState {
     pub is_failed: bool,
     #[serde(rename = "inProgress")]
     pub in_progress: bool,
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
 }
 
 impl PinsCreateResponseVariant1ResourceState {
@@ -1887,7 +1943,14 @@ impl PinsCreateResponseVariant1ResourceState {
     ///
     /// Set an optional field with its `with_*` setter:
     /// `PinsCreateResponseVariant1ResourceState::new(…).with_current(…)`.
-    pub fn new(is_queued: bool, is_cancelled: bool, is_completed: bool, is_failed: bool, in_progress: bool) -> Self {
+    pub fn new(
+        is_queued: bool,
+        is_cancelled: bool,
+        is_completed: bool,
+        is_failed: bool,
+        in_progress: bool,
+        needs_input: bool,
+    ) -> Self {
         Self {
             current: None,
             is_queued,
@@ -1895,6 +1958,7 @@ impl PinsCreateResponseVariant1ResourceState {
             is_completed,
             is_failed,
             in_progress,
+            needs_input,
         }
     }
 
@@ -2515,24 +2579,46 @@ impl PinsCreateResponseVariant4Resource {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum PinsCreateResponseVariant4ResourceColor {
-    #[serde(rename = "neutral")]
-    Neutral,
     #[serde(rename = "red")]
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "yellow")]
-    Yellow,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "lime")]
+    Lime,
     #[serde(rename = "green")]
     Green,
+    #[serde(rename = "emerald")]
+    Emerald,
     #[serde(rename = "teal")]
     Teal,
+    #[serde(rename = "sky")]
+    Sky,
     #[serde(rename = "blue")]
     Blue,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "violet")]
+    Violet,
     #[serde(rename = "purple")]
     Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "brown")]
+    Brown,
+    #[serde(rename = "olive")]
+    Olive,
+    #[serde(rename = "slate")]
+    Slate,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "yellow")]
+    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -2542,15 +2628,26 @@ impl PinsCreateResponseVariant4ResourceColor {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Neutral => "neutral",
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Yellow => "yellow",
+            Self::Amber => "amber",
+            Self::Lime => "lime",
             Self::Green => "green",
+            Self::Emerald => "emerald",
             Self::Teal => "teal",
+            Self::Sky => "sky",
             Self::Blue => "blue",
+            Self::Indigo => "indigo",
+            Self::Violet => "violet",
             Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Pink => "pink",
+            Self::Brown => "brown",
+            Self::Olive => "olive",
+            Self::Slate => "slate",
+            Self::Graphite => "graphite",
+            Self::Neutral => "neutral",
+            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -2565,15 +2662,26 @@ impl std::fmt::Display for PinsCreateResponseVariant4ResourceColor {
 impl From<&str> for PinsCreateResponseVariant4ResourceColor {
     fn from(value: &str) -> Self {
         match value {
-            "neutral" => Self::Neutral,
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "yellow" => Self::Yellow,
+            "amber" => Self::Amber,
+            "lime" => Self::Lime,
             "green" => Self::Green,
+            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
+            "sky" => Self::Sky,
             "blue" => Self::Blue,
+            "indigo" => Self::Indigo,
+            "violet" => Self::Violet,
             "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
+            "brown" => Self::Brown,
+            "olive" => Self::Olive,
+            "slate" => Self::Slate,
+            "graphite" => Self::Graphite,
+            "neutral" => Self::Neutral,
+            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }

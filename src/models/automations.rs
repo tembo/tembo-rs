@@ -346,6 +346,9 @@ pub struct AutomationsCreateResponse {
     /// Execution settings for the selected agent runtime, including provider-specific options.
     #[serde(rename = "agentOptions")]
     pub agent_options: AgentOptionsInput,
+    /// Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+    #[serde(rename = "inferenceSource", default)]
+    pub inference_source: Option<AutomationsCreateResponseInferenceSource>,
     /// Selected MCP server identifiers, including built-in server keys.
     #[serde(rename = "mcpServers")]
     pub mcp_servers: Vec<String>,
@@ -396,6 +399,7 @@ impl AutomationsCreateResponse {
         instructions: Option<TipTapDocument>,
         agent: Option<String>,
         agent_options: AgentOptionsInput,
+        inference_source: Option<AutomationsCreateResponseInferenceSource>,
         mcp_servers: Vec<String>,
         user_state: Option<std::collections::BTreeMap<String, serde_json::Value>>,
         code_repositories: Vec<AutomationsCreateResponseCodeRepository>,
@@ -427,6 +431,7 @@ impl AutomationsCreateResponse {
             instructions,
             agent,
             agent_options,
+            inference_source,
             mcp_servers,
             user_state,
             code_repositories,
@@ -564,6 +569,57 @@ impl From<&str> for AutomationsCreateResponseArtifactType {
     }
 }
 
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum AutomationsCreateResponseInferenceSource {
+    #[serde(rename = "personal")]
+    Personal,
+    #[serde(rename = "organization")]
+    Organization,
+    #[serde(rename = "api_key")]
+    ApiKey,
+    #[serde(rename = "tembo_inference")]
+    TemboInference,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl AutomationsCreateResponseInferenceSource {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Personal => "personal",
+            Self::Organization => "organization",
+            Self::ApiKey => "api_key",
+            Self::TemboInference => "tembo_inference",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for AutomationsCreateResponseInferenceSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for AutomationsCreateResponseInferenceSource {
+    fn from(value: &str) -> Self {
+        match value {
+            "personal" => Self::Personal,
+            "organization" => Self::Organization,
+            "api_key" => Self::ApiKey,
+            "tembo_inference" => Self::TemboInference,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `AutomationsCreateResponseCodeRepository::new` and the `with_*` setters rather than a struct literal. Fields stay
 /// public for reading.
@@ -673,6 +729,14 @@ pub struct AutomationsCreateBody {
     /// Automation-specific runtime options, such as reasoning effort.
     #[serde(rename = "agentOptions", default, skip_serializing_if = "Option::is_none")]
     pub agent_options: Option<AgentOptionsInput>,
+    /// Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+    #[serde(
+        rename = "inferenceSource",
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::explicit_null::double_option"
+    )]
+    pub inference_source: Option<Option<AutomationsCreateBodyInferenceSource>>,
     /// Workspace VM size used for automation runs.
     #[serde(
         rename = "sandboxSize",
@@ -726,6 +790,7 @@ impl AutomationsCreateBody {
             mcp_servers: None,
             agent: None,
             agent_options: None,
+            inference_source: None,
             sandbox_size: None,
             project_id: None,
             artifact_type: None,
@@ -794,6 +859,22 @@ impl AutomationsCreateBody {
     /// Sets `agent_options` in place; the `&mut self` form of `with_agent_options`.
     pub fn set_agent_options(&mut self, value: AgentOptionsInput) -> &mut Self {
         self.agent_options = Some(value);
+        self
+    }
+
+    /// Sets `inference_source`, which `new` leaves unset.
+    ///
+    /// To send an explicit `null` instead, assign `inference_source = Some(None)` on the built value.
+    pub fn with_inference_source(mut self, value: AutomationsCreateBodyInferenceSource) -> Self {
+        self.inference_source = Some(Some(value));
+        self
+    }
+
+    /// Sets `inference_source` in place; the `&mut self` form of `with_inference_source`.
+    ///
+    /// To send an explicit `null` instead, assign `inference_source = Some(None)` on the built value.
+    pub fn set_inference_source(&mut self, value: AutomationsCreateBodyInferenceSource) -> &mut Self {
+        self.inference_source = Some(Some(value));
         self
     }
 
@@ -903,6 +984,57 @@ impl AutomationsCreateBody {
     pub fn set_source_agent_id(&mut self, value: impl Into<String>) -> &mut Self {
         self.source_agent_id = Some(value.into());
         self
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum AutomationsCreateBodyInferenceSource {
+    #[serde(rename = "personal")]
+    Personal,
+    #[serde(rename = "organization")]
+    Organization,
+    #[serde(rename = "api_key")]
+    ApiKey,
+    #[serde(rename = "tembo_inference")]
+    TemboInference,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl AutomationsCreateBodyInferenceSource {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Personal => "personal",
+            Self::Organization => "organization",
+            Self::ApiKey => "api_key",
+            Self::TemboInference => "tembo_inference",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for AutomationsCreateBodyInferenceSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for AutomationsCreateBodyInferenceSource {
+    fn from(value: &str) -> Self {
+        match value {
+            "personal" => Self::Personal,
+            "organization" => Self::Organization,
+            "api_key" => Self::ApiKey,
+            "tembo_inference" => Self::TemboInference,
+            other => Self::Unknown(other.to_owned()),
+        }
     }
 }
 
@@ -1363,6 +1495,9 @@ pub struct AutomationsRetrieveResponse {
     /// Execution settings for the selected agent runtime, including provider-specific options.
     #[serde(rename = "agentOptions")]
     pub agent_options: AgentOptionsInput,
+    /// Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+    #[serde(rename = "inferenceSource", default)]
+    pub inference_source: Option<AutomationsRetrieveResponseInferenceSource>,
     /// Selected MCP server identifiers, including built-in server keys.
     #[serde(rename = "mcpServers")]
     pub mcp_servers: Vec<String>,
@@ -1413,6 +1548,7 @@ impl AutomationsRetrieveResponse {
         instructions: Option<TipTapDocument>,
         agent: Option<String>,
         agent_options: AgentOptionsInput,
+        inference_source: Option<AutomationsRetrieveResponseInferenceSource>,
         mcp_servers: Vec<String>,
         user_state: Option<std::collections::BTreeMap<String, serde_json::Value>>,
         code_repositories: Vec<AutomationsRetrieveResponseCodeRepository>,
@@ -1444,6 +1580,7 @@ impl AutomationsRetrieveResponse {
             instructions,
             agent,
             agent_options,
+            inference_source,
             mcp_servers,
             user_state,
             code_repositories,
@@ -1576,6 +1713,57 @@ impl From<&str> for AutomationsRetrieveResponseArtifactType {
             "File" => Self::File,
             "Service" => Self::Service,
             "Source" => Self::Source,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum AutomationsRetrieveResponseInferenceSource {
+    #[serde(rename = "personal")]
+    Personal,
+    #[serde(rename = "organization")]
+    Organization,
+    #[serde(rename = "api_key")]
+    ApiKey,
+    #[serde(rename = "tembo_inference")]
+    TemboInference,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl AutomationsRetrieveResponseInferenceSource {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Personal => "personal",
+            Self::Organization => "organization",
+            Self::ApiKey => "api_key",
+            Self::TemboInference => "tembo_inference",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for AutomationsRetrieveResponseInferenceSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for AutomationsRetrieveResponseInferenceSource {
+    fn from(value: &str) -> Self {
+        match value {
+            "personal" => Self::Personal,
+            "organization" => Self::Organization,
+            "api_key" => Self::ApiKey,
+            "tembo_inference" => Self::TemboInference,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1720,6 +1908,9 @@ pub struct AutomationsUpdateResponse {
     /// Execution settings for the selected agent runtime, including provider-specific options.
     #[serde(rename = "agentOptions")]
     pub agent_options: AgentOptionsInput,
+    /// Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+    #[serde(rename = "inferenceSource", default)]
+    pub inference_source: Option<AutomationsUpdateResponseInferenceSource>,
     /// Selected MCP server identifiers, including built-in server keys.
     #[serde(rename = "mcpServers")]
     pub mcp_servers: Vec<String>,
@@ -1770,6 +1961,7 @@ impl AutomationsUpdateResponse {
         instructions: Option<TipTapDocument>,
         agent: Option<String>,
         agent_options: AgentOptionsInput,
+        inference_source: Option<AutomationsUpdateResponseInferenceSource>,
         mcp_servers: Vec<String>,
         user_state: Option<std::collections::BTreeMap<String, serde_json::Value>>,
         code_repositories: Vec<AutomationsUpdateResponseCodeRepository>,
@@ -1801,6 +1993,7 @@ impl AutomationsUpdateResponse {
             instructions,
             agent,
             agent_options,
+            inference_source,
             mcp_servers,
             user_state,
             code_repositories,
@@ -1938,6 +2131,57 @@ impl From<&str> for AutomationsUpdateResponseArtifactType {
     }
 }
 
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum AutomationsUpdateResponseInferenceSource {
+    #[serde(rename = "personal")]
+    Personal,
+    #[serde(rename = "organization")]
+    Organization,
+    #[serde(rename = "api_key")]
+    ApiKey,
+    #[serde(rename = "tembo_inference")]
+    TemboInference,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl AutomationsUpdateResponseInferenceSource {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Personal => "personal",
+            Self::Organization => "organization",
+            Self::ApiKey => "api_key",
+            Self::TemboInference => "tembo_inference",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for AutomationsUpdateResponseInferenceSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for AutomationsUpdateResponseInferenceSource {
+    fn from(value: &str) -> Self {
+        match value {
+            "personal" => Self::Personal,
+            "organization" => Self::Organization,
+            "api_key" => Self::ApiKey,
+            "tembo_inference" => Self::TemboInference,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `AutomationsUpdateResponseCodeRepository::new` and the `with_*` setters rather than a struct literal. Fields stay
 /// public for reading.
@@ -2070,6 +2314,14 @@ pub struct AutomationsUpdateBody {
     /// Change agent-specific runtime options, such as reasoning effort.
     #[serde(rename = "agentOptions", default, skip_serializing_if = "Option::is_none")]
     pub agent_options: Option<AgentOptionsInput>,
+    /// Where runs get inference: personal (the subscription of the member a run acts for), organization (the organization subscription), api_key (organization API keys), or tembo_inference (Tembo managed inference). Null tries each in that order.
+    #[serde(
+        rename = "inferenceSource",
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::explicit_null::double_option"
+    )]
+    pub inference_source: Option<Option<AutomationsUpdateBodyInferenceSource>>,
     /// Replace the user-managed persistent automation state.
     #[serde(rename = "userState", default, skip_serializing_if = "Option::is_none")]
     pub user_state: Option<std::collections::BTreeMap<String, serde_json::Value>>,
@@ -2137,6 +2389,7 @@ impl AutomationsUpdateBody {
             mcp_servers: None,
             agent: None,
             agent_options: None,
+            inference_source: None,
             user_state: None,
             sandbox_size: None,
             project_id: None,
@@ -2242,6 +2495,22 @@ impl AutomationsUpdateBody {
     /// Sets `agent_options` in place; the `&mut self` form of `with_agent_options`.
     pub fn set_agent_options(&mut self, value: AgentOptionsInput) -> &mut Self {
         self.agent_options = Some(value);
+        self
+    }
+
+    /// Sets `inference_source`, which `new` leaves unset.
+    ///
+    /// To send an explicit `null` instead, assign `inference_source = Some(None)` on the built value.
+    pub fn with_inference_source(mut self, value: AutomationsUpdateBodyInferenceSource) -> Self {
+        self.inference_source = Some(Some(value));
+        self
+    }
+
+    /// Sets `inference_source` in place; the `&mut self` form of `with_inference_source`.
+    ///
+    /// To send an explicit `null` instead, assign `inference_source = Some(None)` on the built value.
+    pub fn set_inference_source(&mut self, value: AutomationsUpdateBodyInferenceSource) -> &mut Self {
+        self.inference_source = Some(Some(value));
         self
     }
 
@@ -2371,6 +2640,57 @@ impl AutomationsUpdateBody {
     pub fn set_archived(&mut self, value: bool) -> &mut Self {
         self.archived = Some(value);
         self
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum AutomationsUpdateBodyInferenceSource {
+    #[serde(rename = "personal")]
+    Personal,
+    #[serde(rename = "organization")]
+    Organization,
+    #[serde(rename = "api_key")]
+    ApiKey,
+    #[serde(rename = "tembo_inference")]
+    TemboInference,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl AutomationsUpdateBodyInferenceSource {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Personal => "personal",
+            Self::Organization => "organization",
+            Self::ApiKey => "api_key",
+            Self::TemboInference => "tembo_inference",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for AutomationsUpdateBodyInferenceSource {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for AutomationsUpdateBodyInferenceSource {
+    fn from(value: &str) -> Self {
+        match value {
+            "personal" => Self::Personal,
+            "organization" => Self::Organization,
+            "api_key" => Self::ApiKey,
+            "tembo_inference" => Self::TemboInference,
+            other => Self::Unknown(other.to_owned()),
+        }
     }
 }
 

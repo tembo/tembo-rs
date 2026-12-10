@@ -76,6 +76,7 @@ async fn create_all_params() {
                         .with_mcp_servers(vec!["x".to_string()])
                         .with_agent("x".to_string())
                         .with_agent_options(AgentOptionsInput::Variant1(serde_json::json!(null)))
+                        .with_inference_source(AutomationsCreateBodyInferenceSource::Personal)
                         .with_sandbox_size(AutomationsCreateBodySandboxSize::Nano)
                         .with_project_id(AutomationsCreateBodyProjectId::Variant1(
                             "7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string(),
@@ -153,6 +154,7 @@ async fn update_all_params() {
                 .set_mcp_servers(vec!["x".to_string()])
                 .set_agent("x".to_string())
                 .set_agent_options(AgentOptionsInput::Variant1(serde_json::json!(null)))
+                .set_inference_source(AutomationsUpdateBodyInferenceSource::Personal)
                 .set_user_state(std::collections::BTreeMap::new())
                 .set_sandbox_size(AutomationsUpdateBodySandboxSize::Nano)
                 .set_project_id(AutomationsUpdateBodyProjectId::Variant1(

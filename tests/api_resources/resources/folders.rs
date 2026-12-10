@@ -35,7 +35,7 @@ async fn create_all_params() {
     crate::smoke_case("folders.create:all", "create", "/v1/folders", |client| async move {
         let _ = client
             .folders()
-            .create(FoldersCreateBody::new("x".to_string()).with_color(FoldersCreateBodyColor::Neutral))
+            .create(FoldersCreateBody::new("x".to_string()).with_color(FoldersCreateBodyColor::Red))
             .send()
             .await?;
         Ok(())
@@ -74,7 +74,7 @@ async fn update_all_params() {
                     "7c9e6679-7425-40de-944b-e07fc1f90ae7",
                     FoldersUpdateBody::new()
                         .with_name("x".to_string())
-                        .with_color(FoldersUpdateBodyColor::Neutral)
+                        .with_color(FoldersUpdateBodyColor::Red)
                         .with_placement(FoldersUpdateBodyPlacement::new(
                             "7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string(),
                             FoldersUpdateBodyPlacementPosition::Before,
