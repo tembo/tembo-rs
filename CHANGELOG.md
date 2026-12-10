@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.22.0](https://github.com/tembo/tembo-rs/compare/v0.21.0...v0.22.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 66 breaking changes to the SDK surface.
+    - types `SettingsUpdateBodyEgressPolicy` — reexport only in before (breaking: removed; MessagesCreateResponseMessageBot, MessagesListResponseItemBot, MessagesRetrieveResponseBot (and 7 more) appeared in its place, likely a rename)
+    - types `SettingsUpdateBodyEgressPolicyMode` — reexport only in before (breaking: removed; AutomationsCreateBodyInferenceSource, AutomationsUpdateBodyInferenceSource, MessagesCreateResponseMessageBot (and 7 more) appeared in its place, likely a rename)
+    - types `SettingsUpdateBodyEgressPolicyPreset` — reexport only in before (breaking: removed; AutomationsCreateBodyInferenceSource, AutomationsUpdateBodyInferenceSource, MessagesCreateResponseMessageBot (and 7 more) appeared in its place, likely a rename)
+    - …and 63 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (245 changes) ([e40b8a3](https://github.com/tembo/tembo-rs/commit/e40b8a35931f85568c724ec3ee6dd8ecf65aabfe))
+
 ## [0.21.0](https://github.com/tembo/tembo-rs/compare/v0.20.0...v0.21.0) (2026-12-08)
 
 
