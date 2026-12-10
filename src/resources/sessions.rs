@@ -104,6 +104,7 @@ pub struct ListRequestBuilder {
     include_archived: Option<bool>,
     include_total: Option<bool>,
     in_folder: Option<bool>,
+    needs_input: Option<bool>,
     parent_session_id: Option<String>,
     parent_session_ids: Option<Vec<String>>,
     participant: Option<Vec<String>>,
@@ -143,6 +144,7 @@ impl ListRequestBuilder {
             include_archived: None,
             include_total: None,
             in_folder: None,
+            needs_input: None,
             parent_session_id: None,
             parent_session_ids: None,
             participant: None,
@@ -251,6 +253,12 @@ impl ListRequestBuilder {
     /// Filter by whether a session is in one of the authenticated user's sidebar folders.
     pub fn in_folder(mut self, value: bool) -> Self {
         self.in_folder = Some(value);
+        self
+    }
+
+    /// Only sessions whose running agent turn is blocked on a question for the user.
+    pub fn needs_input(mut self, value: bool) -> Self {
+        self.needs_input = Some(value);
         self
     }
 
@@ -471,6 +479,9 @@ impl ListRequestBuilder {
         }
         if let Some(value) = &self.in_folder {
             query.push(("inFolder".to_string(), crate::http::scalar_value(value)));
+        }
+        if let Some(value) = &self.needs_input {
+            query.push(("needsInput".to_string(), crate::http::scalar_value(value)));
         }
         if let Some(value) = &self.parent_session_id {
             query.push(("parentSessionId".to_string(), crate::http::scalar_value(value)));
@@ -1608,6 +1619,7 @@ pub struct ListEventsRequestBuilder {
     session_id: String,
     cursor: Option<serde_json::Value>,
     limit: Option<i64>,
+    exclude_event_types: Option<Vec<String>>,
     message_id: Option<serde_json::Value>,
     after: Option<serde_json::Value>,
     timeout: Option<std::time::Duration>,
@@ -1624,6 +1636,7 @@ impl ListEventsRequestBuilder {
             session_id,
             cursor: None,
             limit: None,
+            exclude_event_types: None,
             message_id: None,
             after: None,
             timeout: None,
@@ -1643,6 +1656,12 @@ impl ListEventsRequestBuilder {
     /// Maximum number of items to return in one page. Use nextCursor from the response to fetch more items.
     pub fn limit(mut self, value: i64) -> Self {
         self.limit = Some(value);
+        self
+    }
+
+    /// Omit these event types from the event collection, supplied as comma-separated values.
+    pub fn exclude_event_types(mut self, value: Vec<String>) -> Self {
+        self.exclude_event_types = Some(value);
         self
     }
 
@@ -1754,6 +1773,11 @@ impl ListEventsRequestBuilder {
         }
         if let Some(value) = &self.limit {
             query.push(("limit".to_string(), crate::http::scalar_value(value)));
+        }
+        if let Some(values) = &self.exclude_event_types {
+            for item in values {
+                query.push(("excludeEventTypes".to_string(), crate::http::scalar_value(item)));
+            }
         }
         if let Some(value) = &self.message_id {
             query.push(("messageId".to_string(), crate::http::scalar_value(value)));

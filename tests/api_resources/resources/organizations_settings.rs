@@ -60,9 +60,6 @@ async fn update_all_params() {
                 .set_default_sandbox_size(SettingsUpdateBodyDefaultSandboxSize::Nano)
                 .set_delete_branch_when_pr_closed(false)
                 .set_draft_prs(false)
-                .set_egress_policy(SettingsUpdateBodyEgressPolicy::new(
-                    SettingsUpdateBodyEgressPolicyMode::Unrestricted,
-                ))
                 .set_enable_coderabbit_bot(false)
                 .set_enable_cursor_bot(false)
                 .set_enable_gemini_code_assist_bot(false)
@@ -84,6 +81,7 @@ async fn update_all_params() {
                 .set_pm_system_prompt("".to_string())
                 .set_pr_title_instructions("".to_string())
                 .set_pull_request_insights_enabled(false)
+                .set_require_project(false)
                 .set_should_sign_commits(false)
                 .set_slack_review_on_tembo(false)
                 .set_slow_query_threshold_ms(0.0)

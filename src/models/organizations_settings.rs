@@ -97,7 +97,7 @@ pub struct SettingsRetrieveResponseSettings {
     /// Enable experimental MCP features for the organization.
     #[serde(rename = "experimentalMcp", default, skip_serializing_if = "Option::is_none")]
     pub experimental_mcp: Option<bool>,
-    /// Use the API key or Tembo inference when every connected subscription is out of usage.
+    /// Use the API key or Tembo inference when every connected subscription is out of usage, and Tembo inference when the API key is out of quota.
     #[serde(
         rename = "fallbackToApiOnSubscriptionLimit",
         default,
@@ -140,6 +140,9 @@ pub struct SettingsRetrieveResponseSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub pull_request_insights_enabled: Option<bool>,
+    /// Require every session and automation to run in a project.
+    #[serde(rename = "requireProject", default, skip_serializing_if = "Option::is_none")]
+    pub require_project: Option<bool>,
     /// Sign agent-created commits when signing credentials are configured.
     #[serde(rename = "shouldSignCommits", default, skip_serializing_if = "Option::is_none")]
     pub should_sign_commits: Option<bool>,
@@ -195,6 +198,7 @@ impl SettingsRetrieveResponseSettings {
             pm_system_prompt: None,
             pr_title_instructions: None,
             pull_request_insights_enabled: None,
+            require_project: None,
             should_sign_commits: None,
             slack_review_on_tembo: None,
             slow_query_threshold_ms: None,
@@ -515,6 +519,18 @@ impl SettingsRetrieveResponseSettings {
         self
     }
 
+    /// Sets `require_project`, which `new` leaves unset.
+    pub fn with_require_project(mut self, value: bool) -> Self {
+        self.require_project = Some(value);
+        self
+    }
+
+    /// Sets `require_project` in place; the `&mut self` form of `with_require_project`.
+    pub fn set_require_project(&mut self, value: bool) -> &mut Self {
+        self.require_project = Some(value);
+        self
+    }
+
     /// Sets `should_sign_commits`, which `new` leaves unset.
     pub fn with_should_sign_commits(mut self, value: bool) -> Self {
         self.should_sign_commits = Some(value);
@@ -649,7 +665,7 @@ pub struct SettingsRetrieveResponseSettingsEgressPolicy {
     pub mode: SettingsRetrieveResponseSettingsEgressPolicyMode,
     /// Built-in host lists to allow.
     pub presets: Vec<SettingsRetrieveResponseSettingsEgressPolicyPreset>,
-    /// Allow the organization's MCP and git integration hosts.
+    /// Allow the hosts of the organization's connected git providers. MCP server hosts need a rule.
     #[serde(rename = "allowIntegrationHosts")]
     pub allow_integration_hosts: bool,
     /// Custom allowed hosts.
@@ -1007,7 +1023,7 @@ pub struct SettingsUpdateResponseSettings {
     /// Enable experimental MCP features for the organization.
     #[serde(rename = "experimentalMcp", default, skip_serializing_if = "Option::is_none")]
     pub experimental_mcp: Option<bool>,
-    /// Use the API key or Tembo inference when every connected subscription is out of usage.
+    /// Use the API key or Tembo inference when every connected subscription is out of usage, and Tembo inference when the API key is out of quota.
     #[serde(
         rename = "fallbackToApiOnSubscriptionLimit",
         default,
@@ -1050,6 +1066,9 @@ pub struct SettingsUpdateResponseSettings {
         skip_serializing_if = "Option::is_none"
     )]
     pub pull_request_insights_enabled: Option<bool>,
+    /// Require every session and automation to run in a project.
+    #[serde(rename = "requireProject", default, skip_serializing_if = "Option::is_none")]
+    pub require_project: Option<bool>,
     /// Sign agent-created commits when signing credentials are configured.
     #[serde(rename = "shouldSignCommits", default, skip_serializing_if = "Option::is_none")]
     pub should_sign_commits: Option<bool>,
@@ -1105,6 +1124,7 @@ impl SettingsUpdateResponseSettings {
             pm_system_prompt: None,
             pr_title_instructions: None,
             pull_request_insights_enabled: None,
+            require_project: None,
             should_sign_commits: None,
             slack_review_on_tembo: None,
             slow_query_threshold_ms: None,
@@ -1425,6 +1445,18 @@ impl SettingsUpdateResponseSettings {
         self
     }
 
+    /// Sets `require_project`, which `new` leaves unset.
+    pub fn with_require_project(mut self, value: bool) -> Self {
+        self.require_project = Some(value);
+        self
+    }
+
+    /// Sets `require_project` in place; the `&mut self` form of `with_require_project`.
+    pub fn set_require_project(&mut self, value: bool) -> &mut Self {
+        self.require_project = Some(value);
+        self
+    }
+
     /// Sets `should_sign_commits`, which `new` leaves unset.
     pub fn with_should_sign_commits(mut self, value: bool) -> Self {
         self.should_sign_commits = Some(value);
@@ -1559,7 +1591,7 @@ pub struct SettingsUpdateResponseSettingsEgressPolicy {
     pub mode: SettingsUpdateResponseSettingsEgressPolicyMode,
     /// Built-in host lists to allow.
     pub presets: Vec<SettingsUpdateResponseSettingsEgressPolicyPreset>,
-    /// Allow the organization's MCP and git integration hosts.
+    /// Allow the hosts of the organization's connected git providers. MCP server hosts need a rule.
     #[serde(rename = "allowIntegrationHosts")]
     pub allow_integration_hosts: bool,
     /// Custom allowed hosts.
@@ -1887,8 +1919,6 @@ pub struct SettingsUpdateBody {
     /// Create agent pull requests as drafts by default.
     #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
     pub draft_prs: Option<bool>,
-    #[serde(rename = "egressPolicy", default, skip_serializing_if = "Option::is_none")]
-    pub egress_policy: Option<SettingsUpdateBodyEgressPolicy>,
     /// Enable handling of CodeRabbit bot feedback.
     #[serde(rename = "enableCoderabbitBot", default, skip_serializing_if = "Option::is_none")]
     pub enable_coderabbit_bot: Option<bool>,
@@ -1968,6 +1998,9 @@ pub struct SettingsUpdateBody {
         skip_serializing_if = "Option::is_none"
     )]
     pub pull_request_insights_enabled: Option<bool>,
+    /// Require every session and automation to run in a project.
+    #[serde(rename = "requireProject", default, skip_serializing_if = "Option::is_none")]
+    pub require_project: Option<bool>,
     /// Sign agent-created commits when signing credentials are configured.
     #[serde(rename = "shouldSignCommits", default, skip_serializing_if = "Option::is_none")]
     pub should_sign_commits: Option<bool>,
@@ -2012,7 +2045,6 @@ impl SettingsUpdateBody {
             default_sandbox_size: None,
             delete_branch_when_pr_closed: None,
             draft_prs: None,
-            egress_policy: None,
             enable_coderabbit_bot: None,
             enable_cursor_bot: None,
             enable_gemini_code_assist_bot: None,
@@ -2034,6 +2066,7 @@ impl SettingsUpdateBody {
             pm_system_prompt: None,
             pr_title_instructions: None,
             pull_request_insights_enabled: None,
+            require_project: None,
             should_sign_commits: None,
             slack_review_on_tembo: None,
             slow_query_threshold_ms: None,
@@ -2219,18 +2252,6 @@ impl SettingsUpdateBody {
     /// Sets `draft_prs` in place; the `&mut self` form of `with_draft_prs`.
     pub fn set_draft_prs(&mut self, value: bool) -> &mut Self {
         self.draft_prs = Some(value);
-        self
-    }
-
-    /// Sets `egress_policy`, which `new` leaves unset.
-    pub fn with_egress_policy(mut self, value: SettingsUpdateBodyEgressPolicy) -> Self {
-        self.egress_policy = Some(value);
-        self
-    }
-
-    /// Sets `egress_policy` in place; the `&mut self` form of `with_egress_policy`.
-    pub fn set_egress_policy(&mut self, value: SettingsUpdateBodyEgressPolicy) -> &mut Self {
-        self.egress_policy = Some(value);
         self
     }
 
@@ -2486,6 +2507,18 @@ impl SettingsUpdateBody {
         self
     }
 
+    /// Sets `require_project`, which `new` leaves unset.
+    pub fn with_require_project(mut self, value: bool) -> Self {
+        self.require_project = Some(value);
+        self
+    }
+
+    /// Sets `require_project` in place; the `&mut self` form of `with_require_project`.
+    pub fn set_require_project(&mut self, value: bool) -> &mut Self {
+        self.require_project = Some(value);
+        self
+    }
+
     /// Sets `should_sign_commits`, which `new` leaves unset.
     pub fn with_should_sign_commits(mut self, value: bool) -> Self {
         self.should_sign_commits = Some(value);
@@ -2607,244 +2640,6 @@ impl From<&str> for SettingsUpdateBodyDefaultSandboxSize {
             "ultra" => Self::Ultra,
             other => Self::Unknown(other.to_owned()),
         }
-    }
-}
-
-/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SettingsUpdateBodyEgressPolicy::new` and the `with_*` setters rather than a struct literal. Fields stay public for
-/// reading.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[non_exhaustive]
-pub struct SettingsUpdateBodyEgressPolicy {
-    /// Required. `restricted` denies outbound traffic not allowed below; `unrestricted` allows everything.
-    pub mode: SettingsUpdateBodyEgressPolicyMode,
-    /// Built-in host lists to allow.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub presets: Option<Vec<SettingsUpdateBodyEgressPolicyPreset>>,
-    /// Allow the organization's MCP and git integration hosts.
-    #[serde(rename = "allowIntegrationHosts", default, skip_serializing_if = "Option::is_none")]
-    pub allow_integration_hosts: Option<bool>,
-    /// Custom allowed hosts.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub rules: Option<Vec<SettingsUpdateBodyEgressPolicyRule>>,
-    /// The policy revision this change is based on, from a previous read. If the stored policy has changed since, the write fails with 409.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub revision: Option<i64>,
-}
-
-impl SettingsUpdateBodyEgressPolicy {
-    /// Creates a new `SettingsUpdateBodyEgressPolicy` from its required fields, leaving every optional one unset.
-    ///
-    /// Set an optional field with its `with_*` setter:
-    /// `SettingsUpdateBodyEgressPolicy::new(mode).with_presets(…)`.
-    pub fn new(mode: SettingsUpdateBodyEgressPolicyMode) -> Self {
-        Self {
-            mode,
-            presets: None,
-            allow_integration_hosts: None,
-            rules: None,
-            revision: None,
-        }
-    }
-
-    /// Sets `presets`, which `new` leaves unset.
-    pub fn with_presets(mut self, value: Vec<SettingsUpdateBodyEgressPolicyPreset>) -> Self {
-        self.presets = Some(value);
-        self
-    }
-
-    /// Sets `presets` in place; the `&mut self` form of `with_presets`.
-    pub fn set_presets(&mut self, value: Vec<SettingsUpdateBodyEgressPolicyPreset>) -> &mut Self {
-        self.presets = Some(value);
-        self
-    }
-
-    /// Sets `allow_integration_hosts`, which `new` leaves unset.
-    pub fn with_allow_integration_hosts(mut self, value: bool) -> Self {
-        self.allow_integration_hosts = Some(value);
-        self
-    }
-
-    /// Sets `allow_integration_hosts` in place; the `&mut self` form of `with_allow_integration_hosts`.
-    pub fn set_allow_integration_hosts(&mut self, value: bool) -> &mut Self {
-        self.allow_integration_hosts = Some(value);
-        self
-    }
-
-    /// Sets `rules`, which `new` leaves unset.
-    pub fn with_rules(mut self, value: Vec<SettingsUpdateBodyEgressPolicyRule>) -> Self {
-        self.rules = Some(value);
-        self
-    }
-
-    /// Sets `rules` in place; the `&mut self` form of `with_rules`.
-    pub fn set_rules(&mut self, value: Vec<SettingsUpdateBodyEgressPolicyRule>) -> &mut Self {
-        self.rules = Some(value);
-        self
-    }
-
-    /// Sets `revision`, which `new` leaves unset.
-    pub fn with_revision(mut self, value: i64) -> Self {
-        self.revision = Some(value);
-        self
-    }
-
-    /// Sets `revision` in place; the `&mut self` form of `with_revision`.
-    pub fn set_revision(&mut self, value: i64) -> &mut Self {
-        self.revision = Some(value);
-        self
-    }
-}
-
-/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
-/// this SDK version does not know. Matching `Unknown(_)` directly is an
-/// anti-pattern: that arm silently stops matching once a future SDK release
-/// adds the real variant.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettingsUpdateBodyEgressPolicyMode {
-    #[serde(rename = "unrestricted")]
-    Unrestricted,
-    #[serde(rename = "restricted")]
-    Restricted,
-    /// A value not known to this version of the SDK, preserved verbatim.
-    #[serde(untagged)]
-    Unknown(String),
-}
-
-impl SettingsUpdateBodyEgressPolicyMode {
-    /// The wire value this variant serializes to.
-    pub fn as_str(&self) -> &str {
-        match self {
-            Self::Unrestricted => "unrestricted",
-            Self::Restricted => "restricted",
-            Self::Unknown(value) => value,
-        }
-    }
-}
-
-impl std::fmt::Display for SettingsUpdateBodyEgressPolicyMode {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-
-impl From<&str> for SettingsUpdateBodyEgressPolicyMode {
-    fn from(value: &str) -> Self {
-        match value {
-            "unrestricted" => Self::Unrestricted,
-            "restricted" => Self::Restricted,
-            other => Self::Unknown(other.to_owned()),
-        }
-    }
-}
-
-/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
-/// this SDK version does not know. Matching `Unknown(_)` directly is an
-/// anti-pattern: that arm silently stops matching once a future SDK release
-/// adds the real variant.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
-#[non_exhaustive]
-pub enum SettingsUpdateBodyEgressPolicyPreset {
-    #[serde(rename = "github")]
-    Github,
-    #[serde(rename = "gitlab")]
-    Gitlab,
-    #[serde(rename = "bitbucket")]
-    Bitbucket,
-    #[serde(rename = "npm")]
-    Npm,
-    #[serde(rename = "pypi")]
-    Pypi,
-    #[serde(rename = "nix")]
-    Nix,
-    #[serde(rename = "docker")]
-    Docker,
-    #[serde(rename = "anthropic")]
-    Anthropic,
-    #[serde(rename = "openai")]
-    Openai,
-    /// A value not known to this version of the SDK, preserved verbatim.
-    #[serde(untagged)]
-    Unknown(String),
-}
-
-impl SettingsUpdateBodyEgressPolicyPreset {
-    /// The wire value this variant serializes to.
-    pub fn as_str(&self) -> &str {
-        match self {
-            Self::Github => "github",
-            Self::Gitlab => "gitlab",
-            Self::Bitbucket => "bitbucket",
-            Self::Npm => "npm",
-            Self::Pypi => "pypi",
-            Self::Nix => "nix",
-            Self::Docker => "docker",
-            Self::Anthropic => "anthropic",
-            Self::Openai => "openai",
-            Self::Unknown(value) => value,
-        }
-    }
-}
-
-impl std::fmt::Display for SettingsUpdateBodyEgressPolicyPreset {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-
-impl From<&str> for SettingsUpdateBodyEgressPolicyPreset {
-    fn from(value: &str) -> Self {
-        match value {
-            "github" => Self::Github,
-            "gitlab" => Self::Gitlab,
-            "bitbucket" => Self::Bitbucket,
-            "npm" => Self::Npm,
-            "pypi" => Self::Pypi,
-            "nix" => Self::Nix,
-            "docker" => Self::Docker,
-            "anthropic" => Self::Anthropic,
-            "openai" => Self::Openai,
-            other => Self::Unknown(other.to_owned()),
-        }
-    }
-}
-
-/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `SettingsUpdateBodyEgressPolicyRule::new` and the `with_*` setters rather than a struct literal. Fields stay public
-/// for reading.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
-#[non_exhaustive]
-pub struct SettingsUpdateBodyEgressPolicyRule {
-    /// Hostname, `*.example.com` wildcard, or public CIDR.
-    pub host: String,
-    /// Allowed TCP ports. Defaults to 443 and 80. Hostname and wildcard rules may only list 443 and 80; other ports need a CIDR rule.
-    #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub ports: Option<Vec<i64>>,
-}
-
-impl SettingsUpdateBodyEgressPolicyRule {
-    /// Creates a new `SettingsUpdateBodyEgressPolicyRule` from its required fields, leaving every optional one unset.
-    ///
-    /// Set an optional field with its `with_*` setter:
-    /// `SettingsUpdateBodyEgressPolicyRule::new(host).with_ports(…)`.
-    pub fn new(host: impl Into<String>) -> Self {
-        Self {
-            host: host.into(),
-            ports: None,
-        }
-    }
-
-    /// Sets `ports`, which `new` leaves unset.
-    pub fn with_ports(mut self, value: Vec<i64>) -> Self {
-        self.ports = Some(value);
-        self
-    }
-
-    /// Sets `ports` in place; the `&mut self` form of `with_ports`.
-    pub fn set_ports(&mut self, value: Vec<i64>) -> &mut Self {
-        self.ports = Some(value);
-        self
     }
 }
 

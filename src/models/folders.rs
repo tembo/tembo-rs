@@ -29,7 +29,7 @@ impl FoldersListResponse {
 pub struct FoldersListResponseItem {
     pub id: String,
     pub name: String,
-    /// Folder icon color, from the same palette as project icons.
+    /// Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber.
     pub color: FoldersListResponseItemColor,
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
@@ -66,24 +66,46 @@ impl FoldersListResponseItem {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum FoldersListResponseItemColor {
-    #[serde(rename = "neutral")]
-    Neutral,
     #[serde(rename = "red")]
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "yellow")]
-    Yellow,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "lime")]
+    Lime,
     #[serde(rename = "green")]
     Green,
+    #[serde(rename = "emerald")]
+    Emerald,
     #[serde(rename = "teal")]
     Teal,
+    #[serde(rename = "sky")]
+    Sky,
     #[serde(rename = "blue")]
     Blue,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "violet")]
+    Violet,
     #[serde(rename = "purple")]
     Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "brown")]
+    Brown,
+    #[serde(rename = "olive")]
+    Olive,
+    #[serde(rename = "slate")]
+    Slate,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "yellow")]
+    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -93,15 +115,26 @@ impl FoldersListResponseItemColor {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Neutral => "neutral",
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Yellow => "yellow",
+            Self::Amber => "amber",
+            Self::Lime => "lime",
             Self::Green => "green",
+            Self::Emerald => "emerald",
             Self::Teal => "teal",
+            Self::Sky => "sky",
             Self::Blue => "blue",
+            Self::Indigo => "indigo",
+            Self::Violet => "violet",
             Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Pink => "pink",
+            Self::Brown => "brown",
+            Self::Olive => "olive",
+            Self::Slate => "slate",
+            Self::Graphite => "graphite",
+            Self::Neutral => "neutral",
+            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -116,15 +149,26 @@ impl std::fmt::Display for FoldersListResponseItemColor {
 impl From<&str> for FoldersListResponseItemColor {
     fn from(value: &str) -> Self {
         match value {
-            "neutral" => Self::Neutral,
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "yellow" => Self::Yellow,
+            "amber" => Self::Amber,
+            "lime" => Self::Lime,
             "green" => Self::Green,
+            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
+            "sky" => Self::Sky,
             "blue" => Self::Blue,
+            "indigo" => Self::Indigo,
+            "violet" => Self::Violet,
             "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
+            "brown" => Self::Brown,
+            "olive" => Self::Olive,
+            "slate" => Self::Slate,
+            "graphite" => Self::Graphite,
+            "neutral" => Self::Neutral,
+            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -137,7 +181,7 @@ impl From<&str> for FoldersListResponseItemColor {
 pub struct FoldersCreateResponse {
     pub id: String,
     pub name: String,
-    /// Folder icon color, from the same palette as project icons.
+    /// Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber.
     pub color: FoldersCreateResponseColor,
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
@@ -174,24 +218,46 @@ impl FoldersCreateResponse {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum FoldersCreateResponseColor {
-    #[serde(rename = "neutral")]
-    Neutral,
     #[serde(rename = "red")]
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "yellow")]
-    Yellow,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "lime")]
+    Lime,
     #[serde(rename = "green")]
     Green,
+    #[serde(rename = "emerald")]
+    Emerald,
     #[serde(rename = "teal")]
     Teal,
+    #[serde(rename = "sky")]
+    Sky,
     #[serde(rename = "blue")]
     Blue,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "violet")]
+    Violet,
     #[serde(rename = "purple")]
     Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "brown")]
+    Brown,
+    #[serde(rename = "olive")]
+    Olive,
+    #[serde(rename = "slate")]
+    Slate,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "yellow")]
+    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -201,15 +267,26 @@ impl FoldersCreateResponseColor {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Neutral => "neutral",
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Yellow => "yellow",
+            Self::Amber => "amber",
+            Self::Lime => "lime",
             Self::Green => "green",
+            Self::Emerald => "emerald",
             Self::Teal => "teal",
+            Self::Sky => "sky",
             Self::Blue => "blue",
+            Self::Indigo => "indigo",
+            Self::Violet => "violet",
             Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Pink => "pink",
+            Self::Brown => "brown",
+            Self::Olive => "olive",
+            Self::Slate => "slate",
+            Self::Graphite => "graphite",
+            Self::Neutral => "neutral",
+            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -224,15 +301,26 @@ impl std::fmt::Display for FoldersCreateResponseColor {
 impl From<&str> for FoldersCreateResponseColor {
     fn from(value: &str) -> Self {
         match value {
-            "neutral" => Self::Neutral,
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "yellow" => Self::Yellow,
+            "amber" => Self::Amber,
+            "lime" => Self::Lime,
             "green" => Self::Green,
+            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
+            "sky" => Self::Sky,
             "blue" => Self::Blue,
+            "indigo" => Self::Indigo,
+            "violet" => Self::Violet,
             "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
+            "brown" => Self::Brown,
+            "olive" => Self::Olive,
+            "slate" => Self::Slate,
+            "graphite" => Self::Graphite,
+            "neutral" => Self::Neutral,
+            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -245,7 +333,7 @@ impl From<&str> for FoldersCreateResponseColor {
 pub struct FoldersCreateBody {
     /// Folder name shown in the sidebar.
     pub name: String,
-    /// Folder icon color. Defaults to neutral.
+    /// Folder icon color. Defaults to slate.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color: Option<FoldersCreateBodyColor>,
 }
@@ -282,24 +370,46 @@ impl FoldersCreateBody {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum FoldersCreateBodyColor {
-    #[serde(rename = "neutral")]
-    Neutral,
     #[serde(rename = "red")]
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "yellow")]
-    Yellow,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "lime")]
+    Lime,
     #[serde(rename = "green")]
     Green,
+    #[serde(rename = "emerald")]
+    Emerald,
     #[serde(rename = "teal")]
     Teal,
+    #[serde(rename = "sky")]
+    Sky,
     #[serde(rename = "blue")]
     Blue,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "violet")]
+    Violet,
     #[serde(rename = "purple")]
     Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "brown")]
+    Brown,
+    #[serde(rename = "olive")]
+    Olive,
+    #[serde(rename = "slate")]
+    Slate,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "yellow")]
+    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -309,15 +419,26 @@ impl FoldersCreateBodyColor {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Neutral => "neutral",
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Yellow => "yellow",
+            Self::Amber => "amber",
+            Self::Lime => "lime",
             Self::Green => "green",
+            Self::Emerald => "emerald",
             Self::Teal => "teal",
+            Self::Sky => "sky",
             Self::Blue => "blue",
+            Self::Indigo => "indigo",
+            Self::Violet => "violet",
             Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Pink => "pink",
+            Self::Brown => "brown",
+            Self::Olive => "olive",
+            Self::Slate => "slate",
+            Self::Graphite => "graphite",
+            Self::Neutral => "neutral",
+            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -332,15 +453,26 @@ impl std::fmt::Display for FoldersCreateBodyColor {
 impl From<&str> for FoldersCreateBodyColor {
     fn from(value: &str) -> Self {
         match value {
-            "neutral" => Self::Neutral,
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "yellow" => Self::Yellow,
+            "amber" => Self::Amber,
+            "lime" => Self::Lime,
             "green" => Self::Green,
+            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
+            "sky" => Self::Sky,
             "blue" => Self::Blue,
+            "indigo" => Self::Indigo,
+            "violet" => Self::Violet,
             "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
+            "brown" => Self::Brown,
+            "olive" => Self::Olive,
+            "slate" => Self::Slate,
+            "graphite" => Self::Graphite,
+            "neutral" => Self::Neutral,
+            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -353,7 +485,7 @@ impl From<&str> for FoldersCreateBodyColor {
 pub struct FoldersUpdateResponse {
     pub id: String,
     pub name: String,
-    /// Folder icon color, from the same palette as project icons.
+    /// Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber.
     pub color: FoldersUpdateResponseColor,
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
     pub created_at: chrono::DateTime<chrono::FixedOffset>,
@@ -390,24 +522,46 @@ impl FoldersUpdateResponse {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum FoldersUpdateResponseColor {
-    #[serde(rename = "neutral")]
-    Neutral,
     #[serde(rename = "red")]
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "yellow")]
-    Yellow,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "lime")]
+    Lime,
     #[serde(rename = "green")]
     Green,
+    #[serde(rename = "emerald")]
+    Emerald,
     #[serde(rename = "teal")]
     Teal,
+    #[serde(rename = "sky")]
+    Sky,
     #[serde(rename = "blue")]
     Blue,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "violet")]
+    Violet,
     #[serde(rename = "purple")]
     Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "brown")]
+    Brown,
+    #[serde(rename = "olive")]
+    Olive,
+    #[serde(rename = "slate")]
+    Slate,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "yellow")]
+    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -417,15 +571,26 @@ impl FoldersUpdateResponseColor {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Neutral => "neutral",
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Yellow => "yellow",
+            Self::Amber => "amber",
+            Self::Lime => "lime",
             Self::Green => "green",
+            Self::Emerald => "emerald",
             Self::Teal => "teal",
+            Self::Sky => "sky",
             Self::Blue => "blue",
+            Self::Indigo => "indigo",
+            Self::Violet => "violet",
             Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Pink => "pink",
+            Self::Brown => "brown",
+            Self::Olive => "olive",
+            Self::Slate => "slate",
+            Self::Graphite => "graphite",
+            Self::Neutral => "neutral",
+            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -440,15 +605,26 @@ impl std::fmt::Display for FoldersUpdateResponseColor {
 impl From<&str> for FoldersUpdateResponseColor {
     fn from(value: &str) -> Self {
         match value {
-            "neutral" => Self::Neutral,
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "yellow" => Self::Yellow,
+            "amber" => Self::Amber,
+            "lime" => Self::Lime,
             "green" => Self::Green,
+            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
+            "sky" => Self::Sky,
             "blue" => Self::Blue,
+            "indigo" => Self::Indigo,
+            "violet" => Self::Violet,
             "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
+            "brown" => Self::Brown,
+            "olive" => Self::Olive,
+            "slate" => Self::Slate,
+            "graphite" => Self::Graphite,
+            "neutral" => Self::Neutral,
+            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -465,7 +641,7 @@ pub struct FoldersUpdateBody {
     /// Folder name shown in the sidebar.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// Folder icon color, from the same palette as project icons.
+    /// Folder icon color, from the same palette as Bots. neutral and yellow are older colors, shown as slate and amber.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color: Option<FoldersUpdateBodyColor>,
     /// Where to put this folder in your sidebar folder list. Pinned folders are ordered with updatePin instead.
@@ -562,24 +738,46 @@ impl FoldersUpdateBody {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum FoldersUpdateBodyColor {
-    #[serde(rename = "neutral")]
-    Neutral,
     #[serde(rename = "red")]
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "yellow")]
-    Yellow,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "lime")]
+    Lime,
     #[serde(rename = "green")]
     Green,
+    #[serde(rename = "emerald")]
+    Emerald,
     #[serde(rename = "teal")]
     Teal,
+    #[serde(rename = "sky")]
+    Sky,
     #[serde(rename = "blue")]
     Blue,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "violet")]
+    Violet,
     #[serde(rename = "purple")]
     Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "brown")]
+    Brown,
+    #[serde(rename = "olive")]
+    Olive,
+    #[serde(rename = "slate")]
+    Slate,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "yellow")]
+    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -589,15 +787,26 @@ impl FoldersUpdateBodyColor {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Neutral => "neutral",
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Yellow => "yellow",
+            Self::Amber => "amber",
+            Self::Lime => "lime",
             Self::Green => "green",
+            Self::Emerald => "emerald",
             Self::Teal => "teal",
+            Self::Sky => "sky",
             Self::Blue => "blue",
+            Self::Indigo => "indigo",
+            Self::Violet => "violet",
             Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Pink => "pink",
+            Self::Brown => "brown",
+            Self::Olive => "olive",
+            Self::Slate => "slate",
+            Self::Graphite => "graphite",
+            Self::Neutral => "neutral",
+            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -612,15 +821,26 @@ impl std::fmt::Display for FoldersUpdateBodyColor {
 impl From<&str> for FoldersUpdateBodyColor {
     fn from(value: &str) -> Self {
         match value {
-            "neutral" => Self::Neutral,
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "yellow" => Self::Yellow,
+            "amber" => Self::Amber,
+            "lime" => Self::Lime,
             "green" => Self::Green,
+            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
+            "sky" => Self::Sky,
             "blue" => Self::Blue,
+            "indigo" => Self::Indigo,
+            "violet" => Self::Violet,
             "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
+            "brown" => Self::Brown,
+            "olive" => Self::Olive,
+            "slate" => Self::Slate,
+            "graphite" => Self::Graphite,
+            "neutral" => Self::Neutral,
+            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }

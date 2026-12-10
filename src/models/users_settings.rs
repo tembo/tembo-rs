@@ -88,6 +88,8 @@ pub struct SettingsRetrieveResponse2 {
     pub follow_up_behavior: Option<SettingsRetrieveResponse2FollowUpBehavior>,
     #[serde(rename = "customSystemPrompt", default, skip_serializing_if = "Option::is_none")]
     pub custom_system_prompt: Option<String>,
+    #[serde(rename = "botInstructions", default, skip_serializing_if = "Option::is_none")]
+    pub bot_instructions: Option<String>,
     #[serde(
         rename = "fallbackToApiOnSubscriptionLimit",
         default,
@@ -127,6 +129,7 @@ impl SettingsRetrieveResponse2 {
             default_fast_mode: None,
             follow_up_behavior: None,
             custom_system_prompt: None,
+            bot_instructions: None,
             fallback_to_api_on_subscription_limit: None,
         }
     }
@@ -434,6 +437,18 @@ impl SettingsRetrieveResponse2 {
     /// Sets `custom_system_prompt` in place; the `&mut self` form of `with_custom_system_prompt`.
     pub fn set_custom_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
         self.custom_system_prompt = Some(value.into());
+        self
+    }
+
+    /// Sets `bot_instructions`, which `new` leaves unset.
+    pub fn with_bot_instructions(mut self, value: impl Into<String>) -> Self {
+        self.bot_instructions = Some(value.into());
+        self
+    }
+
+    /// Sets `bot_instructions` in place; the `&mut self` form of `with_bot_instructions`.
+    pub fn set_bot_instructions(&mut self, value: impl Into<String>) -> &mut Self {
+        self.bot_instructions = Some(value.into());
         self
     }
 
@@ -1405,24 +1420,46 @@ impl SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspace {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
-    #[serde(rename = "neutral")]
-    Neutral,
     #[serde(rename = "red")]
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "yellow")]
-    Yellow,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "lime")]
+    Lime,
     #[serde(rename = "green")]
     Green,
+    #[serde(rename = "emerald")]
+    Emerald,
     #[serde(rename = "teal")]
     Teal,
+    #[serde(rename = "sky")]
+    Sky,
     #[serde(rename = "blue")]
     Blue,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "violet")]
+    Violet,
     #[serde(rename = "purple")]
     Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "brown")]
+    Brown,
+    #[serde(rename = "olive")]
+    Olive,
+    #[serde(rename = "slate")]
+    Slate,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "yellow")]
+    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1432,15 +1469,26 @@ impl SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Neutral => "neutral",
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Yellow => "yellow",
+            Self::Amber => "amber",
+            Self::Lime => "lime",
             Self::Green => "green",
+            Self::Emerald => "emerald",
             Self::Teal => "teal",
+            Self::Sky => "sky",
             Self::Blue => "blue",
+            Self::Indigo => "indigo",
+            Self::Violet => "violet",
             Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Pink => "pink",
+            Self::Brown => "brown",
+            Self::Olive => "olive",
+            Self::Slate => "slate",
+            Self::Graphite => "graphite",
+            Self::Neutral => "neutral",
+            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -1455,15 +1503,26 @@ impl std::fmt::Display for SettingsRetrieveResponse2AppSidebarPreferencesBotFold
 impl From<&str> for SettingsRetrieveResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
     fn from(value: &str) -> Self {
         match value {
-            "neutral" => Self::Neutral,
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "yellow" => Self::Yellow,
+            "amber" => Self::Amber,
+            "lime" => Self::Lime,
             "green" => Self::Green,
+            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
+            "sky" => Self::Sky,
             "blue" => Self::Blue,
+            "indigo" => Self::Indigo,
+            "violet" => Self::Violet,
             "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
+            "brown" => Self::Brown,
+            "olive" => Self::Olive,
+            "slate" => Self::Slate,
+            "graphite" => Self::Graphite,
+            "neutral" => Self::Neutral,
+            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -2653,6 +2712,8 @@ pub struct SettingsUpdateResponse2 {
     pub follow_up_behavior: Option<SettingsUpdateResponse2FollowUpBehavior>,
     #[serde(rename = "customSystemPrompt", default, skip_serializing_if = "Option::is_none")]
     pub custom_system_prompt: Option<String>,
+    #[serde(rename = "botInstructions", default, skip_serializing_if = "Option::is_none")]
+    pub bot_instructions: Option<String>,
     #[serde(
         rename = "fallbackToApiOnSubscriptionLimit",
         default,
@@ -2692,6 +2753,7 @@ impl SettingsUpdateResponse2 {
             default_fast_mode: None,
             follow_up_behavior: None,
             custom_system_prompt: None,
+            bot_instructions: None,
             fallback_to_api_on_subscription_limit: None,
         }
     }
@@ -2999,6 +3061,18 @@ impl SettingsUpdateResponse2 {
     /// Sets `custom_system_prompt` in place; the `&mut self` form of `with_custom_system_prompt`.
     pub fn set_custom_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
         self.custom_system_prompt = Some(value.into());
+        self
+    }
+
+    /// Sets `bot_instructions`, which `new` leaves unset.
+    pub fn with_bot_instructions(mut self, value: impl Into<String>) -> Self {
+        self.bot_instructions = Some(value.into());
+        self
+    }
+
+    /// Sets `bot_instructions` in place; the `&mut self` form of `with_bot_instructions`.
+    pub fn set_bot_instructions(&mut self, value: impl Into<String>) -> &mut Self {
+        self.bot_instructions = Some(value.into());
         self
     }
 
@@ -3970,24 +4044,46 @@ impl SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspace {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
-    #[serde(rename = "neutral")]
-    Neutral,
     #[serde(rename = "red")]
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "yellow")]
-    Yellow,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "lime")]
+    Lime,
     #[serde(rename = "green")]
     Green,
+    #[serde(rename = "emerald")]
+    Emerald,
     #[serde(rename = "teal")]
     Teal,
+    #[serde(rename = "sky")]
+    Sky,
     #[serde(rename = "blue")]
     Blue,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "violet")]
+    Violet,
     #[serde(rename = "purple")]
     Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "brown")]
+    Brown,
+    #[serde(rename = "olive")]
+    Olive,
+    #[serde(rename = "slate")]
+    Slate,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "yellow")]
+    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -3997,15 +4093,26 @@ impl SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Neutral => "neutral",
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Yellow => "yellow",
+            Self::Amber => "amber",
+            Self::Lime => "lime",
             Self::Green => "green",
+            Self::Emerald => "emerald",
             Self::Teal => "teal",
+            Self::Sky => "sky",
             Self::Blue => "blue",
+            Self::Indigo => "indigo",
+            Self::Violet => "violet",
             Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Pink => "pink",
+            Self::Brown => "brown",
+            Self::Olive => "olive",
+            Self::Slate => "slate",
+            Self::Graphite => "graphite",
+            Self::Neutral => "neutral",
+            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -4020,15 +4127,26 @@ impl std::fmt::Display for SettingsUpdateResponse2AppSidebarPreferencesBotFolder
 impl From<&str> for SettingsUpdateResponse2AppSidebarPreferencesBotFoldersByWorkspaceColor {
     fn from(value: &str) -> Self {
         match value {
-            "neutral" => Self::Neutral,
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "yellow" => Self::Yellow,
+            "amber" => Self::Amber,
+            "lime" => Self::Lime,
             "green" => Self::Green,
+            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
+            "sky" => Self::Sky,
             "blue" => Self::Blue,
+            "indigo" => Self::Indigo,
+            "violet" => Self::Violet,
             "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
+            "brown" => Self::Brown,
+            "olive" => Self::Olive,
+            "slate" => Self::Slate,
+            "graphite" => Self::Graphite,
+            "neutral" => Self::Neutral,
+            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -5251,6 +5369,9 @@ pub struct SettingsUpdateBody2 {
     /// Personal system instructions supplied to agents.
     #[serde(rename = "customSystemPrompt", default, skip_serializing_if = "Option::is_none")]
     pub custom_system_prompt: Option<String>,
+    /// Instructions supplied to every Bot the user owns. Sessions do not get them.
+    #[serde(rename = "botInstructions", default, skip_serializing_if = "Option::is_none")]
+    pub bot_instructions: Option<String>,
     /// Use the API key or Tembo inference when your subscriptions run out. Overrides the organization setting; null uses the organization setting.
     #[serde(
         rename = "fallbackToApiOnSubscriptionLimit",
@@ -5292,6 +5413,7 @@ impl SettingsUpdateBody2 {
             default_fast_mode: None,
             follow_up_behavior: None,
             custom_system_prompt: None,
+            bot_instructions: None,
             fallback_to_api_on_subscription_limit: None,
         }
     }
@@ -5607,6 +5729,18 @@ impl SettingsUpdateBody2 {
     /// Sets `custom_system_prompt` in place; the `&mut self` form of `with_custom_system_prompt`.
     pub fn set_custom_system_prompt(&mut self, value: impl Into<String>) -> &mut Self {
         self.custom_system_prompt = Some(value.into());
+        self
+    }
+
+    /// Sets `bot_instructions`, which `new` leaves unset.
+    pub fn with_bot_instructions(mut self, value: impl Into<String>) -> Self {
+        self.bot_instructions = Some(value.into());
+        self
+    }
+
+    /// Sets `bot_instructions` in place; the `&mut self` form of `with_bot_instructions`.
+    pub fn set_bot_instructions(&mut self, value: impl Into<String>) -> &mut Self {
+        self.bot_instructions = Some(value.into());
         self
     }
 
@@ -6591,24 +6725,46 @@ impl SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspace {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub enum SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspaceColor {
-    #[serde(rename = "neutral")]
-    Neutral,
     #[serde(rename = "red")]
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "yellow")]
-    Yellow,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "lime")]
+    Lime,
     #[serde(rename = "green")]
     Green,
+    #[serde(rename = "emerald")]
+    Emerald,
     #[serde(rename = "teal")]
     Teal,
+    #[serde(rename = "sky")]
+    Sky,
     #[serde(rename = "blue")]
     Blue,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "violet")]
+    Violet,
     #[serde(rename = "purple")]
     Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "brown")]
+    Brown,
+    #[serde(rename = "olive")]
+    Olive,
+    #[serde(rename = "slate")]
+    Slate,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "yellow")]
+    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -6618,15 +6774,26 @@ impl SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspaceColor {
     /// The wire value this variant serializes to.
     pub fn as_str(&self) -> &str {
         match self {
-            Self::Neutral => "neutral",
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Yellow => "yellow",
+            Self::Amber => "amber",
+            Self::Lime => "lime",
             Self::Green => "green",
+            Self::Emerald => "emerald",
             Self::Teal => "teal",
+            Self::Sky => "sky",
             Self::Blue => "blue",
+            Self::Indigo => "indigo",
+            Self::Violet => "violet",
             Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Pink => "pink",
+            Self::Brown => "brown",
+            Self::Olive => "olive",
+            Self::Slate => "slate",
+            Self::Graphite => "graphite",
+            Self::Neutral => "neutral",
+            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -6641,15 +6808,26 @@ impl std::fmt::Display for SettingsUpdateBody2AppSidebarPreferencesBotFoldersByW
 impl From<&str> for SettingsUpdateBody2AppSidebarPreferencesBotFoldersByWorkspaceColor {
     fn from(value: &str) -> Self {
         match value {
-            "neutral" => Self::Neutral,
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "yellow" => Self::Yellow,
+            "amber" => Self::Amber,
+            "lime" => Self::Lime,
             "green" => Self::Green,
+            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
+            "sky" => Self::Sky,
             "blue" => Self::Blue,
+            "indigo" => Self::Indigo,
+            "violet" => Self::Violet,
             "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
+            "brown" => Self::Brown,
+            "olive" => Self::Olive,
+            "slate" => Self::Slate,
+            "graphite" => Self::Graphite,
+            "neutral" => Self::Neutral,
+            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }

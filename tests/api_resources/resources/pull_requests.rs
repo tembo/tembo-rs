@@ -32,6 +32,8 @@ async fn list_all_params() {
                 .cursor("7c9e6679-7425-40de-944b-e07fc1f90ae7")
                 .limit(50)
                 .exclude_author_ids(vec!["excludeAuthorId".to_string()])
+                .exclude_approved_author_ids(vec!["excludeApprovedAuthorId".to_string()])
+                .exclude_drafts(true)
                 .exclude_organization_name("example")
                 .exclude_returned_author_ids(vec!["excludeReturnedAuthorId".to_string()])
                 .exclude_reviewer_ids(vec!["excludeReviewerId".to_string()])

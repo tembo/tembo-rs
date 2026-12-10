@@ -1374,6 +1374,8 @@ pub struct SessionsListResponseItemState {
     pub is_failed: bool,
     #[serde(rename = "inProgress")]
     pub in_progress: bool,
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
 }
 
 impl SessionsListResponseItemState {
@@ -1384,7 +1386,14 @@ impl SessionsListResponseItemState {
     ///
     /// Set an optional field with its `with_*` setter:
     /// `SessionsListResponseItemState::new(…).with_current(…)`.
-    pub fn new(is_queued: bool, is_cancelled: bool, is_completed: bool, is_failed: bool, in_progress: bool) -> Self {
+    pub fn new(
+        is_queued: bool,
+        is_cancelled: bool,
+        is_completed: bool,
+        is_failed: bool,
+        in_progress: bool,
+        needs_input: bool,
+    ) -> Self {
         Self {
             current: None,
             is_queued,
@@ -1392,6 +1401,7 @@ impl SessionsListResponseItemState {
             is_completed,
             is_failed,
             in_progress,
+            needs_input,
         }
     }
 
@@ -2630,6 +2640,8 @@ pub struct SessionsCreateResponseState {
     pub is_failed: bool,
     #[serde(rename = "inProgress")]
     pub in_progress: bool,
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
 }
 
 impl SessionsCreateResponseState {
@@ -2640,7 +2652,14 @@ impl SessionsCreateResponseState {
     ///
     /// Set an optional field with its `with_*` setter:
     /// `SessionsCreateResponseState::new(…).with_current(…)`.
-    pub fn new(is_queued: bool, is_cancelled: bool, is_completed: bool, is_failed: bool, in_progress: bool) -> Self {
+    pub fn new(
+        is_queued: bool,
+        is_cancelled: bool,
+        is_completed: bool,
+        is_failed: bool,
+        in_progress: bool,
+        needs_input: bool,
+    ) -> Self {
         Self {
             current: None,
             is_queued,
@@ -2648,6 +2667,7 @@ impl SessionsCreateResponseState {
             is_completed,
             is_failed,
             in_progress,
+            needs_input,
         }
     }
 
@@ -4544,6 +4564,8 @@ pub struct SessionsRetrieveResponseState {
     pub is_failed: bool,
     #[serde(rename = "inProgress")]
     pub in_progress: bool,
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
 }
 
 impl SessionsRetrieveResponseState {
@@ -4554,7 +4576,14 @@ impl SessionsRetrieveResponseState {
     ///
     /// Set an optional field with its `with_*` setter:
     /// `SessionsRetrieveResponseState::new(…).with_current(…)`.
-    pub fn new(is_queued: bool, is_cancelled: bool, is_completed: bool, is_failed: bool, in_progress: bool) -> Self {
+    pub fn new(
+        is_queued: bool,
+        is_cancelled: bool,
+        is_completed: bool,
+        is_failed: bool,
+        in_progress: bool,
+        needs_input: bool,
+    ) -> Self {
         Self {
             current: None,
             is_queued,
@@ -4562,6 +4591,7 @@ impl SessionsRetrieveResponseState {
             is_completed,
             is_failed,
             in_progress,
+            needs_input,
         }
     }
 
@@ -5800,6 +5830,8 @@ pub struct SessionsUpdateResponseState {
     pub is_failed: bool,
     #[serde(rename = "inProgress")]
     pub in_progress: bool,
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
 }
 
 impl SessionsUpdateResponseState {
@@ -5810,7 +5842,14 @@ impl SessionsUpdateResponseState {
     ///
     /// Set an optional field with its `with_*` setter:
     /// `SessionsUpdateResponseState::new(…).with_current(…)`.
-    pub fn new(is_queued: bool, is_cancelled: bool, is_completed: bool, is_failed: bool, in_progress: bool) -> Self {
+    pub fn new(
+        is_queued: bool,
+        is_cancelled: bool,
+        is_completed: bool,
+        is_failed: bool,
+        in_progress: bool,
+        needs_input: bool,
+    ) -> Self {
         Self {
             current: None,
             is_queued,
@@ -5818,6 +5857,7 @@ impl SessionsUpdateResponseState {
             is_completed,
             is_failed,
             in_progress,
+            needs_input,
         }
     }
 
@@ -7550,6 +7590,8 @@ pub struct SessionsForkResponseState {
     pub is_failed: bool,
     #[serde(rename = "inProgress")]
     pub in_progress: bool,
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
 }
 
 impl SessionsForkResponseState {
@@ -7559,8 +7601,15 @@ impl SessionsForkResponseState {
     /// argument, which is a breaking change either way.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `SessionsForkResponseState::new(is_queued, is_cancelled, is_completed, is_failed, in_progress).with_current(…)`.
-    pub fn new(is_queued: bool, is_cancelled: bool, is_completed: bool, is_failed: bool, in_progress: bool) -> Self {
+    /// `SessionsForkResponseState::new(…).with_current(…)`.
+    pub fn new(
+        is_queued: bool,
+        is_cancelled: bool,
+        is_completed: bool,
+        is_failed: bool,
+        in_progress: bool,
+        needs_input: bool,
+    ) -> Self {
         Self {
             current: None,
             is_queued,
@@ -7568,6 +7617,7 @@ impl SessionsForkResponseState {
             is_completed,
             is_failed,
             in_progress,
+            needs_input,
         }
     }
 
@@ -8875,6 +8925,8 @@ pub struct SessionsImportResponseState {
     pub is_failed: bool,
     #[serde(rename = "inProgress")]
     pub in_progress: bool,
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
 }
 
 impl SessionsImportResponseState {
@@ -8885,7 +8937,14 @@ impl SessionsImportResponseState {
     ///
     /// Set an optional field with its `with_*` setter:
     /// `SessionsImportResponseState::new(…).with_current(…)`.
-    pub fn new(is_queued: bool, is_cancelled: bool, is_completed: bool, is_failed: bool, in_progress: bool) -> Self {
+    pub fn new(
+        is_queued: bool,
+        is_cancelled: bool,
+        is_completed: bool,
+        is_failed: bool,
+        in_progress: bool,
+        needs_input: bool,
+    ) -> Self {
         Self {
             current: None,
             is_queued,
@@ -8893,6 +8952,7 @@ impl SessionsImportResponseState {
             is_completed,
             is_failed,
             in_progress,
+            needs_input,
         }
     }
 
@@ -9208,6 +9268,8 @@ pub struct SessionsStopResponseState {
     pub is_failed: bool,
     #[serde(rename = "inProgress")]
     pub in_progress: bool,
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
 }
 
 impl SessionsStopResponseState {
@@ -9217,8 +9279,15 @@ impl SessionsStopResponseState {
     /// argument, which is a breaking change either way.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `SessionsStopResponseState::new(is_queued, is_cancelled, is_completed, is_failed, in_progress).with_current(…)`.
-    pub fn new(is_queued: bool, is_cancelled: bool, is_completed: bool, is_failed: bool, in_progress: bool) -> Self {
+    /// `SessionsStopResponseState::new(…).with_current(…)`.
+    pub fn new(
+        is_queued: bool,
+        is_cancelled: bool,
+        is_completed: bool,
+        is_failed: bool,
+        in_progress: bool,
+        needs_input: bool,
+    ) -> Self {
         Self {
             current: None,
             is_queued,
@@ -9226,6 +9295,7 @@ impl SessionsStopResponseState {
             is_completed,
             is_failed,
             in_progress,
+            needs_input,
         }
     }
 

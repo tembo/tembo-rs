@@ -36,7 +36,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-tembo-rs = "0.20.0" # x-release-please-version
+tembo-rs = "0.21.0" # x-release-please-version
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -247,8 +247,9 @@ does that, e.g. with `tracing-subscriber`:
 RUST_LOG=tembo_rs=debug cargo run
 ```
 
-Credentials never reach an event: URLs are logged with their query string
-redacted, header values and names are never logged, and request/response
+Credentials never reach an event: a URL is logged with its userinfo and
+credential query values masked as `***`, header values and names are never
+logged, and request/response
 bodies are never logged (a failed decode reports the status and an error
 class only). Event targets, messages, and field names are diagnostics rather
 than API, and may change in any release.
@@ -427,7 +428,10 @@ Response bodies are untrusted, so the runtime bounds them by default:
   `..`, is refused with `Error::Config` before anything is sent, and so is a
   `.` or `..` segment that parameters sharing it form: each would address a
   different endpoint on the same host.
-- Header values are never logged, URLs are logged with their query string
-  redacted, and request/response bodies are never logged.
+- Header values are never logged, and request/response bodies are never
+  logged. A URL in a log line, a `Debug` rendering or an error message prints
+  its userinfo and credential query values (the API key, `access_token`,
+  `X-Amz-Signature` and the like) masked as `***`; the rest of the query is
+  kept. The URL a method returns keeps its real value.
 
 Powered by Scalar.
