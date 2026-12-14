@@ -726,7 +726,7 @@ Create a message
 - HTTP: `POST /v1/messages`
 - Request body: `application/json`
 - Response body: `application/json`
-- Errors: `400, 403, 404, 409, 500`
+- Errors: `400, 402, 403, 404, 409, 500`
 
 ### client.messages().retrieve(…)
 
