@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.22.1](https://github.com/tembo/tembo-rs/compare/v0.22.0...v0.22.1) (2026-12-14)
+
+
+### Chores
+
+* **api:** update generated SDK content ([7d45234](https://github.com/tembo/tembo-rs/commit/7d452349e3d04356edad49a9441f21e549cfb2a6))
+
 ## [0.22.0](https://github.com/tembo/tembo-rs/compare/v0.21.0...v0.22.0) (2026-12-10)
 
 

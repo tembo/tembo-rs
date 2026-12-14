@@ -36,7 +36,7 @@ Add this to your `Cargo.toml`:
 
 ```toml
 [dependencies]
-tembo-rs = "0.22.0" # x-release-please-version
+tembo-rs = "0.22.1" # x-release-please-version
 tokio = { version = "1", features = ["rt-multi-thread", "macros"] }
 ```
 
@@ -153,7 +153,7 @@ above), and `Other` for any other status. It is non-exhaustive, so a match
 on it needs a `_` arm. `Error::status()` returns the status of an API failure
 and `None` for every other kind of error.
 
-Documented error statuses: `400`, `401`, `403`, `404`, `409`, `413`, `500`, `502`, `503`, `504`.
+Documented error statuses: `400`, `401`, `402`, `403`, `404`, `409`, `413`, `500`, `502`, `503`, `504`.
 
 <br />
 
