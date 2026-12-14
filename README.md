@@ -153,7 +153,7 @@ above), and `Other` for any other status. It is non-exhaustive, so a match
 on it needs a `_` arm. `Error::status()` returns the status of an API failure
 and `None` for every other kind of error.
 
-Documented error statuses: `400`, `401`, `403`, `404`, `409`, `413`, `500`, `502`, `503`, `504`.
+Documented error statuses: `400`, `401`, `402`, `403`, `404`, `409`, `413`, `500`, `502`, `503`, `504`.
 
 <br />
 
