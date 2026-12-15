@@ -1,5 +1,28 @@
 # Changelog
 
+## [0.24.0](https://github.com/tembo/tembo-rs/compare/v0.23.0...v0.24.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 2 breaking changes to the SDK surface.
+    - params `models::BotsListResponseItemRunningSession.new` — new required argument 3 (`needs_input`) in after; existing calls lack it (breaking: changed in a way existing callers can observe)
+    - params `models::MessagesListResponse2RunningSession.new` — new required argument 3 (`needs_input`) in after; existing calls lack it (breaking: changed in a way existing callers can observe)
+
+### Features
+
+* **api:** update SDK surface (67 changes) ([4f38c7f](https://github.com/tembo/tembo-rs/commit/4f38c7f822b27bb6023162cf871a19f01b6c2d56))
+
+
+### Bug Fixes
+
+* **models:** preserve typed trigger filter variants ([a88dff1](https://github.com/tembo/tembo-rs/commit/a88dff1ddc9dba9c7cfcca6d97a494dc9f79cc2f))
+
+
+### Chores
+
+* **api:** update SDK repository content ([2fadf7f](https://github.com/tembo/tembo-rs/commit/2fadf7fb6de4d5008786f31a0966c3ca4fa38a76))
+
 ## [0.23.0](https://github.com/tembo/tembo-rs/compare/v0.22.1...v0.23.0) (2026-12-15)
 
 
