@@ -43,6 +43,7 @@ pub struct ListRequestBuilder {
     client: crate::client::Tembo,
     cursor: Option<String>,
     limit: Option<i64>,
+    whose: Option<String>,
     r#type: Option<String>,
     query: Option<String>,
     timeout: Option<std::time::Duration>,
@@ -58,6 +59,7 @@ impl ListRequestBuilder {
             client,
             cursor: None,
             limit: None,
+            whose: None,
             r#type: None,
             query: None,
             timeout: None,
@@ -77,6 +79,12 @@ impl ListRequestBuilder {
     /// Maximum number of items to return in one page. Use nextCursor from the response to fetch more items.
     pub fn limit(mut self, value: i64) -> Self {
         self.limit = Some(value);
+        self
+    }
+
+    /// For Bot callers: yours (default), or the current turn author's memories, read-only.
+    pub fn whose(mut self, value: impl Into<String>) -> Self {
+        self.whose = Some(value.into());
         self
     }
 
@@ -187,6 +195,9 @@ impl ListRequestBuilder {
         }
         if let Some(value) = &self.limit {
             query.push(("limit".to_string(), crate::http::scalar_value(value)));
+        }
+        if let Some(value) = &self.whose {
+            query.push(("whose".to_string(), crate::http::scalar_value(value)));
         }
         if let Some(value) = &self.r#type {
             query.push(("type".to_string(), crate::http::scalar_value(value)));
@@ -370,6 +381,7 @@ impl CreateRequestBuilder {
 pub struct RetrieveRequestBuilder {
     client: crate::client::Tembo,
     name: String,
+    whose: Option<String>,
     timeout: Option<std::time::Duration>,
     max_retries: Option<u32>,
     extra_header: Vec<(String, String)>,
@@ -382,12 +394,19 @@ impl RetrieveRequestBuilder {
         Self {
             client,
             name,
+            whose: None,
             timeout: None,
             max_retries: None,
             extra_header: Vec::new(),
             extra_query: Vec::new(),
             extra_body: Vec::new(),
         }
+    }
+
+    /// For Bot callers: yours (default), or the current turn author's memories, read-only.
+    pub fn whose(mut self, value: impl Into<String>) -> Self {
+        self.whose = Some(value.into());
+        self
     }
 
     /// Overrides the client's request deadline for this request only.
@@ -480,7 +499,10 @@ impl RetrieveRequestBuilder {
         self,
     ) -> Result<crate::client::Response<Box<crate::models::MemoriesRetrieveResponse>>, crate::error::Error> {
         let path = format!("/v1/memories/{}", crate::http::path_param(&self.name)?);
-        let query: Vec<(String, String)> = Vec::new();
+        let mut query: Vec<(String, String)> = Vec::new();
+        if let Some(value) = &self.whose {
+            query.push(("whose".to_string(), crate::http::scalar_value(value)));
+        }
         let headers: Vec<(String, String)> = Vec::new();
         let body: Option<&serde_json::Value> = None;
         let overrides = crate::client::RequestOverrides {

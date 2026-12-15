@@ -384,6 +384,9 @@ pub struct GithubPullRequestReviewSubmittedFilters {
     /// Only trigger if the review was submitted by one of the specified users
     #[serde(rename = "reviewedBy", default, skip_serializing_if = "Option::is_none")]
     pub reviewed_by: Option<Vec<String>>,
+    /// Only trigger if the pull request was opened by one of the specified users
+    #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
+    pub opened_by: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs", default, skip_serializing_if = "Option::is_none")]
     pub tembo_prs: Option<bool>,
@@ -406,6 +409,7 @@ impl GithubPullRequestReviewSubmittedFilters {
             repositories: None,
             review_states: None,
             reviewed_by: None,
+            opened_by: None,
             tembo_prs: None,
             tembo_reviews: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -445,6 +449,18 @@ impl GithubPullRequestReviewSubmittedFilters {
     /// Sets `reviewed_by` in place; the `&mut self` form of `with_reviewed_by`.
     pub fn set_reviewed_by(&mut self, value: Vec<String>) -> &mut Self {
         self.reviewed_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by`, which `new` leaves unset.
+    pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
         self
     }
 
@@ -1422,6 +1438,9 @@ pub struct GithubPullRequestReviewSubmittedFiltersOutput {
     /// Only trigger if the review was submitted by one of the specified users
     #[serde(rename = "reviewedBy", default, skip_serializing_if = "Option::is_none")]
     pub reviewed_by: Option<Vec<String>>,
+    /// Only trigger if the pull request was opened by one of the specified users
+    #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
+    pub opened_by: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs")]
     pub tembo_prs: bool,
@@ -1444,6 +1463,7 @@ impl GithubPullRequestReviewSubmittedFiltersOutput {
             repositories: None,
             review_states: None,
             reviewed_by: None,
+            opened_by: None,
             tembo_prs,
             tembo_reviews: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -1486,6 +1506,18 @@ impl GithubPullRequestReviewSubmittedFiltersOutput {
     /// Sets `reviewed_by` in place; the `&mut self` form of `with_reviewed_by`.
     pub fn set_reviewed_by(&mut self, value: Vec<String>) -> &mut Self {
         self.reviewed_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by`, which `new` leaves unset.
+    pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
         self
     }
 

@@ -203,13 +203,14 @@ impl IntegrationsCreateResponseIntegration {
 #[non_exhaustive]
 pub enum IntegrationsCreateBody {
     IntegrationsCreateBodyVariant5(IntegrationsCreateBodyVariant5),
+    IntegrationsCreateBodyVariant10(IntegrationsCreateBodyVariant10),
     IntegrationsCreateBodyVariant9(IntegrationsCreateBodyVariant9),
-    IntegrationsCreateBodyVariant8(IntegrationsCreateBodyVariant8),
     IntegrationsCreateBodyVariant6(IntegrationsCreateBodyVariant6),
     IntegrationsCreateBodyVariant1(IntegrationsCreateBodyVariant1),
     IntegrationsCreateBodyVariant2(IntegrationsCreateBodyVariant2),
     IntegrationsCreateBodyVariant3(IntegrationsCreateBodyVariant3),
     IntegrationsCreateBodyVariant4(IntegrationsCreateBodyVariant4),
+    IntegrationsCreateBodyVariant8(IntegrationsCreateBodyVariant8),
     IntegrationsCreateBodyVariant7(IntegrationsCreateBodyVariant7),
     /// A variant not recognized by this version of the SDK, preserved verbatim.
     ///
@@ -490,6 +491,76 @@ impl IntegrationsCreateBodyVariant6 {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct IntegrationsCreateBodyVariant7 {
+    /// A connected Pylon MCP connection. Tembo uses its sign-in to create the webhook and triggers in Pylon, and it serves the Pylon MCP to sessions. Use instead of apiToken and signingSecret.
+    #[serde(rename = "mcpConnectionId", default, skip_serializing_if = "Option::is_none")]
+    pub mcp_connection_id: Option<String>,
+    /// Pylon API token, to set up by hand with signingSecret. Tembo connects the Pylon MCP server with it, so it needs access to everything its role allows.
+    #[serde(rename = "apiToken", default, skip_serializing_if = "Option::is_none")]
+    pub api_token: Option<String>,
+    /// Signing secret Pylon shows once when you create the webhook that points at Tembo, to set up by hand with apiToken.
+    #[serde(rename = "signingSecret", default, skip_serializing_if = "Option::is_none")]
+    pub signing_secret: Option<String>,
+    /// Create a Pylon integration for automation triggers and the Pylon MCP server.
+    pub r#type: String,
+}
+
+impl IntegrationsCreateBodyVariant7 {
+    /// Creates a new `IntegrationsCreateBodyVariant7` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `IntegrationsCreateBodyVariant7::new(r#type).with_mcp_connection_id(…)`.
+    pub fn new(r#type: impl Into<String>) -> Self {
+        Self {
+            mcp_connection_id: None,
+            api_token: None,
+            signing_secret: None,
+            r#type: r#type.into(),
+        }
+    }
+
+    /// Sets `mcp_connection_id`, which `new` leaves unset.
+    pub fn with_mcp_connection_id(mut self, value: impl Into<String>) -> Self {
+        self.mcp_connection_id = Some(value.into());
+        self
+    }
+
+    /// Sets `mcp_connection_id` in place; the `&mut self` form of `with_mcp_connection_id`.
+    pub fn set_mcp_connection_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.mcp_connection_id = Some(value.into());
+        self
+    }
+
+    /// Sets `api_token`, which `new` leaves unset.
+    pub fn with_api_token(mut self, value: impl Into<String>) -> Self {
+        self.api_token = Some(value.into());
+        self
+    }
+
+    /// Sets `api_token` in place; the `&mut self` form of `with_api_token`.
+    pub fn set_api_token(&mut self, value: impl Into<String>) -> &mut Self {
+        self.api_token = Some(value.into());
+        self
+    }
+
+    /// Sets `signing_secret`, which `new` leaves unset.
+    pub fn with_signing_secret(mut self, value: impl Into<String>) -> Self {
+        self.signing_secret = Some(value.into());
+        self
+    }
+
+    /// Sets `signing_secret` in place; the `&mut self` form of `with_signing_secret`.
+    pub fn set_signing_secret(&mut self, value: impl Into<String>) -> &mut Self {
+        self.signing_secret = Some(value.into());
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `IntegrationsCreateBodyVariant8::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct IntegrationsCreateBodyVariant8 {
     /// Signing secret Sazabi shows when you create the webhook endpoint.
     #[serde(rename = "signingSecret")]
     pub signing_secret: String,
@@ -497,8 +568,8 @@ pub struct IntegrationsCreateBodyVariant7 {
     pub r#type: String,
 }
 
-impl IntegrationsCreateBodyVariant7 {
-    /// Creates a new `IntegrationsCreateBodyVariant7` from its required fields, leaving every optional one unset.
+impl IntegrationsCreateBodyVariant8 {
+    /// Creates a new `IntegrationsCreateBodyVariant8` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
@@ -511,11 +582,11 @@ impl IntegrationsCreateBodyVariant7 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `IntegrationsCreateBodyVariant8::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `IntegrationsCreateBodyVariant9::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct IntegrationsCreateBodyVariant8 {
+pub struct IntegrationsCreateBodyVariant9 {
     /// Snyk service-account client ID.
     #[serde(rename = "clientId")]
     pub client_id: String,
@@ -532,14 +603,14 @@ pub struct IntegrationsCreateBodyVariant8 {
     pub r#type: String,
 }
 
-impl IntegrationsCreateBodyVariant8 {
-    /// Creates a new `IntegrationsCreateBodyVariant8` from its required fields, leaving every optional one unset.
+impl IntegrationsCreateBodyVariant9 {
+    /// Creates a new `IntegrationsCreateBodyVariant9` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `IntegrationsCreateBodyVariant8::new(…).with_organization_name(…)`.
+    /// `IntegrationsCreateBodyVariant9::new(…).with_organization_name(…)`.
     pub fn new(
         client_id: impl Into<String>,
         client_secret: impl Into<String>,
@@ -569,11 +640,11 @@ impl IntegrationsCreateBodyVariant8 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `IntegrationsCreateBodyVariant9::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `IntegrationsCreateBodyVariant10::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct IntegrationsCreateBodyVariant9 {
+pub struct IntegrationsCreateBodyVariant10 {
     /// Display name for the Tailscale connection.
     #[serde(rename = "instanceName")]
     pub instance_name: String,
@@ -592,14 +663,14 @@ pub struct IntegrationsCreateBodyVariant9 {
     pub r#type: String,
 }
 
-impl IntegrationsCreateBodyVariant9 {
-    /// Creates a new `IntegrationsCreateBodyVariant9` from its required fields, leaving every optional one unset.
+impl IntegrationsCreateBodyVariant10 {
+    /// Creates a new `IntegrationsCreateBodyVariant10` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `IntegrationsCreateBodyVariant9::new(…).with_tailnet(…)`.
+    /// `IntegrationsCreateBodyVariant10::new(…).with_tailnet(…)`.
     pub fn new(
         instance_name: impl Into<String>,
         oauth_client_id: impl Into<String>,

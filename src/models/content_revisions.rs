@@ -344,11 +344,11 @@ impl From<&str> for ContentRevisionsRestoreResponseSandboxSize {
 pub enum ContentRevisionsRestoreResponseArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -360,11 +360,11 @@ impl ContentRevisionsRestoreResponseArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -381,11 +381,11 @@ impl From<&str> for ContentRevisionsRestoreResponseArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
