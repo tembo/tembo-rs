@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.23.0](https://github.com/tembo/tembo-rs/compare/v0.22.1...v0.23.0) (2026-12-15)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 22 breaking changes to the SDK surface.
+    - fields `models::IntegrationsCreateBodyVariant7.signing_secret` — field retyped (breaking: changed in a way existing callers can observe)
+    - params `models::IntegrationsCreateBodyVariant7.new` — argument 2 (`r#type`) only in before (breaking: the new snapshot no longer has it)
+    - params `models::IntegrationsCreateBodyVariant7.new` — positional arguments moved (r#type); existing calls pass each value in another slot (breaking: changed in a way existing callers can observe)
+    - …and 19 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (389 changes) ([c361ba6](https://github.com/tembo/tembo-rs/commit/c361ba6b1e259201da12948d23d165255c733e6e))
+
 ## [0.22.1](https://github.com/tembo/tembo-rs/compare/v0.22.0...v0.22.1) (2026-12-14)
 
 
