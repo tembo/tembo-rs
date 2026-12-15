@@ -24,3 +24,31 @@ fn literal<'de, D: Deserializer<'de>>(deserializer: D, expected: bool) -> Result
         ))
     }
 }
+
+/// Keeps the leading workflow variant from swallowing Linear or ambiguous filters.
+///
+/// These integration filters have no discriminator and allow additional properties.
+/// Workflow-specific keys select the workflow model; Linear-specific keys take priority.
+/// Shared keys alone retain the pre-release Linear fallback and round-trip unchanged.
+pub(crate) fn workflow_run_filters<'de, D: Deserializer<'de>>(
+    deserializer: D,
+) -> Result<crate::models::GithubWorkflowRunCompletedFilters, D::Error> {
+    let value = serde_json::Value::deserialize(deserializer)?;
+    let object = value
+        .as_object()
+        .ok_or_else(|| D::Error::custom("expected an integration filter object"))?;
+    let linear = [
+        "teams",
+        "projects",
+        "states",
+        "openedBy",
+        "assignedTo",
+        "labels",
+        "temboIssues",
+    ];
+    let workflow = ["workflowNames", "runNames", "workflowIds", "conclusions", "events"];
+    if linear.iter().any(|key| object.contains_key(*key)) || !workflow.iter().any(|key| object.contains_key(*key)) {
+        return Err(D::Error::custom("not a workflow-specific filter"));
+    }
+    serde_json::from_value(value).map_err(D::Error::custom)
+}

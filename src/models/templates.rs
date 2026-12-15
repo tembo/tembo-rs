@@ -3385,7 +3385,9 @@ pub type EmptyTriggerFilters = std::collections::BTreeMap<String, serde_json::Va
 #[serde(untagged)]
 #[non_exhaustive]
 pub enum TriggerFilters {
-    GithubWorkflowRunCompletedFilters(GithubWorkflowRunCompletedFilters),
+    GithubWorkflowRunCompletedFilters(
+        #[serde(deserialize_with = "crate::custom::workflow_run_filters")] GithubWorkflowRunCompletedFilters,
+    ),
     LinearIssueCreateFilters(LinearIssueCreateFilters),
     AtlassianIssueAddedToBoardFilters(AtlassianIssueAddedToBoardFilters),
     AtlassianIssueStatusChangedFilters(AtlassianIssueStatusChangedFilters),

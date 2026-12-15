@@ -2,7 +2,8 @@
 
 use serde_json::json;
 use tembo_rs::models::{
-    ProjectsCreateBodyResourceSettings, ProjectsRetrieveResponseResourceSettings, ProjectsUpdateBody,
+    GithubWorkflowRunFailedFilters, ProjectsCreateBodyResourceSettings, ProjectsRetrieveResponseResourceSettings,
+    ProjectsUpdateBody, TriggerFilters,
 };
 
 #[test]
@@ -34,6 +35,77 @@ fn warm_pool_schedule_distinguishes_omitted_null_and_set() {
 
     let absent: ProjectsUpdateBody = serde_json::from_value(json!({})).unwrap();
     assert_eq!(absent.warm_pool_schedule, None);
+}
+
+#[test]
+fn linear_trigger_filters_retain_typed_access() {
+    for input in [
+        json!({ "teams": ["team-123"] }),
+        json!({ "teams": ["team-123"], "projects": ["project-456"] }),
+    ] {
+        let filters: TriggerFilters = serde_json::from_value(input.clone()).unwrap();
+        let TriggerFilters::LinearIssueCreateFilters(linear) = &filters else {
+            panic!("Linear-specific fields must select the Linear filter model");
+        };
+        assert_eq!(linear.teams.as_deref(), Some(["team-123".to_owned()].as_slice()));
+        assert_eq!(serde_json::to_value(filters).unwrap(), input);
+    }
+}
+
+#[test]
+fn new_workflow_fields_select_a_typed_workflow_individually() {
+    for input in [
+        json!({ "runNames": ["Release v0.2.925"] }),
+        json!({ "workflowIds": ["123456"] }),
+    ] {
+        let filters: TriggerFilters = serde_json::from_value(input.clone()).unwrap();
+        assert!(matches!(&filters, TriggerFilters::GithubWorkflowRunCompletedFilters(_)));
+        assert_eq!(serde_json::to_value(filters).unwrap(), input);
+    }
+    let input = json!({ "runNames": ["Release v0.2.925"], "workflowIds": ["123456"] });
+    let failed: GithubWorkflowRunFailedFilters = serde_json::from_value(input.clone()).unwrap();
+    assert_eq!(
+        failed.run_names.as_deref(),
+        Some(["Release v0.2.925".to_owned()].as_slice())
+    );
+    assert_eq!(failed.workflow_ids.as_deref(), Some(["123456".to_owned()].as_slice()));
+    assert_eq!(serde_json::to_value(failed).unwrap(), input);
+}
+
+#[test]
+fn github_workflow_trigger_filters_keep_the_new_typed_fields() {
+    let input = json!({
+        "repositories": ["tembo/monorepo"],
+        "workflowNames": ["Release (prod)"],
+        "runNames": ["Release v0.2.925"],
+        "workflowIds": ["123456"],
+        "branches": ["main"],
+        "conclusions": ["success"],
+        "events": ["release"]
+    });
+    let filters: TriggerFilters = serde_json::from_value(input.clone()).unwrap();
+    let TriggerFilters::GithubWorkflowRunCompletedFilters(workflow) = &filters else {
+        panic!("Workflow-specific fields must select the GitHub workflow filter model");
+    };
+    assert_eq!(
+        workflow.run_names.as_deref(),
+        Some(["Release v0.2.925".to_owned()].as_slice())
+    );
+    assert_eq!(workflow.workflow_ids.as_deref(), Some(["123456".to_owned()].as_slice()));
+    assert_eq!(serde_json::to_value(filters).unwrap(), input);
+}
+
+#[test]
+fn ambiguous_and_extended_linear_trigger_filters_preserve_the_previous_fallback() {
+    for input in [
+        json!({}),
+        json!({ "repositories": ["tembo/monorepo"], "branches": ["main"] }),
+        json!({ "teams": ["team-123"], "runNames": ["extension"], "futureField": true }),
+    ] {
+        let filters: TriggerFilters = serde_json::from_value(input.clone()).unwrap();
+        assert!(matches!(&filters, TriggerFilters::LinearIssueCreateFilters(_)));
+        assert_eq!(serde_json::to_value(filters).unwrap(), input);
+    }
 }
 
 #[test]
