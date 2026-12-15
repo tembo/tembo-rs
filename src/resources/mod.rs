@@ -34,6 +34,7 @@ pub mod marketplace;
 pub mod mcp_connections;
 pub mod mcp_connections_shares;
 pub mod mcp_requests;
+pub mod mcp_servers;
 pub mod members;
 pub mod memories;
 pub mod messages;
@@ -67,6 +68,7 @@ pub mod snapshots;
 pub mod sources;
 pub mod teams;
 pub mod templates;
+pub mod tools;
 pub mod users;
 pub mod users_environment_variables;
 pub mod users_settings;
@@ -153,16 +155,16 @@ impl crate::client::Tembo {
         crate::resources::billing::BillingResource::new(self.clone())
     }
 
+    pub fn budgets(&self) -> crate::resources::budgets::BudgetsResource {
+        crate::resources::budgets::BudgetsResource::new(self.clone())
+    }
+
     pub fn folders(&self) -> crate::resources::folders::FoldersResource {
         crate::resources::folders::FoldersResource::new(self.clone())
     }
 
     pub fn live(&self) -> crate::resources::live::LiveResource {
         crate::resources::live::LiveResource::new(self.clone())
-    }
-
-    pub fn budgets(&self) -> crate::resources::budgets::BudgetsResource {
-        crate::resources::budgets::BudgetsResource::new(self.clone())
     }
 
     pub fn bots(&self) -> crate::resources::bots::BotsResource {

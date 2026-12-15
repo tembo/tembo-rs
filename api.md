@@ -276,6 +276,12 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 - [`Billing`](#billing)
   - [Retrieve billing](#retrieve-billing)
   - [List billing usage](#list-billing-usage)
+- [`Budgets`](#budgets)
+  - [List budgets](#list-budgets)
+  - [Create a budget](#create-a-budget)
+  - [Read a budget with current usage](#read-a-budget-with-current-usage)
+  - [Update a budget](#update-a-budget)
+  - [Delete a budget](#delete-a-budget)
 - [`Folders`](#folders)
   - [List folders](#list-folders)
   - [Create a folder](#create-a-folder)
@@ -284,12 +290,6 @@ Complete reference of every operation, grouped by resource. See [the README](./R
 - [`Live`](#live)
   - [Authorize a live connection](#authorize-a-live-connection)
   - [Live resource subscriptions](#live-resource-subscriptions)
-- [`Budgets`](#budgets)
-  - [List budgets](#list-budgets)
-  - [Create a budget](#create-a-budget)
-  - [Read a budget with current usage](#read-a-budget-with-current-usage)
-  - [Update a budget](#update-a-budget)
-  - [Delete a budget](#delete-a-budget)
 - [`Bots`](#bots)
   - [List Bots](#list-bots)
   - [Create a Bot](#create-a-bot)
@@ -317,6 +317,11 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [List shares](#list-shares-9)
     - [Share](#share-9)
     - [Remove a share](#remove-a-share-9)
+  - [`Bots McpServers`](#bots-mcpservers)
+    - [List a Bot's MCP servers and whether it can use each](#list-a-bots-mcp-servers-and-whether-it-can-use-each)
+    - [Remove one of the MCP servers a Bot can use](#remove-one-of-the-mcp-servers-a-bot-can-use)
+    - [`Bots McpServers Tools`](#bots-mcpservers-tools)
+      - [List the tools one of a Bot's MCP servers gives it](#list-the-tools-one-of-a-bots-mcp-servers-gives-it)
   - [`Bots McpRequests`](#bots-mcprequests)
     - [List a Bot's requests to enable or install MCP servers](#list-a-bots-requests-to-enable-or-install-mcp-servers)
     - [Enable the workspace MCP server a Bot asked for](#enable-the-workspace-mcp-server-a-bot-asked-for)
@@ -3911,6 +3916,91 @@ List session usage by default, or include warm pool compute with the type filter
 let response = client.billing().list_usage().send().await?;
 ```
 
+## `Budgets`
+
+### List budgets
+
+List budgets. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BudgetsListResponse`](./src/models/budgets.rs) |
+
+```rust
+let response = client.budgets().list().send().await?;
+```
+
+### Create a budget
+
+Create a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BudgetsCreateBody`](./src/models/budgets.rs) |
+| Response | [`BudgetsCreateResponse`](./src/models/budgets.rs) |
+
+```rust
+let response = client
+    .budgets()
+    .create(BudgetsCreateBody::new(
+        BudgetsCreateBodyTarget::BudgetsCreateBodyTargetVariant1(BudgetsCreateBodyTargetVariant1::new(
+            "workspace".to_string(),
+        )),
+        0,
+    ))
+    .send()
+    .await?;
+```
+
+### Read a budget with current usage
+
+Read a budget with current usage. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BudgetsRetrieveResponse`](./src/models/budgets.rs) |
+
+```rust
+let response = client
+    .budgets()
+    .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### Update a budget
+
+Update a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BudgetsUpdateBody`](./src/models/budgets.rs) |
+| Response | [`BudgetsUpdateResponse`](./src/models/budgets.rs) |
+
+```rust
+let response = client
+    .budgets()
+    .update("7c9e6679-7425-40de-944b-e07fc1f90ae7", BudgetsUpdateBody::new(0))
+    .send()
+    .await?;
+```
+
+### Delete a budget
+
+Delete a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BudgetsDeleteResponse`](./src/models/budgets.rs) |
+
+```rust
+let response = client
+    .budgets()
+    .delete("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
 ## `Folders`
 
 ### List folders
@@ -3999,91 +4089,6 @@ Native WebSocket. Send `{ op: "subscribe", id, resource, input }`, `{ op: "unsub
 
 ```rust
 let _connection = client.live().connect("example").open().await?;
-```
-
-## `Budgets`
-
-### List budgets
-
-List budgets. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
-
-| Direction | Type |
-| --- | --- |
-| Response | [`BudgetsListResponse`](./src/models/budgets.rs) |
-
-```rust
-let response = client.budgets().list().send().await?;
-```
-
-### Create a budget
-
-Create a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
-
-| Direction | Type |
-| --- | --- |
-| Request | [`BudgetsCreateBody`](./src/models/budgets.rs) |
-| Response | [`BudgetsCreateResponse`](./src/models/budgets.rs) |
-
-```rust
-let response = client
-    .budgets()
-    .create(BudgetsCreateBody::new(
-        BudgetsCreateBodyTarget::BudgetsCreateBodyTargetVariant1(BudgetsCreateBodyTargetVariant1::new(
-            "workspace".to_string(),
-        )),
-        0,
-    ))
-    .send()
-    .await?;
-```
-
-### Read a budget with current usage
-
-Read a budget with current usage. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
-
-| Direction | Type |
-| --- | --- |
-| Response | [`BudgetsRetrieveResponse`](./src/models/budgets.rs) |
-
-```rust
-let response = client
-    .budgets()
-    .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7")
-    .send()
-    .await?;
-```
-
-### Update a budget
-
-Update a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
-
-| Direction | Type |
-| --- | --- |
-| Request | [`BudgetsUpdateBody`](./src/models/budgets.rs) |
-| Response | [`BudgetsUpdateResponse`](./src/models/budgets.rs) |
-
-```rust
-let response = client
-    .budgets()
-    .update("7c9e6679-7425-40de-944b-e07fc1f90ae7", BudgetsUpdateBody::new(0))
-    .send()
-    .await?;
-```
-
-### Delete a budget
-
-Delete a budget. Budgets count metered usage within each UTC calendar month, from the first day at 00:00 UTC inclusive to the next month start exclusive. Unused allowance does not roll over. Recorded usage blocks further work at usage checks; concurrent or in-flight work can exceed the budget.
-
-| Direction | Type |
-| --- | --- |
-| Response | [`BudgetsDeleteResponse`](./src/models/budgets.rs) |
-
-```rust
-let response = client
-    .budgets()
-    .delete("7c9e6679-7425-40de-944b-e07fc1f90ae7")
-    .send()
-    .await?;
 ```
 
 ## `Bots`
@@ -4427,6 +4432,56 @@ Stop sharing with one person, team or the organization. Requires Write on it.
 
 ```rust
 let response = client.bots().shares().delete("example", "example").send().await?;
+```
+
+### `Bots McpServers`
+
+#### List a Bot's MCP servers and whether it can use each
+
+| Direction | Type |
+| --- | --- |
+| Response | [`McpServersListResponse`](./src/models/mcp_servers.rs) |
+
+```rust
+let response = client
+    .bots()
+    .mcp_servers()
+    .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+#### Remove one of the MCP servers a Bot can use
+
+| Direction | Type |
+| --- | --- |
+| Response | [`McpServersRemoveResponse`](./src/models/mcp_servers.rs) |
+
+```rust
+let response = client
+    .bots()
+    .mcp_servers()
+    .remove("7c9e6679-7425-40de-944b-e07fc1f90ae7", "example")
+    .send()
+    .await?;
+```
+
+#### `Bots McpServers Tools`
+
+##### List the tools one of a Bot's MCP servers gives it
+
+| Direction | Type |
+| --- | --- |
+| Response | [`ToolsListResponse`](./src/models/tools.rs) |
+
+```rust
+let response = client
+    .bots()
+    .mcp_servers()
+    .tools()
+    .list("7c9e6679-7425-40de-944b-e07fc1f90ae7", "example")
+    .send()
+    .await?;
 ```
 
 ### `Bots McpRequests`

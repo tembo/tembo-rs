@@ -52,6 +52,7 @@ mod resources {
     mod mcp_connections;
     mod mcp_connections_shares;
     mod mcp_requests;
+    mod mcp_servers;
     mod members;
     mod memories;
     mod messages;
@@ -85,6 +86,7 @@ mod resources {
     mod sources;
     mod teams;
     mod templates;
+    mod tools;
     mod users;
     mod users_environment_variables;
     mod users_settings;
@@ -101,7 +103,7 @@ use ::tembo_rs::*;
 /// Fingerprint of the case list the generator's smoke runner checks this suite
 /// against (written only for generator tooling). The runner refuses a list whose
 /// digest differs, so a list left by an earlier generation is never trusted.
-const SMOKE_CASE_LIST_DIGEST: &str = "1c33f7fe6717e369";
+const SMOKE_CASE_LIST_DIGEST: &str = "dc2ac7f06090d176";
 
 /// The variable naming the server the smoke tests call.
 const TEST_BASE_URL_ENV: &str = "TEST_API_BASE_URL";
