@@ -172,6 +172,9 @@ impl MessagesListResponse2ItemEvent {
 pub struct MessagesListResponse2RunningSession {
     pub id: String,
     pub title: String,
+    /// Whether the session is paused on questions for a person.
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
 }
 
 impl MessagesListResponse2RunningSession {
@@ -179,10 +182,11 @@ impl MessagesListResponse2RunningSession {
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
-    pub fn new(id: impl Into<String>, title: impl Into<String>) -> Self {
+    pub fn new(id: impl Into<String>, title: impl Into<String>, needs_input: bool) -> Self {
         Self {
             id: id.into(),
             title: title.into(),
+            needs_input,
         }
     }
 }
