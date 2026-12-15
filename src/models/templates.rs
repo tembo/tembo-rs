@@ -1700,9 +1700,15 @@ pub struct GithubWorkflowRunFailedFilters {
     /// Only trigger if the workflow run is in one of the repositories
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub repositories: Option<Vec<String>>,
-    /// Only trigger for specific workflow names
+    /// Only trigger for these workflow names (the workflow file's name, not its run-name)
     #[serde(rename = "workflowNames", default, skip_serializing_if = "Option::is_none")]
     pub workflow_names: Option<Vec<String>>,
+    /// Only trigger for these exact run names; differs from the workflow name when the workflow sets run-name
+    #[serde(rename = "runNames", default, skip_serializing_if = "Option::is_none")]
+    pub run_names: Option<Vec<String>>,
+    /// Only trigger for these GitHub workflow IDs
+    #[serde(rename = "workflowIds", default, skip_serializing_if = "Option::is_none")]
+    pub workflow_ids: Option<Vec<String>>,
     /// Only trigger for specific branches
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub branches: Option<Vec<String>>,
@@ -1720,6 +1726,8 @@ impl GithubWorkflowRunFailedFilters {
         Self {
             repositories: None,
             workflow_names: None,
+            run_names: None,
+            workflow_ids: None,
             branches: None,
             additional_properties: std::collections::BTreeMap::new(),
         }
@@ -1746,6 +1754,30 @@ impl GithubWorkflowRunFailedFilters {
     /// Sets `workflow_names` in place; the `&mut self` form of `with_workflow_names`.
     pub fn set_workflow_names(&mut self, value: Vec<String>) -> &mut Self {
         self.workflow_names = Some(value);
+        self
+    }
+
+    /// Sets `run_names`, which `new` leaves unset.
+    pub fn with_run_names(mut self, value: Vec<String>) -> Self {
+        self.run_names = Some(value);
+        self
+    }
+
+    /// Sets `run_names` in place; the `&mut self` form of `with_run_names`.
+    pub fn set_run_names(&mut self, value: Vec<String>) -> &mut Self {
+        self.run_names = Some(value);
+        self
+    }
+
+    /// Sets `workflow_ids`, which `new` leaves unset.
+    pub fn with_workflow_ids(mut self, value: Vec<String>) -> Self {
+        self.workflow_ids = Some(value);
+        self
+    }
+
+    /// Sets `workflow_ids` in place; the `&mut self` form of `with_workflow_ids`.
+    pub fn set_workflow_ids(&mut self, value: Vec<String>) -> &mut Self {
+        self.workflow_ids = Some(value);
         self
     }
 
@@ -3353,12 +3385,15 @@ pub type EmptyTriggerFilters = std::collections::BTreeMap<String, serde_json::Va
 #[serde(untagged)]
 #[non_exhaustive]
 pub enum TriggerFilters {
+    GithubWorkflowRunCompletedFilters(
+        #[serde(deserialize_with = "crate::custom::workflow_run_filters")] GithubWorkflowRunCompletedFilters,
+    ),
     LinearIssueCreateFilters(LinearIssueCreateFilters),
     AtlassianIssueAddedToBoardFilters(AtlassianIssueAddedToBoardFilters),
     AtlassianIssueStatusChangedFilters(AtlassianIssueStatusChangedFilters),
     GithubPullRequestOpenedFilters(GithubPullRequestOpenedFilters),
     GithubPullRequestReviewSubmittedFilters(GithubPullRequestReviewSubmittedFilters),
-    GithubWorkflowRunCompletedFilters(GithubWorkflowRunCompletedFilters),
+    GithubWorkflowRunFailedFilters(GithubWorkflowRunFailedFilters),
     LinearIssueStatusChangedFilters(LinearIssueStatusChangedFilters),
     LinearIssueUpdatedFilters(LinearIssueUpdatedFilters),
     AtlassianIssueAssignedToUserFilters(AtlassianIssueAssignedToUserFilters),
@@ -3380,7 +3415,6 @@ pub enum TriggerFilters {
     GithubPullRequestMergedFilters(GithubPullRequestMergedFilters),
     GithubPullRequestReadyForReviewFilters(GithubPullRequestReadyForReviewFilters),
     GithubPullRequestReviewRequestedFilters(GithubPullRequestReviewRequestedFilters),
-    GithubWorkflowRunFailedFilters(GithubWorkflowRunFailedFilters),
     GitlabIssueClosedFilters(GitlabIssueClosedFilters),
     GitlabIssueOpenedFilters(GitlabIssueOpenedFilters),
     GitlabIssueLabelAddedFilters(GitlabIssueLabelAddedFilters),

@@ -65,6 +65,10 @@ impl BotsResource {
         crate::resources::bots_shares::BotsSharesResource::new(self.client.clone())
     }
 
+    pub fn mcp_servers(&self) -> crate::resources::mcp_servers::McpServersResource {
+        crate::resources::mcp_servers::McpServersResource::new(self.client.clone())
+    }
+
     pub fn mcp_requests(&self) -> crate::resources::mcp_requests::McpRequestsResource {
         crate::resources::mcp_requests::McpRequestsResource::new(self.client.clone())
     }

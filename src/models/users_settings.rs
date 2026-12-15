@@ -54,6 +54,18 @@ pub struct SettingsRetrieveResponse2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub desktop_notification_preferences: Option<SettingsRetrieveResponse2DesktopNotificationPreferences>,
+    #[serde(
+        rename = "phoneNotificationsEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phone_notifications_enabled: Option<bool>,
+    #[serde(
+        rename = "phoneNotificationPreferences",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phone_notification_preferences: Option<SettingsRetrieveResponse2PhoneNotificationPreferences>,
     #[serde(rename = "hasDesktopApp", default, skip_serializing_if = "Option::is_none")]
     pub has_desktop_app: Option<bool>,
     #[serde(rename = "openLinksInDesktopApp", default, skip_serializing_if = "Option::is_none")]
@@ -114,6 +126,8 @@ impl SettingsRetrieveResponse2 {
             open_pull_requests_as_bot: None,
             desktop_notifications_enabled: None,
             desktop_notification_preferences: None,
+            phone_notifications_enabled: None,
+            phone_notification_preferences: None,
             has_desktop_app: None,
             open_links_in_desktop_app: None,
             open_pull_request_links_in_tembo: None,
@@ -257,6 +271,36 @@ impl SettingsRetrieveResponse2 {
         value: SettingsRetrieveResponse2DesktopNotificationPreferences,
     ) -> &mut Self {
         self.desktop_notification_preferences = Some(value);
+        self
+    }
+
+    /// Sets `phone_notifications_enabled`, which `new` leaves unset.
+    pub fn with_phone_notifications_enabled(mut self, value: bool) -> Self {
+        self.phone_notifications_enabled = Some(value);
+        self
+    }
+
+    /// Sets `phone_notifications_enabled` in place; the `&mut self` form of `with_phone_notifications_enabled`.
+    pub fn set_phone_notifications_enabled(&mut self, value: bool) -> &mut Self {
+        self.phone_notifications_enabled = Some(value);
+        self
+    }
+
+    /// Sets `phone_notification_preferences`, which `new` leaves unset.
+    pub fn with_phone_notification_preferences(
+        mut self,
+        value: SettingsRetrieveResponse2PhoneNotificationPreferences,
+    ) -> Self {
+        self.phone_notification_preferences = Some(value);
+        self
+    }
+
+    /// Sets `phone_notification_preferences` in place; the `&mut self` form of `with_phone_notification_preferences`.
+    pub fn set_phone_notification_preferences(
+        &mut self,
+        value: SettingsRetrieveResponse2PhoneNotificationPreferences,
+    ) -> &mut Self {
+        self.phone_notification_preferences = Some(value);
         self
     }
 
@@ -619,6 +663,8 @@ pub struct SettingsRetrieveResponse2DesktopNotificationPreferences {
         skip_serializing_if = "Option::is_none"
     )]
     pub pull_request_review_requested: Option<bool>,
+    #[serde(rename = "botReplied", default, skip_serializing_if = "Option::is_none")]
+    pub bot_replied: Option<bool>,
 }
 
 impl SettingsRetrieveResponse2DesktopNotificationPreferences {
@@ -632,6 +678,7 @@ impl SettingsRetrieveResponse2DesktopNotificationPreferences {
             awaiting_approval: None,
             pull_request_opened: None,
             pull_request_review_requested: None,
+            bot_replied: None,
         }
     }
 
@@ -668,6 +715,105 @@ impl SettingsRetrieveResponse2DesktopNotificationPreferences {
     /// Sets `pull_request_review_requested` in place; the `&mut self` form of `with_pull_request_review_requested`.
     pub fn set_pull_request_review_requested(&mut self, value: bool) -> &mut Self {
         self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied`, which `new` leaves unset.
+    pub fn with_bot_replied(mut self, value: bool) -> Self {
+        self.bot_replied = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied` in place; the `&mut self` form of `with_bot_replied`.
+    pub fn set_bot_replied(&mut self, value: bool) -> &mut Self {
+        self.bot_replied = Some(value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsRetrieveResponse2PhoneNotificationPreferences::new` and the `with_*` setters rather than a struct literal.
+/// Fields stay public for reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsRetrieveResponse2PhoneNotificationPreferences {
+    #[serde(rename = "awaitingApproval", default, skip_serializing_if = "Option::is_none")]
+    pub awaiting_approval: Option<bool>,
+    #[serde(rename = "pullRequestOpened", default, skip_serializing_if = "Option::is_none")]
+    pub pull_request_opened: Option<bool>,
+    #[serde(
+        rename = "pullRequestReviewRequested",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pull_request_review_requested: Option<bool>,
+    #[serde(rename = "botReplied", default, skip_serializing_if = "Option::is_none")]
+    pub bot_replied: Option<bool>,
+}
+
+impl SettingsRetrieveResponse2PhoneNotificationPreferences {
+    /// Creates a new `SettingsRetrieveResponse2PhoneNotificationPreferences` from its required fields, leaving every
+    /// optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `SettingsRetrieveResponse2PhoneNotificationPreferences::new().with_awaiting_approval(…)`.
+    pub fn new() -> Self {
+        Self {
+            awaiting_approval: None,
+            pull_request_opened: None,
+            pull_request_review_requested: None,
+            bot_replied: None,
+        }
+    }
+
+    /// Sets `awaiting_approval`, which `new` leaves unset.
+    pub fn with_awaiting_approval(mut self, value: bool) -> Self {
+        self.awaiting_approval = Some(value);
+        self
+    }
+
+    /// Sets `awaiting_approval` in place; the `&mut self` form of `with_awaiting_approval`.
+    pub fn set_awaiting_approval(&mut self, value: bool) -> &mut Self {
+        self.awaiting_approval = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_opened`, which `new` leaves unset.
+    pub fn with_pull_request_opened(mut self, value: bool) -> Self {
+        self.pull_request_opened = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_opened` in place; the `&mut self` form of `with_pull_request_opened`.
+    pub fn set_pull_request_opened(&mut self, value: bool) -> &mut Self {
+        self.pull_request_opened = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_review_requested`, which `new` leaves unset.
+    pub fn with_pull_request_review_requested(mut self, value: bool) -> Self {
+        self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_review_requested` in place; the `&mut self` form of `with_pull_request_review_requested`.
+    pub fn set_pull_request_review_requested(&mut self, value: bool) -> &mut Self {
+        self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied`, which `new` leaves unset.
+    pub fn with_bot_replied(mut self, value: bool) -> Self {
+        self.bot_replied = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied` in place; the `&mut self` form of `with_bot_replied`.
+    pub fn set_bot_replied(&mut self, value: bool) -> &mut Self {
+        self.bot_replied = Some(value);
         self
     }
 }
@@ -2678,6 +2824,18 @@ pub struct SettingsUpdateResponse2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub desktop_notification_preferences: Option<SettingsUpdateResponse2DesktopNotificationPreferences>,
+    #[serde(
+        rename = "phoneNotificationsEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phone_notifications_enabled: Option<bool>,
+    #[serde(
+        rename = "phoneNotificationPreferences",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phone_notification_preferences: Option<SettingsUpdateResponse2PhoneNotificationPreferences>,
     #[serde(rename = "hasDesktopApp", default, skip_serializing_if = "Option::is_none")]
     pub has_desktop_app: Option<bool>,
     #[serde(rename = "openLinksInDesktopApp", default, skip_serializing_if = "Option::is_none")]
@@ -2738,6 +2896,8 @@ impl SettingsUpdateResponse2 {
             open_pull_requests_as_bot: None,
             desktop_notifications_enabled: None,
             desktop_notification_preferences: None,
+            phone_notifications_enabled: None,
+            phone_notification_preferences: None,
             has_desktop_app: None,
             open_links_in_desktop_app: None,
             open_pull_request_links_in_tembo: None,
@@ -2881,6 +3041,36 @@ impl SettingsUpdateResponse2 {
         value: SettingsUpdateResponse2DesktopNotificationPreferences,
     ) -> &mut Self {
         self.desktop_notification_preferences = Some(value);
+        self
+    }
+
+    /// Sets `phone_notifications_enabled`, which `new` leaves unset.
+    pub fn with_phone_notifications_enabled(mut self, value: bool) -> Self {
+        self.phone_notifications_enabled = Some(value);
+        self
+    }
+
+    /// Sets `phone_notifications_enabled` in place; the `&mut self` form of `with_phone_notifications_enabled`.
+    pub fn set_phone_notifications_enabled(&mut self, value: bool) -> &mut Self {
+        self.phone_notifications_enabled = Some(value);
+        self
+    }
+
+    /// Sets `phone_notification_preferences`, which `new` leaves unset.
+    pub fn with_phone_notification_preferences(
+        mut self,
+        value: SettingsUpdateResponse2PhoneNotificationPreferences,
+    ) -> Self {
+        self.phone_notification_preferences = Some(value);
+        self
+    }
+
+    /// Sets `phone_notification_preferences` in place; the `&mut self` form of `with_phone_notification_preferences`.
+    pub fn set_phone_notification_preferences(
+        &mut self,
+        value: SettingsUpdateResponse2PhoneNotificationPreferences,
+    ) -> &mut Self {
+        self.phone_notification_preferences = Some(value);
         self
     }
 
@@ -3243,6 +3433,8 @@ pub struct SettingsUpdateResponse2DesktopNotificationPreferences {
         skip_serializing_if = "Option::is_none"
     )]
     pub pull_request_review_requested: Option<bool>,
+    #[serde(rename = "botReplied", default, skip_serializing_if = "Option::is_none")]
+    pub bot_replied: Option<bool>,
 }
 
 impl SettingsUpdateResponse2DesktopNotificationPreferences {
@@ -3256,6 +3448,7 @@ impl SettingsUpdateResponse2DesktopNotificationPreferences {
             awaiting_approval: None,
             pull_request_opened: None,
             pull_request_review_requested: None,
+            bot_replied: None,
         }
     }
 
@@ -3292,6 +3485,105 @@ impl SettingsUpdateResponse2DesktopNotificationPreferences {
     /// Sets `pull_request_review_requested` in place; the `&mut self` form of `with_pull_request_review_requested`.
     pub fn set_pull_request_review_requested(&mut self, value: bool) -> &mut Self {
         self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied`, which `new` leaves unset.
+    pub fn with_bot_replied(mut self, value: bool) -> Self {
+        self.bot_replied = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied` in place; the `&mut self` form of `with_bot_replied`.
+    pub fn set_bot_replied(&mut self, value: bool) -> &mut Self {
+        self.bot_replied = Some(value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateResponse2PhoneNotificationPreferences::new` and the `with_*` setters rather than a struct literal.
+/// Fields stay public for reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateResponse2PhoneNotificationPreferences {
+    #[serde(rename = "awaitingApproval", default, skip_serializing_if = "Option::is_none")]
+    pub awaiting_approval: Option<bool>,
+    #[serde(rename = "pullRequestOpened", default, skip_serializing_if = "Option::is_none")]
+    pub pull_request_opened: Option<bool>,
+    #[serde(
+        rename = "pullRequestReviewRequested",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pull_request_review_requested: Option<bool>,
+    #[serde(rename = "botReplied", default, skip_serializing_if = "Option::is_none")]
+    pub bot_replied: Option<bool>,
+}
+
+impl SettingsUpdateResponse2PhoneNotificationPreferences {
+    /// Creates a new `SettingsUpdateResponse2PhoneNotificationPreferences` from its required fields, leaving every
+    /// optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `SettingsUpdateResponse2PhoneNotificationPreferences::new().with_awaiting_approval(…)`.
+    pub fn new() -> Self {
+        Self {
+            awaiting_approval: None,
+            pull_request_opened: None,
+            pull_request_review_requested: None,
+            bot_replied: None,
+        }
+    }
+
+    /// Sets `awaiting_approval`, which `new` leaves unset.
+    pub fn with_awaiting_approval(mut self, value: bool) -> Self {
+        self.awaiting_approval = Some(value);
+        self
+    }
+
+    /// Sets `awaiting_approval` in place; the `&mut self` form of `with_awaiting_approval`.
+    pub fn set_awaiting_approval(&mut self, value: bool) -> &mut Self {
+        self.awaiting_approval = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_opened`, which `new` leaves unset.
+    pub fn with_pull_request_opened(mut self, value: bool) -> Self {
+        self.pull_request_opened = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_opened` in place; the `&mut self` form of `with_pull_request_opened`.
+    pub fn set_pull_request_opened(&mut self, value: bool) -> &mut Self {
+        self.pull_request_opened = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_review_requested`, which `new` leaves unset.
+    pub fn with_pull_request_review_requested(mut self, value: bool) -> Self {
+        self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_review_requested` in place; the `&mut self` form of `with_pull_request_review_requested`.
+    pub fn set_pull_request_review_requested(&mut self, value: bool) -> &mut Self {
+        self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied`, which `new` leaves unset.
+    pub fn with_bot_replied(mut self, value: bool) -> Self {
+        self.bot_replied = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied` in place; the `&mut self` form of `with_bot_replied`.
+    pub fn set_bot_replied(&mut self, value: bool) -> &mut Self {
+        self.bot_replied = Some(value);
         self
     }
 }
@@ -5315,6 +5607,20 @@ pub struct SettingsUpdateBody2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub desktop_notification_preferences: Option<SettingsUpdateBody2DesktopNotificationPreferences>,
+    /// Enable or disable phone push notifications. Until a phone setting is changed, follows desktopNotificationsEnabled; the first change saves every phone setting.
+    #[serde(
+        rename = "phoneNotificationsEnabled",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phone_notifications_enabled: Option<bool>,
+    /// Notification types to push to your phone. Until a phone setting is changed, each follows desktopNotificationPreferences; the first change saves every phone setting.
+    #[serde(
+        rename = "phoneNotificationPreferences",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub phone_notification_preferences: Option<SettingsUpdateBody2PhoneNotificationPreferences>,
     /// Whether the user has signed in to the Tembo desktop app.
     #[serde(rename = "hasDesktopApp", default, skip_serializing_if = "Option::is_none")]
     pub has_desktop_app: Option<bool>,
@@ -5398,6 +5704,8 @@ impl SettingsUpdateBody2 {
             open_pull_requests_as_bot: None,
             desktop_notifications_enabled: None,
             desktop_notification_preferences: None,
+            phone_notifications_enabled: None,
+            phone_notification_preferences: None,
             has_desktop_app: None,
             open_links_in_desktop_app: None,
             open_pull_request_links_in_tembo: None,
@@ -5545,6 +5853,36 @@ impl SettingsUpdateBody2 {
         value: SettingsUpdateBody2DesktopNotificationPreferences,
     ) -> &mut Self {
         self.desktop_notification_preferences = Some(value);
+        self
+    }
+
+    /// Sets `phone_notifications_enabled`, which `new` leaves unset.
+    pub fn with_phone_notifications_enabled(mut self, value: bool) -> Self {
+        self.phone_notifications_enabled = Some(value);
+        self
+    }
+
+    /// Sets `phone_notifications_enabled` in place; the `&mut self` form of `with_phone_notifications_enabled`.
+    pub fn set_phone_notifications_enabled(&mut self, value: bool) -> &mut Self {
+        self.phone_notifications_enabled = Some(value);
+        self
+    }
+
+    /// Sets `phone_notification_preferences`, which `new` leaves unset.
+    pub fn with_phone_notification_preferences(
+        mut self,
+        value: SettingsUpdateBody2PhoneNotificationPreferences,
+    ) -> Self {
+        self.phone_notification_preferences = Some(value);
+        self
+    }
+
+    /// Sets `phone_notification_preferences` in place; the `&mut self` form of `with_phone_notification_preferences`.
+    pub fn set_phone_notification_preferences(
+        &mut self,
+        value: SettingsUpdateBody2PhoneNotificationPreferences,
+    ) -> &mut Self {
+        self.phone_notification_preferences = Some(value);
         self
     }
 
@@ -5917,6 +6255,8 @@ pub struct SettingsUpdateBody2DesktopNotificationPreferences {
         skip_serializing_if = "Option::is_none"
     )]
     pub pull_request_review_requested: Option<bool>,
+    #[serde(rename = "botReplied", default, skip_serializing_if = "Option::is_none")]
+    pub bot_replied: Option<bool>,
 }
 
 impl SettingsUpdateBody2DesktopNotificationPreferences {
@@ -5930,6 +6270,7 @@ impl SettingsUpdateBody2DesktopNotificationPreferences {
             awaiting_approval: None,
             pull_request_opened: None,
             pull_request_review_requested: None,
+            bot_replied: None,
         }
     }
 
@@ -5966,6 +6307,105 @@ impl SettingsUpdateBody2DesktopNotificationPreferences {
     /// Sets `pull_request_review_requested` in place; the `&mut self` form of `with_pull_request_review_requested`.
     pub fn set_pull_request_review_requested(&mut self, value: bool) -> &mut Self {
         self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied`, which `new` leaves unset.
+    pub fn with_bot_replied(mut self, value: bool) -> Self {
+        self.bot_replied = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied` in place; the `&mut self` form of `with_bot_replied`.
+    pub fn set_bot_replied(&mut self, value: bool) -> &mut Self {
+        self.bot_replied = Some(value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SettingsUpdateBody2PhoneNotificationPreferences::new` and the `with_*` setters rather than a struct literal. Fields
+/// stay public for reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SettingsUpdateBody2PhoneNotificationPreferences {
+    #[serde(rename = "awaitingApproval", default, skip_serializing_if = "Option::is_none")]
+    pub awaiting_approval: Option<bool>,
+    #[serde(rename = "pullRequestOpened", default, skip_serializing_if = "Option::is_none")]
+    pub pull_request_opened: Option<bool>,
+    #[serde(
+        rename = "pullRequestReviewRequested",
+        default,
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub pull_request_review_requested: Option<bool>,
+    #[serde(rename = "botReplied", default, skip_serializing_if = "Option::is_none")]
+    pub bot_replied: Option<bool>,
+}
+
+impl SettingsUpdateBody2PhoneNotificationPreferences {
+    /// Creates a new `SettingsUpdateBody2PhoneNotificationPreferences` from its required fields, leaving every optional
+    /// one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `SettingsUpdateBody2PhoneNotificationPreferences::new().with_awaiting_approval(…)`.
+    pub fn new() -> Self {
+        Self {
+            awaiting_approval: None,
+            pull_request_opened: None,
+            pull_request_review_requested: None,
+            bot_replied: None,
+        }
+    }
+
+    /// Sets `awaiting_approval`, which `new` leaves unset.
+    pub fn with_awaiting_approval(mut self, value: bool) -> Self {
+        self.awaiting_approval = Some(value);
+        self
+    }
+
+    /// Sets `awaiting_approval` in place; the `&mut self` form of `with_awaiting_approval`.
+    pub fn set_awaiting_approval(&mut self, value: bool) -> &mut Self {
+        self.awaiting_approval = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_opened`, which `new` leaves unset.
+    pub fn with_pull_request_opened(mut self, value: bool) -> Self {
+        self.pull_request_opened = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_opened` in place; the `&mut self` form of `with_pull_request_opened`.
+    pub fn set_pull_request_opened(&mut self, value: bool) -> &mut Self {
+        self.pull_request_opened = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_review_requested`, which `new` leaves unset.
+    pub fn with_pull_request_review_requested(mut self, value: bool) -> Self {
+        self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `pull_request_review_requested` in place; the `&mut self` form of `with_pull_request_review_requested`.
+    pub fn set_pull_request_review_requested(&mut self, value: bool) -> &mut Self {
+        self.pull_request_review_requested = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied`, which `new` leaves unset.
+    pub fn with_bot_replied(mut self, value: bool) -> Self {
+        self.bot_replied = Some(value);
+        self
+    }
+
+    /// Sets `bot_replied` in place; the `&mut self` form of `with_bot_replied`.
+    pub fn set_bot_replied(&mut self, value: bool) -> &mut Self {
+        self.bot_replied = Some(value);
         self
     }
 }
