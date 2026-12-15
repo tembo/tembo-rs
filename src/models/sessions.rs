@@ -1635,11 +1635,11 @@ impl SessionsCreateResponse {
 pub enum SessionsCreateResponseArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1651,11 +1651,11 @@ impl SessionsCreateResponseArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -1672,11 +1672,11 @@ impl From<&str> for SessionsCreateResponseArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -3558,11 +3558,11 @@ impl SessionsRetrieveResponse {
 pub enum SessionsRetrieveResponseArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -3574,11 +3574,11 @@ impl SessionsRetrieveResponseArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -3595,11 +3595,11 @@ impl From<&str> for SessionsRetrieveResponseArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -4825,11 +4825,11 @@ impl SessionsUpdateResponse {
 pub enum SessionsUpdateResponseArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -4841,11 +4841,11 @@ impl SessionsUpdateResponseArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -4862,11 +4862,11 @@ impl From<&str> for SessionsUpdateResponseArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -6585,11 +6585,11 @@ impl SessionsForkResponse {
 pub enum SessionsForkResponseArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -6601,11 +6601,11 @@ impl SessionsForkResponseArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -6622,11 +6622,11 @@ impl From<&str> for SessionsForkResponseArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -7920,11 +7920,11 @@ impl SessionsImportResponse {
 pub enum SessionsImportResponseArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -7936,11 +7936,11 @@ impl SessionsImportResponseArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -7957,11 +7957,11 @@ impl From<&str> for SessionsImportResponseArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -9445,12 +9445,12 @@ pub enum SessionsListEventsResponseItemProvider {
     Anthropic,
     #[serde(rename = "openai")]
     Openai,
+    #[serde(rename = "tembo")]
+    Tembo,
     #[serde(rename = "openai_responses")]
     OpenaiResponses,
     #[serde(rename = "openai_completions")]
     OpenaiCompletions,
-    #[serde(rename = "tembo")]
-    Tembo,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -9462,9 +9462,9 @@ impl SessionsListEventsResponseItemProvider {
         match self {
             Self::Anthropic => "anthropic",
             Self::Openai => "openai",
+            Self::Tembo => "tembo",
             Self::OpenaiResponses => "openai_responses",
             Self::OpenaiCompletions => "openai_completions",
-            Self::Tembo => "tembo",
             Self::Unknown(value) => value,
         }
     }
@@ -9481,9 +9481,9 @@ impl From<&str> for SessionsListEventsResponseItemProvider {
         match value {
             "anthropic" => Self::Anthropic,
             "openai" => Self::Openai,
+            "tembo" => Self::Tembo,
             "openai_responses" => Self::OpenaiResponses,
             "openai_completions" => Self::OpenaiCompletions,
-            "tembo" => Self::Tembo,
             other => Self::Unknown(other.to_owned()),
         }
     }
