@@ -174,11 +174,11 @@ impl AutomationsListResponseItem {
 pub enum AutomationsListResponseItemArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -190,11 +190,11 @@ impl AutomationsListResponseItemArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -211,11 +211,11 @@ impl From<&str> for AutomationsListResponseItemArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -522,11 +522,11 @@ impl From<&str> for AutomationsCreateResponseSandboxSize {
 pub enum AutomationsCreateResponseArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -538,11 +538,11 @@ impl AutomationsCreateResponseArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -559,11 +559,11 @@ impl From<&str> for AutomationsCreateResponseArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1125,11 +1125,11 @@ pub enum AutomationsCreateBodyProjectId {
 pub enum AutomationsCreateBodyArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1141,11 +1141,11 @@ impl AutomationsCreateBodyArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -1162,11 +1162,11 @@ impl From<&str> for AutomationsCreateBodyArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1671,11 +1671,11 @@ impl From<&str> for AutomationsRetrieveResponseSandboxSize {
 pub enum AutomationsRetrieveResponseArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1687,11 +1687,11 @@ impl AutomationsRetrieveResponseArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -1708,11 +1708,11 @@ impl From<&str> for AutomationsRetrieveResponseArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -2084,11 +2084,11 @@ impl From<&str> for AutomationsUpdateResponseSandboxSize {
 pub enum AutomationsUpdateResponseArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -2100,11 +2100,11 @@ impl AutomationsUpdateResponseArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -2121,11 +2121,11 @@ impl From<&str> for AutomationsUpdateResponseArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -2781,11 +2781,11 @@ pub enum AutomationsUpdateBodyProjectId {
 pub enum AutomationsUpdateBodyArtifactType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -2797,11 +2797,11 @@ impl AutomationsUpdateBodyArtifactType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -2818,11 +2818,11 @@ impl From<&str> for AutomationsUpdateBodyArtifactType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }

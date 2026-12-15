@@ -20,6 +20,7 @@ async fn list_all_params() {
             .list()
             .cursor("example")
             .limit(50)
+            .whose("yours".to_string())
             .r#type("user".to_string())
             .query("example")
             .send()
@@ -53,13 +54,32 @@ async fn create() {
 }
 
 #[tokio::test]
-async fn retrieve() {
+async fn retrieve_required_params() {
     crate::smoke_case(
-        "memories.retrieve:single",
+        "memories.retrieve:required",
         "retrieve",
         "/v1/memories/{name}",
         |client| async move {
             let _ = client.memories().retrieve("example").send().await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn retrieve_all_params() {
+    crate::smoke_case(
+        "memories.retrieve:all",
+        "retrieve",
+        "/v1/memories/{name}",
+        |client| async move {
+            let _ = client
+                .memories()
+                .retrieve("example")
+                .whose("yours".to_string())
+                .send()
+                .await?;
             Ok(())
         },
     )

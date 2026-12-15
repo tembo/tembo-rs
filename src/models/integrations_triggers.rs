@@ -99,6 +99,8 @@ pub enum TriggersListResponse2ItemIntegrationType {
     Sazabi,
     #[serde(rename = "clerk")]
     Clerk,
+    #[serde(rename = "pylon")]
+    Pylon,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -128,6 +130,7 @@ impl TriggersListResponse2ItemIntegrationType {
             Self::Tailscale => "tailscale",
             Self::Sazabi => "sazabi",
             Self::Clerk => "clerk",
+            Self::Pylon => "pylon",
             Self::Unknown(value) => value,
         }
     }
@@ -162,6 +165,7 @@ impl From<&str> for TriggersListResponse2ItemIntegrationType {
             "tailscale" => Self::Tailscale,
             "sazabi" => Self::Sazabi,
             "clerk" => Self::Clerk,
+            "pylon" => Self::Pylon,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -772,6 +776,8 @@ pub enum TriggersRetrieveResponse2IntegrationType {
     Sazabi,
     #[serde(rename = "clerk")]
     Clerk,
+    #[serde(rename = "pylon")]
+    Pylon,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -801,6 +807,7 @@ impl TriggersRetrieveResponse2IntegrationType {
             Self::Tailscale => "tailscale",
             Self::Sazabi => "sazabi",
             Self::Clerk => "clerk",
+            Self::Pylon => "pylon",
             Self::Unknown(value) => value,
         }
     }
@@ -835,6 +842,7 @@ impl From<&str> for TriggersRetrieveResponse2IntegrationType {
             "tailscale" => Self::Tailscale,
             "sazabi" => Self::Sazabi,
             "clerk" => Self::Clerk,
+            "pylon" => Self::Pylon,
             other => Self::Unknown(other.to_owned()),
         }
     }

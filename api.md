@@ -290,6 +290,45 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [Read a budget with current usage](#read-a-budget-with-current-usage)
   - [Update a budget](#update-a-budget)
   - [Delete a budget](#delete-a-budget)
+- [`Bots`](#bots)
+  - [List Bots](#list-bots)
+  - [Create a Bot](#create-a-bot)
+  - [Retrieve a Bot](#retrieve-a-bot)
+  - [Change a Bot's instructions, name, avatar, model, effort or fast mode](#change-a-bots-instructions-name-avatar-model-effort-or-fast-mode)
+  - [Delete a Bot](#delete-a-bot)
+  - [Stop a Bot's current turn](#stop-a-bots-current-turn)
+  - [`Bots Models`](#bots-models)
+    - [List available Bot models](#list-available-bot-models)
+  - [`Bots Messages`](#bots-messages)
+    - [List Bot messages](#list-bot-messages)
+    - [Send a message to a Bot](#send-a-message-to-a-bot)
+  - [`Bots Exchanges`](#bots-exchanges)
+    - [Read the message history with another Bot](#read-the-message-history-with-another-bot)
+  - [`Bots Routines`](#bots-routines)
+    - [List Bot routines](#list-bot-routines)
+    - [Create a routine for a Bot](#create-a-routine-for-a-bot)
+    - [Pause or resume a Bot routine](#pause-or-resume-a-bot-routine)
+    - [Delete a Bot routine](#delete-a-bot-routine)
+  - [`Bots Icon`](#bots-icon)
+    - [Retrieve a short-lived URL for a Bot's profile image](#retrieve-a-short-lived-url-for-a-bots-profile-image)
+    - [Upload or replace a Bot's profile image](#upload-or-replace-a-bots-profile-image)
+    - [Remove a Bot's profile image](#remove-a-bots-profile-image)
+  - [`Bots Shares`](#bots-shares)
+    - [List shares](#list-shares-9)
+    - [Share](#share-9)
+    - [Remove a share](#remove-a-share-9)
+  - [`Bots McpRequests`](#bots-mcprequests)
+    - [List a Bot's requests to enable or install MCP servers](#list-a-bots-requests-to-enable-or-install-mcp-servers)
+    - [Enable the workspace MCP server a Bot asked for](#enable-the-workspace-mcp-server-a-bot-asked-for)
+    - [Remove the MCP server a Bot asked to stop using](#remove-the-mcp-server-a-bot-asked-to-stop-using)
+    - [Install the MCP server a Bot asked for: returns where to sign in with OAuth, or connects it with an API key](#install-the-mcp-server-a-bot-asked-for-returns-where-to-sign-in-with-oauth-or-connects-it-with-an-api-key)
+    - [Turn down the MCP server a Bot asked for](#turn-down-the-mcp-server-a-bot-asked-for)
+  - [`Bots Slack`](#bots-slack)
+    - [Whether a Bot has its own Slack app, and whether it can get one](#whether-a-bot-has-its-own-slack-app-and-whether-it-can-get-one)
+    - [Create a Bot's own Slack app, or reuse it, and return where to install it](#create-a-bots-own-slack-app-or-reuse-it-and-return-where-to-install-it)
+    - [Delete a Bot's own Slack app](#delete-a-bots-own-slack-app)
+    - [Connect a Slack app configuration token, so the workspace's Bots can get their own Slack apps](#connect-a-slack-app-configuration-token-so-the-workspaces-bots-can-get-their-own-slack-apps)
+    - [Finish installing a Bot's own Slack app, from the page Slack returns to, as the member who started it](#finish-installing-a-bots-own-slack-app-from-the-page-slack-returns-to-as-the-member-who-started-it)
 
 ## Setup
 
@@ -4043,6 +4082,519 @@ Delete a budget. Budgets count metered usage within each UTC calendar month, fro
 let response = client
     .budgets()
     .delete("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+## `Bots`
+
+### List Bots
+
+List the Bots the caller owns or that are shared with them, newest first.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BotsListResponse`](./src/models/bots.rs) |
+
+```rust
+let response = client.bots().list().send().await?;
+```
+
+### Create a Bot
+
+Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BotsCreateBody`](./src/models/bots.rs) |
+| Response | [`BotsCreateResponse`](./src/models/bots.rs) |
+
+```rust
+let response = client
+    .bots()
+    .create(BotsCreateBody::new("x".to_string(), "x".to_string()))
+    .send()
+    .await?;
+```
+
+### Retrieve a Bot
+
+Retrieve a Bot the caller owns or that is shared with them, including its instructions and model settings.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BotsRetrieveResponse`](./src/models/bots.rs) |
+
+```rust
+let response = client
+    .bots()
+    .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### Change a Bot's instructions, name, avatar, model, effort or fast mode
+
+Change a Bot's instructions, name, project, look (its drawn avatar), model, effort or fast mode. Only the Bot's owner can change it. Omitted fields keep their values. An uploaded profile image shows instead of the look until deleteBotIcon removes it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BotsUpdateBody`](./src/models/bots.rs) |
+| Response | [`BotsUpdateResponse`](./src/models/bots.rs) |
+
+```rust
+let response = client
+    .bots()
+    .update("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### Delete a Bot
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BotsDeleteResponse`](./src/models/bots.rs) |
+
+```rust
+let response = client
+    .bots()
+    .delete("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### Stop a Bot's current turn
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BotsStopResponse`](./src/models/bots.rs) |
+
+```rust
+let response = client
+    .bots()
+    .stop("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### `Bots Models`
+
+#### List available Bot models
+
+List the models a Bot can run on in this workspace, with the effort levels and fast mode each offers. Use a model name from here as `model` when creating or updating a Bot.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`ModelsListResponse2`](./src/models/bots_models.rs) |
+
+```rust
+let response = client.bots().models().list().send().await?;
+```
+
+### `Bots Messages`
+
+#### List Bot messages
+
+| Direction | Type |
+| --- | --- |
+| Response | [`MessagesListResponse2`](./src/models/bots_messages.rs) |
+
+```rust
+let response = client
+    .bots()
+    .messages()
+    .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+#### Send a message to a Bot
+
+| Direction | Type |
+| --- | --- |
+| Request | [`MessagesCreateBody2`](./src/models/bots_messages.rs) |
+| Response | [`MessagesCreateResponse2`](./src/models/bots_messages.rs) |
+
+```rust
+let response = client
+    .bots()
+    .messages()
+    .create(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        MessagesCreateBody2::new("x".to_string()),
+    )
+    .send()
+    .await?;
+```
+
+### `Bots Exchanges`
+
+#### Read the message history with another Bot
+
+| Direction | Type |
+| --- | --- |
+| Response | [`ExchangesListResponse`](./src/models/exchanges.rs) |
+
+```rust
+let response = client
+    .bots()
+    .exchanges()
+    .list(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    )
+    .send()
+    .await?;
+```
+
+### `Bots Routines`
+
+#### List Bot routines
+
+| Direction | Type |
+| --- | --- |
+| Response | [`RoutinesListResponse`](./src/models/routines.rs) |
+
+```rust
+let response = client
+    .bots()
+    .routines()
+    .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+#### Create a routine for a Bot
+
+| Direction | Type |
+| --- | --- |
+| Request | [`RoutinesCreateBody`](./src/models/routines.rs) |
+| Response | [`RoutinesCreateResponse`](./src/models/routines.rs) |
+
+```rust
+let response = client
+    .bots()
+    .routines()
+    .create(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        RoutinesCreateBody::new(
+            "x".to_string(),
+            "x".to_string(),
+            RoutinesCreateBodySchedule::RoutinesCreateBodyScheduleVariant1(
+                RoutinesCreateBodyScheduleVariant1::new("once".to_string(), chrono::Utc::now().fixed_offset()),
+            ),
+        ),
+    )
+    .send()
+    .await?;
+```
+
+#### Pause or resume a Bot routine
+
+| Direction | Type |
+| --- | --- |
+| Request | [`RoutinesUpdateBody`](./src/models/routines.rs) |
+| Response | [`RoutinesUpdateResponse`](./src/models/routines.rs) |
+
+```rust
+let response = client
+    .bots()
+    .routines()
+    .update(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        RoutinesUpdateBody::new(false),
+    )
+    .send()
+    .await?;
+```
+
+#### Delete a Bot routine
+
+| Direction | Type |
+| --- | --- |
+| Response | [`RoutinesDeleteResponse`](./src/models/routines.rs) |
+
+```rust
+let response = client
+    .bots()
+    .routines()
+    .delete(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    )
+    .send()
+    .await?;
+```
+
+### `Bots Icon`
+
+#### Retrieve a short-lived URL for a Bot's profile image
+
+| Direction | Type |
+| --- | --- |
+| Response | [`IconRetrieveResponse`](./src/models/icon.rs) |
+
+```rust
+let response = client
+    .bots()
+    .icon()
+    .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+#### Upload or replace a Bot's profile image
+
+| Direction | Type |
+| --- | --- |
+| Request | `tembo_rs::transport::multipart::Upload` |
+| Response | [`IconUpdateResponse`](./src/models/icon.rs) |
+
+```rust
+let response = client
+    .bots()
+    .icon()
+    .update(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        tembo_rs::transport::multipart::Upload::from_bytes("example").filename("example.bin"),
+    )
+    .send()
+    .await?;
+```
+
+#### Remove a Bot's profile image
+
+| Direction | Type |
+| --- | --- |
+| Response | [`IconDeleteResponse`](./src/models/icon.rs) |
+
+```rust
+let response = client
+    .bots()
+    .icon()
+    .delete("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### `Bots Shares`
+
+#### List shares
+
+List the people, teams and organization this is shared with. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesListResponse10`](./src/models/bots_shares.rs) |
+
+```rust
+let response = client.bots().shares().list("example").send().await?;
+```
+
+#### Share
+
+Share with a person, a team or the whole organization. Each member then acts only as far as their role allows. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SharesCreateBody10`](./src/models/bots_shares.rs) |
+| Response | [`SharesCreateResponse10`](./src/models/bots_shares.rs) |
+
+```rust
+let response = client
+    .bots()
+    .shares()
+    .create(
+        "example",
+        SharesCreateBody10::SharesCreateBody10Variant1(SharesCreateBody10Variant1::new(
+            "user".to_string(),
+            "x".to_string(),
+        )),
+    )
+    .send()
+    .await?;
+```
+
+#### Remove a share
+
+Stop sharing with one person, team or the organization. Requires Write on it.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SharesDeleteResponse10`](./src/models/bots_shares.rs) |
+
+```rust
+let response = client.bots().shares().delete("example", "example").send().await?;
+```
+
+### `Bots McpRequests`
+
+#### List a Bot's requests to enable or install MCP servers
+
+| Direction | Type |
+| --- | --- |
+| Response | [`McpRequestsListResponse`](./src/models/mcp_requests.rs) |
+
+```rust
+let response = client
+    .bots()
+    .mcp_requests()
+    .list("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+#### Enable the workspace MCP server a Bot asked for
+
+| Direction | Type |
+| --- | --- |
+| Response | [`McpRequestsEnableResponse`](./src/models/mcp_requests.rs) |
+
+```rust
+let response = client
+    .bots()
+    .mcp_requests()
+    .enable(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    )
+    .send()
+    .await?;
+```
+
+#### Remove the MCP server a Bot asked to stop using
+
+| Direction | Type |
+| --- | --- |
+| Response | [`McpRequestsRemoveResponse`](./src/models/mcp_requests.rs) |
+
+```rust
+let response = client
+    .bots()
+    .mcp_requests()
+    .remove(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    )
+    .send()
+    .await?;
+```
+
+#### Install the MCP server a Bot asked for: returns where to sign in with OAuth, or connects it with an API key
+
+| Direction | Type |
+| --- | --- |
+| Request | [`McpRequestsConnectBody`](./src/models/mcp_requests.rs) |
+| Response | [`McpRequestsConnectResponse`](./src/models/mcp_requests.rs) |
+
+```rust
+let response = client
+    .bots()
+    .mcp_requests()
+    .connect(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    )
+    .send()
+    .await?;
+```
+
+#### Turn down the MCP server a Bot asked for
+
+| Direction | Type |
+| --- | --- |
+| Response | [`McpRequestsDismissResponse`](./src/models/mcp_requests.rs) |
+
+```rust
+let response = client
+    .bots()
+    .mcp_requests()
+    .dismiss(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7",
+    )
+    .send()
+    .await?;
+```
+
+### `Bots Slack`
+
+#### Whether a Bot has its own Slack app, and whether it can get one
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SlackRetrieveResponse`](./src/models/slack.rs) |
+
+```rust
+let response = client
+    .bots()
+    .slack()
+    .retrieve("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+#### Create a Bot's own Slack app, or reuse it, and return where to install it
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SlackCreateBody`](./src/models/slack.rs) |
+| Response | [`SlackCreateResponse`](./src/models/slack.rs) |
+
+```rust
+let response = client
+    .bots()
+    .slack()
+    .create("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+#### Delete a Bot's own Slack app
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SlackDeleteResponse`](./src/models/slack.rs) |
+
+```rust
+let response = client
+    .bots()
+    .slack()
+    .delete("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+#### Connect a Slack app configuration token, so the workspace's Bots can get their own Slack apps
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SlackConnectConfigurationBody`](./src/models/slack.rs) |
+| Response | [`SlackConnectConfigurationResponse`](./src/models/slack.rs) |
+
+```rust
+let response = client
+    .bots()
+    .slack()
+    .connect_configuration(SlackConnectConfigurationBody::new("x".to_string()))
+    .send()
+    .await?;
+```
+
+#### Finish installing a Bot's own Slack app, from the page Slack returns to, as the member who started it
+
+| Direction | Type |
+| --- | --- |
+| Request | [`SlackCompleteInstallBody`](./src/models/slack.rs) |
+| Response | [`SlackCompleteInstallResponse`](./src/models/slack.rs) |
+
+```rust
+let response = client
+    .bots()
+    .slack()
+    .complete_install(SlackCompleteInstallBody::new("x".to_string(), "x".to_string()))
     .send()
     .await?;
 ```

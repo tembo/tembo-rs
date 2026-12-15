@@ -10,6 +10,10 @@ pub mod automations_schedules;
 pub mod automations_shares;
 pub mod automations_triggers;
 pub mod billing;
+pub mod bots;
+pub mod bots_messages;
+pub mod bots_models;
+pub mod bots_shares;
 pub mod budgets;
 pub mod builds;
 pub mod commands;
@@ -17,7 +21,9 @@ pub mod comments;
 pub mod connected_accounts;
 pub mod content_revisions;
 pub mod diffs;
+pub mod exchanges;
 pub mod folders;
+pub mod icon;
 pub mod inputs;
 pub mod insights;
 pub mod integrations;
@@ -27,6 +33,7 @@ pub mod live;
 pub mod marketplace;
 pub mod mcp_connections;
 pub mod mcp_connections_shares;
+pub mod mcp_requests;
 pub mod members;
 pub mod memories;
 pub mod messages;
@@ -47,6 +54,7 @@ pub mod pull_requests;
 pub mod queue;
 pub mod repositories;
 pub mod roles;
+pub mod routines;
 pub mod runs;
 pub mod runtimes;
 pub mod secrets;
@@ -54,6 +62,7 @@ pub mod sessions;
 pub mod sessions_shares;
 pub mod skills;
 pub mod skills_shares;
+pub mod slack;
 pub mod snapshots;
 pub mod sources;
 pub mod teams;
@@ -154,5 +163,9 @@ impl crate::client::Tembo {
 
     pub fn budgets(&self) -> crate::resources::budgets::BudgetsResource {
         crate::resources::budgets::BudgetsResource::new(self.clone())
+    }
+
+    pub fn bots(&self) -> crate::resources::bots::BotsResource {
+        crate::resources::bots::BotsResource::new(self.clone())
     }
 }

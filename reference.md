@@ -1874,6 +1874,257 @@ Delete a budget
 - Response body: `application/json`
 - Errors: `400, 403, 404, 409`
 
+### client.bots().list()
+
+List Bots
+
+- HTTP: `GET /v1/bots`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().create(…)
+
+Create a Bot
+
+- HTTP: `POST /v1/bots`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().retrieve(…)
+
+Retrieve a Bot
+
+- HTTP: `GET /v1/bots/{botId}`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().update(…)
+
+Change a Bot's instructions, name, avatar, model, effort or fast mode
+
+- HTTP: `PATCH /v1/bots/{botId}`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 409`
+
+### client.bots().delete(…)
+
+Delete a Bot
+
+- HTTP: `DELETE /v1/bots/{botId}`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().stop(…)
+
+Stop a Bot's current turn
+
+- HTTP: `POST /v1/bots/{botId}/stop`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().models().list()
+
+List available Bot models
+
+- HTTP: `GET /v1/bots/models`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().messages().list(…)
+
+List Bot messages
+
+- HTTP: `GET /v1/bots/{botId}/messages`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().messages().create(…)
+
+Send a message to a Bot
+
+- HTTP: `POST /v1/bots/{botId}/messages`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 409`
+
+### client.bots().exchanges().list(…)
+
+Read the message history with another Bot
+
+- HTTP: `GET /v1/bots/{botId}/exchanges/{peerId}`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().routines().list(…)
+
+List Bot routines
+
+- HTTP: `GET /v1/bots/{botId}/routines`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().routines().create(…)
+
+Create a routine for a Bot
+
+- HTTP: `POST /v1/bots/{botId}/routines`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 503`
+
+### client.bots().routines().update(…)
+
+Pause or resume a Bot routine
+
+- HTTP: `PATCH /v1/bots/{botId}/routines/{routineId}`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 503`
+
+### client.bots().routines().delete(…)
+
+Delete a Bot routine
+
+- HTTP: `DELETE /v1/bots/{botId}/routines/{routineId}`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().icon().retrieve(…)
+
+Retrieve a short-lived URL for a Bot's profile image
+
+- HTTP: `GET /v1/bots/{botId}/icon`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 503`
+
+### client.bots().icon().update(…)
+
+Upload or replace a Bot's profile image
+
+- HTTP: `PUT /v1/bots/{botId}/icon`
+- Request body: `multipart/form-data`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 503`
+
+### client.bots().icon().delete(…)
+
+Remove a Bot's profile image
+
+- HTTP: `DELETE /v1/bots/{botId}/icon`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().shares().list(…)
+
+List shares
+
+- HTTP: `GET /v1/bots/{botId}/sharing`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.bots().shares().create(…)
+
+Share
+
+- HTTP: `POST /v1/bots/{botId}/sharing`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.bots().shares().delete(…)
+
+Remove a share
+
+- HTTP: `DELETE /v1/bots/{botId}/sharing/{shareId}`
+- Response body: `application/json`
+- Errors: `400, 403, 404, 409`
+
+### client.bots().mcp_requests().list(…)
+
+List a Bot's requests to enable or install MCP servers
+
+- HTTP: `GET /v1/bots/{botId}/mcp-requests`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().mcp_requests().enable(…)
+
+Enable the workspace MCP server a Bot asked for
+
+- HTTP: `POST /v1/bots/{botId}/mcp-requests/{requestId}/enable`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 409`
+
+### client.bots().mcp_requests().remove(…)
+
+Remove the MCP server a Bot asked to stop using
+
+- HTTP: `POST /v1/bots/{botId}/mcp-requests/{requestId}/remove`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 409`
+
+### client.bots().mcp_requests().connect(…)
+
+Install the MCP server a Bot asked for: returns where to sign in with OAuth, or connects it with an API key
+
+- HTTP: `POST /v1/bots/{botId}/mcp-requests/{requestId}/connect`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 409`
+
+### client.bots().mcp_requests().dismiss(…)
+
+Turn down the MCP server a Bot asked for
+
+- HTTP: `POST /v1/bots/{botId}/mcp-requests/{requestId}/dismiss`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 409`
+
+### client.bots().slack().retrieve(…)
+
+Whether a Bot has its own Slack app, and whether it can get one
+
+- HTTP: `GET /v1/bots/{botId}/slack`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().slack().create(…)
+
+Create a Bot's own Slack app, or reuse it, and return where to install it
+
+- HTTP: `POST /v1/bots/{botId}/slack`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 409, 502`
+
+### client.bots().slack().delete(…)
+
+Delete a Bot's own Slack app
+
+- HTTP: `DELETE /v1/bots/{botId}/slack`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 502`
+
+### client.bots().slack().connect_configuration(…)
+
+Connect a Slack app configuration token, so the workspace's Bots can get their own Slack apps
+
+- HTTP: `PUT /v1/bots/slack/app-configuration`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().slack().complete_install(…)
+
+Finish installing a Bot's own Slack app, from the page Slack returns to, as the member who started it
+
+- HTTP: `POST /v1/bots/slack/install`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
 ## Models
 
 - `RuntimeAgentOptions`

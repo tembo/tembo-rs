@@ -132,11 +132,11 @@ impl ArtifactsListResponseItem {
 pub enum ArtifactsListResponseItemType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -148,11 +148,11 @@ impl ArtifactsListResponseItemType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -169,11 +169,11 @@ impl From<&str> for ArtifactsListResponseItemType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -546,11 +546,11 @@ impl ArtifactsCreateResponse {
 pub enum ArtifactsCreateResponseType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -562,11 +562,11 @@ impl ArtifactsCreateResponseType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -583,11 +583,11 @@ impl From<&str> for ArtifactsCreateResponseType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1384,11 +1384,11 @@ impl ArtifactsRetrieveResponse {
 pub enum ArtifactsRetrieveResponseType {
     PullRequest,
     ToolCall,
-    Plan,
     Response,
+    Plan,
     File,
-    Service,
     Source,
+    Service,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1400,11 +1400,11 @@ impl ArtifactsRetrieveResponseType {
         match self {
             Self::PullRequest => "PullRequest",
             Self::ToolCall => "ToolCall",
-            Self::Plan => "Plan",
             Self::Response => "Response",
+            Self::Plan => "Plan",
             Self::File => "File",
-            Self::Service => "Service",
             Self::Source => "Source",
+            Self::Service => "Service",
             Self::Unknown(value) => value,
         }
     }
@@ -1421,11 +1421,11 @@ impl From<&str> for ArtifactsRetrieveResponseType {
         match value {
             "PullRequest" => Self::PullRequest,
             "ToolCall" => Self::ToolCall,
-            "Plan" => Self::Plan,
             "Response" => Self::Response,
+            "Plan" => Self::Plan,
             "File" => Self::File,
-            "Service" => Self::Service,
             "Source" => Self::Source,
+            "Service" => Self::Service,
             other => Self::Unknown(other.to_owned()),
         }
     }
