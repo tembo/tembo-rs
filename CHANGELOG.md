@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.26.0](https://github.com/tembo/tembo-rs/compare/v0.25.0...v0.26.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 69 breaking changes to the SDK surface.
+    - fields `models::IntegrationsCreateBodyVariant10.instance_name` — field only in before (breaking: removed; organization_name, client_secret, organization_id (and 1 more) appeared in its place, likely a rename)
+    - fields `models::IntegrationsCreateBodyVariant10.oauth_client_id` — field only in before (breaking: removed; client_id, organization_id, organization_name (and 1 more) appeared in its place, likely a rename)
+    - fields `models::IntegrationsCreateBodyVariant10.oauth_client_secret` — field only in before (breaking: removed; client_secret, organization_name, organization_id (and 1 more) appeared in its place, likely a rename)
+    - …and 66 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (326 changes) ([d4ff7c2](https://github.com/tembo/tembo-rs/commit/d4ff7c264f3e6c593784553ea72704b0ad2f1391))
+
+
+### Bug Fixes
+
+* **models:** preserve trigger selection across union reordering ([3e839e9](https://github.com/tembo/tembo-rs/commit/3e839e905584d5fe761e9691309bde1419819315))
+* **models:** retain legacy filter deserialization fallbacks ([2c0e6fe](https://github.com/tembo/tembo-rs/commit/2c0e6fef02e06954efc1124a2eb4617333ea3aaf))
+
 ## [0.25.0](https://github.com/tembo/tembo-rs/compare/v0.24.0...v0.25.0) (2026-12-16)
 
 
