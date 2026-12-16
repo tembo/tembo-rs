@@ -4120,7 +4120,7 @@ Create a Bot: a long-lived agent with a name and standing instructions that work
 ```rust
 let response = client
     .bots()
-    .create(BotsCreateBody::new("x".to_string()))
+    .create(BotsCreateBody::new("project-id".to_string()).with_name("My Bot".to_string()))
     .send()
     .await?;
 ```
