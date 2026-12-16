@@ -66,6 +66,8 @@ pub struct SettingsRetrieveResponse2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub phone_notification_preferences: Option<SettingsRetrieveResponse2PhoneNotificationPreferences>,
+    #[serde(rename = "mutedBots", default, skip_serializing_if = "Option::is_none")]
+    pub muted_bots: Option<Vec<String>>,
     #[serde(rename = "hasDesktopApp", default, skip_serializing_if = "Option::is_none")]
     pub has_desktop_app: Option<bool>,
     #[serde(rename = "openLinksInDesktopApp", default, skip_serializing_if = "Option::is_none")]
@@ -128,6 +130,7 @@ impl SettingsRetrieveResponse2 {
             desktop_notification_preferences: None,
             phone_notifications_enabled: None,
             phone_notification_preferences: None,
+            muted_bots: None,
             has_desktop_app: None,
             open_links_in_desktop_app: None,
             open_pull_request_links_in_tembo: None,
@@ -301,6 +304,18 @@ impl SettingsRetrieveResponse2 {
         value: SettingsRetrieveResponse2PhoneNotificationPreferences,
     ) -> &mut Self {
         self.phone_notification_preferences = Some(value);
+        self
+    }
+
+    /// Sets `muted_bots`, which `new` leaves unset.
+    pub fn with_muted_bots(mut self, value: Vec<String>) -> Self {
+        self.muted_bots = Some(value);
+        self
+    }
+
+    /// Sets `muted_bots` in place; the `&mut self` form of `with_muted_bots`.
+    pub fn set_muted_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.muted_bots = Some(value);
         self
     }
 
@@ -2836,6 +2851,8 @@ pub struct SettingsUpdateResponse2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub phone_notification_preferences: Option<SettingsUpdateResponse2PhoneNotificationPreferences>,
+    #[serde(rename = "mutedBots", default, skip_serializing_if = "Option::is_none")]
+    pub muted_bots: Option<Vec<String>>,
     #[serde(rename = "hasDesktopApp", default, skip_serializing_if = "Option::is_none")]
     pub has_desktop_app: Option<bool>,
     #[serde(rename = "openLinksInDesktopApp", default, skip_serializing_if = "Option::is_none")]
@@ -2898,6 +2915,7 @@ impl SettingsUpdateResponse2 {
             desktop_notification_preferences: None,
             phone_notifications_enabled: None,
             phone_notification_preferences: None,
+            muted_bots: None,
             has_desktop_app: None,
             open_links_in_desktop_app: None,
             open_pull_request_links_in_tembo: None,
@@ -3071,6 +3089,18 @@ impl SettingsUpdateResponse2 {
         value: SettingsUpdateResponse2PhoneNotificationPreferences,
     ) -> &mut Self {
         self.phone_notification_preferences = Some(value);
+        self
+    }
+
+    /// Sets `muted_bots`, which `new` leaves unset.
+    pub fn with_muted_bots(mut self, value: Vec<String>) -> Self {
+        self.muted_bots = Some(value);
+        self
+    }
+
+    /// Sets `muted_bots` in place; the `&mut self` form of `with_muted_bots`.
+    pub fn set_muted_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.muted_bots = Some(value);
         self
     }
 
@@ -5621,6 +5651,9 @@ pub struct SettingsUpdateBody2 {
         skip_serializing_if = "Option::is_none"
     )]
     pub phone_notification_preferences: Option<SettingsUpdateBody2PhoneNotificationPreferences>,
+    /// IDs of Bots whose notifications you muted: their messages and the sessions they started stay quiet on the web, desktop and phone. Replaces the saved list.
+    #[serde(rename = "mutedBots", default, skip_serializing_if = "Option::is_none")]
+    pub muted_bots: Option<Vec<String>>,
     /// Whether the user has signed in to the Tembo desktop app.
     #[serde(rename = "hasDesktopApp", default, skip_serializing_if = "Option::is_none")]
     pub has_desktop_app: Option<bool>,
@@ -5706,6 +5739,7 @@ impl SettingsUpdateBody2 {
             desktop_notification_preferences: None,
             phone_notifications_enabled: None,
             phone_notification_preferences: None,
+            muted_bots: None,
             has_desktop_app: None,
             open_links_in_desktop_app: None,
             open_pull_request_links_in_tembo: None,
@@ -5883,6 +5917,18 @@ impl SettingsUpdateBody2 {
         value: SettingsUpdateBody2PhoneNotificationPreferences,
     ) -> &mut Self {
         self.phone_notification_preferences = Some(value);
+        self
+    }
+
+    /// Sets `muted_bots`, which `new` leaves unset.
+    pub fn with_muted_bots(mut self, value: Vec<String>) -> Self {
+        self.muted_bots = Some(value);
+        self
+    }
+
+    /// Sets `muted_bots` in place; the `&mut self` form of `with_muted_bots`.
+    pub fn set_muted_bots(&mut self, value: Vec<String>) -> &mut Self {
+        self.muted_bots = Some(value);
         self
     }
 

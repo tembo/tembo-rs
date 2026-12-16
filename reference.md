@@ -2198,6 +2198,7 @@ Retrieve a Bot template
 - `BitbucketPullRequestOpenedFilters`
 - `GithubCreateFilters`
 - `GithubDependabotAlertAssignedFilters`
+- `GithubIssueAssignedFilters`
 - `GithubIssueClosedFilters`
 - `GithubIssueCommentCreatedFilters`
 - `GithubIssueOpenedFilters`
@@ -2208,6 +2209,7 @@ Retrieve a Bot template
 - `GithubPullRequestLabeledFilters`
 - `GithubPullRequestReviewRequestedFilters`
 - `GithubPullRequestReviewSubmittedFilters`
+- `GithubPullRequestReviewThreadFilters`
 - `GithubReleasePublishedFilters`
 - `GithubPullRequestSynchronizeFilters`
 - `GithubTemboPullRequestOpenedFilters`
@@ -2229,8 +2231,12 @@ Retrieve a Bot template
 - `LinearIssueLabelAddedFilters`
 - `LinearIssueStatusChangedFilters`
 - `LinearIssueUpdatedFilters`
+- `PagerDutyIncidentFilters`
+- `MsTeamsChannelMessagePostedFilters`
 - `SazabiIssueFilters`
 - `SentryIssueCreatedFilters`
+- `SentryIssueEventFilters`
+- `SentryIssueChangedFilters`
 - `SlackMessageReactionAddedFilters`
 - `SlackMessageSentInChannelFilters`
 - `EmptyTriggerFilters`
@@ -2242,6 +2248,7 @@ Retrieve a Bot template
 - `GithubPullRequestLabeledFiltersOutput`
 - `GithubPullRequestReviewRequestedFiltersOutput`
 - `GithubPullRequestReviewSubmittedFiltersOutput`
+- `GithubPullRequestReviewThreadFiltersOutput`
 - `GithubPullRequestSynchronizeFiltersOutput`
 - `TriggerFiltersOutput`
 - `AutomationState`
