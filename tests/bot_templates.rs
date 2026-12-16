@@ -10,6 +10,11 @@ fn template_creation_omits_the_name_and_preserves_explicit_overrides() {
     );
     let overridden = body.with_name("My engineer");
     assert_eq!(serde_json::to_value(overridden).unwrap()["name"], "My engineer");
+    let named = BotsCreateBody::new("project-one").with_name("My Bot");
+    assert_eq!(
+        serde_json::to_value(named).unwrap(),
+        json!({ "projectId": "project-one", "name": "My Bot" })
+    );
 }
 
 #[cfg(feature = "mock")]
