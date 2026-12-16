@@ -178,6 +178,76 @@ impl GithubDependabotAlertAssignedFilters {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `GithubIssueAssignedFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GithubIssueAssignedFilters {
+    /// Only trigger if the issue is in one of the repositories
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<Vec<String>>,
+    /// Only trigger when the issue is assigned to one of the specified users
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub assignees: Option<Vec<String>>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl GithubIssueAssignedFilters {
+    /// Creates a new `GithubIssueAssignedFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `GithubIssueAssignedFilters::new().with_repositories(…)`.
+    pub fn new() -> Self {
+        Self {
+            repositories: None,
+            assignees: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `repositories`, which `new` leaves unset.
+    pub fn with_repositories(mut self, value: Vec<String>) -> Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `assignees`, which `new` leaves unset.
+    pub fn with_assignees(mut self, value: Vec<String>) -> Self {
+        self.assignees = Some(value);
+        self
+    }
+
+    /// Sets `assignees` in place; the `&mut self` form of `with_assignees`.
+    pub fn set_assignees(&mut self, value: Vec<String>) -> &mut Self {
+        self.assignees = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `GithubPullRequestLabeledFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 ///
@@ -195,6 +265,9 @@ pub struct GithubPullRequestLabeledFilters {
     /// Only trigger if the label was added by one of the specified users
     #[serde(rename = "labeledBy", default, skip_serializing_if = "Option::is_none")]
     pub labeled_by: Option<Vec<String>>,
+    /// Only trigger if the pull request was opened by one of the specified users
+    #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
+    pub opened_by: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs", default, skip_serializing_if = "Option::is_none")]
     pub tembo_prs: Option<bool>,
@@ -213,6 +286,7 @@ impl GithubPullRequestLabeledFilters {
             repositories: None,
             labels: None,
             labeled_by: None,
+            opened_by: None,
             tembo_prs: None,
             additional_properties: std::collections::BTreeMap::new(),
         }
@@ -251,6 +325,18 @@ impl GithubPullRequestLabeledFilters {
     /// Sets `labeled_by` in place; the `&mut self` form of `with_labeled_by`.
     pub fn set_labeled_by(&mut self, value: Vec<String>) -> &mut Self {
         self.labeled_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by`, which `new` leaves unset.
+    pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
         self
     }
 
@@ -294,6 +380,9 @@ pub struct GithubPullRequestReviewRequestedFilters {
     /// Only trigger when one of these users or team slugs is requested as a reviewer
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reviewers: Option<Vec<String>>,
+    /// Only trigger if the pull request was opened by one of the specified users
+    #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
+    pub opened_by: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs", default, skip_serializing_if = "Option::is_none")]
     pub tembo_prs: Option<bool>,
@@ -312,6 +401,7 @@ impl GithubPullRequestReviewRequestedFilters {
         Self {
             repositories: None,
             reviewers: None,
+            opened_by: None,
             tembo_prs: None,
             additional_properties: std::collections::BTreeMap::new(),
         }
@@ -338,6 +428,18 @@ impl GithubPullRequestReviewRequestedFilters {
     /// Sets `reviewers` in place; the `&mut self` form of `with_reviewers`.
     pub fn set_reviewers(&mut self, value: Vec<String>) -> &mut Self {
         self.reviewers = Some(value);
+        self
+    }
+
+    /// Sets `opened_by`, which `new` leaves unset.
+    pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
         self
     }
 
@@ -387,6 +489,9 @@ pub struct GithubPullRequestReviewSubmittedFilters {
     /// Only trigger if the pull request was opened by one of the specified users
     #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
     pub opened_by: Option<Vec<String>>,
+    /// Only trigger for these pull requests, written as owner/repo#number
+    #[serde(rename = "pullRequests", default, skip_serializing_if = "Option::is_none")]
+    pub pull_requests: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs", default, skip_serializing_if = "Option::is_none")]
     pub tembo_prs: Option<bool>,
@@ -410,6 +515,7 @@ impl GithubPullRequestReviewSubmittedFilters {
             review_states: None,
             reviewed_by: None,
             opened_by: None,
+            pull_requests: None,
             tembo_prs: None,
             tembo_reviews: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -464,6 +570,18 @@ impl GithubPullRequestReviewSubmittedFilters {
         self
     }
 
+    /// Sets `pull_requests`, which `new` leaves unset.
+    pub fn with_pull_requests(mut self, value: Vec<String>) -> Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests` in place; the `&mut self` form of `with_pull_requests`.
+    pub fn set_pull_requests(&mut self, value: Vec<String>) -> &mut Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
     /// Sets `tembo_prs`, which `new` leaves unset.
     pub fn with_tembo_prs(mut self, value: bool) -> Self {
         self.tembo_prs = Some(value);
@@ -485,6 +603,124 @@ impl GithubPullRequestReviewSubmittedFilters {
     /// Sets `tembo_reviews` in place; the `&mut self` form of `with_tembo_reviews`.
     pub fn set_tembo_reviews(&mut self, value: bool) -> &mut Self {
         self.tembo_reviews = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `GithubPullRequestReviewThreadFilters::new` and the `with_*` setters rather than a struct literal. Fields stay
+/// public for reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GithubPullRequestReviewThreadFilters {
+    /// Only trigger if the pull request is in one of the repositories
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<Vec<String>>,
+    /// Trigger when a review thread is resolved, reopened, or both (both by default)
+    #[serde(rename = "threadActions", default, skip_serializing_if = "Option::is_none")]
+    pub thread_actions: Option<Vec<GithubPullRequestReviewThreadFiltersThreadAction>>,
+    /// Only trigger if the pull request was opened by one of the specified users
+    #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
+    pub opened_by: Option<Vec<String>>,
+    /// Only trigger for these pull requests, written as owner/repo#number
+    #[serde(rename = "pullRequests", default, skip_serializing_if = "Option::is_none")]
+    pub pull_requests: Option<Vec<String>>,
+    /// Enable agent for Tembo-created pull requests (enabled by default)
+    #[serde(rename = "temboPrs", default, skip_serializing_if = "Option::is_none")]
+    pub tembo_prs: Option<bool>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl GithubPullRequestReviewThreadFilters {
+    /// Creates a new `GithubPullRequestReviewThreadFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `GithubPullRequestReviewThreadFilters::new().with_repositories(…)`.
+    pub fn new() -> Self {
+        Self {
+            repositories: None,
+            thread_actions: None,
+            opened_by: None,
+            pull_requests: None,
+            tembo_prs: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `repositories`, which `new` leaves unset.
+    pub fn with_repositories(mut self, value: Vec<String>) -> Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `thread_actions`, which `new` leaves unset.
+    pub fn with_thread_actions(mut self, value: Vec<GithubPullRequestReviewThreadFiltersThreadAction>) -> Self {
+        self.thread_actions = Some(value);
+        self
+    }
+
+    /// Sets `thread_actions` in place; the `&mut self` form of `with_thread_actions`.
+    pub fn set_thread_actions(&mut self, value: Vec<GithubPullRequestReviewThreadFiltersThreadAction>) -> &mut Self {
+        self.thread_actions = Some(value);
+        self
+    }
+
+    /// Sets `opened_by`, which `new` leaves unset.
+    pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests`, which `new` leaves unset.
+    pub fn with_pull_requests(mut self, value: Vec<String>) -> Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests` in place; the `&mut self` form of `with_pull_requests`.
+    pub fn set_pull_requests(&mut self, value: Vec<String>) -> &mut Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
+    /// Sets `tembo_prs`, which `new` leaves unset.
+    pub fn with_tembo_prs(mut self, value: bool) -> Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
+    /// Sets `tembo_prs` in place; the `&mut self` form of `with_tembo_prs`.
+    pub fn set_tembo_prs(&mut self, value: bool) -> &mut Self {
+        self.tembo_prs = Some(value);
         self
     }
 
@@ -579,6 +815,9 @@ pub struct GithubWorkflowRunCompletedFilters {
     /// Only trigger for specific branches
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub branches: Option<Vec<String>>,
+    /// Only trigger for workflow runs of these pull requests, written as owner/repo#number
+    #[serde(rename = "pullRequests", default, skip_serializing_if = "Option::is_none")]
+    pub pull_requests: Option<Vec<String>>,
     /// Only trigger for these completed workflow results, such as success
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub conclusions: Option<Vec<GithubWorkflowRunCompletedFiltersConclusion>>,
@@ -602,6 +841,7 @@ impl GithubWorkflowRunCompletedFilters {
             run_names: None,
             workflow_ids: None,
             branches: None,
+            pull_requests: None,
             conclusions: None,
             events: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -665,6 +905,18 @@ impl GithubWorkflowRunCompletedFilters {
     /// Sets `branches` in place; the `&mut self` form of `with_branches`.
     pub fn set_branches(&mut self, value: Vec<String>) -> &mut Self {
         self.branches = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests`, which `new` leaves unset.
+    pub fn with_pull_requests(mut self, value: Vec<String>) -> Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests` in place; the `&mut self` form of `with_pull_requests`.
+    pub fn set_pull_requests(&mut self, value: Vec<String>) -> &mut Self {
+        self.pull_requests = Some(value);
         self
     }
 
@@ -878,6 +1130,242 @@ impl GitlabIssueUpdatedFilters {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `PagerDutyIncidentFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct PagerDutyIncidentFilters {
+    /// Only trigger for incidents on one of these PagerDuty services (name or ID)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub services: Option<Vec<String>>,
+    /// Only trigger if the incident title contains one of these substrings (not case-sensitive)
+    #[serde(rename = "titleContains", default, skip_serializing_if = "Option::is_none")]
+    pub title_contains: Option<Vec<String>>,
+    /// Skip incidents whose title contains any of these substrings (not case-sensitive)
+    #[serde(rename = "titleNotContains", default, skip_serializing_if = "Option::is_none")]
+    pub title_not_contains: Option<Vec<String>>,
+    /// Only trigger if the incident has one of these urgencies
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub urgencies: Option<Vec<PagerDutyIncidentFiltersUrgency>>,
+    /// Only trigger if the incident has one of these statuses after the event
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub statuses: Option<Vec<PagerDutyIncidentFiltersStatus>>,
+    /// Only trigger if the incident has one of these priorities (for example, P1)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub priorities: Option<Vec<String>>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl PagerDutyIncidentFilters {
+    /// Creates a new `PagerDutyIncidentFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `PagerDutyIncidentFilters::new().with_services(…)`.
+    pub fn new() -> Self {
+        Self {
+            services: None,
+            title_contains: None,
+            title_not_contains: None,
+            urgencies: None,
+            statuses: None,
+            priorities: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `services`, which `new` leaves unset.
+    pub fn with_services(mut self, value: Vec<String>) -> Self {
+        self.services = Some(value);
+        self
+    }
+
+    /// Sets `services` in place; the `&mut self` form of `with_services`.
+    pub fn set_services(&mut self, value: Vec<String>) -> &mut Self {
+        self.services = Some(value);
+        self
+    }
+
+    /// Sets `title_contains`, which `new` leaves unset.
+    pub fn with_title_contains(mut self, value: Vec<String>) -> Self {
+        self.title_contains = Some(value);
+        self
+    }
+
+    /// Sets `title_contains` in place; the `&mut self` form of `with_title_contains`.
+    pub fn set_title_contains(&mut self, value: Vec<String>) -> &mut Self {
+        self.title_contains = Some(value);
+        self
+    }
+
+    /// Sets `title_not_contains`, which `new` leaves unset.
+    pub fn with_title_not_contains(mut self, value: Vec<String>) -> Self {
+        self.title_not_contains = Some(value);
+        self
+    }
+
+    /// Sets `title_not_contains` in place; the `&mut self` form of `with_title_not_contains`.
+    pub fn set_title_not_contains(&mut self, value: Vec<String>) -> &mut Self {
+        self.title_not_contains = Some(value);
+        self
+    }
+
+    /// Sets `urgencies`, which `new` leaves unset.
+    pub fn with_urgencies(mut self, value: Vec<PagerDutyIncidentFiltersUrgency>) -> Self {
+        self.urgencies = Some(value);
+        self
+    }
+
+    /// Sets `urgencies` in place; the `&mut self` form of `with_urgencies`.
+    pub fn set_urgencies(&mut self, value: Vec<PagerDutyIncidentFiltersUrgency>) -> &mut Self {
+        self.urgencies = Some(value);
+        self
+    }
+
+    /// Sets `statuses`, which `new` leaves unset.
+    pub fn with_statuses(mut self, value: Vec<PagerDutyIncidentFiltersStatus>) -> Self {
+        self.statuses = Some(value);
+        self
+    }
+
+    /// Sets `statuses` in place; the `&mut self` form of `with_statuses`.
+    pub fn set_statuses(&mut self, value: Vec<PagerDutyIncidentFiltersStatus>) -> &mut Self {
+        self.statuses = Some(value);
+        self
+    }
+
+    /// Sets `priorities`, which `new` leaves unset.
+    pub fn with_priorities(mut self, value: Vec<String>) -> Self {
+        self.priorities = Some(value);
+        self
+    }
+
+    /// Sets `priorities` in place; the `&mut self` form of `with_priorities`.
+    pub fn set_priorities(&mut self, value: Vec<String>) -> &mut Self {
+        self.priorities = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `MsTeamsChannelMessagePostedFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct MsTeamsChannelMessagePostedFilters {
+    /// Only trigger if the message is posted in one of these teams (team name or ID)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub teams: Option<Vec<String>>,
+    /// Only trigger if the message is posted in one of these channels (channel name or ID)
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub channels: Option<Vec<String>>,
+    /// Only trigger if the message contains one of these substrings
+    #[serde(rename = "messageContains", default, skip_serializing_if = "Option::is_none")]
+    pub message_contains: Option<Vec<String>>,
+    /// Skip messages containing any of these case-sensitive substrings (for example, On-call handover:)
+    #[serde(rename = "messageNotContains", default, skip_serializing_if = "Option::is_none")]
+    pub message_not_contains: Option<Vec<String>>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl MsTeamsChannelMessagePostedFilters {
+    /// Creates a new `MsTeamsChannelMessagePostedFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `MsTeamsChannelMessagePostedFilters::new().with_teams(…)`.
+    pub fn new() -> Self {
+        Self {
+            teams: None,
+            channels: None,
+            message_contains: None,
+            message_not_contains: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `teams`, which `new` leaves unset.
+    pub fn with_teams(mut self, value: Vec<String>) -> Self {
+        self.teams = Some(value);
+        self
+    }
+
+    /// Sets `teams` in place; the `&mut self` form of `with_teams`.
+    pub fn set_teams(&mut self, value: Vec<String>) -> &mut Self {
+        self.teams = Some(value);
+        self
+    }
+
+    /// Sets `channels`, which `new` leaves unset.
+    pub fn with_channels(mut self, value: Vec<String>) -> Self {
+        self.channels = Some(value);
+        self
+    }
+
+    /// Sets `channels` in place; the `&mut self` form of `with_channels`.
+    pub fn set_channels(&mut self, value: Vec<String>) -> &mut Self {
+        self.channels = Some(value);
+        self
+    }
+
+    /// Sets `message_contains`, which `new` leaves unset.
+    pub fn with_message_contains(mut self, value: Vec<String>) -> Self {
+        self.message_contains = Some(value);
+        self
+    }
+
+    /// Sets `message_contains` in place; the `&mut self` form of `with_message_contains`.
+    pub fn set_message_contains(&mut self, value: Vec<String>) -> &mut Self {
+        self.message_contains = Some(value);
+        self
+    }
+
+    /// Sets `message_not_contains`, which `new` leaves unset.
+    pub fn with_message_not_contains(mut self, value: Vec<String>) -> Self {
+        self.message_not_contains = Some(value);
+        self
+    }
+
+    /// Sets `message_not_contains` in place; the `&mut self` form of `with_message_not_contains`.
+    pub fn set_message_not_contains(&mut self, value: Vec<String>) -> &mut Self {
+        self.message_not_contains = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `SazabiIssueFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
 ///
 /// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
@@ -963,6 +1451,258 @@ impl SazabiIssueFilters {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SentryIssueEventFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SentryIssueEventFilters {
+    /// Only trigger if the issue has one of the specified priorities
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub priorities: Option<Vec<SentryIssueEventFiltersPriority>>,
+    /// Only trigger if the issue is in one of the specified projects
+    #[serde(rename = "projectSlugs", default, skip_serializing_if = "Option::is_none")]
+    pub project_slugs: Option<Vec<String>>,
+    /// Only trigger if the issue has one of the specified levels
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub levels: Option<Vec<SentryIssueEventFiltersLevel>>,
+    /// Only trigger if the issue is assigned to one of these users or teams (name, email or ID)
+    #[serde(rename = "assignedTo", default, skip_serializing_if = "Option::is_none")]
+    pub assigned_to: Option<Vec<String>>,
+    /// Only trigger if the issue title contains one of these substrings (case-insensitive)
+    #[serde(rename = "titleContains", default, skip_serializing_if = "Option::is_none")]
+    pub title_contains: Option<Vec<String>>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl SentryIssueEventFilters {
+    /// Creates a new `SentryIssueEventFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `SentryIssueEventFilters::new().with_priorities(…)`.
+    pub fn new() -> Self {
+        Self {
+            priorities: None,
+            project_slugs: None,
+            levels: None,
+            assigned_to: None,
+            title_contains: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `priorities`, which `new` leaves unset.
+    pub fn with_priorities(mut self, value: Vec<SentryIssueEventFiltersPriority>) -> Self {
+        self.priorities = Some(value);
+        self
+    }
+
+    /// Sets `priorities` in place; the `&mut self` form of `with_priorities`.
+    pub fn set_priorities(&mut self, value: Vec<SentryIssueEventFiltersPriority>) -> &mut Self {
+        self.priorities = Some(value);
+        self
+    }
+
+    /// Sets `project_slugs`, which `new` leaves unset.
+    pub fn with_project_slugs(mut self, value: Vec<String>) -> Self {
+        self.project_slugs = Some(value);
+        self
+    }
+
+    /// Sets `project_slugs` in place; the `&mut self` form of `with_project_slugs`.
+    pub fn set_project_slugs(&mut self, value: Vec<String>) -> &mut Self {
+        self.project_slugs = Some(value);
+        self
+    }
+
+    /// Sets `levels`, which `new` leaves unset.
+    pub fn with_levels(mut self, value: Vec<SentryIssueEventFiltersLevel>) -> Self {
+        self.levels = Some(value);
+        self
+    }
+
+    /// Sets `levels` in place; the `&mut self` form of `with_levels`.
+    pub fn set_levels(&mut self, value: Vec<SentryIssueEventFiltersLevel>) -> &mut Self {
+        self.levels = Some(value);
+        self
+    }
+
+    /// Sets `assigned_to`, which `new` leaves unset.
+    pub fn with_assigned_to(mut self, value: Vec<String>) -> Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
+    /// Sets `title_contains`, which `new` leaves unset.
+    pub fn with_title_contains(mut self, value: Vec<String>) -> Self {
+        self.title_contains = Some(value);
+        self
+    }
+
+    /// Sets `title_contains` in place; the `&mut self` form of `with_title_contains`.
+    pub fn set_title_contains(&mut self, value: Vec<String>) -> &mut Self {
+        self.title_contains = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SentryIssueChangedFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SentryIssueChangedFilters {
+    /// Only trigger if the issue has one of the specified priorities
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub priorities: Option<Vec<SentryIssueChangedFiltersPriority>>,
+    /// Only trigger if the issue is in one of the specified projects
+    #[serde(rename = "projectSlugs", default, skip_serializing_if = "Option::is_none")]
+    pub project_slugs: Option<Vec<String>>,
+    /// Only trigger if the issue has one of the specified levels
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub levels: Option<Vec<SentryIssueChangedFiltersLevel>>,
+    /// Only trigger if the issue is assigned to one of these users or teams (name, email or ID)
+    #[serde(rename = "assignedTo", default, skip_serializing_if = "Option::is_none")]
+    pub assigned_to: Option<Vec<String>>,
+    /// Only trigger if the issue title contains one of these substrings (case-insensitive)
+    #[serde(rename = "titleContains", default, skip_serializing_if = "Option::is_none")]
+    pub title_contains: Option<Vec<String>>,
+    /// Only trigger for the specified kinds of change
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<SentryIssueChangedFiltersAction>>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl SentryIssueChangedFilters {
+    /// Creates a new `SentryIssueChangedFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `SentryIssueChangedFilters::new().with_priorities(…)`.
+    pub fn new() -> Self {
+        Self {
+            priorities: None,
+            project_slugs: None,
+            levels: None,
+            assigned_to: None,
+            title_contains: None,
+            actions: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `priorities`, which `new` leaves unset.
+    pub fn with_priorities(mut self, value: Vec<SentryIssueChangedFiltersPriority>) -> Self {
+        self.priorities = Some(value);
+        self
+    }
+
+    /// Sets `priorities` in place; the `&mut self` form of `with_priorities`.
+    pub fn set_priorities(&mut self, value: Vec<SentryIssueChangedFiltersPriority>) -> &mut Self {
+        self.priorities = Some(value);
+        self
+    }
+
+    /// Sets `project_slugs`, which `new` leaves unset.
+    pub fn with_project_slugs(mut self, value: Vec<String>) -> Self {
+        self.project_slugs = Some(value);
+        self
+    }
+
+    /// Sets `project_slugs` in place; the `&mut self` form of `with_project_slugs`.
+    pub fn set_project_slugs(&mut self, value: Vec<String>) -> &mut Self {
+        self.project_slugs = Some(value);
+        self
+    }
+
+    /// Sets `levels`, which `new` leaves unset.
+    pub fn with_levels(mut self, value: Vec<SentryIssueChangedFiltersLevel>) -> Self {
+        self.levels = Some(value);
+        self
+    }
+
+    /// Sets `levels` in place; the `&mut self` form of `with_levels`.
+    pub fn set_levels(&mut self, value: Vec<SentryIssueChangedFiltersLevel>) -> &mut Self {
+        self.levels = Some(value);
+        self
+    }
+
+    /// Sets `assigned_to`, which `new` leaves unset.
+    pub fn with_assigned_to(mut self, value: Vec<String>) -> Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
+    /// Sets `assigned_to` in place; the `&mut self` form of `with_assigned_to`.
+    pub fn set_assigned_to(&mut self, value: Vec<String>) -> &mut Self {
+        self.assigned_to = Some(value);
+        self
+    }
+
+    /// Sets `title_contains`, which `new` leaves unset.
+    pub fn with_title_contains(mut self, value: Vec<String>) -> Self {
+        self.title_contains = Some(value);
+        self
+    }
+
+    /// Sets `title_contains` in place; the `&mut self` form of `with_title_contains`.
+    pub fn set_title_contains(&mut self, value: Vec<String>) -> &mut Self {
+        self.title_contains = Some(value);
+        self
+    }
+
+    /// Sets `actions`, which `new` leaves unset.
+    pub fn with_actions(mut self, value: Vec<SentryIssueChangedFiltersAction>) -> Self {
+        self.actions = Some(value);
+        self
+    }
+
+    /// Sets `actions` in place; the `&mut self` form of `with_actions`.
+    pub fn set_actions(&mut self, value: Vec<SentryIssueChangedFiltersAction>) -> &mut Self {
+        self.actions = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `GithubPullRequestClosedFiltersOutput::new` and the `with_*` setters rather than a struct literal. Fields stay
 /// public for reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -974,6 +1714,9 @@ pub struct GithubPullRequestClosedFiltersOutput {
     /// Only trigger if the pull request was opened by one of the specified users
     #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
     pub opened_by: Option<Vec<String>>,
+    /// Only trigger for these pull requests, written as owner/repo#number
+    #[serde(rename = "pullRequests", default, skip_serializing_if = "Option::is_none")]
+    pub pull_requests: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs")]
     pub tembo_prs: bool,
@@ -991,6 +1734,7 @@ impl GithubPullRequestClosedFiltersOutput {
         Self {
             repositories: None,
             opened_by: None,
+            pull_requests: None,
             tembo_prs,
             additional_properties: std::collections::BTreeMap::new(),
         }
@@ -1020,6 +1764,18 @@ impl GithubPullRequestClosedFiltersOutput {
         self
     }
 
+    /// Sets `pull_requests`, which `new` leaves unset.
+    pub fn with_pull_requests(mut self, value: Vec<String>) -> Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests` in place; the `&mut self` form of `with_pull_requests`.
+    pub fn set_pull_requests(&mut self, value: Vec<String>) -> &mut Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
         self.additional_properties.insert(key.into(), value);
@@ -1045,6 +1801,12 @@ pub struct GithubPullRequestMergedFiltersOutput {
     /// Only trigger if the pull request was merged by one of the specified users
     #[serde(rename = "mergedBy", default, skip_serializing_if = "Option::is_none")]
     pub merged_by: Option<Vec<String>>,
+    /// Only trigger if the pull request was opened by one of the specified users
+    #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
+    pub opened_by: Option<Vec<String>>,
+    /// Only trigger for these pull requests, written as owner/repo#number
+    #[serde(rename = "pullRequests", default, skip_serializing_if = "Option::is_none")]
+    pub pull_requests: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs")]
     pub tembo_prs: bool,
@@ -1062,6 +1824,8 @@ impl GithubPullRequestMergedFiltersOutput {
         Self {
             repositories: None,
             merged_by: None,
+            opened_by: None,
+            pull_requests: None,
             tembo_prs,
             additional_properties: std::collections::BTreeMap::new(),
         }
@@ -1088,6 +1852,30 @@ impl GithubPullRequestMergedFiltersOutput {
     /// Sets `merged_by` in place; the `&mut self` form of `with_merged_by`.
     pub fn set_merged_by(&mut self, value: Vec<String>) -> &mut Self {
         self.merged_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by`, which `new` leaves unset.
+    pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests`, which `new` leaves unset.
+    pub fn with_pull_requests(mut self, value: Vec<String>) -> Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests` in place; the `&mut self` form of `with_pull_requests`.
+    pub fn set_pull_requests(&mut self, value: Vec<String>) -> &mut Self {
+        self.pull_requests = Some(value);
         self
     }
 
@@ -1122,6 +1910,21 @@ pub struct GithubPullRequestOpenedFiltersOutput {
     /// Only trigger if the pull request targets one of these branches
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub branches: Option<Vec<String>>,
+    /// Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+    #[serde(rename = "titlePatterns", default, skip_serializing_if = "Option::is_none")]
+    pub title_patterns: Option<Vec<String>>,
+    /// Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+    #[serde(rename = "excludeTitlePatterns", default, skip_serializing_if = "Option::is_none")]
+    pub exclude_title_patterns: Option<Vec<String>>,
+    /// Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+    #[serde(rename = "sourceBranches", default, skip_serializing_if = "Option::is_none")]
+    pub source_branches: Option<Vec<String>>,
+    /// Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+    #[serde(rename = "excludeSourceBranches", default, skip_serializing_if = "Option::is_none")]
+    pub exclude_source_branches: Option<Vec<String>>,
+    /// Skip pull requests opened by any of these GitHub logins, such as dependabot\[bot\], even if other filters match. Checks the pull request author, not whoever triggered the event.
+    #[serde(rename = "excludeAuthors", default, skip_serializing_if = "Option::is_none")]
+    pub exclude_authors: Option<Vec<String>>,
     /// Trigger also for draft pull requests (disabled by default)
     #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
     pub draft_prs: Option<bool>,
@@ -1144,6 +1947,11 @@ impl GithubPullRequestOpenedFiltersOutput {
             labels: None,
             opened_by: None,
             branches: None,
+            title_patterns: None,
+            exclude_title_patterns: None,
+            source_branches: None,
+            exclude_source_branches: None,
+            exclude_authors: None,
             draft_prs: None,
             tembo_prs,
             additional_properties: std::collections::BTreeMap::new(),
@@ -1198,6 +2006,66 @@ impl GithubPullRequestOpenedFiltersOutput {
         self
     }
 
+    /// Sets `title_patterns`, which `new` leaves unset.
+    pub fn with_title_patterns(mut self, value: Vec<String>) -> Self {
+        self.title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `title_patterns` in place; the `&mut self` form of `with_title_patterns`.
+    pub fn set_title_patterns(&mut self, value: Vec<String>) -> &mut Self {
+        self.title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `exclude_title_patterns`, which `new` leaves unset.
+    pub fn with_exclude_title_patterns(mut self, value: Vec<String>) -> Self {
+        self.exclude_title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `exclude_title_patterns` in place; the `&mut self` form of `with_exclude_title_patterns`.
+    pub fn set_exclude_title_patterns(&mut self, value: Vec<String>) -> &mut Self {
+        self.exclude_title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `source_branches`, which `new` leaves unset.
+    pub fn with_source_branches(mut self, value: Vec<String>) -> Self {
+        self.source_branches = Some(value);
+        self
+    }
+
+    /// Sets `source_branches` in place; the `&mut self` form of `with_source_branches`.
+    pub fn set_source_branches(&mut self, value: Vec<String>) -> &mut Self {
+        self.source_branches = Some(value);
+        self
+    }
+
+    /// Sets `exclude_source_branches`, which `new` leaves unset.
+    pub fn with_exclude_source_branches(mut self, value: Vec<String>) -> Self {
+        self.exclude_source_branches = Some(value);
+        self
+    }
+
+    /// Sets `exclude_source_branches` in place; the `&mut self` form of `with_exclude_source_branches`.
+    pub fn set_exclude_source_branches(&mut self, value: Vec<String>) -> &mut Self {
+        self.exclude_source_branches = Some(value);
+        self
+    }
+
+    /// Sets `exclude_authors`, which `new` leaves unset.
+    pub fn with_exclude_authors(mut self, value: Vec<String>) -> Self {
+        self.exclude_authors = Some(value);
+        self
+    }
+
+    /// Sets `exclude_authors` in place; the `&mut self` form of `with_exclude_authors`.
+    pub fn set_exclude_authors(&mut self, value: Vec<String>) -> &mut Self {
+        self.exclude_authors = Some(value);
+        self
+    }
+
     /// Sets `draft_prs`, which `new` leaves unset.
     pub fn with_draft_prs(mut self, value: bool) -> Self {
         self.draft_prs = Some(value);
@@ -1235,6 +2103,21 @@ pub struct GithubPullRequestReadyForReviewFiltersOutput {
     /// Only trigger if the pull request was opened by one of the specified users
     #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
     pub opened_by: Option<Vec<String>>,
+    /// Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+    #[serde(rename = "titlePatterns", default, skip_serializing_if = "Option::is_none")]
+    pub title_patterns: Option<Vec<String>>,
+    /// Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+    #[serde(rename = "excludeTitlePatterns", default, skip_serializing_if = "Option::is_none")]
+    pub exclude_title_patterns: Option<Vec<String>>,
+    /// Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+    #[serde(rename = "sourceBranches", default, skip_serializing_if = "Option::is_none")]
+    pub source_branches: Option<Vec<String>>,
+    /// Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+    #[serde(rename = "excludeSourceBranches", default, skip_serializing_if = "Option::is_none")]
+    pub exclude_source_branches: Option<Vec<String>>,
+    /// Skip pull requests opened by any of these GitHub logins, such as dependabot\[bot\], even if other filters match. Checks the pull request author, not whoever triggered the event.
+    #[serde(rename = "excludeAuthors", default, skip_serializing_if = "Option::is_none")]
+    pub exclude_authors: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs")]
     pub tembo_prs: bool,
@@ -1253,6 +2136,11 @@ impl GithubPullRequestReadyForReviewFiltersOutput {
         Self {
             repositories: None,
             opened_by: None,
+            title_patterns: None,
+            exclude_title_patterns: None,
+            source_branches: None,
+            exclude_source_branches: None,
+            exclude_authors: None,
             tembo_prs,
             additional_properties: std::collections::BTreeMap::new(),
         }
@@ -1279,6 +2167,66 @@ impl GithubPullRequestReadyForReviewFiltersOutput {
     /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
     pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
         self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `title_patterns`, which `new` leaves unset.
+    pub fn with_title_patterns(mut self, value: Vec<String>) -> Self {
+        self.title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `title_patterns` in place; the `&mut self` form of `with_title_patterns`.
+    pub fn set_title_patterns(&mut self, value: Vec<String>) -> &mut Self {
+        self.title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `exclude_title_patterns`, which `new` leaves unset.
+    pub fn with_exclude_title_patterns(mut self, value: Vec<String>) -> Self {
+        self.exclude_title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `exclude_title_patterns` in place; the `&mut self` form of `with_exclude_title_patterns`.
+    pub fn set_exclude_title_patterns(&mut self, value: Vec<String>) -> &mut Self {
+        self.exclude_title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `source_branches`, which `new` leaves unset.
+    pub fn with_source_branches(mut self, value: Vec<String>) -> Self {
+        self.source_branches = Some(value);
+        self
+    }
+
+    /// Sets `source_branches` in place; the `&mut self` form of `with_source_branches`.
+    pub fn set_source_branches(&mut self, value: Vec<String>) -> &mut Self {
+        self.source_branches = Some(value);
+        self
+    }
+
+    /// Sets `exclude_source_branches`, which `new` leaves unset.
+    pub fn with_exclude_source_branches(mut self, value: Vec<String>) -> Self {
+        self.exclude_source_branches = Some(value);
+        self
+    }
+
+    /// Sets `exclude_source_branches` in place; the `&mut self` form of `with_exclude_source_branches`.
+    pub fn set_exclude_source_branches(&mut self, value: Vec<String>) -> &mut Self {
+        self.exclude_source_branches = Some(value);
+        self
+    }
+
+    /// Sets `exclude_authors`, which `new` leaves unset.
+    pub fn with_exclude_authors(mut self, value: Vec<String>) -> Self {
+        self.exclude_authors = Some(value);
+        self
+    }
+
+    /// Sets `exclude_authors` in place; the `&mut self` form of `with_exclude_authors`.
+    pub fn set_exclude_authors(&mut self, value: Vec<String>) -> &mut Self {
+        self.exclude_authors = Some(value);
         self
     }
 
@@ -1310,6 +2258,9 @@ pub struct GithubPullRequestLabeledFiltersOutput {
     /// Only trigger if the label was added by one of the specified users
     #[serde(rename = "labeledBy", default, skip_serializing_if = "Option::is_none")]
     pub labeled_by: Option<Vec<String>>,
+    /// Only trigger if the pull request was opened by one of the specified users
+    #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
+    pub opened_by: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs")]
     pub tembo_prs: bool,
@@ -1329,6 +2280,7 @@ impl GithubPullRequestLabeledFiltersOutput {
             repositories: None,
             labels: None,
             labeled_by: None,
+            opened_by: None,
             tembo_prs,
             additional_properties: std::collections::BTreeMap::new(),
         }
@@ -1370,6 +2322,18 @@ impl GithubPullRequestLabeledFiltersOutput {
         self
     }
 
+    /// Sets `opened_by`, which `new` leaves unset.
+    pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
+        self
+    }
+
     /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
     pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
         self.additional_properties.insert(key.into(), value);
@@ -1395,6 +2359,9 @@ pub struct GithubPullRequestReviewRequestedFiltersOutput {
     /// Only trigger when one of these users or team slugs is requested as a reviewer
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub reviewers: Option<Vec<String>>,
+    /// Only trigger if the pull request was opened by one of the specified users
+    #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
+    pub opened_by: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs")]
     pub tembo_prs: bool,
@@ -1413,6 +2380,7 @@ impl GithubPullRequestReviewRequestedFiltersOutput {
         Self {
             repositories: None,
             reviewers: None,
+            opened_by: None,
             tembo_prs,
             additional_properties: std::collections::BTreeMap::new(),
         }
@@ -1439,6 +2407,18 @@ impl GithubPullRequestReviewRequestedFiltersOutput {
     /// Sets `reviewers` in place; the `&mut self` form of `with_reviewers`.
     pub fn set_reviewers(&mut self, value: Vec<String>) -> &mut Self {
         self.reviewers = Some(value);
+        self
+    }
+
+    /// Sets `opened_by`, which `new` leaves unset.
+    pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
         self
     }
 
@@ -1473,6 +2453,9 @@ pub struct GithubPullRequestReviewSubmittedFiltersOutput {
     /// Only trigger if the pull request was opened by one of the specified users
     #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
     pub opened_by: Option<Vec<String>>,
+    /// Only trigger for these pull requests, written as owner/repo#number
+    #[serde(rename = "pullRequests", default, skip_serializing_if = "Option::is_none")]
+    pub pull_requests: Option<Vec<String>>,
     /// Enable agent for Tembo-created pull requests (enabled by default)
     #[serde(rename = "temboPrs")]
     pub tembo_prs: bool,
@@ -1496,6 +2479,7 @@ impl GithubPullRequestReviewSubmittedFiltersOutput {
             review_states: None,
             reviewed_by: None,
             opened_by: None,
+            pull_requests: None,
             tembo_prs,
             tembo_reviews: None,
             additional_properties: std::collections::BTreeMap::new(),
@@ -1553,6 +2537,18 @@ impl GithubPullRequestReviewSubmittedFiltersOutput {
         self
     }
 
+    /// Sets `pull_requests`, which `new` leaves unset.
+    pub fn with_pull_requests(mut self, value: Vec<String>) -> Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests` in place; the `&mut self` form of `with_pull_requests`.
+    pub fn set_pull_requests(&mut self, value: Vec<String>) -> &mut Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
     /// Sets `tembo_reviews`, which `new` leaves unset.
     pub fn with_tembo_reviews(mut self, value: bool) -> Self {
         self.tembo_reviews = Some(value);
@@ -1562,6 +2558,113 @@ impl GithubPullRequestReviewSubmittedFiltersOutput {
     /// Sets `tembo_reviews` in place; the `&mut self` form of `with_tembo_reviews`.
     pub fn set_tembo_reviews(&mut self, value: bool) -> &mut Self {
         self.tembo_reviews = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `GithubPullRequestReviewThreadFiltersOutput::new` and the `with_*` setters rather than a struct literal. Fields stay
+/// public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GithubPullRequestReviewThreadFiltersOutput {
+    /// Only trigger if the pull request is in one of the repositories
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<Vec<String>>,
+    /// Trigger when a review thread is resolved, reopened, or both (both by default)
+    #[serde(rename = "threadActions", default, skip_serializing_if = "Option::is_none")]
+    pub thread_actions: Option<Vec<GithubPullRequestReviewThreadFiltersOutputThreadAction>>,
+    /// Only trigger if the pull request was opened by one of the specified users
+    #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
+    pub opened_by: Option<Vec<String>>,
+    /// Only trigger for these pull requests, written as owner/repo#number
+    #[serde(rename = "pullRequests", default, skip_serializing_if = "Option::is_none")]
+    pub pull_requests: Option<Vec<String>>,
+    /// Enable agent for Tembo-created pull requests (enabled by default)
+    #[serde(rename = "temboPrs")]
+    pub tembo_prs: bool,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl GithubPullRequestReviewThreadFiltersOutput {
+    /// Creates a new `GithubPullRequestReviewThreadFiltersOutput` from its required fields, leaving every optional one
+    /// unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `GithubPullRequestReviewThreadFiltersOutput::new(tembo_prs).with_repositories(…)`.
+    pub fn new(tembo_prs: bool) -> Self {
+        Self {
+            repositories: None,
+            thread_actions: None,
+            opened_by: None,
+            pull_requests: None,
+            tembo_prs,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `repositories`, which `new` leaves unset.
+    pub fn with_repositories(mut self, value: Vec<String>) -> Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `thread_actions`, which `new` leaves unset.
+    pub fn with_thread_actions(mut self, value: Vec<GithubPullRequestReviewThreadFiltersOutputThreadAction>) -> Self {
+        self.thread_actions = Some(value);
+        self
+    }
+
+    /// Sets `thread_actions` in place; the `&mut self` form of `with_thread_actions`.
+    pub fn set_thread_actions(
+        &mut self,
+        value: Vec<GithubPullRequestReviewThreadFiltersOutputThreadAction>,
+    ) -> &mut Self {
+        self.thread_actions = Some(value);
+        self
+    }
+
+    /// Sets `opened_by`, which `new` leaves unset.
+    pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests`, which `new` leaves unset.
+    pub fn with_pull_requests(mut self, value: Vec<String>) -> Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests` in place; the `&mut self` form of `with_pull_requests`.
+    pub fn set_pull_requests(&mut self, value: Vec<String>) -> &mut Self {
+        self.pull_requests = Some(value);
         self
     }
 
@@ -1590,6 +2693,27 @@ pub struct GithubPullRequestSynchronizeFiltersOutput {
     /// Only trigger if the commits were pushed by one of the specified users
     #[serde(rename = "pushedBy", default, skip_serializing_if = "Option::is_none")]
     pub pushed_by: Option<Vec<String>>,
+    /// Only trigger if the pull request was opened by one of the specified users
+    #[serde(rename = "openedBy", default, skip_serializing_if = "Option::is_none")]
+    pub opened_by: Option<Vec<String>>,
+    /// Only trigger for these pull requests, written as owner/repo#number
+    #[serde(rename = "pullRequests", default, skip_serializing_if = "Option::is_none")]
+    pub pull_requests: Option<Vec<String>>,
+    /// Only trigger if the pull request title contains one of these patterns, such as docs or chore(*): release. Case-insensitive; * matches any characters.
+    #[serde(rename = "titlePatterns", default, skip_serializing_if = "Option::is_none")]
+    pub title_patterns: Option<Vec<String>>,
+    /// Skip pull requests whose title contains any of these patterns, such as WIP, even if other filters match. Case-insensitive; * matches any characters.
+    #[serde(rename = "excludeTitlePatterns", default, skip_serializing_if = "Option::is_none")]
+    pub exclude_title_patterns: Option<Vec<String>>,
+    /// Only trigger if the source branch (the branch being merged, not the target) matches one of these, such as docs/*. Case-insensitive; matches the whole name and * matches any characters.
+    #[serde(rename = "sourceBranches", default, skip_serializing_if = "Option::is_none")]
+    pub source_branches: Option<Vec<String>>,
+    /// Skip pull requests whose source branch (not the target) matches any of these, such as release-please--*, even if other filters match. Case-insensitive; matches the whole name and * matches any characters.
+    #[serde(rename = "excludeSourceBranches", default, skip_serializing_if = "Option::is_none")]
+    pub exclude_source_branches: Option<Vec<String>>,
+    /// Skip pull requests opened by any of these GitHub logins, such as dependabot\[bot\], even if other filters match. Checks the pull request author, not whoever triggered the event.
+    #[serde(rename = "excludeAuthors", default, skip_serializing_if = "Option::is_none")]
+    pub exclude_authors: Option<Vec<String>>,
     /// Trigger even if the pull request is a draft
     #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
     pub draft_prs: Option<bool>,
@@ -1611,6 +2735,13 @@ impl GithubPullRequestSynchronizeFiltersOutput {
         Self {
             repositories: None,
             pushed_by: None,
+            opened_by: None,
+            pull_requests: None,
+            title_patterns: None,
+            exclude_title_patterns: None,
+            source_branches: None,
+            exclude_source_branches: None,
+            exclude_authors: None,
             draft_prs: None,
             tembo_prs,
             additional_properties: std::collections::BTreeMap::new(),
@@ -1638,6 +2769,90 @@ impl GithubPullRequestSynchronizeFiltersOutput {
     /// Sets `pushed_by` in place; the `&mut self` form of `with_pushed_by`.
     pub fn set_pushed_by(&mut self, value: Vec<String>) -> &mut Self {
         self.pushed_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by`, which `new` leaves unset.
+    pub fn with_opened_by(mut self, value: Vec<String>) -> Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `opened_by` in place; the `&mut self` form of `with_opened_by`.
+    pub fn set_opened_by(&mut self, value: Vec<String>) -> &mut Self {
+        self.opened_by = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests`, which `new` leaves unset.
+    pub fn with_pull_requests(mut self, value: Vec<String>) -> Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
+    /// Sets `pull_requests` in place; the `&mut self` form of `with_pull_requests`.
+    pub fn set_pull_requests(&mut self, value: Vec<String>) -> &mut Self {
+        self.pull_requests = Some(value);
+        self
+    }
+
+    /// Sets `title_patterns`, which `new` leaves unset.
+    pub fn with_title_patterns(mut self, value: Vec<String>) -> Self {
+        self.title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `title_patterns` in place; the `&mut self` form of `with_title_patterns`.
+    pub fn set_title_patterns(&mut self, value: Vec<String>) -> &mut Self {
+        self.title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `exclude_title_patterns`, which `new` leaves unset.
+    pub fn with_exclude_title_patterns(mut self, value: Vec<String>) -> Self {
+        self.exclude_title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `exclude_title_patterns` in place; the `&mut self` form of `with_exclude_title_patterns`.
+    pub fn set_exclude_title_patterns(&mut self, value: Vec<String>) -> &mut Self {
+        self.exclude_title_patterns = Some(value);
+        self
+    }
+
+    /// Sets `source_branches`, which `new` leaves unset.
+    pub fn with_source_branches(mut self, value: Vec<String>) -> Self {
+        self.source_branches = Some(value);
+        self
+    }
+
+    /// Sets `source_branches` in place; the `&mut self` form of `with_source_branches`.
+    pub fn set_source_branches(&mut self, value: Vec<String>) -> &mut Self {
+        self.source_branches = Some(value);
+        self
+    }
+
+    /// Sets `exclude_source_branches`, which `new` leaves unset.
+    pub fn with_exclude_source_branches(mut self, value: Vec<String>) -> Self {
+        self.exclude_source_branches = Some(value);
+        self
+    }
+
+    /// Sets `exclude_source_branches` in place; the `&mut self` form of `with_exclude_source_branches`.
+    pub fn set_exclude_source_branches(&mut self, value: Vec<String>) -> &mut Self {
+        self.exclude_source_branches = Some(value);
+        self
+    }
+
+    /// Sets `exclude_authors`, which `new` leaves unset.
+    pub fn with_exclude_authors(mut self, value: Vec<String>) -> Self {
+        self.exclude_authors = Some(value);
+        self
+    }
+
+    /// Sets `exclude_authors` in place; the `&mut self` form of `with_exclude_authors`.
+    pub fn set_exclude_authors(&mut self, value: Vec<String>) -> &mut Self {
+        self.exclude_authors = Some(value);
         self
     }
 
@@ -1672,28 +2887,33 @@ impl GithubPullRequestSynchronizeFiltersOutput {
 #[non_exhaustive]
 pub enum TriggerFiltersOutput {
     GithubPullRequestOpenedFiltersOutput(GithubPullRequestOpenedFiltersOutput),
-    GithubPullRequestReviewSubmittedFiltersOutput(GithubPullRequestReviewSubmittedFiltersOutput),
-    GithubPullRequestLabeledFiltersOutput(GithubPullRequestLabeledFiltersOutput),
     GithubPullRequestSynchronizeFiltersOutput(GithubPullRequestSynchronizeFiltersOutput),
-    GithubPullRequestClosedFiltersOutput(GithubPullRequestClosedFiltersOutput),
-    GithubPullRequestMergedFiltersOutput(GithubPullRequestMergedFiltersOutput),
     GithubPullRequestReadyForReviewFiltersOutput(GithubPullRequestReadyForReviewFiltersOutput),
+    GithubPullRequestReviewSubmittedFiltersOutput(GithubPullRequestReviewSubmittedFiltersOutput),
+    GithubPullRequestMergedFiltersOutput(GithubPullRequestMergedFiltersOutput),
+    GithubPullRequestLabeledFiltersOutput(GithubPullRequestLabeledFiltersOutput),
+    GithubPullRequestReviewThreadFiltersOutput(GithubPullRequestReviewThreadFiltersOutput),
+    GithubPullRequestClosedFiltersOutput(GithubPullRequestClosedFiltersOutput),
     GithubPullRequestReviewRequestedFiltersOutput(GithubPullRequestReviewRequestedFiltersOutput),
     GithubWorkflowRunCompletedFilters(GithubWorkflowRunCompletedFilters),
     LinearIssueCreateFilters(LinearIssueCreateFilters),
     AtlassianIssueAddedToBoardFilters(AtlassianIssueAddedToBoardFilters),
     AtlassianIssueStatusChangedFilters(AtlassianIssueStatusChangedFilters),
+    GithubIssueCommentCreatedFilters(GithubIssueCommentCreatedFilters),
     GithubWorkflowRunFailedFilters(GithubWorkflowRunFailedFilters),
+    PagerDutyIncidentFilters(PagerDutyIncidentFilters),
+    SentryIssueChangedFilters(SentryIssueChangedFilters),
     LinearIssueStatusChangedFilters(LinearIssueStatusChangedFilters),
     LinearIssueUpdatedFilters(LinearIssueUpdatedFilters),
+    SentryIssueEventFilters(SentryIssueEventFilters),
     AtlassianIssueAssignedToUserFilters(AtlassianIssueAssignedToUserFilters),
     AtlassianIssueCommentCreatedFilters(AtlassianIssueCommentCreatedFilters),
     AtlassianIssueCreatedFilters(AtlassianIssueCreatedFilters),
     AtlassianIssueUpdatedFilters(AtlassianIssueUpdatedFilters),
     GithubCreateFilters(GithubCreateFilters),
-    GithubIssueCommentCreatedFilters(GithubIssueCommentCreatedFilters),
     GitlabMergeRequestUpdatedFilters(GitlabMergeRequestUpdatedFilters),
     GitlabRefCreatedFilters(GitlabRefCreatedFilters),
+    MsTeamsChannelMessagePostedFilters(MsTeamsChannelMessagePostedFilters),
     SlackMessageSentInChannelFilters(SlackMessageSentInChannelFilters),
     AtlassianIssueLabelAddedFilters(AtlassianIssueLabelAddedFilters),
     BitbucketPullRequestOpenedFilters(BitbucketPullRequestOpenedFilters),
@@ -1710,6 +2930,7 @@ pub enum TriggerFiltersOutput {
     SazabiIssueFilters(SazabiIssueFilters),
     SlackMessageReactionAddedFilters(SlackMessageReactionAddedFilters),
     GithubDependabotAlertAssignedFilters(GithubDependabotAlertAssignedFilters),
+    GithubIssueAssignedFilters(GithubIssueAssignedFilters),
     GithubTemboPullRequestOpenedFilters(GithubTemboPullRequestOpenedFilters),
     GitlabBotMergeRequestCommentFilters(GitlabBotMergeRequestCommentFilters),
     GitlabMergeRequestReadyForReviewFilters(GitlabMergeRequestReadyForReviewFilters),
@@ -1717,11 +2938,11 @@ pub enum TriggerFiltersOutput {
     SentryIssueCreatedFilters(SentryIssueCreatedFilters),
     GithubReleasePublishedFilters(GithubReleasePublishedFilters),
     EmptyTriggerFilters(EmptyTriggerFilters),
-    Variant46(serde_json::Value),
-    Variant47(serde_json::Value),
-    Variant48(serde_json::Value),
-    Variant49(serde_json::Value),
-    Variant50(serde_json::Value),
+    Variant52(serde_json::Value),
+    Variant53(serde_json::Value),
+    Variant54(serde_json::Value),
+    Variant55(serde_json::Value),
+    Variant56(serde_json::Value),
     /// A variant not recognized by this version of the SDK, preserved verbatim.
     ///
     /// Match the specific variants first. Matching this one directly is an
@@ -2285,6 +3506,49 @@ impl From<&str> for GithubPullRequestReviewSubmittedFiltersReviewState {
 /// adds the real variant.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub enum GithubPullRequestReviewThreadFiltersThreadAction {
+    #[serde(rename = "resolved")]
+    Resolved,
+    #[serde(rename = "reopened")]
+    Reopened,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl GithubPullRequestReviewThreadFiltersThreadAction {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Resolved => "resolved",
+            Self::Reopened => "reopened",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for GithubPullRequestReviewThreadFiltersThreadAction {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for GithubPullRequestReviewThreadFiltersThreadAction {
+    fn from(value: &str) -> Self {
+        match value {
+            "resolved" => Self::Resolved,
+            "reopened" => Self::Reopened,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub enum GithubWorkflowRunCompletedFiltersConclusion {
     #[serde(rename = "success")]
     Success,
@@ -2395,6 +3659,96 @@ impl From<&str> for GitlabRefCreatedFiltersRefType {
 /// adds the real variant.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub enum PagerDutyIncidentFiltersUrgency {
+    #[serde(rename = "high")]
+    High,
+    #[serde(rename = "low")]
+    Low,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl PagerDutyIncidentFiltersUrgency {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::High => "high",
+            Self::Low => "low",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for PagerDutyIncidentFiltersUrgency {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for PagerDutyIncidentFiltersUrgency {
+    fn from(value: &str) -> Self {
+        match value {
+            "high" => Self::High,
+            "low" => Self::Low,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum PagerDutyIncidentFiltersStatus {
+    #[serde(rename = "triggered")]
+    Triggered,
+    #[serde(rename = "acknowledged")]
+    Acknowledged,
+    #[serde(rename = "resolved")]
+    Resolved,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl PagerDutyIncidentFiltersStatus {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Triggered => "triggered",
+            Self::Acknowledged => "acknowledged",
+            Self::Resolved => "resolved",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for PagerDutyIncidentFiltersStatus {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for PagerDutyIncidentFiltersStatus {
+    fn from(value: &str) -> Self {
+        match value {
+            "triggered" => Self::Triggered,
+            "acknowledged" => Self::Acknowledged,
+            "resolved" => Self::Resolved,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub enum SazabiIssueFiltersSeverity {
     #[serde(rename = "critical")]
     Critical,
@@ -2493,6 +3847,261 @@ impl From<&str> for SentryIssueCreatedFiltersPriority {
 /// adds the real variant.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[non_exhaustive]
+pub enum SentryIssueEventFiltersPriority {
+    #[serde(rename = "high")]
+    High,
+    #[serde(rename = "medium")]
+    Medium,
+    #[serde(rename = "low")]
+    Low,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SentryIssueEventFiltersPriority {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::High => "high",
+            Self::Medium => "medium",
+            Self::Low => "low",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SentryIssueEventFiltersPriority {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SentryIssueEventFiltersPriority {
+    fn from(value: &str) -> Self {
+        match value {
+            "high" => Self::High,
+            "medium" => Self::Medium,
+            "low" => Self::Low,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SentryIssueEventFiltersLevel {
+    #[serde(rename = "fatal")]
+    Fatal,
+    #[serde(rename = "error")]
+    Error,
+    #[serde(rename = "warning")]
+    Warning,
+    #[serde(rename = "info")]
+    Info,
+    #[serde(rename = "debug")]
+    Debug,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SentryIssueEventFiltersLevel {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Fatal => "fatal",
+            Self::Error => "error",
+            Self::Warning => "warning",
+            Self::Info => "info",
+            Self::Debug => "debug",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SentryIssueEventFiltersLevel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SentryIssueEventFiltersLevel {
+    fn from(value: &str) -> Self {
+        match value {
+            "fatal" => Self::Fatal,
+            "error" => Self::Error,
+            "warning" => Self::Warning,
+            "info" => Self::Info,
+            "debug" => Self::Debug,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SentryIssueChangedFiltersPriority {
+    #[serde(rename = "high")]
+    High,
+    #[serde(rename = "medium")]
+    Medium,
+    #[serde(rename = "low")]
+    Low,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SentryIssueChangedFiltersPriority {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::High => "high",
+            Self::Medium => "medium",
+            Self::Low => "low",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SentryIssueChangedFiltersPriority {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SentryIssueChangedFiltersPriority {
+    fn from(value: &str) -> Self {
+        match value {
+            "high" => Self::High,
+            "medium" => Self::Medium,
+            "low" => Self::Low,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SentryIssueChangedFiltersLevel {
+    #[serde(rename = "fatal")]
+    Fatal,
+    #[serde(rename = "error")]
+    Error,
+    #[serde(rename = "warning")]
+    Warning,
+    #[serde(rename = "info")]
+    Info,
+    #[serde(rename = "debug")]
+    Debug,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SentryIssueChangedFiltersLevel {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Fatal => "fatal",
+            Self::Error => "error",
+            Self::Warning => "warning",
+            Self::Info => "info",
+            Self::Debug => "debug",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SentryIssueChangedFiltersLevel {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SentryIssueChangedFiltersLevel {
+    fn from(value: &str) -> Self {
+        match value {
+            "fatal" => Self::Fatal,
+            "error" => Self::Error,
+            "warning" => Self::Warning,
+            "info" => Self::Info,
+            "debug" => Self::Debug,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SentryIssueChangedFiltersAction {
+    #[serde(rename = "resolved")]
+    Resolved,
+    #[serde(rename = "assigned")]
+    Assigned,
+    #[serde(rename = "archived")]
+    Archived,
+    #[serde(rename = "unresolved")]
+    Unresolved,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SentryIssueChangedFiltersAction {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Resolved => "resolved",
+            Self::Assigned => "assigned",
+            Self::Archived => "archived",
+            Self::Unresolved => "unresolved",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SentryIssueChangedFiltersAction {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SentryIssueChangedFiltersAction {
+    fn from(value: &str) -> Self {
+        match value {
+            "resolved" => Self::Resolved,
+            "assigned" => Self::Assigned,
+            "archived" => Self::Archived,
+            "unresolved" => Self::Unresolved,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
 pub enum GithubPullRequestReviewSubmittedFiltersOutputReviewState {
     #[serde(rename = "approved")]
     Approved,
@@ -2529,6 +4138,49 @@ impl From<&str> for GithubPullRequestReviewSubmittedFiltersOutputReviewState {
             "approved" => Self::Approved,
             "changes_requested" => Self::ChangesRequested,
             "commented" => Self::Commented,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum GithubPullRequestReviewThreadFiltersOutputThreadAction {
+    #[serde(rename = "resolved")]
+    Resolved,
+    #[serde(rename = "reopened")]
+    Reopened,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl GithubPullRequestReviewThreadFiltersOutputThreadAction {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Resolved => "resolved",
+            Self::Reopened => "reopened",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for GithubPullRequestReviewThreadFiltersOutputThreadAction {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for GithubPullRequestReviewThreadFiltersOutputThreadAction {
+    fn from(value: &str) -> Self {
+        match value {
+            "resolved" => Self::Resolved,
+            "reopened" => Self::Reopened,
             other => Self::Unknown(other.to_owned()),
         }
     }

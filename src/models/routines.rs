@@ -47,6 +47,12 @@ pub struct RoutinesListResponseItem {
         deserialize_with = "crate::datetime::option::deserialize"
     )]
     pub last_run_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    #[serde(
+        rename = "lastSkippedAt",
+        default,
+        deserialize_with = "crate::datetime::option::deserialize"
+    )]
+    pub last_skipped_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     pub paused: bool,
     #[serde(rename = "createdBy", default)]
     pub created_by: Option<String>,
@@ -67,6 +73,7 @@ impl RoutinesListResponseItem {
         schedule: RoutinesListResponseItemSchedule,
         next_run_at: Option<chrono::DateTime<chrono::FixedOffset>>,
         last_run_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+        last_skipped_at: Option<chrono::DateTime<chrono::FixedOffset>>,
         paused: bool,
         created_by: Option<String>,
         created_at: impl Into<String>,
@@ -78,6 +85,7 @@ impl RoutinesListResponseItem {
             schedule,
             next_run_at,
             last_run_at,
+            last_skipped_at,
             paused,
             created_by,
             created_at: created_at.into(),
@@ -159,6 +167,8 @@ pub struct RoutinesListResponseItemScheduleVariant3 {
     pub integration_type: Option<String>,
     #[serde(default)]
     pub filters: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "eventFilter", default)]
+    pub event_filter: Option<String>,
 }
 
 impl RoutinesListResponseItemScheduleVariant3 {
@@ -173,6 +183,7 @@ impl RoutinesListResponseItemScheduleVariant3 {
         integration_id: impl Into<String>,
         integration_type: Option<String>,
         filters: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+        event_filter: Option<String>,
     ) -> Self {
         Self {
             r#type: r#type.into(),
@@ -180,6 +191,7 @@ impl RoutinesListResponseItemScheduleVariant3 {
             integration_id: integration_id.into(),
             integration_type,
             filters,
+            event_filter,
         }
     }
 }
@@ -205,6 +217,12 @@ pub struct RoutinesCreateResponse {
         deserialize_with = "crate::datetime::option::deserialize"
     )]
     pub last_run_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    #[serde(
+        rename = "lastSkippedAt",
+        default,
+        deserialize_with = "crate::datetime::option::deserialize"
+    )]
+    pub last_skipped_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     pub paused: bool,
     #[serde(rename = "createdBy", default)]
     pub created_by: Option<String>,
@@ -225,6 +243,7 @@ impl RoutinesCreateResponse {
         schedule: RoutinesCreateResponseSchedule,
         next_run_at: Option<chrono::DateTime<chrono::FixedOffset>>,
         last_run_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+        last_skipped_at: Option<chrono::DateTime<chrono::FixedOffset>>,
         paused: bool,
         created_by: Option<String>,
         created_at: impl Into<String>,
@@ -236,6 +255,7 @@ impl RoutinesCreateResponse {
             schedule,
             next_run_at,
             last_run_at,
+            last_skipped_at,
             paused,
             created_by,
             created_at: created_at.into(),
@@ -317,6 +337,8 @@ pub struct RoutinesCreateResponseScheduleVariant3 {
     pub integration_type: Option<String>,
     #[serde(default)]
     pub filters: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "eventFilter", default)]
+    pub event_filter: Option<String>,
 }
 
 impl RoutinesCreateResponseScheduleVariant3 {
@@ -331,6 +353,7 @@ impl RoutinesCreateResponseScheduleVariant3 {
         integration_id: impl Into<String>,
         integration_type: Option<String>,
         filters: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+        event_filter: Option<String>,
     ) -> Self {
         Self {
             r#type: r#type.into(),
@@ -338,6 +361,7 @@ impl RoutinesCreateResponseScheduleVariant3 {
             integration_id: integration_id.into(),
             integration_type,
             filters,
+            event_filter,
         }
     }
 }
@@ -454,15 +478,18 @@ impl RoutinesCreateBodyScheduleVariant2 {
 #[non_exhaustive]
 pub struct RoutinesCreateBodyScheduleVariant3 {
     pub r#type: String,
-    /// The integration event that runs the routine, from the integration triggers list.
+    /// The integration event that runs the routine, from the integration triggers list. For new Gmail mail on a private Bot, "gmail.message.received".
     #[serde(rename = "triggerName")]
     pub trigger_name: String,
-    /// The workspace integration the event comes from.
+    /// The workspace integration the event comes from; for a Gmail trigger, the owner's Gmail connection from listMcpConnections.
     #[serde(rename = "integrationId")]
     pub integration_id: String,
-    /// Filters the event must match, in the trigger's filter schema.
+    /// Filters the event must match, in the trigger's filter schema. For Gmail: from (addresses or domains) and subjectContains. With none it runs on all new mail.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub filters: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    /// Optional. Which events count, in plain language, such as "only production outages, not staging". Before the Bot wakes, Claude Haiku checks each event the filters let through against it, seeing the event's title and a few of its fields (which can include message text), and skips the ones that don't match; on an error or timeout the Bot wakes anyway. After 60 checks in an hour, further events wake the Bot unchecked until the hour is up. Leave it out to run on every event. Only for slack, sentry, linear, atlassian triggers.
+    #[serde(rename = "eventFilter", default, skip_serializing_if = "Option::is_none")]
+    pub event_filter: Option<String>,
 }
 
 impl RoutinesCreateBodyScheduleVariant3 {
@@ -479,6 +506,7 @@ impl RoutinesCreateBodyScheduleVariant3 {
             trigger_name: trigger_name.into(),
             integration_id: integration_id.into(),
             filters: None,
+            event_filter: None,
         }
     }
 
@@ -491,6 +519,18 @@ impl RoutinesCreateBodyScheduleVariant3 {
     /// Sets `filters` in place; the `&mut self` form of `with_filters`.
     pub fn set_filters(&mut self, value: std::collections::BTreeMap<String, serde_json::Value>) -> &mut Self {
         self.filters = Some(value);
+        self
+    }
+
+    /// Sets `event_filter`, which `new` leaves unset.
+    pub fn with_event_filter(mut self, value: impl Into<String>) -> Self {
+        self.event_filter = Some(value.into());
+        self
+    }
+
+    /// Sets `event_filter` in place; the `&mut self` form of `with_event_filter`.
+    pub fn set_event_filter(&mut self, value: impl Into<String>) -> &mut Self {
+        self.event_filter = Some(value.into());
         self
     }
 }
@@ -516,6 +556,12 @@ pub struct RoutinesUpdateResponse {
         deserialize_with = "crate::datetime::option::deserialize"
     )]
     pub last_run_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+    #[serde(
+        rename = "lastSkippedAt",
+        default,
+        deserialize_with = "crate::datetime::option::deserialize"
+    )]
+    pub last_skipped_at: Option<chrono::DateTime<chrono::FixedOffset>>,
     pub paused: bool,
     #[serde(rename = "createdBy", default)]
     pub created_by: Option<String>,
@@ -536,6 +582,7 @@ impl RoutinesUpdateResponse {
         schedule: RoutinesUpdateResponseSchedule,
         next_run_at: Option<chrono::DateTime<chrono::FixedOffset>>,
         last_run_at: Option<chrono::DateTime<chrono::FixedOffset>>,
+        last_skipped_at: Option<chrono::DateTime<chrono::FixedOffset>>,
         paused: bool,
         created_by: Option<String>,
         created_at: impl Into<String>,
@@ -547,6 +594,7 @@ impl RoutinesUpdateResponse {
             schedule,
             next_run_at,
             last_run_at,
+            last_skipped_at,
             paused,
             created_by,
             created_at: created_at.into(),
@@ -628,6 +676,8 @@ pub struct RoutinesUpdateResponseScheduleVariant3 {
     pub integration_type: Option<String>,
     #[serde(default)]
     pub filters: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+    #[serde(rename = "eventFilter", default)]
+    pub event_filter: Option<String>,
 }
 
 impl RoutinesUpdateResponseScheduleVariant3 {
@@ -642,6 +692,7 @@ impl RoutinesUpdateResponseScheduleVariant3 {
         integration_id: impl Into<String>,
         integration_type: Option<String>,
         filters: Option<std::collections::BTreeMap<String, serde_json::Value>>,
+        event_filter: Option<String>,
     ) -> Self {
         Self {
             r#type: r#type.into(),
@@ -649,6 +700,7 @@ impl RoutinesUpdateResponseScheduleVariant3 {
             integration_id: integration_id.into(),
             integration_type,
             filters,
+            event_filter,
         }
     }
 }

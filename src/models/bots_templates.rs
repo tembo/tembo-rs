@@ -509,6 +509,8 @@ pub enum TemplatesListResponse2ItemWorksWith {
     Clerk,
     #[serde(rename = "pylon")]
     Pylon,
+    #[serde(rename = "pagerduty")]
+    Pagerduty,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -539,6 +541,7 @@ impl TemplatesListResponse2ItemWorksWith {
             Self::Sazabi => "sazabi",
             Self::Clerk => "clerk",
             Self::Pylon => "pylon",
+            Self::Pagerduty => "pagerduty",
             Self::Unknown(value) => value,
         }
     }
@@ -574,6 +577,7 @@ impl From<&str> for TemplatesListResponse2ItemWorksWith {
             "sazabi" => Self::Sazabi,
             "clerk" => Self::Clerk,
             "pylon" => Self::Pylon,
+            "pagerduty" => Self::Pagerduty,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1217,6 +1221,8 @@ pub enum TemplatesRetrieveResponse2WorksWith {
     Clerk,
     #[serde(rename = "pylon")]
     Pylon,
+    #[serde(rename = "pagerduty")]
+    Pagerduty,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1247,6 +1253,7 @@ impl TemplatesRetrieveResponse2WorksWith {
             Self::Sazabi => "sazabi",
             Self::Clerk => "clerk",
             Self::Pylon => "pylon",
+            Self::Pagerduty => "pagerduty",
             Self::Unknown(value) => value,
         }
     }
@@ -1282,6 +1289,7 @@ impl From<&str> for TemplatesRetrieveResponse2WorksWith {
             "sazabi" => Self::Sazabi,
             "clerk" => Self::Clerk,
             "pylon" => Self::Pylon,
+            "pagerduty" => Self::Pagerduty,
             other => Self::Unknown(other.to_owned()),
         }
     }

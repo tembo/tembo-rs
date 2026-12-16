@@ -136,3 +136,95 @@ fn resource_settings_select_the_variant_matching_automatic_sizing() {
     ));
     assert_eq!(serde_json::to_value(&body).unwrap(), fixed);
 }
+
+#[test]
+fn non_linear_extensions_can_collide_with_linear_field_names() {
+    let input = json!({ "assignees": ["cooper-gadd"], "teams": "external-team" });
+    let assigned: tembo_rs::models::GithubIssueAssignedFilters = serde_json::from_value(input.clone()).unwrap();
+    assert_eq!(
+        assigned.assignees.as_deref(),
+        Some(["cooper-gadd".to_owned()].as_slice())
+    );
+    assert_eq!(serde_json::to_value(assigned).unwrap(), input);
+
+    let filters: TriggerFilters = serde_json::from_value(input.clone()).unwrap();
+    assert!(matches!(&filters, TriggerFilters::AtlassianIssueAddedToBoardFilters(_)));
+    assert_eq!(serde_json::to_value(filters).unwrap(), input);
+}
+
+#[test]
+fn fallback_keeps_legacy_variant_order_after_linear_rejection() {
+    let input = json!({ "teams": "external-team", "projects": "external-project" });
+    let filters: TriggerFilters = serde_json::from_value(input.clone()).unwrap();
+    assert!(matches!(&filters, TriggerFilters::GithubPullRequestOpenedFilters(_)));
+    assert_eq!(serde_json::to_value(filters).unwrap(), input);
+}
+
+#[test]
+fn workflow_and_linear_keys_keep_their_existing_precedence() {
+    let linear = json!({ "teams": ["team-id"], "runNames": ["Release"], "futureField": { "enabled": true } });
+    let filters: TriggerFilters = serde_json::from_value(linear.clone()).unwrap();
+    assert!(matches!(&filters, TriggerFilters::LinearIssueCreateFilters(_)));
+    assert_eq!(serde_json::to_value(filters).unwrap(), linear);
+
+    let extension = json!({ "teams": "external-team", "runNames": ["Release"] });
+    let filters: TriggerFilters = serde_json::from_value(extension.clone()).unwrap();
+    assert!(matches!(&filters, TriggerFilters::AtlassianIssueAddedToBoardFilters(_)));
+    assert_eq!(serde_json::to_value(filters).unwrap(), extension);
+}
+
+#[test]
+fn new_integration_filter_fields_and_extensions_round_trip() {
+    for input in [
+        json!({ "assignees": ["cooper-gadd"] }),
+        json!({ "threadActions": ["resolved"], "pullRequests": ["tembo/monorepo#35"] }),
+        json!({ "services": ["service-id"], "urgencies": ["high"], "statuses": ["triggered"] }),
+        json!({ "teams": ["team-id"], "channels": ["channel-id"], "messageContains": ["outage"] }),
+        json!({ "levels": ["error"], "assignedTo": ["user-id"], "actions": ["resolved"] }),
+        json!({ "runNames": ["Release"], "pullRequests": ["tembo/monorepo#35"] }),
+    ] {
+        let mut input = input;
+        input
+            .as_object_mut()
+            .unwrap()
+            .insert("futureField".into(), json!({ "nested": [true, 42] }));
+        let filters: TriggerFilters = serde_json::from_value(input.clone()).unwrap();
+        assert_eq!(serde_json::to_value(filters).unwrap(), input);
+    }
+}
+
+#[test]
+fn generic_object_fallback_preserves_values_when_all_typed_variants_reject() {
+    let input = json!({
+        "teams": 1, "projects": 1, "labels": 1, "repositories": 1,
+        "states": 1, "openedBy": 1, "assignedTo": 1, "temboIssues": 1,
+        "severities": 1, "channels": 1, "refTypes": 1, "reviewStates": 1,
+        "messageContains": 1, "priorities": 1, "spaces": 1, "workflowNames": 1,
+        "futureField": { "nested": [true, 42] }
+    });
+    let filters: TriggerFilters = serde_json::from_value(input.clone()).unwrap();
+    assert!(matches!(&filters, TriggerFilters::EmptyTriggerFilters(_)));
+    assert_eq!(serde_json::to_value(filters).unwrap(), input);
+}
+
+#[test]
+fn filter_fallback_does_not_accept_non_objects_or_weaken_named_models() {
+    for input in [
+        json!(null),
+        json!(true),
+        json!(42),
+        json!("filter"),
+        json!([]),
+        json!([{}]),
+    ] {
+        assert!(serde_json::from_value::<TriggerFilters>(input).is_err());
+    }
+    assert!(serde_json::from_str::<TriggerFilters>(r#"{"teams":["unfinished"#).is_err());
+    assert!(
+        serde_json::from_value::<tembo_rs::models::LinearIssueCreateFilters>(json!({ "teams": "external" })).is_err()
+    );
+    assert!(
+        serde_json::from_value::<tembo_rs::models::GithubIssueAssignedFilters>(json!({ "assignees": 42 })).is_err()
+    );
+    assert!(serde_json::from_value::<tembo_rs::models::SentryIssueEventFilters>(json!({ "levels": 42 })).is_err());
+}

@@ -101,6 +101,8 @@ pub enum TriggersListResponse2ItemIntegrationType {
     Clerk,
     #[serde(rename = "pylon")]
     Pylon,
+    #[serde(rename = "pagerduty")]
+    Pagerduty,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -131,6 +133,7 @@ impl TriggersListResponse2ItemIntegrationType {
             Self::Sazabi => "sazabi",
             Self::Clerk => "clerk",
             Self::Pylon => "pylon",
+            Self::Pagerduty => "pagerduty",
             Self::Unknown(value) => value,
         }
     }
@@ -166,6 +169,7 @@ impl From<&str> for TriggersListResponse2ItemIntegrationType {
             "sazabi" => Self::Sazabi,
             "clerk" => Self::Clerk,
             "pylon" => Self::Pylon,
+            "pagerduty" => Self::Pagerduty,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -421,6 +425,9 @@ impl TriggersListResponse2ItemTriggerFiltersPropertiesVariant3 {
 pub struct TriggersListResponse2ItemTriggerFiltersPropertiesVariant3Items {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub r#enum: Option<Vec<String>>,
+    /// Sample entries for a field that is typed in rather than picked from options.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub examples: Option<Vec<String>>,
     pub r#type: String,
 }
 
@@ -433,6 +440,7 @@ impl TriggersListResponse2ItemTriggerFiltersPropertiesVariant3Items {
     pub fn new(r#type: impl Into<String>) -> Self {
         Self {
             r#enum: None,
+            examples: None,
             r#type: r#type.into(),
         }
     }
@@ -446,6 +454,18 @@ impl TriggersListResponse2ItemTriggerFiltersPropertiesVariant3Items {
     /// Sets `enum` in place; the `&mut self` form of `with_enum`.
     pub fn set_enum(&mut self, value: Vec<String>) -> &mut Self {
         self.r#enum = Some(value);
+        self
+    }
+
+    /// Sets `examples`, which `new` leaves unset.
+    pub fn with_examples(mut self, value: Vec<String>) -> Self {
+        self.examples = Some(value);
+        self
+    }
+
+    /// Sets `examples` in place; the `&mut self` form of `with_examples`.
+    pub fn set_examples(&mut self, value: Vec<String>) -> &mut Self {
+        self.examples = Some(value);
         self
     }
 }
@@ -700,6 +720,9 @@ impl TriggersRetrieveResponse2FiltersPropertiesVariant3 {
 pub struct TriggersRetrieveResponse2FiltersPropertiesVariant3Items {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub r#enum: Option<Vec<String>>,
+    /// Sample entries for a field that is typed in rather than picked from options.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub examples: Option<Vec<String>>,
     pub r#type: String,
 }
 
@@ -712,6 +735,7 @@ impl TriggersRetrieveResponse2FiltersPropertiesVariant3Items {
     pub fn new(r#type: impl Into<String>) -> Self {
         Self {
             r#enum: None,
+            examples: None,
             r#type: r#type.into(),
         }
     }
@@ -725,6 +749,18 @@ impl TriggersRetrieveResponse2FiltersPropertiesVariant3Items {
     /// Sets `enum` in place; the `&mut self` form of `with_enum`.
     pub fn set_enum(&mut self, value: Vec<String>) -> &mut Self {
         self.r#enum = Some(value);
+        self
+    }
+
+    /// Sets `examples`, which `new` leaves unset.
+    pub fn with_examples(mut self, value: Vec<String>) -> Self {
+        self.examples = Some(value);
+        self
+    }
+
+    /// Sets `examples` in place; the `&mut self` form of `with_examples`.
+    pub fn set_examples(&mut self, value: Vec<String>) -> &mut Self {
+        self.examples = Some(value);
         self
     }
 }
@@ -778,6 +814,8 @@ pub enum TriggersRetrieveResponse2IntegrationType {
     Clerk,
     #[serde(rename = "pylon")]
     Pylon,
+    #[serde(rename = "pagerduty")]
+    Pagerduty,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -808,6 +846,7 @@ impl TriggersRetrieveResponse2IntegrationType {
             Self::Sazabi => "sazabi",
             Self::Clerk => "clerk",
             Self::Pylon => "pylon",
+            Self::Pagerduty => "pagerduty",
             Self::Unknown(value) => value,
         }
     }
@@ -843,6 +882,7 @@ impl From<&str> for TriggersRetrieveResponse2IntegrationType {
             "sazabi" => Self::Sazabi,
             "clerk" => Self::Clerk,
             "pylon" => Self::Pylon,
+            "pagerduty" => Self::Pagerduty,
             other => Self::Unknown(other.to_owned()),
         }
     }
