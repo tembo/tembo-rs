@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.25.0](https://github.com/tembo/tembo-rs/compare/v0.24.0...v0.25.0) (2026-12-16)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 7 breaking changes to the SDK surface.
+    - types `resources::templates::ListRequestBuilder` — struct only in before (breaking: the new snapshot no longer has it)
+    - types `resources::templates::RetrieveRequestBuilder` — struct only in before (breaking: the new snapshot no longer has it)
+    - types `resources::templates::TemplatesResource` — struct only in before (breaking: the new snapshot no longer has it)
+    - …and 4 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (57 changes) ([e8e018b](https://github.com/tembo/tembo-rs/commit/e8e018b16e4024777eccbe0c5cd4e564f5e0e2a0))
+
+
+### Chores
+
+* **api:** update generated SDK content ([f573378](https://github.com/tembo/tembo-rs/commit/f573378a9bb6caaeb125cea7d76acbc4289fa3eb))
+* **api:** update SDK repository content ([f184d88](https://github.com/tembo/tembo-rs/commit/f184d88f4ca8415a06e6a2f445e0a83284a58497))
+
 ## [0.24.0](https://github.com/tembo/tembo-rs/compare/v0.23.0...v0.24.0) (2026-12-15)
 
 

@@ -76,6 +76,10 @@ impl BotsResource {
     pub fn slack(&self) -> crate::resources::slack::SlackResource {
         crate::resources::slack::SlackResource::new(self.client.clone())
     }
+
+    pub fn templates(&self) -> crate::resources::bots_templates::BotsTemplatesResource {
+        crate::resources::bots_templates::BotsTemplatesResource::new(self.client.clone())
+    }
 }
 
 /// List the Bots the caller owns or that are shared with them, newest first.
@@ -236,7 +240,7 @@ impl ListRequestBuilder {
             .await
     }
 }
-/// Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off.
+/// Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
 #[must_use = "a request builder does nothing until `.send().await` is called"]
 pub struct CreateRequestBuilder {
     client: crate::client::Tembo,

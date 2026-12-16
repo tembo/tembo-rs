@@ -524,8 +524,12 @@ pub struct BotsCreateBody {
     /// Run in fast mode, if the model offers it. Defaults to off.
     #[serde(rename = "fastMode", default, skip_serializing_if = "Option::is_none")]
     pub fast_mode: Option<bool>,
-    /// The Bot's display name.
-    pub name: String,
+    /// Start from a Bot template: the Bot takes its name, instructions, look and model settings unless they're given here.
+    #[serde(rename = "templateId", default, skip_serializing_if = "Option::is_none")]
+    pub template_id: Option<BotsCreateBodyTemplateId>,
+    /// The Bot's display name. Required unless `templateId` is given, which defaults it to the template's name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
     /// ID of an active project in this workspace (see the project list). The Bot works in its environment and repositories.
     #[serde(rename = "projectId")]
     pub project_id: String,
@@ -543,17 +547,15 @@ pub struct BotsCreateBody {
 impl BotsCreateBody {
     /// Creates a new `BotsCreateBody` from its required fields, leaving every optional one unset.
     ///
-    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
-    /// argument, which is a breaking change either way.
-    ///
     /// Set an optional field with its `with_*` setter:
-    /// `BotsCreateBody::new(name, project_id).with_model(…)`.
-    pub fn new(name: impl Into<String>, project_id: impl Into<String>) -> Self {
+    /// `BotsCreateBody::new(project_id).with_model(…)`.
+    pub fn new(project_id: impl Into<String>) -> Self {
         Self {
             model: None,
             effort: None,
             fast_mode: None,
-            name: name.into(),
+            template_id: None,
+            name: None,
             project_id: project_id.into(),
             share: None,
             instructions: None,
@@ -598,6 +600,30 @@ impl BotsCreateBody {
     /// Sets `fast_mode` in place; the `&mut self` form of `with_fast_mode`.
     pub fn set_fast_mode(&mut self, value: bool) -> &mut Self {
         self.fast_mode = Some(value);
+        self
+    }
+
+    /// Sets `template_id`, which `new` leaves unset.
+    pub fn with_template_id(mut self, value: BotsCreateBodyTemplateId) -> Self {
+        self.template_id = Some(value);
+        self
+    }
+
+    /// Sets `template_id` in place; the `&mut self` form of `with_template_id`.
+    pub fn set_template_id(&mut self, value: BotsCreateBodyTemplateId) -> &mut Self {
+        self.template_id = Some(value);
+        self
+    }
+
+    /// Sets `name`, which `new` leaves unset.
+    pub fn with_name(mut self, value: impl Into<String>) -> Self {
+        self.name = Some(value.into());
+        self
+    }
+
+    /// Sets `name` in place; the `&mut self` form of `with_name`.
+    pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
+        self.name = Some(value.into());
         self
     }
 
@@ -688,6 +714,105 @@ impl From<&str> for BotsCreateBodyEffort {
             "high" => Self::High,
             "xhigh" => Self::Xhigh,
             "max" => Self::Max,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum BotsCreateBodyTemplateId {
+    #[serde(rename = "polish-engineer")]
+    PolishEngineer,
+    #[serde(rename = "product-engineer")]
+    ProductEngineer,
+    #[serde(rename = "qa-engineer")]
+    QaEngineer,
+    #[serde(rename = "anomaly-watcher")]
+    AnomalyWatcher,
+    #[serde(rename = "code-health-engineer")]
+    CodeHealthEngineer,
+    #[serde(rename = "performance-engineer")]
+    PerformanceEngineer,
+    #[serde(rename = "migration-engineer")]
+    MigrationEngineer,
+    #[serde(rename = "mobile-engineer")]
+    MobileEngineer,
+    #[serde(rename = "internal-tools-engineer")]
+    InternalToolsEngineer,
+    #[serde(rename = "data-analyst")]
+    DataAnalyst,
+    #[serde(rename = "chief-of-staff")]
+    ChiefOfStaff,
+    #[serde(rename = "agent-coach")]
+    AgentCoach,
+    #[serde(rename = "technical-writer")]
+    TechnicalWriter,
+    #[serde(rename = "build-engineer")]
+    BuildEngineer,
+    #[serde(rename = "on-call-engineer")]
+    OnCallEngineer,
+    #[serde(rename = "workflow-importer")]
+    WorkflowImporter,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl BotsCreateBodyTemplateId {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::PolishEngineer => "polish-engineer",
+            Self::ProductEngineer => "product-engineer",
+            Self::QaEngineer => "qa-engineer",
+            Self::AnomalyWatcher => "anomaly-watcher",
+            Self::CodeHealthEngineer => "code-health-engineer",
+            Self::PerformanceEngineer => "performance-engineer",
+            Self::MigrationEngineer => "migration-engineer",
+            Self::MobileEngineer => "mobile-engineer",
+            Self::InternalToolsEngineer => "internal-tools-engineer",
+            Self::DataAnalyst => "data-analyst",
+            Self::ChiefOfStaff => "chief-of-staff",
+            Self::AgentCoach => "agent-coach",
+            Self::TechnicalWriter => "technical-writer",
+            Self::BuildEngineer => "build-engineer",
+            Self::OnCallEngineer => "on-call-engineer",
+            Self::WorkflowImporter => "workflow-importer",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BotsCreateBodyTemplateId {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for BotsCreateBodyTemplateId {
+    fn from(value: &str) -> Self {
+        match value {
+            "polish-engineer" => Self::PolishEngineer,
+            "product-engineer" => Self::ProductEngineer,
+            "qa-engineer" => Self::QaEngineer,
+            "anomaly-watcher" => Self::AnomalyWatcher,
+            "code-health-engineer" => Self::CodeHealthEngineer,
+            "performance-engineer" => Self::PerformanceEngineer,
+            "migration-engineer" => Self::MigrationEngineer,
+            "mobile-engineer" => Self::MobileEngineer,
+            "internal-tools-engineer" => Self::InternalToolsEngineer,
+            "data-analyst" => Self::DataAnalyst,
+            "chief-of-staff" => Self::ChiefOfStaff,
+            "agent-coach" => Self::AgentCoach,
+            "technical-writer" => Self::TechnicalWriter,
+            "build-engineer" => Self::BuildEngineer,
+            "on-call-engineer" => Self::OnCallEngineer,
+            "workflow-importer" => Self::WorkflowImporter,
             other => Self::Unknown(other.to_owned()),
         }
     }

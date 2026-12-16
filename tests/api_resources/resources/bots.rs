@@ -32,7 +32,7 @@ async fn create_required_params() {
     crate::smoke_case("bots.create:required", "create", "/v1/bots", |client| async move {
         let _ = client
             .bots()
-            .create(BotsCreateBody::new("x".to_string(), "x".to_string()))
+            .create(BotsCreateBody::new("project-id".to_string()).with_name("My Bot".to_string()))
             .send()
             .await?;
         Ok(())
@@ -46,10 +46,12 @@ async fn create_all_params() {
         let _ = client
             .bots()
             .create(
-                BotsCreateBody::new("x".to_string(), "x".to_string())
+                BotsCreateBody::new("project-id".to_string())
                     .with_model("".to_string())
                     .with_effort(BotsCreateBodyEffort::Low)
                     .with_fast_mode(false)
+                    .with_template_id(BotsCreateBodyTemplateId::PolishEngineer)
+                    .with_name("My Bot".to_string())
                     .with_share(vec![BotsCreateBodyShare::BotsCreateBodyShareVariant1(
                         BotsCreateBodyShareVariant1::new("user".to_string(), "x".to_string()),
                     )])

@@ -334,6 +334,9 @@ Complete reference of every operation, grouped by resource. See [the README](./R
     - [Delete a Bot's own Slack app](#delete-a-bots-own-slack-app)
     - [Connect a Slack app configuration token, so the workspace's Bots can get their own Slack apps](#connect-a-slack-app-configuration-token-so-the-workspaces-bots-can-get-their-own-slack-apps)
     - [Finish installing a Bot's own Slack app, from the page Slack returns to, as the member who started it](#finish-installing-a-bots-own-slack-app-from-the-page-slack-returns-to-as-the-member-who-started-it)
+  - [`Bots Templates`](#bots-templates)
+    - [List Bot templates](#list-bot-templates)
+    - [Retrieve a Bot template](#retrieve-a-bot-template)
 
 ## Setup
 
@@ -3104,7 +3107,7 @@ List reusable automation templates and their configuration requirements.
 
 | Direction | Type |
 | --- | --- |
-| Response | [`TemplatesListResponse`](./src/models/templates.rs) |
+| Response | [`TemplatesListResponse`](./src/models/automations_templates.rs) |
 
 ```rust
 let response = client.automations().templates().list().send().await?;
@@ -3116,7 +3119,7 @@ Retrieve a reusable automation template by name, including its instructions and 
 
 | Direction | Type |
 | --- | --- |
-| Response | [`TemplatesRetrieveResponse`](./src/models/templates.rs) |
+| Response | [`TemplatesRetrieveResponse`](./src/models/automations_templates.rs) |
 
 ```rust
 let response = client.automations().templates().retrieve("example").send().await?;
@@ -4107,7 +4110,7 @@ let response = client.bots().list().send().await?;
 
 ### Create a Bot
 
-Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off.
+Create a Bot: a long-lived agent with a name and standing instructions that works in a project and can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission and an active project in this workspace; `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
 
 | Direction | Type |
 | --- | --- |
@@ -4117,7 +4120,7 @@ Create a Bot: a long-lived agent with a name and standing instructions that work
 ```rust
 let response = client
     .bots()
-    .create(BotsCreateBody::new("x".to_string(), "x".to_string()))
+    .create(BotsCreateBody::new("project-id".to_string()).with_name("My Bot".to_string()))
     .send()
     .await?;
 ```
@@ -4652,4 +4655,30 @@ let response = client
     .complete_install(SlackCompleteInstallBody::new("x".to_string(), "x".to_string()))
     .send()
     .await?;
+```
+
+### `Bots Templates`
+
+#### List Bot templates
+
+List the ready-made Bots a new Bot can start from, in the order they are listed. Pass a template id as `templateId` when creating a Bot.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`TemplatesListResponse2`](./src/models/bots_templates.rs) |
+
+```rust
+let response = client.bots().templates().list().send().await?;
+```
+
+#### Retrieve a Bot template
+
+Retrieve a Bot template: its instructions, look and what it does.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`TemplatesRetrieveResponse2`](./src/models/bots_templates.rs) |
+
+```rust
+let response = client.bots().templates().retrieve("example").send().await?;
 ```
