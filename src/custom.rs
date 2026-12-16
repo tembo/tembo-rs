@@ -52,3 +52,16 @@ pub(crate) fn workflow_run_filters<'de, D: Deserializer<'de>>(
     }
     serde_json::from_value(value).map_err(D::Error::custom)
 }
+
+// Keep filter selection independent of the generator's union ordering. New
+// permissive GitHub variants can otherwise consume Linear and workflow objects.
+impl TryFrom<serde_json::Value> for crate::models::TriggerFilters {
+    type Error = serde_json::Error;
+
+    fn try_from(value: serde_json::Value) -> Result<Self, Self::Error> {
+        if let Ok(workflow) = workflow_run_filters(value.clone()) {
+            return Ok(Self::GithubWorkflowRunCompletedFilters(workflow));
+        }
+        serde_json::from_value(value).map(Self::LinearIssueCreateFilters)
+    }
+}

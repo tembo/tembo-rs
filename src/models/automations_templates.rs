@@ -3382,12 +3382,11 @@ pub type EmptyTriggerFilters = std::collections::BTreeMap<String, serde_json::Va
 
 /// Conditions that determine whether the selected integration event starts the agent. Available fields depend on the integration and event type.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[serde(try_from = "serde_json::Value")]
 #[serde(untagged)]
 #[non_exhaustive]
 pub enum TriggerFilters {
-    GithubWorkflowRunCompletedFilters(
-        #[serde(deserialize_with = "crate::custom::workflow_run_filters")] GithubWorkflowRunCompletedFilters,
-    ),
+    GithubWorkflowRunCompletedFilters(GithubWorkflowRunCompletedFilters),
     LinearIssueCreateFilters(LinearIssueCreateFilters),
     AtlassianIssueAddedToBoardFilters(AtlassianIssueAddedToBoardFilters),
     AtlassianIssueStatusChangedFilters(AtlassianIssueStatusChangedFilters),
