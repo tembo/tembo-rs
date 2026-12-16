@@ -59,9 +59,82 @@ impl TryFrom<serde_json::Value> for crate::models::TriggerFilters {
     type Error = serde_json::Error;
 
     fn try_from(value: serde_json::Value) -> Result<Self, Self::Error> {
-        if let Ok(workflow) = workflow_run_filters(value.clone()) {
+        // All public filter variants are objects. Do not let a permissive
+        // generated union arm turn malformed input into an accepted filter.
+        if !value.is_object() {
+            return Err(serde::de::Error::custom("expected an integration filter object"));
+        }
+        if let Ok(workflow) = workflow_run_filters(&value) {
             return Ok(Self::GithubWorkflowRunCompletedFilters(workflow));
         }
-        serde_json::from_value(value).map(Self::LinearIssueCreateFilters)
+
+        macro_rules! first_matching_filter {
+            ($($variant:ident),+ $(,)?) => {
+                $(if let Ok(filter) = crate::models::$variant::deserialize(&value) {
+                    return Ok(Self::$variant(filter));
+                })+
+            };
+        }
+
+        // Preserve the pre-0.26 untagged union's order after its guarded
+        // workflow member. A Linear field type error can belong to another
+        // integration's extension data, so it must not end union decoding.
+        first_matching_filter!(
+            LinearIssueCreateFilters,
+            AtlassianIssueAddedToBoardFilters,
+            AtlassianIssueStatusChangedFilters,
+            GithubPullRequestOpenedFilters,
+            GithubPullRequestReviewSubmittedFilters,
+            GithubWorkflowRunFailedFilters,
+            LinearIssueStatusChangedFilters,
+            LinearIssueUpdatedFilters,
+            AtlassianIssueAssignedToUserFilters,
+            AtlassianIssueCommentCreatedFilters,
+            AtlassianIssueCreatedFilters,
+            AtlassianIssueUpdatedFilters,
+            GithubCreateFilters,
+            GithubIssueCommentCreatedFilters,
+            GithubPullRequestLabeledFilters,
+            GithubPullRequestSynchronizeFilters,
+            GitlabMergeRequestUpdatedFilters,
+            GitlabRefCreatedFilters,
+            SlackMessageSentInChannelFilters,
+            AtlassianIssueLabelAddedFilters,
+            BitbucketPullRequestOpenedFilters,
+            GithubIssueClosedFilters,
+            GithubIssueOpenedFilters,
+            GithubPullRequestClosedFilters,
+            GithubPullRequestMergedFilters,
+            GithubPullRequestReadyForReviewFilters,
+            GithubPullRequestReviewRequestedFilters,
+            GitlabIssueClosedFilters,
+            GitlabIssueOpenedFilters,
+            GitlabIssueLabelAddedFilters,
+            GitlabIssueUpdatedFilters,
+            GitlabMergeRequestClosedFilters,
+            GitlabMergeRequestMergedFilters,
+            GitlabMergeRequestOpenedFilters,
+            LinearIssueLabelAddedFilters,
+            SazabiIssueFilters,
+            SlackMessageReactionAddedFilters,
+            GithubDependabotAlertAssignedFilters,
+            GithubTemboPullRequestOpenedFilters,
+            GitlabBotMergeRequestCommentFilters,
+            GitlabMergeRequestReadyForReviewFilters,
+            GitlabPipelineFailedFilters,
+            SentryIssueCreatedFilters,
+            GithubReleasePublishedFilters,
+        );
+        // Newly introduced models follow legacy members, before the open
+        // object fallback. Keep generator ordering out of this helper.
+        first_matching_filter!(
+            GithubIssueAssignedFilters,
+            GithubPullRequestReviewThreadFilters,
+            PagerDutyIncidentFilters,
+            MsTeamsChannelMessagePostedFilters,
+            SentryIssueEventFilters,
+            SentryIssueChangedFilters,
+        );
+        serde_json::from_value(value).map(Self::EmptyTriggerFilters)
     }
 }
