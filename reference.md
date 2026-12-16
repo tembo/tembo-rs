@@ -2149,6 +2149,22 @@ Finish installing a Bot's own Slack app, from the page Slack returns to, as the 
 - Response body: `application/json`
 - Errors: `400, 401, 403, 404`
 
+### client.bots().templates().list()
+
+List Bot templates
+
+- HTTP: `GET /v1/bots/templates`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
+### client.bots().templates().retrieve(…)
+
+Retrieve a Bot template
+
+- HTTP: `GET /v1/bots/templates/{templateId}`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
 ## Models
 
 - `RuntimeAgentOptions`

@@ -2,11 +2,11 @@
 //! The `templates` resource.
 
 #[derive(Clone)]
-pub struct TemplatesResource {
+pub struct AutomationsTemplatesResource {
     client: crate::client::Tembo,
 }
 
-impl TemplatesResource {
+impl AutomationsTemplatesResource {
     pub(crate) fn new(client: crate::client::Tembo) -> Self {
         Self { client }
     }

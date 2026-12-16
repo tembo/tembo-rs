@@ -40,8 +40,8 @@ impl AutomationsResource {
         DeleteRequestBuilder::new(self.client.clone(), agent_id.into())
     }
 
-    pub fn templates(&self) -> crate::resources::templates::TemplatesResource {
-        crate::resources::templates::TemplatesResource::new(self.client.clone())
+    pub fn templates(&self) -> crate::resources::automations_templates::AutomationsTemplatesResource {
+        crate::resources::automations_templates::AutomationsTemplatesResource::new(self.client.clone())
     }
 
     pub fn schedules(&self) -> crate::resources::automations_schedules::AutomationsSchedulesResource {
