@@ -201,6 +201,8 @@ pub enum ProvidersListResponseItemIntegrationType {
     Clerk,
     #[serde(rename = "pylon")]
     Pylon,
+    #[serde(rename = "pagerduty")]
+    Pagerduty,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -231,6 +233,7 @@ impl ProvidersListResponseItemIntegrationType {
             Self::Sazabi => "sazabi",
             Self::Clerk => "clerk",
             Self::Pylon => "pylon",
+            Self::Pagerduty => "pagerduty",
             Self::Unknown(value) => value,
         }
     }
@@ -266,6 +269,7 @@ impl From<&str> for ProvidersListResponseItemIntegrationType {
             "sazabi" => Self::Sazabi,
             "clerk" => Self::Clerk,
             "pylon" => Self::Pylon,
+            "pagerduty" => Self::Pagerduty,
             other => Self::Unknown(other.to_owned()),
         }
     }

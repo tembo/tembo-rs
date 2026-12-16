@@ -203,15 +203,16 @@ impl IntegrationsCreateResponseIntegration {
 #[non_exhaustive]
 pub enum IntegrationsCreateBody {
     IntegrationsCreateBodyVariant5(IntegrationsCreateBodyVariant5),
+    IntegrationsCreateBodyVariant11(IntegrationsCreateBodyVariant11),
     IntegrationsCreateBodyVariant10(IntegrationsCreateBodyVariant10),
-    IntegrationsCreateBodyVariant9(IntegrationsCreateBodyVariant9),
-    IntegrationsCreateBodyVariant6(IntegrationsCreateBodyVariant6),
+    IntegrationsCreateBodyVariant7(IntegrationsCreateBodyVariant7),
     IntegrationsCreateBodyVariant1(IntegrationsCreateBodyVariant1),
     IntegrationsCreateBodyVariant2(IntegrationsCreateBodyVariant2),
     IntegrationsCreateBodyVariant3(IntegrationsCreateBodyVariant3),
     IntegrationsCreateBodyVariant4(IntegrationsCreateBodyVariant4),
+    IntegrationsCreateBodyVariant6(IntegrationsCreateBodyVariant6),
+    IntegrationsCreateBodyVariant9(IntegrationsCreateBodyVariant9),
     IntegrationsCreateBodyVariant8(IntegrationsCreateBodyVariant8),
-    IntegrationsCreateBodyVariant7(IntegrationsCreateBodyVariant7),
     /// A variant not recognized by this version of the SDK, preserved verbatim.
     ///
     /// Match the specific variants first. Matching this one directly is an
@@ -438,6 +439,32 @@ impl From<&str> for IntegrationsCreateBodyVariant5Protocol {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct IntegrationsCreateBodyVariant6 {
+    /// Signing secret PagerDuty shows once when you create the webhook subscription.
+    #[serde(rename = "signingSecret")]
+    pub signing_secret: String,
+    /// Create a PagerDuty integration for incident automation triggers.
+    pub r#type: String,
+}
+
+impl IntegrationsCreateBodyVariant6 {
+    /// Creates a new `IntegrationsCreateBodyVariant6` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(signing_secret: impl Into<String>, r#type: impl Into<String>) -> Self {
+        Self {
+            signing_secret: signing_secret.into(),
+            r#type: r#type.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `IntegrationsCreateBodyVariant7::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct IntegrationsCreateBodyVariant7 {
     /// Optional CA certificate for the PostgreSQL TLS connection.
     #[serde(rename = "caCertificate", default, skip_serializing_if = "Option::is_none")]
     pub ca_certificate: Option<String>,
@@ -451,14 +478,14 @@ pub struct IntegrationsCreateBodyVariant6 {
     pub r#type: String,
 }
 
-impl IntegrationsCreateBodyVariant6 {
-    /// Creates a new `IntegrationsCreateBodyVariant6` from its required fields, leaving every optional one unset.
+impl IntegrationsCreateBodyVariant7 {
+    /// Creates a new `IntegrationsCreateBodyVariant7` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `IntegrationsCreateBodyVariant6::new(connection_string, instance_name, r#type).with_ca_certificate(…)`.
+    /// `IntegrationsCreateBodyVariant7::new(connection_string, instance_name, r#type).with_ca_certificate(…)`.
     pub fn new(
         connection_string: impl Into<String>,
         instance_name: impl Into<String>,
@@ -486,11 +513,11 @@ impl IntegrationsCreateBodyVariant6 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `IntegrationsCreateBodyVariant7::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `IntegrationsCreateBodyVariant8::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct IntegrationsCreateBodyVariant7 {
+pub struct IntegrationsCreateBodyVariant8 {
     /// A connected Pylon MCP connection. Tembo uses its sign-in to create the webhook and triggers in Pylon, and it serves the Pylon MCP to sessions. Use instead of apiToken and signingSecret.
     #[serde(rename = "mcpConnectionId", default, skip_serializing_if = "Option::is_none")]
     pub mcp_connection_id: Option<String>,
@@ -504,11 +531,11 @@ pub struct IntegrationsCreateBodyVariant7 {
     pub r#type: String,
 }
 
-impl IntegrationsCreateBodyVariant7 {
-    /// Creates a new `IntegrationsCreateBodyVariant7` from its required fields, leaving every optional one unset.
+impl IntegrationsCreateBodyVariant8 {
+    /// Creates a new `IntegrationsCreateBodyVariant8` from its required fields, leaving every optional one unset.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `IntegrationsCreateBodyVariant7::new(r#type).with_mcp_connection_id(…)`.
+    /// `IntegrationsCreateBodyVariant8::new(r#type).with_mcp_connection_id(…)`.
     pub fn new(r#type: impl Into<String>) -> Self {
         Self {
             mcp_connection_id: None,
@@ -556,11 +583,11 @@ impl IntegrationsCreateBodyVariant7 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `IntegrationsCreateBodyVariant8::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `IntegrationsCreateBodyVariant9::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct IntegrationsCreateBodyVariant8 {
+pub struct IntegrationsCreateBodyVariant9 {
     /// Signing secret Sazabi shows when you create the webhook endpoint.
     #[serde(rename = "signingSecret")]
     pub signing_secret: String,
@@ -568,8 +595,8 @@ pub struct IntegrationsCreateBodyVariant8 {
     pub r#type: String,
 }
 
-impl IntegrationsCreateBodyVariant8 {
-    /// Creates a new `IntegrationsCreateBodyVariant8` from its required fields, leaving every optional one unset.
+impl IntegrationsCreateBodyVariant9 {
+    /// Creates a new `IntegrationsCreateBodyVariant9` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
@@ -582,11 +609,11 @@ impl IntegrationsCreateBodyVariant8 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `IntegrationsCreateBodyVariant9::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `IntegrationsCreateBodyVariant10::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct IntegrationsCreateBodyVariant9 {
+pub struct IntegrationsCreateBodyVariant10 {
     /// Snyk service-account client ID.
     #[serde(rename = "clientId")]
     pub client_id: String,
@@ -603,14 +630,14 @@ pub struct IntegrationsCreateBodyVariant9 {
     pub r#type: String,
 }
 
-impl IntegrationsCreateBodyVariant9 {
-    /// Creates a new `IntegrationsCreateBodyVariant9` from its required fields, leaving every optional one unset.
+impl IntegrationsCreateBodyVariant10 {
+    /// Creates a new `IntegrationsCreateBodyVariant10` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `IntegrationsCreateBodyVariant9::new(…).with_organization_name(…)`.
+    /// `IntegrationsCreateBodyVariant10::new(…).with_organization_name(…)`.
     pub fn new(
         client_id: impl Into<String>,
         client_secret: impl Into<String>,
@@ -640,11 +667,11 @@ impl IntegrationsCreateBodyVariant9 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
-/// `IntegrationsCreateBodyVariant10::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// `IntegrationsCreateBodyVariant11::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
-pub struct IntegrationsCreateBodyVariant10 {
+pub struct IntegrationsCreateBodyVariant11 {
     /// Display name for the Tailscale connection.
     #[serde(rename = "instanceName")]
     pub instance_name: String,
@@ -663,14 +690,14 @@ pub struct IntegrationsCreateBodyVariant10 {
     pub r#type: String,
 }
 
-impl IntegrationsCreateBodyVariant10 {
-    /// Creates a new `IntegrationsCreateBodyVariant10` from its required fields, leaving every optional one unset.
+impl IntegrationsCreateBodyVariant11 {
+    /// Creates a new `IntegrationsCreateBodyVariant11` from its required fields, leaving every optional one unset.
     ///
     /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
     /// argument, which is a breaking change either way.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `IntegrationsCreateBodyVariant10::new(…).with_tailnet(…)`.
+    /// `IntegrationsCreateBodyVariant11::new(…).with_tailnet(…)`.
     pub fn new(
         instance_name: impl Into<String>,
         oauth_client_id: impl Into<String>,
