@@ -47,6 +47,9 @@ pub struct BotsListResponseItem {
     pub effort: Option<BotsListResponseItemEffort>,
     #[serde(rename = "fastMode")]
     pub fast_mode: bool,
+    /// The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets.
+    #[serde(rename = "inferenceFallback", default)]
+    pub inference_fallback: Option<BotsListResponseItemInferenceFallback>,
     #[serde(rename = "createdBy")]
     pub created_by: String,
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
@@ -77,6 +80,7 @@ impl BotsListResponseItem {
         project_id: Option<String>,
         effort: Option<BotsListResponseItemEffort>,
         fast_mode: bool,
+        inference_fallback: Option<BotsListResponseItemInferenceFallback>,
         created_by: impl Into<String>,
         created_at: chrono::DateTime<chrono::FixedOffset>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
@@ -95,6 +99,7 @@ impl BotsListResponseItem {
             project_id,
             effort,
             fast_mode,
+            inference_fallback,
             created_by: created_by.into(),
             created_at,
             updated_at,
@@ -243,6 +248,75 @@ impl From<&str> for BotsListResponseItemEffort {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BotsListResponseItemInferenceFallback::new` and the `with_*` setters rather than a struct literal. Fields stay
+/// public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BotsListResponseItemInferenceFallback {
+    pub provider: BotsListResponseItemInferenceFallbackProvider,
+    #[serde(rename = "resetAt", deserialize_with = "crate::datetime::deserialize")]
+    pub reset_at: chrono::DateTime<chrono::FixedOffset>,
+}
+
+impl BotsListResponseItemInferenceFallback {
+    /// Creates a new `BotsListResponseItemInferenceFallback` from its required fields, leaving every optional one
+    /// unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        provider: BotsListResponseItemInferenceFallbackProvider,
+        reset_at: chrono::DateTime<chrono::FixedOffset>,
+    ) -> Self {
+        Self { provider, reset_at }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum BotsListResponseItemInferenceFallbackProvider {
+    Claude,
+    Codex,
+    SuperGrok,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl BotsListResponseItemInferenceFallbackProvider {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Claude => "Claude",
+            Self::Codex => "Codex",
+            Self::SuperGrok => "SuperGrok",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BotsListResponseItemInferenceFallbackProvider {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for BotsListResponseItemInferenceFallbackProvider {
+    fn from(value: &str) -> Self {
+        match value {
+            "Claude" => Self::Claude,
+            "Codex" => Self::Codex,
+            "SuperGrok" => Self::SuperGrok,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `BotsListResponseItemLastTurn::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -319,6 +393,9 @@ pub struct BotsCreateResponse {
     pub effort: Option<BotsCreateResponseEffort>,
     #[serde(rename = "fastMode")]
     pub fast_mode: bool,
+    /// The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets.
+    #[serde(rename = "inferenceFallback", default)]
+    pub inference_fallback: Option<BotsCreateResponseInferenceFallback>,
     #[serde(rename = "createdBy")]
     pub created_by: String,
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
@@ -345,6 +422,7 @@ impl BotsCreateResponse {
         project_id: Option<String>,
         effort: Option<BotsCreateResponseEffort>,
         fast_mode: bool,
+        inference_fallback: Option<BotsCreateResponseInferenceFallback>,
         created_by: impl Into<String>,
         created_at: chrono::DateTime<chrono::FixedOffset>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
@@ -361,6 +439,7 @@ impl BotsCreateResponse {
             project_id,
             effort,
             fast_mode,
+            inference_fallback,
             created_by: created_by.into(),
             created_at,
             updated_at,
@@ -501,6 +580,74 @@ impl From<&str> for BotsCreateResponseEffort {
             "high" => Self::High,
             "xhigh" => Self::Xhigh,
             "max" => Self::Max,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BotsCreateResponseInferenceFallback::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BotsCreateResponseInferenceFallback {
+    pub provider: BotsCreateResponseInferenceFallbackProvider,
+    #[serde(rename = "resetAt", deserialize_with = "crate::datetime::deserialize")]
+    pub reset_at: chrono::DateTime<chrono::FixedOffset>,
+}
+
+impl BotsCreateResponseInferenceFallback {
+    /// Creates a new `BotsCreateResponseInferenceFallback` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        provider: BotsCreateResponseInferenceFallbackProvider,
+        reset_at: chrono::DateTime<chrono::FixedOffset>,
+    ) -> Self {
+        Self { provider, reset_at }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum BotsCreateResponseInferenceFallbackProvider {
+    Claude,
+    Codex,
+    SuperGrok,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl BotsCreateResponseInferenceFallbackProvider {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Claude => "Claude",
+            Self::Codex => "Codex",
+            Self::SuperGrok => "SuperGrok",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BotsCreateResponseInferenceFallbackProvider {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for BotsCreateResponseInferenceFallbackProvider {
+    fn from(value: &str) -> Self {
+        match value {
+            "Claude" => Self::Claude,
+            "Codex" => Self::Codex,
+            "SuperGrok" => Self::SuperGrok,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1139,6 +1286,9 @@ pub struct BotsRetrieveResponse {
     pub effort: Option<BotsRetrieveResponseEffort>,
     #[serde(rename = "fastMode")]
     pub fast_mode: bool,
+    /// The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets.
+    #[serde(rename = "inferenceFallback", default)]
+    pub inference_fallback: Option<BotsRetrieveResponseInferenceFallback>,
     #[serde(rename = "createdBy")]
     pub created_by: String,
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
@@ -1165,6 +1315,7 @@ impl BotsRetrieveResponse {
         project_id: Option<String>,
         effort: Option<BotsRetrieveResponseEffort>,
         fast_mode: bool,
+        inference_fallback: Option<BotsRetrieveResponseInferenceFallback>,
         created_by: impl Into<String>,
         created_at: chrono::DateTime<chrono::FixedOffset>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
@@ -1181,6 +1332,7 @@ impl BotsRetrieveResponse {
             project_id,
             effort,
             fast_mode,
+            inference_fallback,
             created_by: created_by.into(),
             created_at,
             updated_at,
@@ -1327,6 +1479,75 @@ impl From<&str> for BotsRetrieveResponseEffort {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BotsRetrieveResponseInferenceFallback::new` and the `with_*` setters rather than a struct literal. Fields stay
+/// public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BotsRetrieveResponseInferenceFallback {
+    pub provider: BotsRetrieveResponseInferenceFallbackProvider,
+    #[serde(rename = "resetAt", deserialize_with = "crate::datetime::deserialize")]
+    pub reset_at: chrono::DateTime<chrono::FixedOffset>,
+}
+
+impl BotsRetrieveResponseInferenceFallback {
+    /// Creates a new `BotsRetrieveResponseInferenceFallback` from its required fields, leaving every optional one
+    /// unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        provider: BotsRetrieveResponseInferenceFallbackProvider,
+        reset_at: chrono::DateTime<chrono::FixedOffset>,
+    ) -> Self {
+        Self { provider, reset_at }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum BotsRetrieveResponseInferenceFallbackProvider {
+    Claude,
+    Codex,
+    SuperGrok,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl BotsRetrieveResponseInferenceFallbackProvider {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Claude => "Claude",
+            Self::Codex => "Codex",
+            Self::SuperGrok => "SuperGrok",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BotsRetrieveResponseInferenceFallbackProvider {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for BotsRetrieveResponseInferenceFallbackProvider {
+    fn from(value: &str) -> Self {
+        match value {
+            "Claude" => Self::Claude,
+            "Codex" => Self::Codex,
+            "SuperGrok" => Self::SuperGrok,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `BotsUpdateResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
@@ -1348,6 +1569,9 @@ pub struct BotsUpdateResponse {
     pub effort: Option<BotsUpdateResponseEffort>,
     #[serde(rename = "fastMode")]
     pub fast_mode: bool,
+    /// The subscription whose limit has the Bot on Tembo managed inference, and when that limit resets.
+    #[serde(rename = "inferenceFallback", default)]
+    pub inference_fallback: Option<BotsUpdateResponseInferenceFallback>,
     #[serde(rename = "createdBy")]
     pub created_by: String,
     #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
@@ -1374,6 +1598,7 @@ impl BotsUpdateResponse {
         project_id: Option<String>,
         effort: Option<BotsUpdateResponseEffort>,
         fast_mode: bool,
+        inference_fallback: Option<BotsUpdateResponseInferenceFallback>,
         created_by: impl Into<String>,
         created_at: chrono::DateTime<chrono::FixedOffset>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
@@ -1390,6 +1615,7 @@ impl BotsUpdateResponse {
             project_id,
             effort,
             fast_mode,
+            inference_fallback,
             created_by: created_by.into(),
             created_at,
             updated_at,
@@ -1530,6 +1756,74 @@ impl From<&str> for BotsUpdateResponseEffort {
             "high" => Self::High,
             "xhigh" => Self::Xhigh,
             "max" => Self::Max,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BotsUpdateResponseInferenceFallback::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BotsUpdateResponseInferenceFallback {
+    pub provider: BotsUpdateResponseInferenceFallbackProvider,
+    #[serde(rename = "resetAt", deserialize_with = "crate::datetime::deserialize")]
+    pub reset_at: chrono::DateTime<chrono::FixedOffset>,
+}
+
+impl BotsUpdateResponseInferenceFallback {
+    /// Creates a new `BotsUpdateResponseInferenceFallback` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        provider: BotsUpdateResponseInferenceFallbackProvider,
+        reset_at: chrono::DateTime<chrono::FixedOffset>,
+    ) -> Self {
+        Self { provider, reset_at }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum BotsUpdateResponseInferenceFallbackProvider {
+    Claude,
+    Codex,
+    SuperGrok,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl BotsUpdateResponseInferenceFallbackProvider {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Claude => "Claude",
+            Self::Codex => "Codex",
+            Self::SuperGrok => "SuperGrok",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BotsUpdateResponseInferenceFallbackProvider {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for BotsUpdateResponseInferenceFallbackProvider {
+    fn from(value: &str) -> Self {
+        match value {
+            "Claude" => Self::Claude,
+            "Codex" => Self::Codex,
+            "SuperGrok" => Self::SuperGrok,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1992,6 +2286,55 @@ impl BotsStopResponse {
         Self {
             id: id.into(),
             status: status.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BotsDraftFromSessionResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BotsDraftFromSessionResponse {
+    /// A short role name drafted from the session, or its title when that fails.
+    pub name: String,
+    /// The session's project, when it has an active one the caller can use.
+    #[serde(rename = "projectId", default)]
+    pub project_id: Option<String>,
+    /// A job description drafted from the session's task and conversation, or its task when drafting fails. Empty when the caller can't read the session's messages.
+    pub instructions: String,
+}
+
+impl BotsDraftFromSessionResponse {
+    /// Creates a new `BotsDraftFromSessionResponse` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(name: impl Into<String>, project_id: Option<String>, instructions: impl Into<String>) -> Self {
+        Self {
+            name: name.into(),
+            project_id,
+            instructions: instructions.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BotsDraftFromSessionBody::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BotsDraftFromSessionBody {
+    /// ID of a session the caller can read.
+    #[serde(rename = "sessionId")]
+    pub session_id: String,
+}
+
+impl BotsDraftFromSessionBody {
+    /// Creates a new `BotsDraftFromSessionBody` from its required fields, leaving every optional one unset.
+    pub fn new(session_id: impl Into<String>) -> Self {
+        Self {
+            session_id: session_id.into(),
         }
     }
 }

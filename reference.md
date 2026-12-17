@@ -1924,6 +1924,15 @@ Stop a Bot's current turn
 - Response body: `application/json`
 - Errors: `400, 401, 403, 404`
 
+### client.bots().draft_from_session(…)
+
+Draft a Bot from a session
+
+- HTTP: `POST /v1/bots/draft-from-session`
+- Request body: `application/json`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404`
+
 ### client.bots().models().list()
 
 List available Bot models
