@@ -297,6 +297,7 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [Change a Bot's instructions, name, avatar, model, effort or fast mode](#change-a-bots-instructions-name-avatar-model-effort-or-fast-mode)
   - [Delete a Bot](#delete-a-bot)
   - [Stop a Bot's current turn](#stop-a-bots-current-turn)
+  - [Draft a Bot from a session](#draft-a-bot-from-a-session)
   - [`Bots Models`](#bots-models)
     - [List available Bot models](#list-available-bot-models)
   - [`Bots Messages`](#bots-messages)
@@ -4182,6 +4183,25 @@ let response = client
 let response = client
     .bots()
     .stop("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### Draft a Bot from a session
+
+Draft a name, project and instructions for a new Bot that keeps doing a session's job, from a session the caller can read, such as the agent's own session when asked to turn itself into a Bot. This only drafts: it creates no Bot and changes nothing, the session included. To create the Bot, pass the returned `name`, `projectId` (when not null) and `instructions` to createBot. It needs the `bot:write` permission, and Bots can't call it. Callers who can't read the session's messages get its title as the name and empty instructions. Each member's draft of a session is reused briefly, and past the per-member and per-workspace limits the session's title and task are returned as they are.
+
+| Direction | Type |
+| --- | --- |
+| Request | [`BotsDraftFromSessionBody`](./src/models/bots.rs) |
+| Response | [`BotsDraftFromSessionResponse`](./src/models/bots.rs) |
+
+```rust
+let response = client
+    .bots()
+    .draft_from_session(BotsDraftFromSessionBody::new(
+        "7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string(),
+    ))
     .send()
     .await?;
 ```
