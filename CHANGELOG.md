@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.27.0](https://github.com/tembo/tembo-rs/compare/v0.26.0...v0.27.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 30 breaking changes to the SDK surface.
+    - params `models::BotsCreateResponse.new` — argument 12 (`inference_fallback`) retyped (breaking: changed in a way existing callers can observe)
+    - params `models::BotsCreateResponse.new` — argument 13 (`created_by`) retyped (breaking: changed in a way existing callers can observe)
+    - params `models::BotsCreateResponse.new` — new required argument 15 (`updated_at`) in after; existing calls lack it (breaking: changed in a way existing callers can observe)
+    - …and 27 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (71 changes) ([052e664](https://github.com/tembo/tembo-rs/commit/052e664d471875f09c26418a1ab49db46c52c364))
+
 ## [0.26.0](https://github.com/tembo/tembo-rs/compare/v0.25.0...v0.26.0) (2026-12-16)
 
 
