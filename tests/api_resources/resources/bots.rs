@@ -140,3 +140,23 @@ async fn stop() {
     )
     .await;
 }
+
+#[tokio::test]
+async fn draft_from_session() {
+    crate::smoke_case(
+        "bots.draftFromSession:single",
+        "draftFromSession",
+        "/v1/bots/draft-from-session",
+        |client| async move {
+            let _ = client
+                .bots()
+                .draft_from_session(BotsDraftFromSessionBody::new(
+                    "7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string(),
+                ))
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}

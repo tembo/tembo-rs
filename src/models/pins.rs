@@ -1258,42 +1258,42 @@ pub enum PinsListResponseResourceVariant4ResourceColor {
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "amber")]
-    Amber,
+    #[serde(rename = "yellow")]
+    Yellow,
     #[serde(rename = "lime")]
     Lime,
     #[serde(rename = "green")]
     Green,
-    #[serde(rename = "emerald")]
-    Emerald,
     #[serde(rename = "teal")]
     Teal,
     #[serde(rename = "sky")]
     Sky,
     #[serde(rename = "blue")]
     Blue,
-    #[serde(rename = "indigo")]
-    Indigo,
     #[serde(rename = "violet")]
     Violet,
-    #[serde(rename = "purple")]
-    Purple,
-    #[serde(rename = "magenta")]
-    Magenta,
     #[serde(rename = "pink")]
     Pink,
     #[serde(rename = "brown")]
     Brown,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "emerald")]
+    Emerald,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "purple")]
+    Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "olive")]
     Olive,
     #[serde(rename = "slate")]
     Slate,
-    #[serde(rename = "graphite")]
-    Graphite,
     #[serde(rename = "neutral")]
     Neutral,
-    #[serde(rename = "yellow")]
-    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1305,24 +1305,24 @@ impl PinsListResponseResourceVariant4ResourceColor {
         match self {
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Amber => "amber",
+            Self::Yellow => "yellow",
             Self::Lime => "lime",
             Self::Green => "green",
-            Self::Emerald => "emerald",
             Self::Teal => "teal",
             Self::Sky => "sky",
             Self::Blue => "blue",
-            Self::Indigo => "indigo",
             Self::Violet => "violet",
-            Self::Purple => "purple",
-            Self::Magenta => "magenta",
             Self::Pink => "pink",
             Self::Brown => "brown",
+            Self::Graphite => "graphite",
+            Self::Amber => "amber",
+            Self::Emerald => "emerald",
+            Self::Indigo => "indigo",
+            Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Olive => "olive",
             Self::Slate => "slate",
-            Self::Graphite => "graphite",
             Self::Neutral => "neutral",
-            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -1339,24 +1339,24 @@ impl From<&str> for PinsListResponseResourceVariant4ResourceColor {
         match value {
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "amber" => Self::Amber,
+            "yellow" => Self::Yellow,
             "lime" => Self::Lime,
             "green" => Self::Green,
-            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
             "sky" => Self::Sky,
             "blue" => Self::Blue,
-            "indigo" => Self::Indigo,
             "violet" => Self::Violet,
-            "purple" => Self::Purple,
-            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
             "brown" => Self::Brown,
+            "graphite" => Self::Graphite,
+            "amber" => Self::Amber,
+            "emerald" => Self::Emerald,
+            "indigo" => Self::Indigo,
+            "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "olive" => Self::Olive,
             "slate" => Self::Slate,
-            "graphite" => Self::Graphite,
             "neutral" => Self::Neutral,
-            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -2583,42 +2583,42 @@ pub enum PinsCreateResponseVariant4ResourceColor {
     Red,
     #[serde(rename = "orange")]
     Orange,
-    #[serde(rename = "amber")]
-    Amber,
+    #[serde(rename = "yellow")]
+    Yellow,
     #[serde(rename = "lime")]
     Lime,
     #[serde(rename = "green")]
     Green,
-    #[serde(rename = "emerald")]
-    Emerald,
     #[serde(rename = "teal")]
     Teal,
     #[serde(rename = "sky")]
     Sky,
     #[serde(rename = "blue")]
     Blue,
-    #[serde(rename = "indigo")]
-    Indigo,
     #[serde(rename = "violet")]
     Violet,
-    #[serde(rename = "purple")]
-    Purple,
-    #[serde(rename = "magenta")]
-    Magenta,
     #[serde(rename = "pink")]
     Pink,
     #[serde(rename = "brown")]
     Brown,
+    #[serde(rename = "graphite")]
+    Graphite,
+    #[serde(rename = "amber")]
+    Amber,
+    #[serde(rename = "emerald")]
+    Emerald,
+    #[serde(rename = "indigo")]
+    Indigo,
+    #[serde(rename = "purple")]
+    Purple,
+    #[serde(rename = "magenta")]
+    Magenta,
     #[serde(rename = "olive")]
     Olive,
     #[serde(rename = "slate")]
     Slate,
-    #[serde(rename = "graphite")]
-    Graphite,
     #[serde(rename = "neutral")]
     Neutral,
-    #[serde(rename = "yellow")]
-    Yellow,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -2630,24 +2630,24 @@ impl PinsCreateResponseVariant4ResourceColor {
         match self {
             Self::Red => "red",
             Self::Orange => "orange",
-            Self::Amber => "amber",
+            Self::Yellow => "yellow",
             Self::Lime => "lime",
             Self::Green => "green",
-            Self::Emerald => "emerald",
             Self::Teal => "teal",
             Self::Sky => "sky",
             Self::Blue => "blue",
-            Self::Indigo => "indigo",
             Self::Violet => "violet",
-            Self::Purple => "purple",
-            Self::Magenta => "magenta",
             Self::Pink => "pink",
             Self::Brown => "brown",
+            Self::Graphite => "graphite",
+            Self::Amber => "amber",
+            Self::Emerald => "emerald",
+            Self::Indigo => "indigo",
+            Self::Purple => "purple",
+            Self::Magenta => "magenta",
             Self::Olive => "olive",
             Self::Slate => "slate",
-            Self::Graphite => "graphite",
             Self::Neutral => "neutral",
-            Self::Yellow => "yellow",
             Self::Unknown(value) => value,
         }
     }
@@ -2664,24 +2664,24 @@ impl From<&str> for PinsCreateResponseVariant4ResourceColor {
         match value {
             "red" => Self::Red,
             "orange" => Self::Orange,
-            "amber" => Self::Amber,
+            "yellow" => Self::Yellow,
             "lime" => Self::Lime,
             "green" => Self::Green,
-            "emerald" => Self::Emerald,
             "teal" => Self::Teal,
             "sky" => Self::Sky,
             "blue" => Self::Blue,
-            "indigo" => Self::Indigo,
             "violet" => Self::Violet,
-            "purple" => Self::Purple,
-            "magenta" => Self::Magenta,
             "pink" => Self::Pink,
             "brown" => Self::Brown,
+            "graphite" => Self::Graphite,
+            "amber" => Self::Amber,
+            "emerald" => Self::Emerald,
+            "indigo" => Self::Indigo,
+            "purple" => Self::Purple,
+            "magenta" => Self::Magenta,
             "olive" => Self::Olive,
             "slate" => Self::Slate,
-            "graphite" => Self::Graphite,
             "neutral" => Self::Neutral,
-            "yellow" => Self::Yellow,
             other => Self::Unknown(other.to_owned()),
         }
     }
