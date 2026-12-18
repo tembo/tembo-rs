@@ -1882,7 +1882,7 @@ List Bots
 - Response body: `application/json`
 - Errors: `400, 401, 403, 404`
 
-### client.bots().create(…)
+### client.bots().create()
 
 Create a Bot
 

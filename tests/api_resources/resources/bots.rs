@@ -28,42 +28,9 @@ async fn list_all_params() {
 }
 
 #[tokio::test]
-async fn create_required_params() {
-    crate::smoke_case("bots.create:required", "create", "/v1/bots", |client| async move {
-        let _ = client
-            .bots()
-            .create(BotsCreateBody::new("project-id".to_string()).with_name("My Bot".to_string()))
-            .send()
-            .await?;
-        Ok(())
-    })
-    .await;
-}
-
-#[tokio::test]
-async fn create_all_params() {
-    crate::smoke_case("bots.create:all", "create", "/v1/bots", |client| async move {
-        let _ = client
-            .bots()
-            .create(
-                BotsCreateBody::new("project-id".to_string())
-                    .with_model("".to_string())
-                    .with_effort(BotsCreateBodyEffort::Low)
-                    .with_fast_mode(false)
-                    .with_template_id(BotsCreateBodyTemplateId::PolishEngineer)
-                    .with_name("My Bot".to_string())
-                    .with_share(vec![BotsCreateBodyShare::BotsCreateBodyShareVariant1(
-                        BotsCreateBodyShareVariant1::new("user".to_string(), "x".to_string()),
-                    )])
-                    .with_instructions("".to_string())
-                    .with_look(BotsCreateBodyLook::new(
-                        "head".to_string(),
-                        BotsCreateBodyLookShape::Orb,
-                        BotsCreateBodyLookColor::E5484D,
-                    )),
-            )
-            .send()
-            .await?;
+async fn create() {
+    crate::smoke_case("bots.create:single", "create", "/v1/bots", |client| async move {
+        let _ = client.bots().create().send().await?;
         Ok(())
     })
     .await;
