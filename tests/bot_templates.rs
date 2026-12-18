@@ -1,20 +1,38 @@
 use serde_json::json;
-use tembo_rs::models::{BotsCreateBody, BotsCreateBodyTemplateId};
+use tembo_rs::models::{BotsCreateBody, BotsCreateBodyTemplateId, BotsUpdateBody};
 
 #[test]
 fn template_creation_omits_the_name_and_preserves_explicit_overrides() {
-    let body = BotsCreateBody::new("project-one").with_template_id(BotsCreateBodyTemplateId::PolishEngineer);
+    let body = BotsCreateBody::new()
+        .with_project_id("project-one")
+        .with_template_id(BotsCreateBodyTemplateId::PolishEngineer);
     assert_eq!(
         serde_json::to_value(&body).unwrap(),
         json!({ "projectId": "project-one", "templateId": "polish-engineer" })
     );
     let overridden = body.with_name("My engineer");
     assert_eq!(serde_json::to_value(overridden).unwrap()["name"], "My engineer");
-    let named = BotsCreateBody::new("project-one").with_name("My Bot");
+    let named = BotsCreateBody::new().with_project_id("project-one").with_name("My Bot");
     assert_eq!(
         serde_json::to_value(named).unwrap(),
         json!({ "projectId": "project-one", "name": "My Bot" })
     );
+    let mut projectless = BotsCreateBody::new().with_template_id(BotsCreateBodyTemplateId::PolishEngineer);
+    assert_eq!(
+        serde_json::to_value(&projectless).unwrap(),
+        json!({ "templateId": "polish-engineer" })
+    );
+    projectless.project_id = Some(None);
+    assert_eq!(
+        serde_json::to_value(&projectless).unwrap(),
+        json!({ "projectId": null, "templateId": "polish-engineer" })
+    );
+    let mut update = BotsUpdateBody::new();
+    assert_eq!(serde_json::to_value(&update).unwrap(), json!({}));
+    update.project_id = Some(None);
+    assert_eq!(serde_json::to_value(&update).unwrap(), json!({ "projectId": null }));
+    let restored: BotsUpdateBody = serde_json::from_value(json!({ "projectId": null })).unwrap();
+    assert_eq!(restored.project_id, Some(None));
 }
 
 #[cfg(feature = "mock")]
