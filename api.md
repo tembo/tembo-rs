@@ -4119,7 +4119,12 @@ Create a Bot: a long-lived agent with a name and standing instructions that can 
 | Response | [`BotsCreateResponse`](./src/models/bots.rs) |
 
 ```rust
-let response = client.bots().create().send().await?;
+let response = client
+    .bots()
+    .create()
+    .body(tembo_rs::models::BotsCreateBody::new().with_name("My Bot"))
+    .send()
+    .await?;
 ```
 
 ### Retrieve a Bot
