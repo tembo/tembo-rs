@@ -655,7 +655,10 @@ impl From<&str> for BotsCreateResponseInferenceFallbackProvider {
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with `BotsCreateBody::new`
 /// and the `with_*` setters rather than a struct literal. Fields stay public for reading.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct BotsCreateBody {
     /// The model the Bot runs on: a name from the list of Bot models. Defaults to claude-opus-5-5 when creating.
@@ -677,9 +680,14 @@ pub struct BotsCreateBody {
     /// The Bot's display name. Required unless `templateId` is given, which defaults it to the template's name.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
-    /// ID of an active project in this workspace (see the project list). The Bot works in its environment and repositories.
-    #[serde(rename = "projectId")]
-    pub project_id: String,
+    /// ID of an active project in this workspace (see the project list): the sessions the Bot starts use its environment and repositories. Omit or use null to create the Bot without a project; one can be added later.
+    #[serde(
+        rename = "projectId",
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::explicit_null::double_option"
+    )]
+    pub project_id: Option<Option<String>>,
     /// Who besides you can see and message the Bot. Omit to keep it private.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub share: Option<Vec<BotsCreateBodyShare>>,
@@ -695,15 +703,15 @@ impl BotsCreateBody {
     /// Creates a new `BotsCreateBody` from its required fields, leaving every optional one unset.
     ///
     /// Set an optional field with its `with_*` setter:
-    /// `BotsCreateBody::new(project_id).with_model(…)`.
-    pub fn new(project_id: impl Into<String>) -> Self {
+    /// `BotsCreateBody::new().with_model(…)`.
+    pub fn new() -> Self {
         Self {
             model: None,
             effort: None,
             fast_mode: None,
             template_id: None,
             name: None,
-            project_id: project_id.into(),
+            project_id: None,
             share: None,
             instructions: None,
             look: None,
@@ -771,6 +779,22 @@ impl BotsCreateBody {
     /// Sets `name` in place; the `&mut self` form of `with_name`.
     pub fn set_name(&mut self, value: impl Into<String>) -> &mut Self {
         self.name = Some(value.into());
+        self
+    }
+
+    /// Sets `project_id`, which `new` leaves unset.
+    ///
+    /// To send an explicit `null` instead, assign `project_id = Some(None)` on the built value.
+    pub fn with_project_id(mut self, value: impl Into<String>) -> Self {
+        self.project_id = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `project_id` in place; the `&mut self` form of `with_project_id`.
+    ///
+    /// To send an explicit `null` instead, assign `project_id = Some(None)` on the built value.
+    pub fn set_project_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.project_id = Some(Some(value.into()));
         self
     }
 
@@ -1863,9 +1887,14 @@ pub struct BotsUpdateBody {
         with = "crate::explicit_null::double_option"
     )]
     pub look: Option<Option<BotsUpdateBodyLook>>,
-    /// ID of an active project in this workspace (see the project list). The Bot works in its environment and repositories.
-    #[serde(rename = "projectId", default, skip_serializing_if = "Option::is_none")]
-    pub project_id: Option<String>,
+    /// A new project for the Bot, from this workspace's active projects, or null to remove its project. Omit to keep it.
+    #[serde(
+        rename = "projectId",
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::explicit_null::double_option"
+    )]
+    pub project_id: Option<Option<String>>,
 }
 
 impl BotsUpdateBody {
@@ -1966,14 +1995,18 @@ impl BotsUpdateBody {
     }
 
     /// Sets `project_id`, which `new` leaves unset.
+    ///
+    /// To send an explicit `null` instead, assign `project_id = Some(None)` on the built value.
     pub fn with_project_id(mut self, value: impl Into<String>) -> Self {
-        self.project_id = Some(value.into());
+        self.project_id = Some(Some(value.into()));
         self
     }
 
     /// Sets `project_id` in place; the `&mut self` form of `with_project_id`.
+    ///
+    /// To send an explicit `null` instead, assign `project_id = Some(None)` on the built value.
     pub fn set_project_id(&mut self, value: impl Into<String>) -> &mut Self {
-        self.project_id = Some(value.into());
+        self.project_id = Some(Some(value.into()));
         self
     }
 }
