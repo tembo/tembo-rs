@@ -1,5 +1,30 @@
 # Changelog
 
+## [0.28.0](https://github.com/tembo/tembo-rs/compare/v0.27.0...v0.28.0) (2026-12-18)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 6 breaking changes to the SDK surface.
+    - fields `models::BotsCreateBody.project_id` — field retyped (breaking: changed in a way existing callers can observe)
+    - params `models::BotsCreateBody.new` — argument 1 (`project_id`) only in before (breaking: the new snapshot no longer has it)
+    - fields `models::BotsUpdateBody.project_id` — field retyped (breaking: changed in a way existing callers can observe)
+    - …and 3 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (16 changes) ([0af1dcc](https://github.com/tembo/tembo-rs/commit/0af1dcc2cbbfa386b8ebe3fd556c393f6793586d))
+
+
+### Chores
+
+* **api:** update SDK repository content ([3f3190c](https://github.com/tembo/tembo-rs/commit/3f3190ceaeba224f8f9057d1562c35f3367ebc48))
+
+
+### Documentation
+
+* **bots:** preserve a valid named creation example ([fed2559](https://github.com/tembo/tembo-rs/commit/fed25590877de46e4b4c7bd87bb477887a28572b))
+
 ## [0.27.0](https://github.com/tembo/tembo-rs/compare/v0.26.0...v0.27.0) (2026-12-17)
 
 

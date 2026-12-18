@@ -1349,13 +1349,20 @@ impl From<&str> for OrganizationsRetrieveResponseVariant1AccessState {
 #[non_exhaustive]
 pub struct OrganizationsRetrieveResponseVariant1Capabilities {
     pub features: OrganizationsRetrieveResponseVariant1CapabilitiesFeatures,
+    pub uploads: OrganizationsRetrieveResponseVariant1CapabilitiesUploads,
 }
 
 impl OrganizationsRetrieveResponseVariant1Capabilities {
     /// Creates a new `OrganizationsRetrieveResponseVariant1Capabilities` from its required fields, leaving every
     /// optional one unset.
-    pub fn new(features: OrganizationsRetrieveResponseVariant1CapabilitiesFeatures) -> Self {
-        Self { features }
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        features: OrganizationsRetrieveResponseVariant1CapabilitiesFeatures,
+        uploads: OrganizationsRetrieveResponseVariant1CapabilitiesUploads,
+    ) -> Self {
+        Self { features, uploads }
     }
 }
 
@@ -1386,6 +1393,24 @@ impl OrganizationsRetrieveResponseVariant1CapabilitiesFeatures {
             custom_roles,
             budgets,
         }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `OrganizationsRetrieveResponseVariant1CapabilitiesUploads::new` and the `with_*` setters rather than a struct
+/// literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct OrganizationsRetrieveResponseVariant1CapabilitiesUploads {
+    #[serde(rename = "maxFileBytes")]
+    pub max_file_bytes: i64,
+}
+
+impl OrganizationsRetrieveResponseVariant1CapabilitiesUploads {
+    /// Creates a new `OrganizationsRetrieveResponseVariant1CapabilitiesUploads` from its required fields, leaving every
+    /// optional one unset.
+    pub fn new(max_file_bytes: i64) -> Self {
+        Self { max_file_bytes }
     }
 }
 
@@ -2602,13 +2627,20 @@ impl From<&str> for OrganizationsRetrieveResponseVariant2AccessState {
 #[non_exhaustive]
 pub struct OrganizationsRetrieveResponseVariant2Capabilities {
     pub features: OrganizationsRetrieveResponseVariant2CapabilitiesFeatures,
+    pub uploads: OrganizationsRetrieveResponseVariant2CapabilitiesUploads,
 }
 
 impl OrganizationsRetrieveResponseVariant2Capabilities {
     /// Creates a new `OrganizationsRetrieveResponseVariant2Capabilities` from its required fields, leaving every
     /// optional one unset.
-    pub fn new(features: OrganizationsRetrieveResponseVariant2CapabilitiesFeatures) -> Self {
-        Self { features }
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        features: OrganizationsRetrieveResponseVariant2CapabilitiesFeatures,
+        uploads: OrganizationsRetrieveResponseVariant2CapabilitiesUploads,
+    ) -> Self {
+        Self { features, uploads }
     }
 }
 
@@ -2639,6 +2671,24 @@ impl OrganizationsRetrieveResponseVariant2CapabilitiesFeatures {
             custom_roles,
             budgets,
         }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `OrganizationsRetrieveResponseVariant2CapabilitiesUploads::new` and the `with_*` setters rather than a struct
+/// literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct OrganizationsRetrieveResponseVariant2CapabilitiesUploads {
+    #[serde(rename = "maxFileBytes")]
+    pub max_file_bytes: i64,
+}
+
+impl OrganizationsRetrieveResponseVariant2CapabilitiesUploads {
+    /// Creates a new `OrganizationsRetrieveResponseVariant2CapabilitiesUploads` from its required fields, leaving every
+    /// optional one unset.
+    pub fn new(max_file_bytes: i64) -> Self {
+        Self { max_file_bytes }
     }
 }
 
