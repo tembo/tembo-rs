@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.29.0](https://github.com/tembo/tembo-rs/compare/v0.28.0...v0.29.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 79 breaking changes to the SDK surface.
+    - params `models::MessagesCreateResponse2.new` — argument 7 (`error`) retyped (breaking: changed in a way existing callers can observe)
+    - params `models::MessagesCreateResponse2.new` — argument 8 (`events`) retyped (breaking: changed in a way existing callers can observe)
+    - params `models::MessagesCreateResponse2.new` — argument 10 (`waiting`) retyped (breaking: changed in a way existing callers can observe)
+    - …and 76 more breaking changes (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (311 changes) ([b8391c1](https://github.com/tembo/tembo-rs/commit/b8391c1b05b48a68026e8d249ff198c76ecf46ef))
+
 ## [0.28.0](https://github.com/tembo/tembo-rs/compare/v0.27.0...v0.28.0) (2026-12-18)
 
 

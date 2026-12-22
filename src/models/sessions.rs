@@ -1175,6 +1175,30 @@ pub enum SessionsListResponseItemProjectColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1193,6 +1217,18 @@ impl SessionsListResponseItemProjectColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -1216,6 +1252,18 @@ impl From<&str> for SessionsListResponseItemProjectColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -2433,6 +2481,30 @@ pub enum SessionsCreateResponseProjectColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -2451,6 +2523,18 @@ impl SessionsCreateResponseProjectColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -2474,6 +2558,18 @@ impl From<&str> for SessionsCreateResponseProjectColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -4356,6 +4452,30 @@ pub enum SessionsRetrieveResponseProjectColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -4374,6 +4494,18 @@ impl SessionsRetrieveResponseProjectColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -4397,6 +4529,18 @@ impl From<&str> for SessionsRetrieveResponseProjectColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -5623,6 +5767,30 @@ pub enum SessionsUpdateResponseProjectColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -5641,6 +5809,18 @@ impl SessionsUpdateResponseProjectColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -5664,6 +5844,18 @@ impl From<&str> for SessionsUpdateResponseProjectColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -7383,6 +7575,30 @@ pub enum SessionsForkResponseProjectColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -7401,6 +7617,18 @@ impl SessionsForkResponseProjectColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -7424,6 +7652,18 @@ impl From<&str> for SessionsForkResponseProjectColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -8718,6 +8958,30 @@ pub enum SessionsImportResponseProjectColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -8736,6 +9000,18 @@ impl SessionsImportResponseProjectColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -8759,6 +9035,18 @@ impl From<&str> for SessionsImportResponseProjectColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }

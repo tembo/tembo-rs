@@ -58,6 +58,8 @@ pub struct RoutinesListResponseItem {
     pub created_by: Option<String>,
     #[serde(rename = "createdAt")]
     pub created_at: String,
+    #[serde(rename = "replyThread", default)]
+    pub reply_thread: Option<RoutinesListResponseItemReplyThread>,
 }
 
 impl RoutinesListResponseItem {
@@ -77,6 +79,7 @@ impl RoutinesListResponseItem {
         paused: bool,
         created_by: Option<String>,
         created_at: impl Into<String>,
+        reply_thread: Option<RoutinesListResponseItemReplyThread>,
     ) -> Self {
         Self {
             id: id.into(),
@@ -89,6 +92,7 @@ impl RoutinesListResponseItem {
             paused,
             created_by,
             created_at: created_at.into(),
+            reply_thread,
         }
     }
 }
@@ -197,6 +201,36 @@ impl RoutinesListResponseItemScheduleVariant3 {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `RoutinesListResponseItemReplyThread::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RoutinesListResponseItemReplyThread {
+    pub r#type: String,
+    #[serde(default)]
+    pub channel: Option<String>,
+    #[serde(rename = "isDm")]
+    pub is_dm: bool,
+    #[serde(default)]
+    pub url: Option<String>,
+}
+
+impl RoutinesListResponseItemReplyThread {
+    /// Creates a new `RoutinesListResponseItemReplyThread` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, channel: Option<String>, is_dm: bool, url: Option<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            channel,
+            is_dm,
+            url,
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `RoutinesCreateResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
@@ -228,6 +262,8 @@ pub struct RoutinesCreateResponse {
     pub created_by: Option<String>,
     #[serde(rename = "createdAt")]
     pub created_at: String,
+    #[serde(rename = "replyThread", default)]
+    pub reply_thread: Option<RoutinesCreateResponseReplyThread>,
 }
 
 impl RoutinesCreateResponse {
@@ -247,6 +283,7 @@ impl RoutinesCreateResponse {
         paused: bool,
         created_by: Option<String>,
         created_at: impl Into<String>,
+        reply_thread: Option<RoutinesCreateResponseReplyThread>,
     ) -> Self {
         Self {
             id: id.into(),
@@ -259,6 +296,7 @@ impl RoutinesCreateResponse {
             paused,
             created_by,
             created_at: created_at.into(),
+            reply_thread,
         }
     }
 }
@@ -362,6 +400,36 @@ impl RoutinesCreateResponseScheduleVariant3 {
             integration_type,
             filters,
             event_filter,
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `RoutinesCreateResponseReplyThread::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RoutinesCreateResponseReplyThread {
+    pub r#type: String,
+    #[serde(default)]
+    pub channel: Option<String>,
+    #[serde(rename = "isDm")]
+    pub is_dm: bool,
+    #[serde(default)]
+    pub url: Option<String>,
+}
+
+impl RoutinesCreateResponseReplyThread {
+    /// Creates a new `RoutinesCreateResponseReplyThread` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, channel: Option<String>, is_dm: bool, url: Option<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            channel,
+            is_dm,
+            url,
         }
     }
 }
@@ -567,6 +635,8 @@ pub struct RoutinesUpdateResponse {
     pub created_by: Option<String>,
     #[serde(rename = "createdAt")]
     pub created_at: String,
+    #[serde(rename = "replyThread", default)]
+    pub reply_thread: Option<RoutinesUpdateResponseReplyThread>,
 }
 
 impl RoutinesUpdateResponse {
@@ -586,6 +656,7 @@ impl RoutinesUpdateResponse {
         paused: bool,
         created_by: Option<String>,
         created_at: impl Into<String>,
+        reply_thread: Option<RoutinesUpdateResponseReplyThread>,
     ) -> Self {
         Self {
             id: id.into(),
@@ -598,6 +669,7 @@ impl RoutinesUpdateResponse {
             paused,
             created_by,
             created_at: created_at.into(),
+            reply_thread,
         }
     }
 }
@@ -701,6 +773,36 @@ impl RoutinesUpdateResponseScheduleVariant3 {
             integration_type,
             filters,
             event_filter,
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `RoutinesUpdateResponseReplyThread::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct RoutinesUpdateResponseReplyThread {
+    pub r#type: String,
+    #[serde(default)]
+    pub channel: Option<String>,
+    #[serde(rename = "isDm")]
+    pub is_dm: bool,
+    #[serde(default)]
+    pub url: Option<String>,
+}
+
+impl RoutinesUpdateResponseReplyThread {
+    /// Creates a new `RoutinesUpdateResponseReplyThread` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, channel: Option<String>, is_dm: bool, url: Option<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            channel,
+            is_dm,
+            url,
         }
     }
 }
