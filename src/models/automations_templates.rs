@@ -2175,6 +2175,310 @@ impl GithubWorkflowRunFailedFilters {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `GithubCheckSuiteCompletedFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GithubCheckSuiteCompletedFilters {
+    /// Only trigger if the check suite is in one of the repositories
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<Vec<String>>,
+    /// Only trigger for checks from these GitHub Apps, by name or slug. Case-insensitive; matches the whole name and * matches any characters.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub apps: Option<Vec<String>>,
+    /// Only trigger for these check suite results
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub conclusions: Option<Vec<GithubCheckSuiteCompletedFiltersConclusion>>,
+    /// Trigger even if the commit belongs to a draft pull request
+    #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
+    pub draft_prs: Option<bool>,
+    /// Trigger also for Tembo-created pull requests (disabled by default)
+    #[serde(rename = "temboPrs", default, skip_serializing_if = "Option::is_none")]
+    pub tembo_prs: Option<bool>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl GithubCheckSuiteCompletedFilters {
+    /// Creates a new `GithubCheckSuiteCompletedFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `GithubCheckSuiteCompletedFilters::new().with_repositories(…)`.
+    pub fn new() -> Self {
+        Self {
+            repositories: None,
+            apps: None,
+            conclusions: None,
+            draft_prs: None,
+            tembo_prs: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `repositories`, which `new` leaves unset.
+    pub fn with_repositories(mut self, value: Vec<String>) -> Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `apps`, which `new` leaves unset.
+    pub fn with_apps(mut self, value: Vec<String>) -> Self {
+        self.apps = Some(value);
+        self
+    }
+
+    /// Sets `apps` in place; the `&mut self` form of `with_apps`.
+    pub fn set_apps(&mut self, value: Vec<String>) -> &mut Self {
+        self.apps = Some(value);
+        self
+    }
+
+    /// Sets `conclusions`, which `new` leaves unset.
+    pub fn with_conclusions(mut self, value: Vec<GithubCheckSuiteCompletedFiltersConclusion>) -> Self {
+        self.conclusions = Some(value);
+        self
+    }
+
+    /// Sets `conclusions` in place; the `&mut self` form of `with_conclusions`.
+    pub fn set_conclusions(&mut self, value: Vec<GithubCheckSuiteCompletedFiltersConclusion>) -> &mut Self {
+        self.conclusions = Some(value);
+        self
+    }
+
+    /// Sets `draft_prs`, which `new` leaves unset.
+    pub fn with_draft_prs(mut self, value: bool) -> Self {
+        self.draft_prs = Some(value);
+        self
+    }
+
+    /// Sets `draft_prs` in place; the `&mut self` form of `with_draft_prs`.
+    pub fn set_draft_prs(&mut self, value: bool) -> &mut Self {
+        self.draft_prs = Some(value);
+        self
+    }
+
+    /// Sets `tembo_prs`, which `new` leaves unset.
+    pub fn with_tembo_prs(mut self, value: bool) -> Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
+    /// Sets `tembo_prs` in place; the `&mut self` form of `with_tembo_prs`.
+    pub fn set_tembo_prs(&mut self, value: bool) -> &mut Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `GithubStatusFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GithubStatusFilters {
+    /// Only trigger if the commit is in one of the repositories
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<Vec<String>>,
+    /// Only trigger for these status contexts, the names shown next to the status on GitHub. Case-insensitive; matches the whole name and * matches any characters.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub contexts: Option<Vec<String>>,
+    /// Only trigger when the status changes to one of these states
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub states: Option<Vec<GithubStatusFiltersState>>,
+    /// Trigger even if the commit belongs to a draft pull request
+    #[serde(rename = "draftPrs", default, skip_serializing_if = "Option::is_none")]
+    pub draft_prs: Option<bool>,
+    /// Trigger also for Tembo-created pull requests (disabled by default)
+    #[serde(rename = "temboPrs", default, skip_serializing_if = "Option::is_none")]
+    pub tembo_prs: Option<bool>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl GithubStatusFilters {
+    /// Creates a new `GithubStatusFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `GithubStatusFilters::new().with_repositories(…)`.
+    pub fn new() -> Self {
+        Self {
+            repositories: None,
+            contexts: None,
+            states: None,
+            draft_prs: None,
+            tembo_prs: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `repositories`, which `new` leaves unset.
+    pub fn with_repositories(mut self, value: Vec<String>) -> Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `contexts`, which `new` leaves unset.
+    pub fn with_contexts(mut self, value: Vec<String>) -> Self {
+        self.contexts = Some(value);
+        self
+    }
+
+    /// Sets `contexts` in place; the `&mut self` form of `with_contexts`.
+    pub fn set_contexts(&mut self, value: Vec<String>) -> &mut Self {
+        self.contexts = Some(value);
+        self
+    }
+
+    /// Sets `states`, which `new` leaves unset.
+    pub fn with_states(mut self, value: Vec<GithubStatusFiltersState>) -> Self {
+        self.states = Some(value);
+        self
+    }
+
+    /// Sets `states` in place; the `&mut self` form of `with_states`.
+    pub fn set_states(&mut self, value: Vec<GithubStatusFiltersState>) -> &mut Self {
+        self.states = Some(value);
+        self
+    }
+
+    /// Sets `draft_prs`, which `new` leaves unset.
+    pub fn with_draft_prs(mut self, value: bool) -> Self {
+        self.draft_prs = Some(value);
+        self
+    }
+
+    /// Sets `draft_prs` in place; the `&mut self` form of `with_draft_prs`.
+    pub fn set_draft_prs(&mut self, value: bool) -> &mut Self {
+        self.draft_prs = Some(value);
+        self
+    }
+
+    /// Sets `tembo_prs`, which `new` leaves unset.
+    pub fn with_tembo_prs(mut self, value: bool) -> Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
+    /// Sets `tembo_prs` in place; the `&mut self` form of `with_tembo_prs`.
+    pub fn set_tembo_prs(&mut self, value: bool) -> &mut Self {
+        self.tembo_prs = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `GithubPushFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GithubPushFilters {
+    /// Only trigger if the push is to one of the repositories
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<Vec<String>>,
+    /// Only trigger for pushes to these branches. Defaults to the repository's default branch. Case-insensitive; matches the whole name and * matches any characters.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub branches: Option<Vec<String>>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl GithubPushFilters {
+    /// Creates a new `GithubPushFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `GithubPushFilters::new().with_repositories(…)`.
+    pub fn new() -> Self {
+        Self {
+            repositories: None,
+            branches: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `repositories`, which `new` leaves unset.
+    pub fn with_repositories(mut self, value: Vec<String>) -> Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `branches`, which `new` leaves unset.
+    pub fn with_branches(mut self, value: Vec<String>) -> Self {
+        self.branches = Some(value);
+        self
+    }
+
+    /// Sets `branches` in place; the `&mut self` form of `with_branches`.
+    pub fn set_branches(&mut self, value: Vec<String>) -> &mut Self {
+        self.branches = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `GitlabBotMergeRequestCommentFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public
 /// for reading.
 ///
@@ -3768,6 +4072,8 @@ pub enum TriggerFilters {
     GithubPullRequestMergedFilters(GithubPullRequestMergedFilters),
     GithubPullRequestLabeledFilters(GithubPullRequestLabeledFilters),
     GithubPullRequestReviewThreadFilters(GithubPullRequestReviewThreadFilters),
+    GithubCheckSuiteCompletedFilters(GithubCheckSuiteCompletedFilters),
+    GithubStatusFilters(GithubStatusFilters),
     LinearIssueStatusChangedFilters(LinearIssueStatusChangedFilters),
     LinearIssueUpdatedFilters(LinearIssueUpdatedFilters),
     SentryIssueEventFilters(SentryIssueEventFilters),
@@ -3799,17 +4105,18 @@ pub enum TriggerFilters {
     GithubDependabotAlertAssignedFilters(GithubDependabotAlertAssignedFilters),
     GithubIssueAssignedFilters(GithubIssueAssignedFilters),
     GithubTemboPullRequestOpenedFilters(GithubTemboPullRequestOpenedFilters),
+    GithubPushFilters(GithubPushFilters),
     GitlabBotMergeRequestCommentFilters(GitlabBotMergeRequestCommentFilters),
     GitlabMergeRequestReadyForReviewFilters(GitlabMergeRequestReadyForReviewFilters),
     GitlabPipelineFailedFilters(GitlabPipelineFailedFilters),
     SentryIssueCreatedFilters(SentryIssueCreatedFilters),
     GithubReleasePublishedFilters(GithubReleasePublishedFilters),
     EmptyTriggerFilters(EmptyTriggerFilters),
-    Variant52(serde_json::Value),
-    Variant53(serde_json::Value),
-    Variant54(serde_json::Value),
     Variant55(serde_json::Value),
     Variant56(serde_json::Value),
+    Variant57(serde_json::Value),
+    Variant58(serde_json::Value),
+    Variant59(serde_json::Value),
     /// A variant not recognized by this version of the SDK, preserved verbatim.
     ///
     /// Match the specific variants first. Matching this one directly is an

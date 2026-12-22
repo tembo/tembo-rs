@@ -55,6 +55,9 @@ pub struct MessagesListResponse2Item {
     pub data: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(default)]
     pub source: Option<MessagesListResponse2ItemSource>,
+    /// For an `error` message: what failed and what to do.
+    #[serde(default)]
+    pub error: Option<MessagesListResponse2ItemError>,
     pub events: Vec<MessagesListResponse2ItemEvent>,
     pub processed: bool,
     pub waiting: bool,
@@ -75,6 +78,7 @@ impl MessagesListResponse2Item {
         created_by: Option<String>,
         data: std::collections::BTreeMap<String, serde_json::Value>,
         source: Option<MessagesListResponse2ItemSource>,
+        error: Option<MessagesListResponse2ItemError>,
         events: Vec<MessagesListResponse2ItemEvent>,
         processed: bool,
         waiting: bool,
@@ -87,6 +91,7 @@ impl MessagesListResponse2Item {
             created_by,
             data,
             source,
+            error,
             events,
             processed,
             waiting,
@@ -121,6 +126,118 @@ impl MessagesListResponse2ItemSource {
             channel,
             is_dm,
             url,
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `MessagesListResponse2ItemError::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct MessagesListResponse2ItemError {
+    pub kind: MessagesListResponse2ItemErrorKind,
+    /// A plain-language title for what went wrong.
+    pub title: String,
+    /// What happened and what to do, in one sentence.
+    pub message: String,
+    /// The underlying error, secrets redacted; only the Bot's owner sees it.
+    #[serde(default)]
+    pub detail: Option<String>,
+    /// Tembo's report of the error; only the Bot's owner sees it.
+    #[serde(rename = "sentryEventId", default)]
+    pub sentry_event_id: Option<String>,
+}
+
+impl MessagesListResponse2ItemError {
+    /// Creates a new `MessagesListResponse2ItemError` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        kind: MessagesListResponse2ItemErrorKind,
+        title: impl Into<String>,
+        message: impl Into<String>,
+        detail: Option<String>,
+        sentry_event_id: Option<String>,
+    ) -> Self {
+        Self {
+            kind,
+            title: title.into(),
+            message: message.into(),
+            detail,
+            sentry_event_id,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum MessagesListResponse2ItemErrorKind {
+    #[serde(rename = "model_unavailable")]
+    ModelUnavailable,
+    #[serde(rename = "auth")]
+    Auth,
+    #[serde(rename = "credits")]
+    Credits,
+    #[serde(rename = "rate_limited")]
+    RateLimited,
+    #[serde(rename = "context_limit")]
+    ContextLimit,
+    #[serde(rename = "tool_failed")]
+    ToolFailed,
+    #[serde(rename = "timeout")]
+    Timeout,
+    #[serde(rename = "slack_failed")]
+    SlackFailed,
+    #[serde(rename = "internal")]
+    Internal,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl MessagesListResponse2ItemErrorKind {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::ModelUnavailable => "model_unavailable",
+            Self::Auth => "auth",
+            Self::Credits => "credits",
+            Self::RateLimited => "rate_limited",
+            Self::ContextLimit => "context_limit",
+            Self::ToolFailed => "tool_failed",
+            Self::Timeout => "timeout",
+            Self::SlackFailed => "slack_failed",
+            Self::Internal => "internal",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for MessagesListResponse2ItemErrorKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for MessagesListResponse2ItemErrorKind {
+    fn from(value: &str) -> Self {
+        match value {
+            "model_unavailable" => Self::ModelUnavailable,
+            "auth" => Self::Auth,
+            "credits" => Self::Credits,
+            "rate_limited" => Self::RateLimited,
+            "context_limit" => Self::ContextLimit,
+            "tool_failed" => Self::ToolFailed,
+            "timeout" => Self::Timeout,
+            "slack_failed" => Self::SlackFailed,
+            "internal" => Self::Internal,
+            other => Self::Unknown(other.to_owned()),
         }
     }
 }
@@ -489,6 +606,9 @@ pub struct MessagesCreateResponse2 {
     pub data: std::collections::BTreeMap<String, serde_json::Value>,
     #[serde(default)]
     pub source: Option<MessagesCreateResponse2Source>,
+    /// For an `error` message: what failed and what to do.
+    #[serde(default)]
+    pub error: Option<MessagesCreateResponse2Error>,
     pub events: Vec<MessagesCreateResponse2Event>,
     pub processed: bool,
     pub waiting: bool,
@@ -509,6 +629,7 @@ impl MessagesCreateResponse2 {
         created_by: Option<String>,
         data: std::collections::BTreeMap<String, serde_json::Value>,
         source: Option<MessagesCreateResponse2Source>,
+        error: Option<MessagesCreateResponse2Error>,
         events: Vec<MessagesCreateResponse2Event>,
         processed: bool,
         waiting: bool,
@@ -521,6 +642,7 @@ impl MessagesCreateResponse2 {
             created_by,
             data,
             source,
+            error,
             events,
             processed,
             waiting,
@@ -555,6 +677,118 @@ impl MessagesCreateResponse2Source {
             channel,
             is_dm,
             url,
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `MessagesCreateResponse2Error::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct MessagesCreateResponse2Error {
+    pub kind: MessagesCreateResponse2ErrorKind,
+    /// A plain-language title for what went wrong.
+    pub title: String,
+    /// What happened and what to do, in one sentence.
+    pub message: String,
+    /// The underlying error, secrets redacted; only the Bot's owner sees it.
+    #[serde(default)]
+    pub detail: Option<String>,
+    /// Tembo's report of the error; only the Bot's owner sees it.
+    #[serde(rename = "sentryEventId", default)]
+    pub sentry_event_id: Option<String>,
+}
+
+impl MessagesCreateResponse2Error {
+    /// Creates a new `MessagesCreateResponse2Error` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        kind: MessagesCreateResponse2ErrorKind,
+        title: impl Into<String>,
+        message: impl Into<String>,
+        detail: Option<String>,
+        sentry_event_id: Option<String>,
+    ) -> Self {
+        Self {
+            kind,
+            title: title.into(),
+            message: message.into(),
+            detail,
+            sentry_event_id,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum MessagesCreateResponse2ErrorKind {
+    #[serde(rename = "model_unavailable")]
+    ModelUnavailable,
+    #[serde(rename = "auth")]
+    Auth,
+    #[serde(rename = "credits")]
+    Credits,
+    #[serde(rename = "rate_limited")]
+    RateLimited,
+    #[serde(rename = "context_limit")]
+    ContextLimit,
+    #[serde(rename = "tool_failed")]
+    ToolFailed,
+    #[serde(rename = "timeout")]
+    Timeout,
+    #[serde(rename = "slack_failed")]
+    SlackFailed,
+    #[serde(rename = "internal")]
+    Internal,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl MessagesCreateResponse2ErrorKind {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::ModelUnavailable => "model_unavailable",
+            Self::Auth => "auth",
+            Self::Credits => "credits",
+            Self::RateLimited => "rate_limited",
+            Self::ContextLimit => "context_limit",
+            Self::ToolFailed => "tool_failed",
+            Self::Timeout => "timeout",
+            Self::SlackFailed => "slack_failed",
+            Self::Internal => "internal",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for MessagesCreateResponse2ErrorKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for MessagesCreateResponse2ErrorKind {
+    fn from(value: &str) -> Self {
+        match value {
+            "model_unavailable" => Self::ModelUnavailable,
+            "auth" => Self::Auth,
+            "credits" => Self::Credits,
+            "rate_limited" => Self::RateLimited,
+            "context_limit" => Self::ContextLimit,
+            "tool_failed" => Self::ToolFailed,
+            "timeout" => Self::Timeout,
+            "slack_failed" => Self::SlackFailed,
+            "internal" => Self::Internal,
+            other => Self::Unknown(other.to_owned()),
         }
     }
 }

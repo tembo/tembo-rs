@@ -428,6 +428,8 @@ pub struct ProjectsListResponseItem {
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "activeSnapshots")]
     pub active_snapshots: Vec<ProjectsListResponseItemActiveSnapshot>,
+    #[serde(rename = "hostDeviceId", default)]
+    pub host_device_id: Option<String>,
     #[serde(rename = "resourceSettings", default)]
     pub resource_settings: Option<ProjectsListResponseItemResourceSettings>,
     #[serde(rename = "agentInstructions", default)]
@@ -463,6 +465,7 @@ impl ProjectsListResponseItem {
         setup_script: Option<String>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
         active_snapshots: Vec<ProjectsListResponseItemActiveSnapshot>,
+        host_device_id: Option<String>,
         resource_settings: Option<ProjectsListResponseItemResourceSettings>,
         agent_instructions: Option<String>,
         code_repository_ids: Option<Vec<String>>,
@@ -483,6 +486,7 @@ impl ProjectsListResponseItem {
             setup_script,
             updated_at,
             active_snapshots,
+            host_device_id,
             resource_settings,
             agent_instructions,
             code_repository_ids,
@@ -835,6 +839,30 @@ pub enum ProjectsListResponseItemColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -853,6 +881,18 @@ impl ProjectsListResponseItemColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -876,6 +916,18 @@ impl From<&str> for ProjectsListResponseItemColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -1222,6 +1274,8 @@ pub struct ProjectsCreateResponseProject {
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "activeSnapshots")]
     pub active_snapshots: Vec<ProjectsCreateResponseProjectActiveSnapshot>,
+    #[serde(rename = "hostDeviceId", default)]
+    pub host_device_id: Option<String>,
     #[serde(rename = "resourceSettings", default)]
     pub resource_settings: Option<ProjectsCreateResponseProjectResourceSettings>,
     #[serde(rename = "agentInstructions", default)]
@@ -1257,6 +1311,7 @@ impl ProjectsCreateResponseProject {
         setup_script: Option<String>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
         active_snapshots: Vec<ProjectsCreateResponseProjectActiveSnapshot>,
+        host_device_id: Option<String>,
         resource_settings: Option<ProjectsCreateResponseProjectResourceSettings>,
         agent_instructions: Option<String>,
         code_repository_ids: Option<Vec<String>>,
@@ -1277,6 +1332,7 @@ impl ProjectsCreateResponseProject {
             setup_script,
             updated_at,
             active_snapshots,
+            host_device_id,
             resource_settings,
             agent_instructions,
             code_repository_ids,
@@ -1635,6 +1691,30 @@ pub enum ProjectsCreateResponseProjectColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -1653,6 +1733,18 @@ impl ProjectsCreateResponseProjectColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -1676,6 +1768,18 @@ impl From<&str> for ProjectsCreateResponseProjectColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -2019,6 +2123,14 @@ pub struct ProjectsCreateBody {
         with = "crate::explicit_null::double_option"
     )]
     pub agent_instructions: Option<Option<String>>,
+    /// Run future sessions for this project on this device host instead of the Tembo VM fleet. Null uses Tembo VMs.
+    #[serde(
+        rename = "hostDeviceId",
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::explicit_null::double_option"
+    )]
+    pub host_device_id: Option<Option<String>>,
     /// Project display color.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color: Option<ProjectsCreateBodyColor>,
@@ -2060,6 +2172,7 @@ impl ProjectsCreateBody {
             setup_script: None,
             code_repository_ids: None,
             agent_instructions: None,
+            host_device_id: None,
             color: None,
             icon: None,
             include_deps: None,
@@ -2133,6 +2246,22 @@ impl ProjectsCreateBody {
     /// To send an explicit `null` instead, assign `agent_instructions = Some(None)` on the built value.
     pub fn set_agent_instructions(&mut self, value: impl Into<String>) -> &mut Self {
         self.agent_instructions = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `host_device_id`, which `new` leaves unset.
+    ///
+    /// To send an explicit `null` instead, assign `host_device_id = Some(None)` on the built value.
+    pub fn with_host_device_id(mut self, value: impl Into<String>) -> Self {
+        self.host_device_id = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `host_device_id` in place; the `&mut self` form of `with_host_device_id`.
+    ///
+    /// To send an explicit `null` instead, assign `host_device_id = Some(None)` on the built value.
+    pub fn set_host_device_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.host_device_id = Some(Some(value.into()));
         self
     }
 
@@ -2270,6 +2399,30 @@ pub enum ProjectsCreateBodyColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -2288,6 +2441,18 @@ impl ProjectsCreateBodyColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -2311,6 +2476,18 @@ impl From<&str> for ProjectsCreateBodyColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -2788,6 +2965,8 @@ pub struct ProjectsRetrieveResponse {
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "activeSnapshots")]
     pub active_snapshots: Vec<ProjectsRetrieveResponseActiveSnapshot>,
+    #[serde(rename = "hostDeviceId", default)]
+    pub host_device_id: Option<String>,
     #[serde(rename = "resourceSettings", default)]
     pub resource_settings: Option<ProjectsRetrieveResponseResourceSettings>,
     #[serde(rename = "agentInstructions", default)]
@@ -2823,6 +3002,7 @@ impl ProjectsRetrieveResponse {
         setup_script: Option<String>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
         active_snapshots: Vec<ProjectsRetrieveResponseActiveSnapshot>,
+        host_device_id: Option<String>,
         resource_settings: Option<ProjectsRetrieveResponseResourceSettings>,
         agent_instructions: Option<String>,
         code_repository_ids: Option<Vec<String>>,
@@ -2843,6 +3023,7 @@ impl ProjectsRetrieveResponse {
             setup_script,
             updated_at,
             active_snapshots,
+            host_device_id,
             resource_settings,
             agent_instructions,
             code_repository_ids,
@@ -3195,6 +3376,30 @@ pub enum ProjectsRetrieveResponseColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -3213,6 +3418,18 @@ impl ProjectsRetrieveResponseColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -3236,6 +3453,18 @@ impl From<&str> for ProjectsRetrieveResponseColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -3561,6 +3790,8 @@ pub struct ProjectsUpdateResponse {
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "activeSnapshots")]
     pub active_snapshots: Vec<ProjectsUpdateResponseActiveSnapshot>,
+    #[serde(rename = "hostDeviceId", default)]
+    pub host_device_id: Option<String>,
     #[serde(rename = "resourceSettings", default)]
     pub resource_settings: Option<ProjectsUpdateResponseResourceSettings>,
     #[serde(rename = "agentInstructions", default)]
@@ -3596,6 +3827,7 @@ impl ProjectsUpdateResponse {
         setup_script: Option<String>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
         active_snapshots: Vec<ProjectsUpdateResponseActiveSnapshot>,
+        host_device_id: Option<String>,
         resource_settings: Option<ProjectsUpdateResponseResourceSettings>,
         agent_instructions: Option<String>,
         code_repository_ids: Option<Vec<String>>,
@@ -3616,6 +3848,7 @@ impl ProjectsUpdateResponse {
             setup_script,
             updated_at,
             active_snapshots,
+            host_device_id,
             resource_settings,
             agent_instructions,
             code_repository_ids,
@@ -3967,6 +4200,30 @@ pub enum ProjectsUpdateResponseColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -3985,6 +4242,18 @@ impl ProjectsUpdateResponseColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -4008,6 +4277,18 @@ impl From<&str> for ProjectsUpdateResponseColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -4355,6 +4636,14 @@ pub struct ProjectsUpdateBody {
         with = "crate::explicit_null::double_option"
     )]
     pub agent_instructions: Option<Option<String>>,
+    /// Run future sessions for this project on this device host instead of the Tembo VM fleet. Null uses Tembo VMs.
+    #[serde(
+        rename = "hostDeviceId",
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "crate::explicit_null::double_option"
+    )]
+    pub host_device_id: Option<Option<String>>,
     /// Project display color.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color: Option<ProjectsUpdateBodyColor>,
@@ -4406,6 +4695,7 @@ impl ProjectsUpdateBody {
             setup_script: None,
             code_repository_ids: None,
             agent_instructions: None,
+            host_device_id: None,
             color: None,
             icon: None,
             include_deps: None,
@@ -4493,6 +4783,22 @@ impl ProjectsUpdateBody {
     /// To send an explicit `null` instead, assign `agent_instructions = Some(None)` on the built value.
     pub fn set_agent_instructions(&mut self, value: impl Into<String>) -> &mut Self {
         self.agent_instructions = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `host_device_id`, which `new` leaves unset.
+    ///
+    /// To send an explicit `null` instead, assign `host_device_id = Some(None)` on the built value.
+    pub fn with_host_device_id(mut self, value: impl Into<String>) -> Self {
+        self.host_device_id = Some(Some(value.into()));
+        self
+    }
+
+    /// Sets `host_device_id` in place; the `&mut self` form of `with_host_device_id`.
+    ///
+    /// To send an explicit `null` instead, assign `host_device_id = Some(None)` on the built value.
+    pub fn set_host_device_id(&mut self, value: impl Into<String>) -> &mut Self {
+        self.host_device_id = Some(Some(value.into()));
         self
     }
 
@@ -4658,6 +4964,30 @@ pub enum ProjectsUpdateBodyColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -4676,6 +5006,18 @@ impl ProjectsUpdateBodyColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -4699,6 +5041,18 @@ impl From<&str> for ProjectsUpdateBodyColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }
@@ -5353,6 +5707,8 @@ pub struct ProjectsDuplicateResponseProject {
     pub updated_at: chrono::DateTime<chrono::FixedOffset>,
     #[serde(rename = "activeSnapshots")]
     pub active_snapshots: Vec<ProjectsDuplicateResponseProjectActiveSnapshot>,
+    #[serde(rename = "hostDeviceId", default)]
+    pub host_device_id: Option<String>,
     #[serde(rename = "resourceSettings", default)]
     pub resource_settings: Option<ProjectsDuplicateResponseProjectResourceSettings>,
     #[serde(rename = "agentInstructions", default)]
@@ -5388,6 +5744,7 @@ impl ProjectsDuplicateResponseProject {
         setup_script: Option<String>,
         updated_at: chrono::DateTime<chrono::FixedOffset>,
         active_snapshots: Vec<ProjectsDuplicateResponseProjectActiveSnapshot>,
+        host_device_id: Option<String>,
         resource_settings: Option<ProjectsDuplicateResponseProjectResourceSettings>,
         agent_instructions: Option<String>,
         code_repository_ids: Option<Vec<String>>,
@@ -5408,6 +5765,7 @@ impl ProjectsDuplicateResponseProject {
             setup_script,
             updated_at,
             active_snapshots,
+            host_device_id,
             resource_settings,
             agent_instructions,
             code_repository_ids,
@@ -5772,6 +6130,30 @@ pub enum ProjectsDuplicateResponseProjectColor {
     Purple,
     #[serde(rename = "pink")]
     Pink,
+    #[serde(rename = "bot-red")]
+    BotRed,
+    #[serde(rename = "bot-orange")]
+    BotOrange,
+    #[serde(rename = "bot-yellow")]
+    BotYellow,
+    #[serde(rename = "bot-lime")]
+    BotLime,
+    #[serde(rename = "bot-green")]
+    BotGreen,
+    #[serde(rename = "bot-teal")]
+    BotTeal,
+    #[serde(rename = "bot-sky")]
+    BotSky,
+    #[serde(rename = "bot-blue")]
+    BotBlue,
+    #[serde(rename = "bot-violet")]
+    BotViolet,
+    #[serde(rename = "bot-pink")]
+    BotPink,
+    #[serde(rename = "bot-brown")]
+    BotBrown,
+    #[serde(rename = "bot-graphite")]
+    BotGraphite,
     /// A value not known to this version of the SDK, preserved verbatim.
     #[serde(untagged)]
     Unknown(String),
@@ -5790,6 +6172,18 @@ impl ProjectsDuplicateResponseProjectColor {
             Self::Blue => "blue",
             Self::Purple => "purple",
             Self::Pink => "pink",
+            Self::BotRed => "bot-red",
+            Self::BotOrange => "bot-orange",
+            Self::BotYellow => "bot-yellow",
+            Self::BotLime => "bot-lime",
+            Self::BotGreen => "bot-green",
+            Self::BotTeal => "bot-teal",
+            Self::BotSky => "bot-sky",
+            Self::BotBlue => "bot-blue",
+            Self::BotViolet => "bot-violet",
+            Self::BotPink => "bot-pink",
+            Self::BotBrown => "bot-brown",
+            Self::BotGraphite => "bot-graphite",
             Self::Unknown(value) => value,
         }
     }
@@ -5813,6 +6207,18 @@ impl From<&str> for ProjectsDuplicateResponseProjectColor {
             "blue" => Self::Blue,
             "purple" => Self::Purple,
             "pink" => Self::Pink,
+            "bot-red" => Self::BotRed,
+            "bot-orange" => Self::BotOrange,
+            "bot-yellow" => Self::BotYellow,
+            "bot-lime" => Self::BotLime,
+            "bot-green" => Self::BotGreen,
+            "bot-teal" => Self::BotTeal,
+            "bot-sky" => Self::BotSky,
+            "bot-blue" => Self::BotBlue,
+            "bot-violet" => Self::BotViolet,
+            "bot-pink" => Self::BotPink,
+            "bot-brown" => Self::BotBrown,
+            "bot-graphite" => Self::BotGraphite,
             other => Self::Unknown(other.to_owned()),
         }
     }

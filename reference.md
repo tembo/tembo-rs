@@ -2224,6 +2224,9 @@ Retrieve a Bot template
 - `GithubTemboPullRequestOpenedFilters`
 - `GithubWorkflowRunFailedFilters`
 - `GithubWorkflowRunCompletedFilters`
+- `GithubCheckSuiteCompletedFilters`
+- `GithubStatusFilters`
+- `GithubPushFilters`
 - `GitlabBotMergeRequestCommentFilters`
 - `GitlabIssueClosedFilters`
 - `GitlabIssueOpenedFilters`
