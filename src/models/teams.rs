@@ -294,7 +294,7 @@ pub struct TeamsCreateBody {
     /// Team icon, from the project icons.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<TeamsCreateBodyIcon>,
-    /// Team icon color, from the project colors.
+    /// Team icon color.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color: Option<TeamsCreateBodyColor>,
 }
@@ -840,7 +840,7 @@ pub struct TeamsUpdateBody {
     /// Team icon, from the project icons.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub icon: Option<TeamsUpdateBodyIcon>,
-    /// Team icon color, from the project colors.
+    /// Team icon color.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub color: Option<TeamsUpdateBodyColor>,
 }

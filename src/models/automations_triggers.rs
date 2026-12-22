@@ -2903,6 +2903,8 @@ pub enum TriggerFiltersOutput {
     GithubWorkflowRunFailedFilters(GithubWorkflowRunFailedFilters),
     PagerDutyIncidentFilters(PagerDutyIncidentFilters),
     SentryIssueChangedFilters(SentryIssueChangedFilters),
+    GithubCheckSuiteCompletedFilters(GithubCheckSuiteCompletedFilters),
+    GithubStatusFilters(GithubStatusFilters),
     LinearIssueStatusChangedFilters(LinearIssueStatusChangedFilters),
     LinearIssueUpdatedFilters(LinearIssueUpdatedFilters),
     SentryIssueEventFilters(SentryIssueEventFilters),
@@ -2932,17 +2934,18 @@ pub enum TriggerFiltersOutput {
     GithubDependabotAlertAssignedFilters(GithubDependabotAlertAssignedFilters),
     GithubIssueAssignedFilters(GithubIssueAssignedFilters),
     GithubTemboPullRequestOpenedFilters(GithubTemboPullRequestOpenedFilters),
+    GithubPushFilters(GithubPushFilters),
     GitlabBotMergeRequestCommentFilters(GitlabBotMergeRequestCommentFilters),
     GitlabMergeRequestReadyForReviewFilters(GitlabMergeRequestReadyForReviewFilters),
     GitlabPipelineFailedFilters(GitlabPipelineFailedFilters),
     SentryIssueCreatedFilters(SentryIssueCreatedFilters),
     GithubReleasePublishedFilters(GithubReleasePublishedFilters),
     EmptyTriggerFilters(EmptyTriggerFilters),
-    Variant52(serde_json::Value),
-    Variant53(serde_json::Value),
-    Variant54(serde_json::Value),
     Variant55(serde_json::Value),
     Variant56(serde_json::Value),
+    Variant57(serde_json::Value),
+    Variant58(serde_json::Value),
+    Variant59(serde_json::Value),
     /// A variant not recognized by this version of the SDK, preserved verbatim.
     ///
     /// Match the specific variants first. Matching this one directly is an
@@ -3605,6 +3608,128 @@ impl From<&str> for GithubWorkflowRunCompletedFiltersConclusion {
             "action_required" => Self::ActionRequired,
             "stale" => Self::Stale,
             "skipped" => Self::Skipped,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum GithubCheckSuiteCompletedFiltersConclusion {
+    #[serde(rename = "success")]
+    Success,
+    #[serde(rename = "failure")]
+    Failure,
+    #[serde(rename = "neutral")]
+    Neutral,
+    #[serde(rename = "cancelled")]
+    Cancelled,
+    #[serde(rename = "timed_out")]
+    TimedOut,
+    #[serde(rename = "action_required")]
+    ActionRequired,
+    #[serde(rename = "stale")]
+    Stale,
+    #[serde(rename = "skipped")]
+    Skipped,
+    #[serde(rename = "startup_failure")]
+    StartupFailure,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl GithubCheckSuiteCompletedFiltersConclusion {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Success => "success",
+            Self::Failure => "failure",
+            Self::Neutral => "neutral",
+            Self::Cancelled => "cancelled",
+            Self::TimedOut => "timed_out",
+            Self::ActionRequired => "action_required",
+            Self::Stale => "stale",
+            Self::Skipped => "skipped",
+            Self::StartupFailure => "startup_failure",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for GithubCheckSuiteCompletedFiltersConclusion {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for GithubCheckSuiteCompletedFiltersConclusion {
+    fn from(value: &str) -> Self {
+        match value {
+            "success" => Self::Success,
+            "failure" => Self::Failure,
+            "neutral" => Self::Neutral,
+            "cancelled" => Self::Cancelled,
+            "timed_out" => Self::TimedOut,
+            "action_required" => Self::ActionRequired,
+            "stale" => Self::Stale,
+            "skipped" => Self::Skipped,
+            "startup_failure" => Self::StartupFailure,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum GithubStatusFiltersState {
+    #[serde(rename = "pending")]
+    Pending,
+    #[serde(rename = "success")]
+    Success,
+    #[serde(rename = "failure")]
+    Failure,
+    #[serde(rename = "error")]
+    Error,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl GithubStatusFiltersState {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Pending => "pending",
+            Self::Success => "success",
+            Self::Failure => "failure",
+            Self::Error => "error",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for GithubStatusFiltersState {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for GithubStatusFiltersState {
+    fn from(value: &str) -> Self {
+        match value {
+            "pending" => Self::Pending,
+            "success" => Self::Success,
+            "failure" => Self::Failure,
+            "error" => Self::Error,
             other => Self::Unknown(other.to_owned()),
         }
     }
