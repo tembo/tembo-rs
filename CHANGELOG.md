@@ -1,5 +1,25 @@
 # Changelog
 
+## [0.30.0](https://github.com/tembo/tembo-rs/compare/v0.29.0...v0.30.0) (2026-12-23)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 4 breaking changes to the SDK surface.
+    - variants `models::TriggerFilters.Variant55` — variant only in before (breaking: removed; Variant60, Variant61, GithubCodeScanningAlertFilters (and 1 more) appeared in its place, likely a rename)
+    - variants `models::TriggerFilters.Variant56` — variant only in before (breaking: removed; Variant60, Variant61, GithubCodeScanningAlertFilters (and 1 more) appeared in its place, likely a rename)
+    - variants `models::TriggerFiltersOutput.Variant55` — variant only in before (breaking: removed; Variant60, Variant61, GithubCodeScanningAlertFilters (and 1 more) appeared in its place, likely a rename)
+    - …and 1 more breaking change (see the commit body)
+
+### Features
+
+* **api:** update SDK surface (42 changes) ([130498b](https://github.com/tembo/tembo-rs/commit/130498bc4d881cedd5bb9e51418acd12aa56cccd))
+
+
+### Chores
+
+* **api:** update SDK repository content ([fcf41fd](https://github.com/tembo/tembo-rs/commit/fcf41fda2c1a15ea03bace1b5695965f78c11cc5))
+
 ## [0.29.0](https://github.com/tembo/tembo-rs/compare/v0.28.0...v0.29.0) (2026-12-22)
 
 
