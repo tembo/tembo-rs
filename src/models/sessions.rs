@@ -9777,6 +9777,204 @@ impl From<&str> for SessionsListEventsResponseItemProvider {
     }
 }
 
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SessionsWaitResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SessionsWaitResponse {
+    pub id: String,
+    /// finished: no work is running or queued, and state.current says how it ended. needsInput: the agent is blocked on a question; read it with listSessionInputs and answer with updateSessionInput. timedOut: it is still working, so wait again.
+    pub outcome: SessionsWaitResponseOutcome,
+    pub state: SessionsWaitResponseState,
+    /// The agent's final reply, when the session finished and its latest turn completed.
+    #[serde(default)]
+    pub reply: Option<String>,
+}
+
+impl SessionsWaitResponse {
+    /// Creates a new `SessionsWaitResponse` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        id: impl Into<String>,
+        outcome: SessionsWaitResponseOutcome,
+        state: SessionsWaitResponseState,
+        reply: Option<String>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            outcome,
+            state,
+            reply,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SessionsWaitResponseOutcome {
+    #[serde(rename = "finished")]
+    Finished,
+    #[serde(rename = "needsInput")]
+    NeedsInput,
+    #[serde(rename = "timedOut")]
+    TimedOut,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SessionsWaitResponseOutcome {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Finished => "finished",
+            Self::NeedsInput => "needsInput",
+            Self::TimedOut => "timedOut",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SessionsWaitResponseOutcome {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SessionsWaitResponseOutcome {
+    fn from(value: &str) -> Self {
+        match value {
+            "finished" => Self::Finished,
+            "needsInput" => Self::NeedsInput,
+            "timedOut" => Self::TimedOut,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `SessionsWaitResponseState::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct SessionsWaitResponseState {
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub current: Option<SessionsWaitResponseStateCurrent>,
+    #[serde(rename = "isQueued")]
+    pub is_queued: bool,
+    #[serde(rename = "isCancelled")]
+    pub is_cancelled: bool,
+    #[serde(rename = "isCompleted")]
+    pub is_completed: bool,
+    #[serde(rename = "isFailed")]
+    pub is_failed: bool,
+    #[serde(rename = "inProgress")]
+    pub in_progress: bool,
+    #[serde(rename = "needsInput")]
+    pub needs_input: bool,
+}
+
+impl SessionsWaitResponseState {
+    /// Creates a new `SessionsWaitResponseState` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `SessionsWaitResponseState::new(…).with_current(…)`.
+    pub fn new(
+        is_queued: bool,
+        is_cancelled: bool,
+        is_completed: bool,
+        is_failed: bool,
+        in_progress: bool,
+        needs_input: bool,
+    ) -> Self {
+        Self {
+            current: None,
+            is_queued,
+            is_cancelled,
+            is_completed,
+            is_failed,
+            in_progress,
+            needs_input,
+        }
+    }
+
+    /// Sets `current`, which `new` leaves unset.
+    pub fn with_current(mut self, value: SessionsWaitResponseStateCurrent) -> Self {
+        self.current = Some(value);
+        self
+    }
+
+    /// Sets `current` in place; the `&mut self` form of `with_current`.
+    pub fn set_current(&mut self, value: SessionsWaitResponseStateCurrent) -> &mut Self {
+        self.current = Some(value);
+        self
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum SessionsWaitResponseStateCurrent {
+    #[serde(rename = "inProgress")]
+    InProgress,
+    #[serde(rename = "queued")]
+    Queued,
+    #[serde(rename = "completed")]
+    Completed,
+    #[serde(rename = "failed")]
+    Failed,
+    #[serde(rename = "cancelled")]
+    Cancelled,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl SessionsWaitResponseStateCurrent {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::InProgress => "inProgress",
+            Self::Queued => "queued",
+            Self::Completed => "completed",
+            Self::Failed => "failed",
+            Self::Cancelled => "cancelled",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for SessionsWaitResponseStateCurrent {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for SessionsWaitResponseStateCurrent {
+    fn from(value: &str) -> Self {
+        match value {
+            "inProgress" => Self::InProgress,
+            "queued" => Self::Queued,
+            "completed" => Self::Completed,
+            "failed" => Self::Failed,
+            "cancelled" => Self::Cancelled,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
 /// Match on `as_str()` (or build one with `From<&str>`) when you need a value
 /// this SDK version does not know. Matching `Unknown(_)` directly is an
 /// anti-pattern: that arm silently stops matching once a future SDK release

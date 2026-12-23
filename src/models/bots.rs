@@ -661,7 +661,7 @@ impl From<&str> for BotsCreateResponseInferenceFallbackProvider {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct BotsCreateBody {
-    /// The model the Bot runs on: a name from the list of Bot models. Defaults to claude-opus-5-5 when creating.
+    /// The model the Bot runs on: a name from the list of Bot models. Defaults to claude-opus-5-6 when creating.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
     /// Reasoning effort, if the model offers it. Null uses the model's default.
@@ -1861,7 +1861,7 @@ impl From<&str> for BotsUpdateResponseInferenceFallbackProvider {
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
 #[non_exhaustive]
 pub struct BotsUpdateBody {
-    /// The model the Bot runs on: a name from the list of Bot models. Defaults to claude-opus-5-5 when creating.
+    /// The model the Bot runs on: a name from the list of Bot models. Defaults to claude-opus-5-6 when creating.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
     /// Reasoning effort, if the model offers it. Null uses the model's default.
@@ -2368,6 +2368,245 @@ impl BotsDraftFromSessionBody {
     pub fn new(session_id: impl Into<String>) -> Self {
         Self {
             session_id: session_id.into(),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BotsResumeResponse::new` and the `with_*` setters rather than a struct literal. Fields stay public for reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BotsResumeResponse {
+    pub id: String,
+    pub role: String,
+    pub content: String,
+    #[serde(rename = "createdBy", default)]
+    pub created_by: Option<String>,
+    pub data: std::collections::BTreeMap<String, serde_json::Value>,
+    #[serde(default)]
+    pub source: Option<BotsResumeResponseSource>,
+    /// For an `error` message: what failed and what to do.
+    #[serde(default)]
+    pub error: Option<BotsResumeResponseError>,
+    pub events: Vec<BotsResumeResponseEvent>,
+    pub processed: bool,
+    pub waiting: bool,
+    #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
+    pub created_at: chrono::DateTime<chrono::FixedOffset>,
+}
+
+impl BotsResumeResponse {
+    /// Creates a new `BotsResumeResponse` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new(
+        id: impl Into<String>,
+        role: impl Into<String>,
+        content: impl Into<String>,
+        created_by: Option<String>,
+        data: std::collections::BTreeMap<String, serde_json::Value>,
+        source: Option<BotsResumeResponseSource>,
+        error: Option<BotsResumeResponseError>,
+        events: Vec<BotsResumeResponseEvent>,
+        processed: bool,
+        waiting: bool,
+        created_at: chrono::DateTime<chrono::FixedOffset>,
+    ) -> Self {
+        Self {
+            id: id.into(),
+            role: role.into(),
+            content: content.into(),
+            created_by,
+            data,
+            source,
+            error,
+            events,
+            processed,
+            waiting,
+            created_at,
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BotsResumeResponseSource::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BotsResumeResponseSource {
+    pub r#type: String,
+    #[serde(default)]
+    pub channel: Option<String>,
+    #[serde(rename = "isDm")]
+    pub is_dm: bool,
+    #[serde(default)]
+    pub url: Option<String>,
+}
+
+impl BotsResumeResponseSource {
+    /// Creates a new `BotsResumeResponseSource` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(r#type: impl Into<String>, channel: Option<String>, is_dm: bool, url: Option<String>) -> Self {
+        Self {
+            r#type: r#type.into(),
+            channel,
+            is_dm,
+            url,
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BotsResumeResponseError::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BotsResumeResponseError {
+    pub kind: BotsResumeResponseErrorKind,
+    /// A plain-language title for what went wrong.
+    pub title: String,
+    /// What happened and what to do, in one sentence.
+    pub message: String,
+    /// The underlying error, secrets redacted; only the Bot's owner sees it.
+    #[serde(default)]
+    pub detail: Option<String>,
+    /// Tembo's report of the error; only the Bot's owner sees it.
+    #[serde(rename = "sentryEventId", default)]
+    pub sentry_event_id: Option<String>,
+}
+
+impl BotsResumeResponseError {
+    /// Creates a new `BotsResumeResponseError` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        kind: BotsResumeResponseErrorKind,
+        title: impl Into<String>,
+        message: impl Into<String>,
+        detail: Option<String>,
+        sentry_event_id: Option<String>,
+    ) -> Self {
+        Self {
+            kind,
+            title: title.into(),
+            message: message.into(),
+            detail,
+            sentry_event_id,
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum BotsResumeResponseErrorKind {
+    #[serde(rename = "model_unavailable")]
+    ModelUnavailable,
+    #[serde(rename = "auth")]
+    Auth,
+    #[serde(rename = "credits")]
+    Credits,
+    #[serde(rename = "rate_limited")]
+    RateLimited,
+    #[serde(rename = "context_limit")]
+    ContextLimit,
+    #[serde(rename = "tool_failed")]
+    ToolFailed,
+    #[serde(rename = "timeout")]
+    Timeout,
+    #[serde(rename = "slack_failed")]
+    SlackFailed,
+    #[serde(rename = "internal")]
+    Internal,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl BotsResumeResponseErrorKind {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::ModelUnavailable => "model_unavailable",
+            Self::Auth => "auth",
+            Self::Credits => "credits",
+            Self::RateLimited => "rate_limited",
+            Self::ContextLimit => "context_limit",
+            Self::ToolFailed => "tool_failed",
+            Self::Timeout => "timeout",
+            Self::SlackFailed => "slack_failed",
+            Self::Internal => "internal",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for BotsResumeResponseErrorKind {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for BotsResumeResponseErrorKind {
+    fn from(value: &str) -> Self {
+        match value {
+            "model_unavailable" => Self::ModelUnavailable,
+            "auth" => Self::Auth,
+            "credits" => Self::Credits,
+            "rate_limited" => Self::RateLimited,
+            "context_limit" => Self::ContextLimit,
+            "tool_failed" => Self::ToolFailed,
+            "timeout" => Self::Timeout,
+            "slack_failed" => Self::SlackFailed,
+            "internal" => Self::Internal,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `BotsResumeResponseEvent::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct BotsResumeResponseEvent {
+    #[serde(serialize_with = "crate::number::serialize")]
+    pub id: f64,
+    #[serde(rename = "eventType")]
+    pub event_type: String,
+    #[serde(rename = "eventData")]
+    pub event_data: std::collections::BTreeMap<String, serde_json::Value>,
+    pub provider: String,
+    #[serde(rename = "createdAt", deserialize_with = "crate::datetime::deserialize")]
+    pub created_at: chrono::DateTime<chrono::FixedOffset>,
+}
+
+impl BotsResumeResponseEvent {
+    /// Creates a new `BotsResumeResponseEvent` from its required fields, leaving every optional one unset.
+    ///
+    /// The arguments follow the order the API declares these fields in. A required field the API adds is a new
+    /// argument, which is a breaking change either way.
+    pub fn new(
+        id: f64,
+        event_type: impl Into<String>,
+        event_data: std::collections::BTreeMap<String, serde_json::Value>,
+        provider: impl Into<String>,
+        created_at: chrono::DateTime<chrono::FixedOffset>,
+    ) -> Self {
+        Self {
+            id,
+            event_type: event_type.into(),
+            event_data,
+            provider: provider.into(),
+            created_at,
         }
     }
 }

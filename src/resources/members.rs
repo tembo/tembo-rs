@@ -699,7 +699,7 @@ impl UpdateRequestBuilder {
             .await
     }
 }
-/// Remove an active member or revoke a pending invitation.
+/// Remove an active member or revoke a pending invitation. Pass `me` as the member ID to leave the organization.
 #[must_use = "a request builder does nothing until `.send().await` is called"]
 pub struct DeleteRequestBuilder {
     client: crate::client::Tembo,

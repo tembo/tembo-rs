@@ -985,6 +985,14 @@ List session events
 - Response body: `application/json`
 - Errors: `400, 401, 403, 404, 409, 500, 502`
 
+### client.sessions().wait(…)
+
+Wait for a session
+
+- HTTP: `GET /v1/sessions/{sessionId}/wait`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 409, 500, 502`
+
 ### client.sessions().sources().list()
 
 List session sources
@@ -1933,6 +1941,14 @@ Draft a Bot from a session
 - Response body: `application/json`
 - Errors: `400, 401, 403, 404`
 
+### client.bots().resume(…)
+
+Resume a Bot's stopped turn
+
+- HTTP: `POST /v1/bots/{botId}/resume`
+- Response body: `application/json`
+- Errors: `400, 401, 403, 404, 409`
+
 ### client.bots().models().list()
 
 List available Bot models
@@ -2207,6 +2223,8 @@ Retrieve a Bot template
 - `BitbucketPullRequestOpenedFilters`
 - `GithubCreateFilters`
 - `GithubDependabotAlertAssignedFilters`
+- `GithubCodeScanningAlertFilters`
+- `GithubSecretScanningAlertFilters`
 - `GithubIssueAssignedFilters`
 - `GithubIssueClosedFilters`
 - `GithubIssueCommentCreatedFilters`

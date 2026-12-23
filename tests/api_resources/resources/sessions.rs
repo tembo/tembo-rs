@@ -327,3 +327,40 @@ async fn list_events_all_params() {
     )
     .await;
 }
+
+#[tokio::test]
+async fn wait_required_params() {
+    crate::smoke_case(
+        "sessions.wait:required",
+        "wait",
+        "/v1/sessions/{sessionId}/wait",
+        |client| async move {
+            let _ = client
+                .sessions()
+                .wait("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
+
+#[tokio::test]
+async fn wait_all_params() {
+    crate::smoke_case(
+        "sessions.wait:all",
+        "wait",
+        "/v1/sessions/{sessionId}/wait",
+        |client| async move {
+            let _ = client
+                .sessions()
+                .wait("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .timeout_seconds(50)
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}
