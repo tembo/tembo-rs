@@ -221,7 +221,7 @@ impl ListRequestBuilder {
             .await
     }
 }
-/// Send a task or follow-up message to an existing session, resume work, or steer an active agent turn using deliveryMode.
+/// Send a task or follow-up message to an existing session, resume work, or steer an active agent turn using deliveryMode. The agent works in the background: call waitForSession to be notified when it finishes.
 #[must_use = "a request builder does nothing until `.send().await` is called"]
 pub struct CreateRequestBuilder {
     client: crate::client::Tembo,

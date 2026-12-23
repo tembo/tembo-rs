@@ -153,6 +153,7 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [Import a chat as a session](#import-a-chat-as-a-session)
   - [Stop a session](#stop-a-session)
   - [List session events](#list-session-events)
+  - [Wait for a session](#wait-for-a-session)
   - [`Sessions Sources`](#sessions-sources)
     - [List session sources](#list-session-sources)
     - [Retrieve a session source](#retrieve-a-session-source)
@@ -298,6 +299,7 @@ Complete reference of every operation, grouped by resource. See [the README](./R
   - [Delete a Bot](#delete-a-bot)
   - [Stop a Bot's current turn](#stop-a-bots-current-turn)
   - [Draft a Bot from a session](#draft-a-bot-from-a-session)
+  - [Resume a Bot's stopped turn](#resume-a-bots-stopped-turn)
   - [`Bots Models`](#bots-models)
     - [List available Bot models](#list-available-bot-models)
   - [`Bots Messages`](#bots-messages)
@@ -819,7 +821,7 @@ let response = client
 
 #### Remove an organization member
 
-Remove an active member or revoke a pending invitation.
+Remove an active member or revoke a pending invitation. Pass `me` as the member ID to leave the organization.
 
 | Direction | Type |
 | --- | --- |
@@ -1771,7 +1773,7 @@ let response = client.messages().list().send().await?;
 
 ### Create a message
 
-Send a task or follow-up message to an existing session, resume work, or steer an active agent turn using deliveryMode.
+Send a task or follow-up message to an existing session, resume work, or steer an active agent turn using deliveryMode. The agent works in the background: call waitForSession to be notified when it finishes.
 
 | Direction | Type |
 | --- | --- |
@@ -2146,7 +2148,7 @@ let response = client.sessions().list().send().await?;
 
 ### Create a session
 
-Create a session for a task. Provide the initial prompt in description and optionally configure its repositories, agent, and Build (normal) or Plan (planning) mode. New sessions are private to their creator until shared through grants.
+Create a session for a task. Provide the initial prompt in description and optionally configure its repositories, agent, and Build (normal) or Plan (planning) mode. New sessions are private to their creator until shared through grants. The agent works in the background: call waitForSession to be notified when it finishes.
 
 | Direction | Type |
 | --- | --- |
@@ -2291,6 +2293,22 @@ List recorded session stream events with cursor pagination.
 let response = client
     .sessions()
     .list_events("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+    .send()
+    .await?;
+```
+
+### Wait for a session
+
+Be notified when a session's work is done, instead of polling it: the request stays open and returns as soon as the session finishes or needs input, with the agent's final reply. If it returns timedOut, the session is still working; call it again. Follow-ups already queued count as work to wait for. Bots don't need it: sessions they start report back to them.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`SessionsWaitResponse`](./src/models/sessions.rs) |
+
+```rust
+let response = client
+    .sessions()
+    .wait("7c9e6679-7425-40de-944b-e07fc1f90ae7")
     .send()
     .await?;
 ```
@@ -4111,7 +4129,7 @@ let response = client.bots().list().send().await?;
 
 ### Create a Bot
 
-Create a Bot: a long-lived agent with a name and standing instructions that can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission. `projectId` is optional: with an active project in this workspace, the sessions the Bot starts use its environment and repositories; without one, they start without a project unless the Bot names one. `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
+Create a Bot: a long-lived agent with a name and standing instructions that can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission. `projectId` is optional: with an active project in this workspace, the sessions the Bot starts use its environment and repositories; without one, they start without a project unless the Bot names one. `model` defaults to claude-opus-5-6 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
 
 | Direction | Type |
 | --- | --- |
@@ -4203,6 +4221,22 @@ let response = client
     .draft_from_session(BotsDraftFromSessionBody::new(
         "7c9e6679-7425-40de-944b-e07fc1f90ae7".to_string(),
     ))
+    .send()
+    .await?;
+```
+
+### Resume a Bot's stopped turn
+
+Run a Bot's latest stopped turn again. Adds a message from the caller that quotes the stopped messages and asks the Bot to finish where it left off, then wakes it. Fails while the Bot is working, while messages wait to run, or when its latest turn wasn't stopped.
+
+| Direction | Type |
+| --- | --- |
+| Response | [`BotsResumeResponse`](./src/models/bots.rs) |
+
+```rust
+let response = client
+    .bots()
+    .resume("7c9e6679-7425-40de-944b-e07fc1f90ae7")
     .send()
     .await?;
 ```

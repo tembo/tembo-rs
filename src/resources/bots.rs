@@ -46,6 +46,11 @@ impl BotsResource {
         DraftFromSessionRequestBuilder::new(self.client.clone(), body)
     }
 
+    /// Resume a Bot's stopped turn
+    pub fn resume(&self, bot_id: impl Into<String>) -> ResumeRequestBuilder {
+        ResumeRequestBuilder::new(self.client.clone(), bot_id.into())
+    }
+
     pub fn models(&self) -> crate::resources::bots_models::BotsModelsResource {
         crate::resources::bots_models::BotsModelsResource::new(self.client.clone())
     }
@@ -245,7 +250,7 @@ impl ListRequestBuilder {
             .await
     }
 }
-/// Create a Bot: a long-lived agent with a name and standing instructions that can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission. `projectId` is optional: with an active project in this workspace, the sessions the Bot starts use its environment and repositories; without one, they start without a project unless the Bot names one. `model` defaults to claude-opus-5-5 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
+/// Create a Bot: a long-lived agent with a name and standing instructions that can be messaged. The caller becomes its owner, and it is private to them unless `share` names others. It needs the `bot:write` permission. `projectId` is optional: with an active project in this workspace, the sessions the Bot starts use its environment and repositories; without one, they start without a project unless the Bot names one. `model` defaults to claude-opus-5-6 with the model's default effort and fast mode off. With `templateId`, the Bot starts from that template: its name, instructions, look and model settings fill in whatever the request leaves out, and a template model the workspace lacks falls back to the default.
 #[must_use = "a request builder does nothing until `.send().await` is called"]
 pub struct CreateRequestBuilder {
     client: crate::client::Tembo,
@@ -1129,6 +1134,155 @@ impl DraftFromSessionRequestBuilder {
         };
         self.client
             .send::<Box<crate::models::BotsDraftFromSessionResponse>, _>(
+                http::Method::POST,
+                &path,
+                &query,
+                &headers,
+                body,
+                true,
+                overrides,
+            )
+            .await
+    }
+}
+/// Run a Bot's latest stopped turn again. Adds a message from the caller that quotes the stopped messages and asks the Bot to finish where it left off, then wakes it. Fails while the Bot is working, while messages wait to run, or when its latest turn wasn't stopped.
+#[must_use = "a request builder does nothing until `.send().await` is called"]
+pub struct ResumeRequestBuilder {
+    client: crate::client::Tembo,
+    bot_id: String,
+    idempotency_key: Option<String>,
+    timeout: Option<std::time::Duration>,
+    max_retries: Option<u32>,
+    extra_header: Vec<(String, String)>,
+    extra_query: Vec<(String, String)>,
+    extra_body: Vec<(String, serde_json::Value)>,
+}
+
+impl ResumeRequestBuilder {
+    fn new(client: crate::client::Tembo, bot_id: String) -> Self {
+        Self {
+            client,
+            bot_id,
+            idempotency_key: None,
+            timeout: None,
+            max_retries: None,
+            extra_header: Vec::new(),
+            extra_query: Vec::new(),
+            extra_body: Vec::new(),
+        }
+    }
+
+    /// Sets an idempotency key, so the server can deduplicate a retried replay.
+    pub fn idempotency_key(mut self, value: impl Into<String>) -> Self {
+        self.idempotency_key = Some(value.into());
+        self
+    }
+
+    /// Overrides the client's request deadline for this request only.
+    /// It bounds each attempt up to response headers, then the buffered
+    /// body read, so total wall time can exceed the value set here. A
+    /// streamed body is never deadline-killed; see `ClientBuilder::timeout`.
+    pub fn timeout(mut self, timeout: std::time::Duration) -> Self {
+        self.timeout = Some(timeout);
+        self
+    }
+
+    /// Overrides the client's maximum retry attempts for this request only.
+    pub fn max_retries(mut self, max_retries: u32) -> Self {
+        self.max_retries = Some(max_retries);
+        self
+    }
+
+    /// Sends an extra header with this request only, for a header the SDK does
+    /// not model. It goes on last, replacing the default, operation and
+    /// credential headers of the same name; call it again with the same name to
+    /// send more than one value.
+    pub fn extra_header(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_header.push((name.into(), value.into()));
+        self
+    }
+
+    /// Appends an extra query parameter to this request only, for a parameter
+    /// the SDK does not model. It follows the operation's own parameters; call it
+    /// again with the same name to send more than one value.
+    pub fn extra_query(mut self, name: impl Into<String>, value: impl Into<String>) -> Self {
+        self.extra_query.push((name.into(), value.into()));
+        self
+    }
+
+    /// Sets an extra field on this request's body only, for a field the SDK does
+    /// not model. It replaces the body's field of the same name; a JSON or form
+    /// request with no body sends the extra fields as its whole body, in its
+    /// own encoding.
+    ///
+    /// Sending fails with [`Error::Config`](crate::error::Error::Config) when the
+    /// body is not a JSON or form object (an array, a file, a multipart form, raw
+    /// bytes even when omitted), or when a GET or HEAD request, which carries no
+    /// body, has extra fields.
+    pub fn extra_body(mut self, name: impl Into<String>, value: impl Into<serde_json::Value>) -> Self {
+        self.extra_body.push((name.into(), value.into()));
+        self
+    }
+
+    /// Sends the request and returns the decoded response.
+    ///
+    /// # Errors
+    ///
+    /// - [`Error::Api`](crate::error::Error::Api) — the server answered with a
+    ///   non-success status; the status, headers, request id, and decoded body are
+    ///   preserved on the [`ApiError`](crate::error::ApiError).
+    /// - [`Error::Transport`](crate::error::Error::Transport) — the request never
+    ///   produced a response (connection failure, or the deadline elapsed).
+    /// - [`Error::Config`](crate::error::Error::Config) — a parameter value could not
+    ///   be rendered into the request.
+    /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
+    ///   match the generated model.
+    pub async fn send(self) -> Result<crate::models::BotsResumeResponse, crate::error::Error> {
+        self.send_boxed().await.map(|response| *response.data)
+    }
+
+    /// Sends the request and returns the decoded response together with its
+    /// HTTP status, headers, and request id.
+    ///
+    /// # Errors
+    ///
+    /// - [`Error::Api`](crate::error::Error::Api) — the server answered with a
+    ///   non-success status; the status, headers, request id, and decoded body are
+    ///   preserved on the [`ApiError`](crate::error::ApiError).
+    /// - [`Error::Transport`](crate::error::Error::Transport) — the request never
+    ///   produced a response (connection failure, or the deadline elapsed).
+    /// - [`Error::Config`](crate::error::Error::Config) — a parameter value could not
+    ///   be rendered into the request.
+    /// - [`Error::Serde`](crate::error::Error::Serde) — the response body did not
+    ///   match the generated model.
+    pub async fn send_with_response(
+        self,
+    ) -> Result<crate::client::Response<crate::models::BotsResumeResponse>, crate::error::Error> {
+        self.send_boxed().await.map(crate::client::Response::unbox)
+    }
+
+    // Decodes into a `Box` so the response crosses each future of the send path as a
+    // pointer: a debug build copies a by-value result frame to frame, which a wide
+    // model turns into an overflow of a 2 MiB thread.
+    async fn send_boxed(
+        self,
+    ) -> Result<crate::client::Response<Box<crate::models::BotsResumeResponse>>, crate::error::Error> {
+        let path = format!("/v1/bots/{}/resume", crate::http::path_param(&self.bot_id)?);
+        let query: Vec<(String, String)> = Vec::new();
+        let mut headers: Vec<(String, String)> = Vec::new();
+        if let Some(key) = self.idempotency_key {
+            headers.push(("Idempotency-Key".to_string(), key));
+        }
+        let body: Option<&serde_json::Value> = None;
+        let overrides = crate::client::RequestOverrides {
+            timeout: self.timeout,
+            max_retries: self.max_retries,
+            extra_headers: self.extra_header,
+            extra_query: self.extra_query,
+            extra_body: self.extra_body,
+        };
+        self.client
+            .send::<Box<crate::models::BotsResumeResponse>, _>(
                 http::Method::POST,
                 &path,
                 &query,
