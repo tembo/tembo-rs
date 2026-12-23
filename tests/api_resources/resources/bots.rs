@@ -127,3 +127,21 @@ async fn draft_from_session() {
     )
     .await;
 }
+
+#[tokio::test]
+async fn resume() {
+    crate::smoke_case(
+        "bots.resume:single",
+        "resume",
+        "/v1/bots/{botId}/resume",
+        |client| async move {
+            let _ = client
+                .bots()
+                .resume("7c9e6679-7425-40de-944b-e07fc1f90ae7")
+                .send()
+                .await?;
+            Ok(())
+        },
+    )
+    .await;
+}

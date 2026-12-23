@@ -4090,6 +4090,7 @@ pub enum TriggerFilters {
     SlackMessageSentInChannelFilters(SlackMessageSentInChannelFilters),
     AtlassianIssueLabelAddedFilters(AtlassianIssueLabelAddedFilters),
     BitbucketPullRequestOpenedFilters(BitbucketPullRequestOpenedFilters),
+    GithubCodeScanningAlertFilters(GithubCodeScanningAlertFilters),
     GithubIssueClosedFilters(GithubIssueClosedFilters),
     GithubIssueOpenedFilters(GithubIssueOpenedFilters),
     GitlabIssueClosedFilters(GitlabIssueClosedFilters),
@@ -4103,6 +4104,7 @@ pub enum TriggerFilters {
     SazabiIssueFilters(SazabiIssueFilters),
     SlackMessageReactionAddedFilters(SlackMessageReactionAddedFilters),
     GithubDependabotAlertAssignedFilters(GithubDependabotAlertAssignedFilters),
+    GithubSecretScanningAlertFilters(GithubSecretScanningAlertFilters),
     GithubIssueAssignedFilters(GithubIssueAssignedFilters),
     GithubTemboPullRequestOpenedFilters(GithubTemboPullRequestOpenedFilters),
     GithubPushFilters(GithubPushFilters),
@@ -4112,11 +4114,11 @@ pub enum TriggerFilters {
     SentryIssueCreatedFilters(SentryIssueCreatedFilters),
     GithubReleasePublishedFilters(GithubReleasePublishedFilters),
     EmptyTriggerFilters(EmptyTriggerFilters),
-    Variant55(serde_json::Value),
-    Variant56(serde_json::Value),
     Variant57(serde_json::Value),
     Variant58(serde_json::Value),
     Variant59(serde_json::Value),
+    Variant60(serde_json::Value),
+    Variant61(serde_json::Value),
     /// A variant not recognized by this version of the SDK, preserved verbatim.
     ///
     /// Match the specific variants first. Matching this one directly is an

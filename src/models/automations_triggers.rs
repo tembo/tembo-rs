@@ -178,6 +178,162 @@ impl GithubDependabotAlertAssignedFilters {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `GithubCodeScanningAlertFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for
+/// reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GithubCodeScanningAlertFilters {
+    /// Only trigger if the alert is in one of the repositories
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<Vec<String>>,
+    /// Only trigger when one of these things happens to the alert
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<GithubCodeScanningAlertFiltersAction>>,
+    /// Only trigger for alerts on the repository's default branch, not on pull requests or other branches. GitHub doesn't send a branch when a user closes or reopens an alert, so those are skipped too.
+    #[serde(rename = "defaultBranchOnly", default, skip_serializing_if = "Option::is_none")]
+    pub default_branch_only: Option<bool>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl GithubCodeScanningAlertFilters {
+    /// Creates a new `GithubCodeScanningAlertFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `GithubCodeScanningAlertFilters::new().with_repositories(…)`.
+    pub fn new() -> Self {
+        Self {
+            repositories: None,
+            actions: None,
+            default_branch_only: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `repositories`, which `new` leaves unset.
+    pub fn with_repositories(mut self, value: Vec<String>) -> Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `actions`, which `new` leaves unset.
+    pub fn with_actions(mut self, value: Vec<GithubCodeScanningAlertFiltersAction>) -> Self {
+        self.actions = Some(value);
+        self
+    }
+
+    /// Sets `actions` in place; the `&mut self` form of `with_actions`.
+    pub fn set_actions(&mut self, value: Vec<GithubCodeScanningAlertFiltersAction>) -> &mut Self {
+        self.actions = Some(value);
+        self
+    }
+
+    /// Sets `default_branch_only`, which `new` leaves unset.
+    pub fn with_default_branch_only(mut self, value: bool) -> Self {
+        self.default_branch_only = Some(value);
+        self
+    }
+
+    /// Sets `default_branch_only` in place; the `&mut self` form of `with_default_branch_only`.
+    pub fn set_default_branch_only(&mut self, value: bool) -> &mut Self {
+        self.default_branch_only = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `GithubSecretScanningAlertFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GithubSecretScanningAlertFilters {
+    /// Only trigger if the alert is in one of the repositories
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<Vec<String>>,
+    /// Only trigger when one of these things happens to the alert
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub actions: Option<Vec<GithubSecretScanningAlertFiltersAction>>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl GithubSecretScanningAlertFilters {
+    /// Creates a new `GithubSecretScanningAlertFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `GithubSecretScanningAlertFilters::new().with_repositories(…)`.
+    pub fn new() -> Self {
+        Self {
+            repositories: None,
+            actions: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `repositories`, which `new` leaves unset.
+    pub fn with_repositories(mut self, value: Vec<String>) -> Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `actions`, which `new` leaves unset.
+    pub fn with_actions(mut self, value: Vec<GithubSecretScanningAlertFiltersAction>) -> Self {
+        self.actions = Some(value);
+        self
+    }
+
+    /// Sets `actions` in place; the `&mut self` form of `with_actions`.
+    pub fn set_actions(&mut self, value: Vec<GithubSecretScanningAlertFiltersAction>) -> &mut Self {
+        self.actions = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `GithubIssueAssignedFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 ///
@@ -2919,6 +3075,7 @@ pub enum TriggerFiltersOutput {
     SlackMessageSentInChannelFilters(SlackMessageSentInChannelFilters),
     AtlassianIssueLabelAddedFilters(AtlassianIssueLabelAddedFilters),
     BitbucketPullRequestOpenedFilters(BitbucketPullRequestOpenedFilters),
+    GithubCodeScanningAlertFilters(GithubCodeScanningAlertFilters),
     GithubIssueClosedFilters(GithubIssueClosedFilters),
     GithubIssueOpenedFilters(GithubIssueOpenedFilters),
     GitlabIssueClosedFilters(GitlabIssueClosedFilters),
@@ -2932,6 +3089,7 @@ pub enum TriggerFiltersOutput {
     SazabiIssueFilters(SazabiIssueFilters),
     SlackMessageReactionAddedFilters(SlackMessageReactionAddedFilters),
     GithubDependabotAlertAssignedFilters(GithubDependabotAlertAssignedFilters),
+    GithubSecretScanningAlertFilters(GithubSecretScanningAlertFilters),
     GithubIssueAssignedFilters(GithubIssueAssignedFilters),
     GithubTemboPullRequestOpenedFilters(GithubTemboPullRequestOpenedFilters),
     GithubPushFilters(GithubPushFilters),
@@ -2941,11 +3099,11 @@ pub enum TriggerFiltersOutput {
     SentryIssueCreatedFilters(SentryIssueCreatedFilters),
     GithubReleasePublishedFilters(GithubReleasePublishedFilters),
     EmptyTriggerFilters(EmptyTriggerFilters),
-    Variant55(serde_json::Value),
-    Variant56(serde_json::Value),
     Variant57(serde_json::Value),
     Variant58(serde_json::Value),
     Variant59(serde_json::Value),
+    Variant60(serde_json::Value),
+    Variant61(serde_json::Value),
     /// A variant not recognized by this version of the SDK, preserved verbatim.
     ///
     /// Match the specific variants first. Matching this one directly is an
@@ -3408,6 +3566,112 @@ impl From<&str> for GithubCreateFiltersRefType {
         match value {
             "branch" => Self::Branch,
             "tag" => Self::Tag,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum GithubCodeScanningAlertFiltersAction {
+    #[serde(rename = "created")]
+    Created,
+    #[serde(rename = "reopened")]
+    Reopened,
+    #[serde(rename = "reopened_by_user")]
+    ReopenedByUser,
+    #[serde(rename = "appeared_in_branch")]
+    AppearedInBranch,
+    #[serde(rename = "fixed")]
+    Fixed,
+    #[serde(rename = "closed_by_user")]
+    ClosedByUser,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl GithubCodeScanningAlertFiltersAction {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Created => "created",
+            Self::Reopened => "reopened",
+            Self::ReopenedByUser => "reopened_by_user",
+            Self::AppearedInBranch => "appeared_in_branch",
+            Self::Fixed => "fixed",
+            Self::ClosedByUser => "closed_by_user",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for GithubCodeScanningAlertFiltersAction {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for GithubCodeScanningAlertFiltersAction {
+    fn from(value: &str) -> Self {
+        match value {
+            "created" => Self::Created,
+            "reopened" => Self::Reopened,
+            "reopened_by_user" => Self::ReopenedByUser,
+            "appeared_in_branch" => Self::AppearedInBranch,
+            "fixed" => Self::Fixed,
+            "closed_by_user" => Self::ClosedByUser,
+            other => Self::Unknown(other.to_owned()),
+        }
+    }
+}
+
+/// Match on `as_str()` (or build one with `From<&str>`) when you need a value
+/// this SDK version does not know. Matching `Unknown(_)` directly is an
+/// anti-pattern: that arm silently stops matching once a future SDK release
+/// adds the real variant.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub enum GithubSecretScanningAlertFiltersAction {
+    #[serde(rename = "created")]
+    Created,
+    #[serde(rename = "reopened")]
+    Reopened,
+    #[serde(rename = "resolved")]
+    Resolved,
+    /// A value not known to this version of the SDK, preserved verbatim.
+    #[serde(untagged)]
+    Unknown(String),
+}
+
+impl GithubSecretScanningAlertFiltersAction {
+    /// The wire value this variant serializes to.
+    pub fn as_str(&self) -> &str {
+        match self {
+            Self::Created => "created",
+            Self::Reopened => "reopened",
+            Self::Resolved => "resolved",
+            Self::Unknown(value) => value,
+        }
+    }
+}
+
+impl std::fmt::Display for GithubSecretScanningAlertFiltersAction {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
+impl From<&str> for GithubSecretScanningAlertFiltersAction {
+    fn from(value: &str) -> Self {
+        match value {
+            "created" => Self::Created,
+            "reopened" => Self::Reopened,
+            "resolved" => Self::Resolved,
             other => Self::Unknown(other.to_owned()),
         }
     }
