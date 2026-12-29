@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.31.0](https://github.com/tembo/tembo-rs/compare/v0.30.0...v0.31.0) (2026-12-29)
+
+
+### ⚠ BREAKING CHANGES
+
+* **api:** 2 breaking changes to the SDK surface.
+    - variants `models::TriggerFilters.Variant57` — variant only in before (breaking: removed; Variant62, GithubScanningAlertAssignedFilters appeared in its place, likely a rename)
+    - variants `models::TriggerFiltersOutput.Variant57` — variant only in before (breaking: removed; Variant62, GithubScanningAlertAssignedFilters appeared in its place, likely a rename)
+
+### Features
+
+* **api:** preserve assigned scanning alert filter semantics ([a54363d](https://github.com/tembo/tembo-rs/commit/a54363d16a445693449182098a38ecd4f84fbc09))
+* **api:** update SDK surface (8 changes) ([b214591](https://github.com/tembo/tembo-rs/commit/b214591e9f1f2ed16ae41e134af46e7581b28cae))
+
 ## [0.30.0](https://github.com/tembo/tembo-rs/compare/v0.29.0...v0.30.0) (2026-12-23)
 
 

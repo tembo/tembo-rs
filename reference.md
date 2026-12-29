@@ -2225,6 +2225,7 @@ Retrieve a Bot template
 - `GithubDependabotAlertAssignedFilters`
 - `GithubCodeScanningAlertFilters`
 - `GithubSecretScanningAlertFilters`
+- `GithubScanningAlertAssignedFilters`
 - `GithubIssueAssignedFilters`
 - `GithubIssueClosedFilters`
 - `GithubIssueCommentCreatedFilters`

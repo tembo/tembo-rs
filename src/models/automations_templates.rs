@@ -850,6 +850,76 @@ impl GithubCreateFilters {
 }
 
 /// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
+/// `GithubScanningAlertAssignedFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public
+/// for reading.
+///
+/// `Default` is the empty value, every field unset. It is withdrawn if the API ever makes a field required, which
+/// breaks callers through `new` as well.
+#[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize)]
+#[non_exhaustive]
+pub struct GithubScanningAlertAssignedFilters {
+    /// Only trigger if the alert is in one of the repositories
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub repositories: Option<Vec<String>>,
+    /// Only trigger when the alert is assigned to one of the specified users
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub assignees: Option<Vec<String>>,
+    /// Additional properties not captured by the named fields.
+    #[serde(flatten)]
+    pub additional_properties: std::collections::BTreeMap<String, serde_json::Value>,
+}
+
+impl GithubScanningAlertAssignedFilters {
+    /// Creates a new `GithubScanningAlertAssignedFilters` from its required fields, leaving every optional one unset.
+    ///
+    /// Set an optional field with its `with_*` setter:
+    /// `GithubScanningAlertAssignedFilters::new().with_repositories(…)`.
+    pub fn new() -> Self {
+        Self {
+            repositories: None,
+            assignees: None,
+            additional_properties: std::collections::BTreeMap::new(),
+        }
+    }
+
+    /// Sets `repositories`, which `new` leaves unset.
+    pub fn with_repositories(mut self, value: Vec<String>) -> Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `repositories` in place; the `&mut self` form of `with_repositories`.
+    pub fn set_repositories(&mut self, value: Vec<String>) -> &mut Self {
+        self.repositories = Some(value);
+        self
+    }
+
+    /// Sets `assignees`, which `new` leaves unset.
+    pub fn with_assignees(mut self, value: Vec<String>) -> Self {
+        self.assignees = Some(value);
+        self
+    }
+
+    /// Sets `assignees` in place; the `&mut self` form of `with_assignees`.
+    pub fn set_assignees(&mut self, value: Vec<String>) -> &mut Self {
+        self.assignees = Some(value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties`, the keys the named fields do not cover.
+    pub fn with_additional_property(mut self, key: impl Into<String>, value: serde_json::Value) -> Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+
+    /// Adds one entry to `additional_properties` in place; the `&mut self` form of `with_additional_property`.
+    pub fn set_additional_property(&mut self, key: impl Into<String>, value: serde_json::Value) -> &mut Self {
+        self.additional_properties.insert(key.into(), value);
+        self
+    }
+}
+
+/// Marked `#[non_exhaustive]` so the API can add fields without a breaking release: build it with
 /// `GithubIssueClosedFilters::new` and the `with_*` setters rather than a struct literal. Fields stay public for
 /// reading.
 ///
@@ -4106,6 +4176,7 @@ pub enum TriggerFilters {
     SlackMessageReactionAddedFilters(SlackMessageReactionAddedFilters),
     GithubDependabotAlertAssignedFilters(GithubDependabotAlertAssignedFilters),
     GithubSecretScanningAlertFilters(GithubSecretScanningAlertFilters),
+    GithubScanningAlertAssignedFilters(GithubScanningAlertAssignedFilters),
     GithubIssueAssignedFilters(GithubIssueAssignedFilters),
     GithubTemboPullRequestOpenedFilters(GithubTemboPullRequestOpenedFilters),
     GithubPushFilters(GithubPushFilters),
@@ -4115,11 +4186,11 @@ pub enum TriggerFilters {
     SentryIssueCreatedFilters(SentryIssueCreatedFilters),
     GithubReleasePublishedFilters(GithubReleasePublishedFilters),
     EmptyTriggerFilters(EmptyTriggerFilters),
-    Variant57(serde_json::Value),
     Variant58(serde_json::Value),
     Variant59(serde_json::Value),
     Variant60(serde_json::Value),
     Variant61(serde_json::Value),
+    Variant62(serde_json::Value),
     /// A variant not recognized by this version of the SDK, preserved verbatim.
     ///
     /// Match the specific variants first. Matching this one directly is an

@@ -134,6 +134,7 @@ impl TryFrom<serde_json::Value> for crate::models::TriggerFilters {
             MsTeamsChannelMessagePostedFilters,
             SentryIssueEventFilters,
             SentryIssueChangedFilters,
+            GithubScanningAlertAssignedFilters,
         );
         serde_json::from_value(value).map(Self::EmptyTriggerFilters)
     }
