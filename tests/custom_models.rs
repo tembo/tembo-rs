@@ -7,6 +7,24 @@ use tembo_rs::models::{
 };
 
 #[test]
+fn scanning_alert_assigned_filters_preserve_typed_assignees_and_extensions() {
+    let input = json!({
+        "repositories": ["tembo/monorepo"],
+        "assignees": ["maintainer"],
+        "futureField": true
+    });
+    let filters: tembo_rs::models::GithubScanningAlertAssignedFilters = serde_json::from_value(input.clone()).unwrap();
+    assert_eq!(filters.assignees.as_deref(), Some(["maintainer".to_owned()].as_slice()));
+    assert_eq!(serde_json::to_value(filters).unwrap(), input);
+    let union: TriggerFilters = serde_json::from_value(input.clone()).unwrap();
+    assert_eq!(serde_json::to_value(union).unwrap(), input);
+    assert!(
+        serde_json::from_value::<tembo_rs::models::GithubScanningAlertAssignedFilters>(json!({ "assignees": [123] }))
+            .is_err()
+    );
+}
+
+#[test]
 fn warm_pool_schedule_distinguishes_omitted_null_and_set() {
     let omitted = ProjectsUpdateBody::default();
     assert_eq!(serde_json::to_value(&omitted).unwrap(), json!({}));
