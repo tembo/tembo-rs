@@ -3090,6 +3090,7 @@ pub enum TriggerFiltersOutput {
     SlackMessageReactionAddedFilters(SlackMessageReactionAddedFilters),
     GithubDependabotAlertAssignedFilters(GithubDependabotAlertAssignedFilters),
     GithubSecretScanningAlertFilters(GithubSecretScanningAlertFilters),
+    GithubScanningAlertAssignedFilters(GithubScanningAlertAssignedFilters),
     GithubIssueAssignedFilters(GithubIssueAssignedFilters),
     GithubTemboPullRequestOpenedFilters(GithubTemboPullRequestOpenedFilters),
     GithubPushFilters(GithubPushFilters),
@@ -3099,11 +3100,11 @@ pub enum TriggerFiltersOutput {
     SentryIssueCreatedFilters(SentryIssueCreatedFilters),
     GithubReleasePublishedFilters(GithubReleasePublishedFilters),
     EmptyTriggerFilters(EmptyTriggerFilters),
-    Variant57(serde_json::Value),
     Variant58(serde_json::Value),
     Variant59(serde_json::Value),
     Variant60(serde_json::Value),
     Variant61(serde_json::Value),
+    Variant62(serde_json::Value),
     /// A variant not recognized by this version of the SDK, preserved verbatim.
     ///
     /// Match the specific variants first. Matching this one directly is an
